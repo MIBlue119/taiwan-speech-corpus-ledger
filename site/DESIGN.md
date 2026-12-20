@@ -44,13 +44,16 @@
 - 資料可帶 `variants: { all, corpus }`，由 figure 的 `data-variant` 選一組；「錢花在哪」的口徑 chip 就是靠這個切換。
 - 金額一律 `fmtTwd`（億／萬），tooltip 顯示整數元。
 - 台灣資料用紅，國外或對照用藍，待查證用灰。色彩順序：紅、藍、灰、黃、綠。
-- 無動畫；`prefers-reduced-motion` 時關閉平滑捲動與 transition。
+- 無動畫；不使用平滑捲動（錨點直接跳轉）；`prefers-reduced-motion` 時關閉 transition。捲動規則見 README「捲動規則與檢查」。
+- 窄版（<480px）長條圖與點圖的標籤依可用寬度截斷加「…」，完整名稱放在 `<title>`（滑鼠停留或輔助科技可讀）。
 - 手機（<480px）標籤移到長條上方，表格切換成卡片（`.tbl--cards`）。
 
 ## 版面元件
 
 - `Section.astro`：`id`、`no`（兩位數編號）、`title`、`lede`，`slot="intro"` 放 42rem 正文，預設 slot 放寬版內容。
 - `.wide` 72rem、`.prose` 42rem。表格外層 `.tbl`（可橫向捲動）或 `.tbl--cards`（手機卡片化，需要每個 `td` 有 `data-h`）。
+- 參考資料清單預設收合在 `<details class="refs">`，每筆原文摘錄收在 `<details class="ref__quote">`；點內文 [n] 會自動展開。
+- 互動元素（導覽連結、chip、按鈕、下拉選單、搜尋框）最小高度 2.5rem（40px），下拉與搜尋框字級 1rem，避免 iOS 聚焦時放大。
 - `.callout`（預設紅邊）、`.callout--warn`（黃）、`.callout--blue`。
 - `.flow`：三格流程圖（預算→決標→決算）。
 - `.badge--verified|partial|unverified`、`.badge--commercial|open-weights|noncommercial|unclear`。

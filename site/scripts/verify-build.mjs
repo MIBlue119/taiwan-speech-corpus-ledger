@@ -15,6 +15,63 @@ const server = spawn('npx', ['astro', 'preview', '--port', String(PORT), '--host
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failures = 0;
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) failures++; };
+// Real-browser scroll checks (regression guard for "the page will not scroll down").
+// Needs Playwright with Chromium installed somewhere on the module path; skipped otherwise.
+async function scrollChecks() {
+  let chromium;
+  try { ({ chromium } = await import('playwright')); } catch { console.log('SKIP  browser scroll checks (playwright not installed; see README 手動檢查捲動)'); return; }
+  let browser;
+  try { browser = await chromium.launch(); } catch (e) { console.log(`SKIP  browser scroll checks (chromium failed to launch: ${String(e).split('\n')[0]})`); return; }
+  try {
+    for (const vp of [{ name: 'desktop', width: 1280, height: 800, wheel: true }, { name: 'mobile', width: 375, height: 812, wheel: false }]) {
+      const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto(base + '/', { waitUntil: 'load' });
+      await page.waitForTimeout(300);
+      const env = await page.evaluate(() => ({
+        isHtml: document.scrollingElement === document.documentElement,
+        behavior: getComputedStyle(document.documentElement).scrollBehavior,
+        height: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth, vw: innerWidth,
+      }));
+      check(`[${vp.name}] document is the page scroller`, env.isHtml);
+      check(`[${vp.name}] html has no smooth scroll-behavior`, env.behavior !== 'smooth', env.behavior);
+      check(`[${vp.name}] no horizontal page overflow`, env.sw <= env.vw, `scrollWidth ${env.sw} vs ${env.vw}`);
+      const y = await page.evaluate(async () => { window.scrollBy(0, 5000); await new Promise((r) => setTimeout(r, 400)); return window.scrollY; });
+      check(`[${vp.name}] scrollBy(0, 5000) moves ~5000px`, Math.abs(y - 5000) <= 5, `scrollY ${y}`);
+      // Walk to the bottom the way a reader does: many small steps, letting the scroll-spy run in between.
+      const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      for (let i = 0; i < 400; i++) {
+        const cur = await page.evaluate(() => window.scrollY);
+        if (cur >= max - 5) break;
+        if (vp.wheel) { await page.mouse.move(vp.width / 2, vp.height / 2); await page.mouse.wheel(0, 3000); }
+        else await page.evaluate(() => window.scrollBy(0, 3000));
+        await page.waitForTimeout(30);
+      }
+      await page.waitForTimeout(300);
+      const end = await page.evaluate(() => ({ y: window.scrollY, max: document.documentElement.scrollHeight - innerHeight }));
+      check(`[${vp.name}] step-scrolling reaches the bottom`, end.y >= end.max - 5, `scrollY ${end.y} / max ${end.max} (page ${end.max + vp.height}px)`);
+      // Citation click opens the collapsed reference list and lands on the entry.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const cite = page.locator('a.cite__a').first();
+      if (await cite.count()) {
+        const href = await cite.getAttribute('href');
+        await cite.click();
+        await page.waitForTimeout(300);
+        const r = await page.evaluate((h) => { const el = document.getElementById(h.slice(1)); const b = el.getBoundingClientRect(); return { top: b.top, open: el.closest('details')?.open ?? true }; }, href);
+        check(`[${vp.name}] citation link opens references and lands on ${href}`, r.open && r.top >= 0 && r.top < vp.height / 2, `top ${Math.round(r.top)}`);
+      }
+      // Deep link straight to a section.
+      await page.goto(base + '/#ledger', { waitUntil: 'load' });
+      await page.waitForTimeout(500);
+      const top = await page.evaluate(() => document.getElementById('ledger').getBoundingClientRect().top);
+      check(`[${vp.name}] /#ledger deep link lands on the section`, top >= -5 && top < 140, `section top ${Math.round(top)}`);
+      check(`[${vp.name}] no page errors`, errors.length === 0, errors.slice(0, 2).join(' | '));
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+
 try {
   let html = '';
   for (let i = 0; i < 40; i++) { try { const r = await fetch(base + '/'); if (r.ok) { html = await r.text(); break; } } catch {} await sleep(250); }
@@ -60,6 +117,9 @@ try {
     const r = await fetch(base + p); check(`GET ${p} returns 200`, r.status === 200, `status ${r.status}`);
   }
   const nf = await fetch(base + '/does-not-exist'); check('unknown path returns 404 page', nf.status === 404 && (await nf.text()).includes('找不到'), `status ${nf.status}`);
+  await scrollChecks();
+} catch (err) {
+  check('verify script ran without throwing', false, String(err && err.stack || err));
 } finally {
   server.kill();
 }

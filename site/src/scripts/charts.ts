@@ -24,6 +24,21 @@ function tip(fig: HTMLElement) {
   const hide = () => el!.classList.remove('on');
   return { show, hide };
 }
+// Trim an SVG text label with "…" until it fits maxW px; the full label goes in <title>.
+// Narrow layouts put labels on their own line at full width, and long official programme
+// names ran past the right edge of a 375px screen and were clipped mid-word.
+function fitLabel(node: SVGTextElement, full: string, maxW: number) {
+  node.textContent = full;
+  if (node.getComputedTextLength() <= maxW) return;
+  let lo = 0, hi = full.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    node.textContent = full.slice(0, mid) + '…';
+    if (node.getComputedTextLength() <= maxW) lo = mid; else hi = mid - 1;
+  }
+  node.textContent = full.slice(0, Math.max(1, lo)) + '…';
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = full; node.appendChild(t);
+}
 const rel = (fig: HTMLElement, e: MouseEvent) => { const r = fig.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
 function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
@@ -33,7 +48,8 @@ function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
   const labelW = narrow ? 0 : Math.min(220, Math.max(90, (data.maxLabel ?? 14) * 11));
   const rowH = narrow ? 44 : 30;
   const hasNote = items.some((d) => d.note);
-  const m = { top: 6, right: narrow ? 70 : hasNote ? 250 : 96, bottom: 24, left: labelW };
+  // narrow: 14px left so the '0 元' tick is not cut in half; 90px right fits '21.7 萬／小時'
+  const m = { top: 6, right: narrow ? 90 : hasNote ? 250 : 96, bottom: 24, left: narrow ? 14 : labelW };
   const h = m.top + m.bottom + items.length * rowH;
   const svg = select(host).html('').append('svg').attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img');
   const vals = items.flatMap((d) => [d.value, d.high ?? d.value]);
@@ -51,7 +67,7 @@ function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
   const valueText = g.append('text').attr('class', 'label').attr('x', (d) => x(d.high ?? d.value) + 6).attr('y', barY + barH / 2).attr('dy', '0.35em');
   valueText.append('tspan').text((d) => (d.low != null && d.high != null && d.high !== d.low ? `${fmtTwd(d.low)}–${fmtTwd(d.high)}` : fmt(d.value, data.unit)));
   if (!narrow) valueText.filter((d) => !!d.note).append('tspan').attr('class', 'label--muted').attr('dx', 8).text((d) => d.note!);
-  if (narrow) g.append('text').attr('class', 'label').attr('x', 0).attr('y', barY - 6).text((d) => d.label);
+  if (narrow) g.append('text').attr('class', 'label').attr('x', m.left).attr('y', barY - 6).each(function (d) { fitLabel(this as SVGTextElement, d.label, width - m.left - 4); });
   else g.append('text').attr('class', 'label').attr('x', m.left - 8).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 16 ? d.label.slice(0, 15) + '…' : d.label));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).ticks(4).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));
   g.append('rect').attr('x', 0).attr('y', -2).attr('width', width).attr('height', y.bandwidth() + 4).attr('fill', 'transparent')
@@ -116,8 +132,8 @@ function dotsLog(fig: HTMLElement, host: HTMLElement, data: DotsData) {
     .attr('stroke', (d) => (d.cls === 'tw' ? '#a3241b' : /dot--low/.test(d.cls ?? '') ? '#9a6b00' : '#2b5f8c'))
     .attr('stroke-width', 2).attr('stroke-dasharray', (d) => (/dot--low/.test(d.cls ?? '') ? '3 2' : null));
   g.append('text').attr('class', 'label').attr('x', (d) => x(d.value) + 10).attr('dy', '0.35em').text((d) => fmtTwd(d.value));
-  if (narrow) g.append('text').attr('class', 'label').attr('x', m.left).attr('y', -16).text((d) => d.label);
-  else g.append('text').attr('class', 'label').attr('x', m.left - 10).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 20 ? d.label.slice(0, 19) + '…' : d.label));
+  if (narrow) g.append('text').attr('class', 'label').attr('x', m.left).attr('y', -16).each(function (d) { fitLabel(this as SVGTextElement, d.label, width - m.left - 4); });
+  else g.append('text').attr('class', 'label').attr('x', m.left - 10).attr('dy', '0.35em').attr('text-anchor', 'end').each(function (d) { fitLabel(this as SVGTextElement, d.label, m.left - 14); });
   g.append('rect').attr('x', 0).attr('y', -rowH / 2).attr('width', width).attr('height', rowH).attr('fill', 'transparent')
     .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.label}</b><br>約 ${fmtInt(d.value)} 元${d.sub ? `<br>${d.sub}` : ''}`, px, py); }).on('mouseleave', t.hide);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).tickValues(ticks).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));

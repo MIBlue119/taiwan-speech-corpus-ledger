@@ -14,6 +14,26 @@ npm run preview    # http://localhost:4321
 npm run verify     # 用 astro preview 起一個臨時伺服器，curl 檢查 200、章節、合計數、CSV、404
 ```
 
+## 捲動規則與檢查
+
+這頁很長（桌機約 5 萬 px，手機約 14 萬 px），曾經因為導覽列的 scroll-spy 在捲動事件裡呼叫 `scrollIntoView`，加上 `html { scroll-behavior: smooth }`，把讀者的捲動與錨點跳轉中途打斷，看起來就是「滑不下去」。規則：
+
+- 只有 document 會垂直捲動。不要在 `html`、`body` 或外層容器加 `height: 100vh` + `overflow`，表格只能橫向捲動（`.tbl { overflow-x: auto }`），不要加 `max-height`。
+- `html` 不設 `scroll-behavior: smooth`。
+- 捲動監聽一律 `{ passive: true }`，只讀位置；不得呼叫 `scrollTo`、`scrollIntoView`、改 `location.hash` 或 `preventDefault()` wheel／touch。導覽列只能改自己的 `scrollLeft`。
+- 收合內容（參考資料清單、原文摘錄、未查得說明）放在 `<details>` 裡；`Base.astro` 的腳本會在點錨點、`hashchange` 與帶 hash 開頁時展開目標所在的 `<details>`。
+
+`npm run verify` 在找得到 Playwright（含 Chromium）時，會用 1280×800 與 375×812 實際開頁檢查：document 是捲動元素、沒有 smooth、沒有橫向溢出、`scrollBy(0, 5000)` 後 `scrollY` 是 5000、逐步捲動能到底、點引用會展開參考資料並落在該筆、`/#ledger` 深連結落在該節。找不到 Playwright 時會印 `SKIP`，請手動檢查：
+
+```js
+// 在瀏覽器 DevTools console，桌機與手機寬度各跑一次
+document.scrollingElement === document.documentElement      // true
+getComputedStyle(document.documentElement).scrollBehavior    // "auto"
+document.documentElement.scrollWidth <= innerWidth           // true
+scrollBy(0, 5000); setTimeout(() => console.log(scrollY), 300) // 5000
+scrollTo(0, 1e9); setTimeout(() => console.log(scrollY, document.documentElement.scrollHeight - innerHeight), 300) // 兩數相同
+```
+
 `npm run build` 讀不到的資料檔不會讓建置失敗。對應章節會顯示「資料整理中」，`public/data/manifest.json` 記錄本次建置時哪些檔存在、哪些缺。
 
 ## 資料從哪裡來

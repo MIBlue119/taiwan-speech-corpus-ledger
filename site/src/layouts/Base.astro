@@ -34,5 +34,26 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
     <slot />
+    <script>
+      // Collapsed <details> (the reference list, quotes, 未查得 notes) hide anchor targets.
+      // Open every ancestor <details> of the target before the browser jumps to it, so
+      // citation links like #ref-TW-01 and back-links ↩ always land on a visible element.
+      const openFor = (hash: string): HTMLElement | null => {
+        if (!hash || hash.length < 2) return null;
+        let el: HTMLElement | null = null;
+        try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
+        for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
+        return el;
+      };
+      // Same-page link clicks: open first, then let the default jump happen.
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+        if (a) openFor(a.getAttribute('href') || '');
+      }, true);
+      // Hash set by script (chart bars), back/forward, or a shared URL: open, then jump once.
+      const jump = () => { const el = openFor(location.hash); if (el && el.closest('details')) el.scrollIntoView(); };
+      addEventListener('hashchange', jump);
+      if (location.hash) jump();
+    </script>
   </body>
 </html>

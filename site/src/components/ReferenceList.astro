@@ -13,6 +13,8 @@ const TYPE: Record<string, string> = { tender: '決標公告', official: '官方
 {!hasReferencesFile() && list.length > 0 && (
   <div class="callout callout--warn"><h4>references.json 尚未產出</h4><p>下列編號目前只顯示來源 ID。研究彙整完成後，每一項會補上標題、出版單位、讀取日期、連結與存檔。</p></div>
 )}
+<details class="refs" id="refs-all">
+<summary>展開全部 {list.length} 筆參考資料 <span class="muted">依內文引用順序編號；點內文的 [n] 會自動展開並跳到該筆</span></summary>
 <ol class="ref-list" id="ref-list">
   {list.map((e) => (
     <li id={`ref-${e.ref}`} data-ref={e.ref} data-url={e.known?.url ?? ''}>
@@ -24,7 +26,7 @@ const TYPE: Record<string, string> = { tender: '決標公告', official: '官方
             {e.known.publisher}{e.known.type ? ` · ${TYPE[e.known.type] ?? e.known.type}` : ''}{e.known.date_published ? ` · 發布 ${e.known.date_published}` : ''} · 讀取 {e.known.accessed}
             {e.known.snapshot ? <> · <a href={`${REPO_URL}/blob/main/${e.known.snapshot}`} rel="noopener">存檔</a></> : e.known.snapshot_note ? <> · 無存檔（{e.known.snapshot_note}）</> : null}
           </div>
-          {e.known.quote && <blockquote>{e.known.quote}</blockquote>}
+          {e.known.quote && <details class="ref__quote"><summary>原文摘錄</summary><blockquote>{e.known.quote}</blockquote></details>}
         </>
       ) : (
         <><span class="ref__id" style="margin-left:0">{e.ref}</span> <span class="muted">（references.json 尚未收錄此來源）</span></>
@@ -33,6 +35,7 @@ const TYPE: Record<string, string> = { tender: '決標公告', official: '官方
     </li>
   ))}
 </ol>
+</details>
 {todos.length > 0 && (
   <div id="references-todo" class="callout callout--warn" style="margin-top:2rem">
     <h4>來源待補（{todos.length} 處）</h4>

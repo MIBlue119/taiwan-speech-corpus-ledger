@@ -17,24 +17,39 @@ const { sections } = Astro.props;
   </div>
 </nav>
 <script>
+  // Scroll-spy: read-only. It must never scroll the document, set location.hash or
+  // call scrollIntoView. scrollIntoView walks every scrollable ancestor, so calling it
+  // from a scroll handler cancels the user's in-flight scroll (wheel, touch fling,
+  // anchor jump). That was the "page will not scroll down" bug.
   const bar = document.getElementById('progress');
+  const list = document.getElementById('navlinks');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#navlinks a')];
   const targets = links.map((a) => document.getElementById(a.dataset.target!)).filter(Boolean) as HTMLElement[];
+  const LINE = 120; // px below the viewport top that counts as "reading this section"
   let ticking = false;
+  let active: HTMLAnchorElement | null = null;
   const update = () => {
     ticking = false;
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
-    if (bar) bar.style.width = `${max > 0 ? Math.min(100, (doc.scrollTop / max) * 100) : 0}%`;
-    const line = doc.scrollTop + 120;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, doc.scrollTop / max) : 0})`;
     let current: HTMLElement | null = null;
-    for (const t of targets) if (t.offsetTop <= line) current = t;
-    for (const a of links) {
-      const on = current && a.dataset.target === current.id;
-      if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current');
-    }
+    for (const t of targets) if (t.getBoundingClientRect().top <= LINE) current = t;
+    const next = current ? links.find((a) => a.dataset.target === current!.id) ?? null : null;
+    if (next === active) return;
+    active?.removeAttribute('aria-current');
+    active = next;
+    if (!active || !list) return;
+    active.setAttribute('aria-current', 'true');
+    // Keep the active link visible in the horizontally scrolling nav by moving only
+    // the nav list itself. Assigning scrollLeft never touches the page's vertical scroll.
+    const ar = active.getBoundingClientRect(), lr = list.getBoundingClientRect();
+    const l = ar.left - lr.left + list.scrollLeft, r = l + ar.width;
+    if (l < list.scrollLeft) list.scrollLeft = l - 8;
+    else if (r > list.scrollLeft + list.clientWidth) list.scrollLeft = r - list.clientWidth + 8;
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
+  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
   update();
 </script>
