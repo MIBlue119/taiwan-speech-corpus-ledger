@@ -2805,7 +2805,7 @@
   "accessed": "2026-12-20",
   "language": "zh-TW",
   "type": "budget-doc",
-  "quote": "丁立芬 臺灣手語語料彙整與數位典藏 400,000 400,000 0 400,000（p.193）… 連江縣政府 傾聽島嶼的聲音-馬祖語復振計畫 5,600,000（p.15）",
+  "quote": "（姓名略） 臺灣手語語料彙整與數位典藏 400,000 400,000 0 400,000（p.193）… 連江縣政府 傾聽島嶼的聲音-馬祖語復振計畫 5,600,000（p.15）",
   "claim": "文化部 2025 年補助手語語料彙整 40 萬",
   "currency": "TWD",
   "amount_original": null,
@@ -2813,6 +2813,7 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-85.pdf",
+  "quote_note": "原文含受補助個人姓名，依專案規則略去；原文見 snapshot p.193",
   "source_file": "research/01b-taiwan-resources/sources.jsonl"
  },
  {

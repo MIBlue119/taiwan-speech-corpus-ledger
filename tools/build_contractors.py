@@ -29,6 +29,15 @@ ALIASES = {
     "國立陽明大學": "國立陽明交通大學",
 }
 
+# agency_short -> parent agency (上層機關). Used only for the cross-agency test and the parent field.
+# Unlisted agencies are their own parent. 公視 stays its own parent: it is an independent public
+# broadcaster, not a unit of 文化部. Keep in sync with CONTRACTOR_REQUIREMENT.md 4.3.
+PARENT = {
+    "國教院": "教育部",
+    "原語會": "原民會",
+    "數產署": "數位發展部",
+}
+
 TYPES = ["大學", "公司", "法人", "研究機構", "其他"]
 
 # Short forms that must not appear in awarding_unit (use the full name; keep the short form in agency_short).
@@ -83,7 +92,7 @@ def check_record(r, label, warnings):
 def new_group():
     return {
         "names": Counter(), "ids": set(), "types": Counter(), "contracts": [], "total": 0,
-        "agencies": set(), "units": set(), "years": set(), "basis": Counter(), "missing": [],
+        "agencies": set(), "parents": set(), "units": set(), "years": set(), "basis": Counter(), "missing": [],
         "joint": set(), "refs": set(), "ex_contracts": [], "ex_total": 0,
     }
 
@@ -126,6 +135,7 @@ def build(contracts, excluded, include_excluded, warnings):
             g["missing"].append(r.get("id"))
         if r.get("agency_short"):
             g["agencies"].add(r["agency_short"])
+            g["parents"].add(PARENT.get(r["agency_short"], r["agency_short"]))
         if r.get("awarding_unit"):
             g["units"].add(r["awarding_unit"])
         if r.get("year"):
@@ -169,7 +179,8 @@ def build(contracts, excluded, include_excluded, warnings):
             "agencies": sorted(g["agencies"]),
             "awarding_units": sorted(g["units"]),
             "agency_count": len(g["agencies"]),
-            "cross_agency": k != UNKNOWN and len(g["agencies"]) > 1,
+            "parent_agencies": sorted(g["parents"]),
+            "cross_agency": k != UNKNOWN and len(g["parents"]) > 1,
             "years": sorted(g["years"]),
             "basis_mix": dict(g["basis"]),
             "amount_missing": g["missing"],
@@ -219,7 +230,8 @@ def summarise(rows, main_total, n_contracts, warnings):
         "by_type": sorted(by_type.values(), key=lambda b: order.index(b["contractor_type"])
                           if b["contractor_type"] in order else len(order)),
         "cross_agency": [
-            {"contractor": r["contractor"], "agencies": r["agencies"], "awarding_units": r["awarding_units"],
+            {"contractor": r["contractor"], "parent_agencies": r["parent_agencies"], "agencies": r["agencies"],
+             "awarding_units": r["awarding_units"],
              "contracts": r["contracts"], "total_twd": r["total_twd"]}
             for r in known if r["cross_agency"]
         ],
@@ -257,7 +269,7 @@ def markdown(rows, summary):
     if summary["cross_agency"]:
         out += ["", "同一單位跨機關承包："]
         for c in summary["cross_agency"]:
-            out.append(f"- {c['contractor']}：{'、'.join(c['agencies'])}，{len(c['contracts'])} 件，{fmt(c['total_twd'])} 元")
+            out.append(f"- {c['contractor']}：{'、'.join(c['parent_agencies'])}（決標機關：{'、'.join(c['agencies'])}），{len(c['contracts'])} 件，{fmt(c['total_twd'])} 元")
     else:
         out += ["", "同一單位跨機關承包：無。"]
     return "\n".join(out)

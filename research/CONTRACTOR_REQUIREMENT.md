@@ -84,7 +84,8 @@
   "name_variants": ["國立陽明交通大學"],
   "contracts": ["C05"], "contract_count": 1, "total_twd": 64000000,
   "share_of_main_total": 0.2225,
-  "agencies": ["教育部"], "awarding_units": ["教育部"], "agency_count": 1, "cross_agency": false,
+  "agencies": ["教育部"], "awarding_units": ["教育部"], "agency_count": 1,
+  "parent_agencies": ["教育部"], "cross_agency": false,
   "years": [2022], "basis_mix": {"合約": 64000000}, "amount_missing": [],
   "joint_partners": [], "refs": ["TW-05"] }
 ```
@@ -95,23 +96,48 @@
 { "generated_at": "...", "main_total_twd": 0, "contract_count": 0,
   "unknown": {"contract_count": 0, "total_twd": 0, "share_of_main_total": 0},
   "by_type": [{"contractor_type": "大學", "contractor_count": 0, "contract_count": 0, "total_twd": 0, "share_of_main_total": 0}],
-  "cross_agency": [{"contractor": "...", "agencies": ["客委會","教育部"], "total_twd": 0}],
+  "cross_agency": [{"contractor": "...", "parent_agencies": ["原民會","文化部"], "agencies": ["原語會","文化部"], "total_twd": 0}],
   "top_n_share": {"top1": 0, "top3": 0, "top5": 0},
   "warnings": ["C07: contractor 為 null 但沒有 contractor_note"] }
 ```
 
-`agencies` 用 `agency_short`（客委會、教育部、原語會、文化部這類主管機關分組），`awarding_units` 用全名（例如「國家教育研究院」）。「同一廠商跨機關」以 `agency_short` 判斷：同一單位承包兩個以上主管機關的案子，`cross_agency` 為 `true`。
+`agencies` 用 `agency_short`，照決標機關原樣（例如「國教院」「原語會」），資料不改成上層機關。`awarding_units` 用全名（例如「國家教育研究院」）。
+
+`parent_agencies` 是上層機關，由程式裡的 `PARENT` 對照表換算：
+
+| agency_short | 上層機關 | 理由 |
+|---|---|---|
+| 國教院 | 教育部 | 國家教育研究院隸屬教育部 |
+| 原語會 | 原民會 | 財團法人原住民族語言研究發展基金會由原住民族委員會捐助設立 |
+| 數產署 | 數位發展部 | 數位產業署隸屬數位發展部 |
+| 公視 | 公視 | 公共電視是獨立的公共媒體，不歸入文化部 |
+
+沒列在表上的機關，上層機關就是自己。
+
+「同一廠商跨機關」以上層機關判斷：同一單位承包兩個以上上層機關的案子，`cross_agency` 為 `true`。這樣一家廠商同時承包國教院與教育部的案子，不會被算成跨機關。
 
 `contractor_type` 在同一組內不一致時，取出現次數最多的，並寫一條 warning。
 
+### 4.4 個人受款者
+
+補助或委託的對象是自然人（不是公司、學校、法人）時，資料與網站都不寫姓名：
+
+- `contractor` 寫「個人（補助，姓名略）」，委託案寫「個人（委託，姓名略）」。
+- `contractor_type` 寫 `其他`。
+- `refs` 保留指向決算書或公告的來源，`contractor_note` 寫明頁碼，讀者可以自行查閱原始文件。
+- 決策者：專案負責人，2026-12-20。理由：姓名雖然出現在公開決算書，但本調查要看的是機關與承包單位的集中度，個人姓名對讀者沒有幫助，刊出反而把焦點放在個人身上。
+
+這類紀錄目前只出現在決算資料，不進 `contracts.json`，也不進「誰承包」統計。
+
 ## 5. 網站怎麼呈現
 
-- 逐案查帳表：每列加兩欄「招標單位」「得標單位」，用全名。得標單位為 `null` 時顯示「未查得」，滑鼠移上或點開可看 `contractor_note`。得標單位名稱連到決標公告存檔（`award_ref` 的 snapshot）與原始網址。
+- 逐案查帳表：每列加兩欄「招標單位」「得標單位」，用全名。招標單位照決標機關寫，不改成上層機關。得標單位為 `null` 時顯示「未查得」，滑鼠移上或點開可看 `contractor_note`。得標單位名稱連到決標公告存檔（`award_ref` 的 snapshot）與原始網址。
 - 新增「誰承包」段落：
   - 一張橫條圖，每個承包單位一條，長度為決標金額合計，標出占主表總額的百分比，依金額排序，「未查得」用灰色放最後。
   - 條上或旁邊標出案件數與主管機關。
   - 一張依 `contractor_type` 分組的小表（大學、公司、法人、研究機構、未查得）。
-  - 一小段「同一單位跨機關承包」清單，只列 `cross_agency` 為真的單位。
+  - 一小段「同一單位跨機關承包」清單，只列 `cross_agency` 為真的單位，寫出上層機關與實際決標機關。
+- 「錢花在哪」依上層機關歸類時，用上面的對照表，並在文字中說明國教院歸教育部體系、原語會歸原民會體系。
   - 圖下註明：金額為決標／合約金額，不是實際支出；學校合併的處理方式；「未查得」有幾件、合計多少。
 - 讀者要能從圖上任一條點進去，看到那個單位的每一筆案子與來源。
 

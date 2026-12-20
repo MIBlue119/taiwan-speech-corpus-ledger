@@ -52,6 +52,8 @@
 - [ ] F6. notes.md 提到標案時，正文寫出招標單位與得標單位。
 - [ ] F7. 國外案例引用外國政府採購時，寫出發包機關與得標業者。
 - [ ] F8. `data/contractors.json` 各組 `total_twd` 加總等於 `contracts.json` 金額加總。
+- [ ] F9. 受款者是自然人的紀錄，`contractor` 寫「個人（補助，姓名略）」或「個人（委託，姓名略）」。姓名也不出現在 `programme`、`title`、`quote`、notes.md 或網站文字（含參考資料頁）。來源 ref 保留。
+- [ ] F10. 網站依上層機關歸類時與 `tools/build_contractors.py` 的 `PARENT` 對照表一致，逐案查帳表的招標單位仍是決標機關全名。
 
 ## G. 不得編造
 
