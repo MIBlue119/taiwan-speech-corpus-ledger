@@ -13,7 +13,7 @@
 | 2 | 可下載資源 24 項、國家語言方案兩期經費表、教育部／客委會／原民會／文化部／司法院決算 | tw-resources（Fable） | 第 1 輪 `stage2-...`（不通過，50 項）→ 第 2 輪 `stage2b-...-recheck` → 第 3 輪 `stage2c-...-final`（剩 5 個阻擋項）→ 第 4 輪 `stage2d-...-verdict` | **有條件通過**（`stage2d-...-verdict`：五個阻擋項全部解除；兩處刊前必修為措辭與日期標示，已交作者處理） |
 | 3 | Astro 網站（10 節、D3 圖表、建置時引用編號、32 項腳本驗證） | site-builder（Fable）＋ ux-opus（Opus，捲動與 RWD） | 未做 Codex 內容查核；網站所有數字由 data/*.json 建置時計算 | 腳本驗證全過 |
 | 4 | 開源語料案例 24 件、成本與人時 | oss-cases（Fable） | 第 1 輪 `stage4-opensource-cost-codex.md`（不通過：預算被當成本等）→ 第 2 輪 `stage4b-...-recheck`（不通過，8 個阻擋項）→ 第 3 輪 `stage4c-...-verdict` | **有條件通過**（`stage4c-...-verdict`：6/8 阻擋項解除；剩 Vaani 證據口徑與引用同步，已交作者處理） |
-| 5 | 國際預算 40 筆、每小時成本基準 | intl-budgets（Fable） | 第 1 輪 `stage5-international-codex.md`（不通過：印度原幣十倍誤植等）→ 第 2 輪 `stage5b-...-recheck` | 見 `stage5b-international-recheck-codex.md` |
+| 5 | 國際預算 40 筆、每小時成本基準 | intl-budgets（Fable） | 第 1 輪 `stage5-international-codex.md`（不通過：印度原幣十倍誤植等）→ 第 2 輪 `stage5b-...-recheck`（不通過，8 個阻擋項）→ 第 3 輪 `stage5c-...-verdict` | **不通過→修正中**（`stage5c-...-verdict`：8 個阻擋項中 7 個解除；剩韓國 contractor 欄位應為 null、日本 I11a 受款者、冰島既有語料歸屬等 9 項欄位層級問題，已交作者最後處理） |
 | 規範 | 決標機關／得標廠商必填、審查清單、承包統計腳本、個人匿名原則 | notice-opus（Opus） | 由 Opus 抽查 C01、C12、C13、C20、C22 及手語四筆與快照相符 | 通過 |
 | 文件 | README、授權、issue 模板 | readme-opus（Opus） | 協調者核對數字與 data/ 一致 | — |
 
