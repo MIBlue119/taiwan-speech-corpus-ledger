@@ -6,7 +6,7 @@ import citeNumbering from './integrations/cite-numbering.mjs';
 // Workers domain is known (e.g. https://taiwan-speech-ledger.<account>.workers.dev).
 export default defineConfig({
   output: 'static',
-  site: 'https://taiwan-speech-ledger.workers.dev',
+  site: 'https://taiwan-speech-ledger.miblue119.workers.dev',
   build: { inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
   integrations: [citeNumbering()],

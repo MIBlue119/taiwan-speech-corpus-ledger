@@ -2,7 +2,7 @@
 
 這個 repo 整理 2019 到 2026 年臺灣政府花在語音語料的錢：誰發包、誰承包、做出什麼、開發者能下載什麼，並和其他國家與開源專案比較成本。網站上的每個數字都對得到一個來源編號、一份 2026-12-20 存下的原文快照，以及那份快照的 sha256。
 
-網站：<!-- SITE_URL -->
+網站：https://taiwan-speech-ledger.miblue119.workers.dev
 原始碼與資料：https://github.com/MIBlue119/taiwan-speech-corpus-ledger
 
 這是前一版網站（原文存在 `raw/source-site/`）的重建與擴充版。前一版列了 24 件主案，沒有寫承包單位，也沒有存檔來源。
