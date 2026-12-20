@@ -6054,26 +6054,6 @@
   "source_file": "research/03-opensource-cost/sources.jsonl"
  },
  {
-  "ref": "GEN-07",
-  "title": "台灣語音語料｜政府經費與開發者申請指南（本站總覽頁，資料核對日 2026.12.19）",
-  "publisher": "本專案 raw/source-site/index.txt（team-lead 提供）",
-  "url": "raw/source-site/index.txt",
-  "date_published": "2026-12-19",
-  "accessed": "2026-12-20",
-  "language": "zh-TW",
-  "type": "blog",
-  "quote": "24 件主案的合約及決標金額 2.88 億元 新臺幣 287,695,504 元 ... 客委會 4 案 124,650,000 ... 三組辨識及媒體資料合計 976 小時 ... 文化部 3 案 25,784,800 ... 已收錄 73 小時口語 ... 原語會 2025 年招募公告列出完成 60 分鐘指定稿錄音，可領 2,500 元。",
-  "claim": "台灣對照基準：2021–2026 主案 2.88 億元；客委會 4 案 1.2465 億元對應 HAT 976 小時；文化部 3 案 2,578 萬元對應馬祖語 73 小時；原語會每 60 分鐘稿錄音付 2,500 元。",
-  "currency": "TWD",
-  "amount_original": "287,695,504",
-  "amount_twd_approx": 287695504,
-  "fx_note": "open.er-api.com TWD base, 2026-12-20 00:02 UTC: 1 USD=33.12, 1 EUR=35.35, 1 GBP=42.30, 1 NZD=17.72, 1 INR=0.357, 1 ISK=0.2594 [GEN-06]",
-  "confidence": "medium",
-  "snapshot": "raw/source-site/index.txt",
-  "snapshot_note": "local project file compiled by this project's own team (not an agency publication); each Taiwan figure traces to TW-NN references held in research/01-taiwan-contracts",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
- },
- {
   "ref": "GEN-08",
   "title": "Cost Analysis of Human-corrected Transcription for Predominately Oral Languages (full PDF)",
   "publisher": "arXiv 2510.12781v1 PDF",
