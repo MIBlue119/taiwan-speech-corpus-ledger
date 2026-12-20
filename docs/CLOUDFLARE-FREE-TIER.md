@@ -132,3 +132,9 @@ curl -s https://taiwan-speech-ledger.miblue119.workers.dev/robots.txt | grep Con
 ```
 
 如果 `_headers` 被當成一般檔案回傳 200，或回應裡沒有 `Link` 與 `Access-Control-Allow-Origin`，就改用 `npx wrangler deploy` 部署。`site/wrangler.jsonc` 已經指向 `./dist`，Wrangler 會解析 `_headers`。
+
+## 7. 部署路徑的實測結果（2026-12-20 12:17）
+
+- `cf deploy ./dist`（目錄形式）**不會**套用 `public/_headers`：線上回應沒有 Link、CORS 與安全標頭。
+- 改用專案形式：`site/cloudflare.config.ts`（assets-only，無 entrypoint，`env.ASSETS` 綁定）＋ `site/wrangler.config.ts`（`assetsDirectory: "dist"`），執行 `npm run build && cf deploy`。實測線上 `/` 帶 Link 與 CSP Report-Only，`/data/*.json` 帶 `Access-Control-Allow-Origin: *` 與 `max-age=300`，`/_astro/*` 為 `immutable`，`/_headers` 本身回 404（未被公開）。
+- `npm run deploy` 已改為這個流程。仍是免費的 assets-only Worker，沒有 Worker 程式碼，不會計入 10 萬次／日的 Worker 請求配額。
