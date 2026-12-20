@@ -1,0 +1,1317 @@
+
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+adi-gov-tw
+/
+Taiwan-Tongues-ASR-CE-dataset-hokkien-sample
+Like
+9
+Follow
+數位發展部數位產業署
+73
+Tasks:
+Automatic Speech Recognition
+Languages:
+Min Nan Chinese
+Size:
+10K<n<100K
+Tags:
+dginfra
+License:
+cc0-1.0
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+\", line 3, in open\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1247, in _execute_mock_call\n    result = effect(*args, **kwargs)\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 835, in wrapped\n    tracker.files[urlpath] = {\"read\": 0, \"size\": int(f.size)}\n                                                 ~~~^^^^^^^^\n","TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n","\nThe above exception was the direct cause of the following exception:\n\n","Traceback (most recent call last):\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 1432, in compute_config_parquet_and_info_response\n    parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(\n                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        builder, max_dataset_size_bytes=max_dataset_size_bytes\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 997, in stream_convert_to_parquet\n    builder._prepare_split(split_generator=splits_generators[split], file_format=\"parquet\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1401, in _prepare_split\n    for job_id, done, content in self._prepare_split_single(\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1579, in _prepare_split_single\n    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e\n","datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset\n"],"error_code":"DatasetGenerationError"}},"jwt":"eyJhbGciOiJFZERTQSIsImtpZCI6IjVHZDBvd0g5MTM2eDZjc1FvbE1zcktNWUZoRVFoUm5PVVVybEpjOUhaUEEifQ.eyJyZWFkIjp0cnVlLCJwZXJtaXNzaW9ucyI6eyJyZXBvLmNvbnRlbnQucmVhZCI6dHJ1ZX0sInJlcG9JZHMiOlsiNjhkY2Q4MmZiYTJiOWZmZmIyNGVkZTIzIl0sImlhdCI6MTc5NzczNDkzOCwianRpIjoiNDA1Y2Y5NTMtMWE3ZS00MjdiLWI0ODYtMjYwNDFiOTYzY2I0Iiwic3ViIjoiL2RhdGFzZXRzL2FkaS1nb3YtdHcvVGFpd2FuLVRvbmd1ZXMtQVNSLUNFLWRhdGFzZXQtaG9ra2llbi1zYW1wbGUiLCJleHAiOjE3OTc3Mzg1MzgsImlzcyI6Imh0dHBzOi8vaHVnZ2luZ2ZhY2UuY28ifQ.BGWZl3X61mcRkG0gsqcjpNl59p9IggpZwsY6g0AWIJT_TnHnx7H0PimQB4es7MALhsK_IBdWuqFcdds9V69WAQ","displayUrls":true,"splitSizeSummaries":[]},"dataset":"adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample","isGated":false,"isPrivate":false,"hasParquetFormat":false,"isTracesDataset":false,"author":{"_id":"6899675748dd714f2fb1aea2","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6899658a524e753b0437b31d/9jdvX2wEPKxQf3gEy3AF8.jpeg","fullname":"數位發展部數位產業署","name":"adi-gov-tw","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":73,"isUserFollowing":false},"compact":true,"isLoggedIn":false}">
+Dataset Preview
+API
+Embed
+Duplicate
+Data Studio
+Subset (1)
+default
+default
+Split (2)
+train
+train
+test
+The full dataset viewer is not available (click to read why). Only showing a preview of the rows.
+The dataset generation failed
+Error code:   DatasetGenerationError
+Exception:    TypeError
+Message:      int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Traceback:    Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1539, in _prepare_split_single
+                  for key, record in generator:
+                                     ^^^^^^^^^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 662, in wrapped
+                  for item in generator(*args, **kwargs):
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/webdataset/webdataset.py", line 131, in _generate_examples
+                  for example_idx, example in enumerate(self._get_pipeline_from_tar(tar_path, tar_iterator)):
+                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/webdataset/webdataset.py", line 32, in _get_pipeline_from_tar
+                  for filename, f in tar_iterator:
+                                     ^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/track.py", line 49, in __iter__
+                  for x in self.generator(*self.args):
+                           ~~~~~~~~~~~~~~^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 1419, in _iter_from_urlpath
+                  with xopen(urlpath, "rb", download_config=download_config, block_size=0) as f:
+                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 976, in xopen
+                  file_obj = fs.open(paths[0], mode)
+                File "<string>", line 3, in open
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1176, in __call__
+                  return self._mock_call(*args, **kwargs)
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+                  return self._execute_mock_call(*args, **kwargs)
+                         ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+                  result = effect(*args, **kwargs)
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 835, in wrapped
+                  tracker.files[urlpath] = {"read": 0, "size": int(f.size)}
+                                                               ~~~^^^^^^^^
+              TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 1432, in compute_config_parquet_and_info_response
+                  parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(
+                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      builder, max_dataset_size_bytes=max_dataset_size_bytes
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  )
+                  ^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 997, in stream_convert_to_parquet
+                  builder._prepare_split(split_generator=splits_generators[split], file_format="parquet")
+                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1401, in _prepare_split
+                  for job_id, done, content in self._prepare_split_single(
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  ):
+                  ^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1579, in _prepare_split_single
+                  raise DatasetGenerationError("An error occurred while generating the dataset") from e
+              datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset
+Need help to make the dataset viewer work? Make sure to review 
+how to configure the dataset viewer
+, and 
+open a discussion
+ for direct support.
+mp3
+audio
+txt
+string
+json
+dict
+__key__
+string
+__url__
+string
+大屯橋（Tōa-tūn-kiô）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "ec2bdabfcf36a86d1c2a57ba72dfeab851cb7be37aaaae85257280af22a58b3e",
+  "sentence": "大屯橋（Tōa-tūn-kiô）",
+  "age": "twenties",
+  "gender": "male_masculine",
+ ...
+train-000000000
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+食薰（tsia̍h-hun）
+{
+  "client_id": "4761fa37499e6aafd3a4779f3b91e1435d41cce3fb1b8198f20fe9fabe7cdc28ad2151124f766f36537d01a1886d80c16c3c519f99060a3b5a87b0811222f87d",
+  "sentence_id": "b9df7a7ad37f81b759de58b0ff146ecd201932c4823433b67f959974b2452b44",
+  "sentence": "食薰（tsia̍h-hun）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw",
+  "...
+train-000000001
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+穩當（ún-tòng）
+{
+  "client_id": "94406a669aea895dabae0d2d6cc4dab70148b864c5abfa8e7332598941a6ea8e2ac5621ed7e5f32f67aae5e7edf13b80d40a951e7d275120a89a857047509f98",
+  "sentence_id": "c06d030f4e030335df9ac68adfb16451c5588bc2babb6f1f1ac87f5673a1d127",
+  "sentence": "穩當（ún-tòng）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw",
+  "pat...
+train-000000002
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+積穗（Tsik-suī | Chek-sūi）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "cd3791b7a2608d8945ad89c6d458c7414959d3c4fdc85900388199c0d54cee13",
+  "sentence": "積穗（Tsik-suī | Chek-sūi）",
+  "age": "twenties",
+  "gender": "male_mascul...
+train-000000003
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+人懸漢大 （lâng kuân hàn tuā）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e54b8f113c41d4070f131b46279157152c2104db61e1d3b29f03dbebffd28f70",
+  "sentence": "人懸漢大 （lâng kuân hàn tuā）",
+  "age": "twenties",
+  "gender": "male_mascu...
+train-000000004
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+只有孤單陪伴我（Tsí-ū koo-tuann puê-phuānn guá）
+{
+  "client_id": "990e348326897f9a91d0b6393b1404a27cfe73f9d9d849bc6dec5ef843c0c12472f7c25cfb6de9d8e58fa6d8b647c90b61e6be41e615b1e6af83035f476d79d2",
+  "sentence_id": "0627e3bf2070ce5367125c2dc8a6d14f42aa63e9d8917c00d4cb6ce9d7fddb58",
+  "sentence": "只有孤單陪伴我（Tsí-ū koo-tuann puê-phuānn guá）",
+  "age": "",
+  "gender": "",
+...
+train-000000005
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+大車夯 （tuā-tshia-giâ）
+{
+  "client_id": "315cb7242c595b562502500361e80fcbd6a4795c237fe9c68f753166099092b80258807aa904b916de066173e0b0fed83b611c6c3f6eefd75d54a65dfef7c97b",
+  "sentence_id": "ac91f849190dc5ead0ea1c34986240b6a1284f300d67b50787b2a453d39df5aa",
+  "sentence": "大車夯 （tuā-tshia-giâ）",
+  "age": "fourties",
+  "gender": "male_masculine"...
+train-000000006
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+硬澩（ngī-ha̍unnh | ngē-ha̍unnh）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "1015dd217979ae19f5ce0d8643d71dd97941d94f1c9a1523ec7f6f25859627bd",
+  "sentence": "硬澩（ngī-ha̍unnh | ngē-ha̍unnh）",
+  "age": "twenties",
+  "gender": "",
+  ...
+train-000000007
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+銅錢仔（tâng-tsînn-á）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "0ec11359ddd82b209aa23f5a7640afcab3dd0beed1d8adf70d79f5ff45d7bf40",
+  "sentence": "銅錢仔（tâng-tsînn-á）",
+  "age": "twenties",
+  "gender": "male_masculine",
+...
+train-000000008
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+食袂去（tsia̍h bē khì | tsia̍h buē khì）
+{
+  "client_id": "b337d4bd68801d6aae6e570f5c76f6fae490e414beec56d0f3c60417d9554cd85075f60e101d973f1a3a108959f2ba96687729b83e6da1e0218419beb346227c",
+  "sentence_id": "9d5bb22392f79f04e21588512705edf0b6dbffe743a1f1a5c06a60cc0ed5cfde",
+  "sentence": "食袂去（tsia̍h bē khì | tsia̍h buē khì）",
+  "age": "",
+  "gender": "",
+  "l...
+train-000000010
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+腰子石仔（io-tsí tsio̍h-á）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "5faeaf36d50f3646e16e357e49879ee0246fee614814b407901a3aee12fe1d7e",
+  "sentence": "腰子石仔（io-tsí tsio̍h-á）",
+  "age": "twenties",
+  "gender": "male_masculin...
+train-000000011
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+婦科（hū-kho）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "47db32dfe65512101b8a48c7873ce270b6fe5425c2935086b2968c3201e7198e",
+  "sentence": "婦科（hū-kho）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "loca...
+train-000000012
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+魔鏡（môo-kiànn）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "45212a9d3d4f40a4d4809eaed4fa5702db896ba971f8ab30ac95c3e11f5f4b49",
+  "sentence": "魔鏡（môo-kiànn）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "l...
+train-000000013
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+象山公園（Tshiūnn-suann Kong-hn̂g | Chhiūⁿ-soaⁿ Kong-hn̂g）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e2643aef67b7b15346dbfba262e5f24b7019e3c0936db16631308616f52c5ccc",
+  "sentence": "象山公園（Tshiūnn-suann Kong-hn̂g | Chhiūⁿ-soaⁿ Kong-hn̂g）",
+  "age": "twent...
+train-000000014
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+豆乾糋（tāu-kuann-tsìnn）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "722dd40a100bd60a1f90beae94b906bfc64e790ab630f7f6b4931bf8c5f88892",
+  "sentence": "豆乾糋（tāu-kuann-tsìnn）",
+  "age": "fourties",
+  "gender": "female_feminin...
+train-000000015
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+類比（luī-pí）
+{
+  "client_id": "5928b2d04beeb23ebb2ae4d79e75aecf616004c3eef686ba33c01df145382e9c890841474eaec8078cec19dd46baf4a13e271a2b3d12397e25add0083e9bc1cd",
+  "sentence_id": "0749cf94b26b6adf7bf482b14da2cebb239c890f1929c005c0e7bbf9d50f8773",
+  "sentence": "類比（luī-pí）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  "loc...
+train-000000016
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+基督教青年會（Ki-tok-kàu tshing-liân-huē）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e129dda18a3bb6c9d8a8f7e38228a69df75dd8375e129b229ca612906a12f852",
+  "sentence": "基督教青年會（Ki-tok-kàu tshing-liân-huē）",
+  "age": "twenties",
+  "gender": "...
+train-000000017
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+金錢毋是萬能的（Kim-tsînn m̄ sī bān-lîng--ê）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "1775b138f362a7f938b88965952e892667c702c0b29d1946a99ac90ef376f3f8",
+  "sentence": "金錢毋是萬能的（Kim-tsînn m̄ sī bān-lîng--ê）",
+  "age": "twenties",
+  "gender":...
+train-000000018
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+斷糧（tuān-niû）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "1d58e2ec59b2bff900ce5bdee16c06fac8d894b48d7e32c304f06bccba98146c",
+  "sentence": "斷糧（tuān-niû）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "lo...
+train-000000019
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+拍通透（phah-thong-thàu）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "273849e4019d272d9c17aaaea8df3aca31f03a7be16fbbada18f28423ed7db92",
+  "sentence": "拍通透（phah-thong-thàu）",
+  "age": "twenties",
+  "gender": "",
+  "locale":...
+train-000000020
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+亡人節 （Bông-lâng-tseh | Bông-lâng-tsueh）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "4367cf8a078c889ff1e3ec4499b4bd7b108f985a827b3db7eb74d8f360dd986d",
+  "sentence": "亡人節 （Bông-lâng-tseh | Bông-lâng-tsueh）",
+  "age": "thirties",
+  "gender...
+train-000000023
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+攑硬篙（gia̍h-ngē-ko）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "05d6a5b2ec6c4264bdd8725f4f9d91c7eba817ec300a33e7be5163182b836eee",
+  "sentence": "攑硬篙（gia̍h-ngē-ko）",
+  "age": "twenties",
+  "gender": "male_masculine",
+...
+train-000000024
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+勸君惜取少年時（Khuàn kun sik tshú siàu-liân sî）
+{
+  "client_id": "e92aa4bcf26710b72b92360910401294f6e89c251ae459853cb9bd01816de2223f24442d3af4df242044464311a9cc25a518aa7357d8f5a0cc1df2e3b958fe2e",
+  "sentence_id": "c0936b9d90b04949beefdc60768eace54652a9f79a4e679bb964fb52bc6a66e8",
+  "sentence": "勸君惜取少年時（Khuàn kun sik tshú siàu-liân sî）",
+  "age": "",
+  "gender": "ma...
+train-000000025
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+襟胸（khim-hing）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "503a42ad33a99306a8be3fb18fb9b753df876a05f28d02d1450c01b7c1a09e93",
+  "sentence": "襟胸（khim-hing）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "l...
+train-000000026
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+跤食藤（kha-tsia̍h-tîn）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "25840e621aa68b1d41ea1d8deb880661cde513baee511bed21d8973ec3183b34",
+  "sentence": "跤食藤（kha-tsia̍h-tîn）",
+  "age": "twenties",
+  "gender": "",
+  "locale": ...
+train-000000027
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+揣轉來（tshuē tńg--lâi）
+{
+  "client_id": "6ab5b7650b46eaac631ca6ab60c1cf1e75fc930a24f3769d49f8bdad605c0b21bd6568c6bddb294ad5991a011098aeea184e9a137437ad70dcad52b889ae5b0e",
+  "sentence_id": "6d72f47015abe69ac43c0ae32fee696ac5a15542bdc3d5edff473bd833faac28",
+  "sentence": "揣轉來（tshuē tńg--lâi）",
+  "age": "twenties",
+  "gender": "male_masculine"...
+train-000000028
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+牛力（gû-li̍k）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "22c537b81a67cf8b19301ebdd380ba0324aac1a6fddc39b996aba8ef58bccbad",
+  "sentence": "牛力（gû-li̍k）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "nan-tw"...
+train-000000029
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+賊仔貨（tsha̍t-á-huè）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "0b13380c5de2e5f0955b3ea052f36bc753dee5d377902db2086d002e123688da",
+  "sentence": "賊仔貨（tsha̍t-á-huè）",
+  "age": "twenties",
+  "gender": "male_masculine",
+...
+train-000000030
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+六跤鄉（La̍k-kha-hiong）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "4fea093e82874ded010037653272c80053a1ba0920e2ea31963f3d497f28eb6f",
+  "sentence": "六跤鄉（La̍k-kha-hiong）",
+  "age": "twenties",
+  "gender": "male_masculine"...
+train-000000031
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+彩畫（tshái-uē）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "c0ed3cc2bba2545fc6ccaff96178cd7f785b85550e84e622a5b8f0726a9cb15b",
+  "sentence": "彩畫（tshái-uē）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "lo...
+train-000000032
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+鹽寮（Iâm-liâu）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "bab433d00306d11b29fe2deb59437dacb3dd3084b94487bb639ffdd301cacf04",
+  "sentence": "鹽寮（Iâm-liâu）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "lo...
+train-000000033
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+較遐好空（khah hiah hó-khang）
+{
+  "client_id": "f2bffeb4dd1f6c33cc68aa7d6cec1419cc5861c938f8863f71866ef0317b5d12f109edf45d5fef89ac9d8260a5cd1cae0951479fd404630bdf7030451083d78e",
+  "sentence_id": "4793faf548256ca2fc8347f313f7402354b03ef98ef71d0c07d65b6d55db25a3",
+  "sentence": "較遐好空（khah hiah hó-khang）",
+  "age": "thirties",
+  "gender": "male_mascu...
+train-000000034
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+望安國中（Bāng-an-kok-sió）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "79484b5bedf84feb84ebfc6fbdb654d6cf0223c03da0274e720fe6609f55c275",
+  "sentence": "望安國中（Bāng-an-kok-sió）",
+  "age": "fourties",
+  "gender": "female_femini...
+train-000000035
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+密碼貨幣（bi̍t-bé huè-pè）
+{
+  "client_id": "91d3276387f10f100340cf4e11ec9e30d3991e0250d37732a26a63ba6076e7a2eaeb71f9223694889277dbd8444751649c201cfacee6d909fc2b5f69969e4b0e",
+  "sentence_id": "1254b07c6abf960adbf4ccc9f8c441a02c4ecdabb6fe0cba354beb6d18126cf8",
+  "sentence": "密碼貨幣（bi̍t-bé huè-pè）",
+  "age": "twenties",
+  "gender": "male_masculine...
+train-000000037
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+倒頭栽（tò-thâu-tsai）
+{
+  "client_id": "a94764404fd3d2fef6668a69d1c3ed20e16381ac67954cdc4613c96b2a0d808c905bc8ae64acb6c69542626611425be1ae0504ce094c2cd0bfb9e3be74c07d7a",
+  "sentence_id": "8d8053f36093f7f386b1f5de9d669d1e10cdcebdee4e54a0fc5e58cd2dc8e2c7",
+  "sentence": "倒頭栽（tò-thâu-tsai）",
+  "age": "fifties",
+  "gender": "male_masculine",
+ ...
+train-000000038
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+內壢（Lāi-li̍k）
+{
+  "client_id": "5928b2d04beeb23ebb2ae4d79e75aecf616004c3eef686ba33c01df145382e9c890841474eaec8078cec19dd46baf4a13e271a2b3d12397e25add0083e9bc1cd",
+  "sentence_id": "80407bc2d51ac84195b5357fe3f30aa398385ca2066126d47eaa7c73def4781d",
+  "sentence": "內壢（Lāi-li̍k）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  "l...
+train-000000041
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+塗粉欶仔（thôo-hún-suh-á）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "40aee85056766c0075da537ce6970d24ecd5b08bd901f3b6818ea7d6ebff4738",
+  "sentence": "塗粉欶仔（thôo-hún-suh-á）",
+  "age": "twenties",
+  "gender": "male_masculine...
+train-000000042
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+伊的面看著譀浡譀浡（I ê bīn khuànn-tio̍h hàm-phu̍h-hàm-phu̍h）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "fde2be0e9116d68efb024c3722223581b89eabbdefab24305e9aad71584335d5",
+  "sentence": "伊的面看著譀浡譀浡（I ê bīn khuànn-tio̍h hàm-phu̍h-hàm-phu̍h）",
+  "age": "twentie...
+train-000000043
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+古古怪怪（kóo-kóo-kuài-kuài）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "be661d547b45757727afc89636a7d40eabadb36a1a509573ef513f299399c37c",
+  "sentence": "古古怪怪（kóo-kóo-kuài-kuài）",
+  "age": "twenties",
+  "gender": "male_mascul...
+train-000000044
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+鴨蹄仔草（ah tê á tsháu）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e220a983598b00ace74413bc0bd5dca2039266b506a48d41c3edc964ae8b85da",
+  "sentence": "鴨蹄仔草（ah tê á tsháu）",
+  "age": "twenties",
+  "gender": "male_masculine"...
+train-000000045
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+辨識碼（piān-sik-bé）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "21f8543047c19c5179be7dedfceeb59d3f045014d79da1ab1e1cc172e14ee855",
+  "sentence": "辨識碼（piān-sik-bé）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "na...
+train-000000046
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+猛水龍（Bíng-tsuí-liông）
+{
+  "client_id": "c6e1c7f4c8ecf6d161562a11b419a83c5156c8e364e29bb8fce1902df1568eb822200981cff13234b32ac9a94d30d9ea89ff396b06695ed02768ca1dde6ae90f",
+  "sentence_id": "b884e1c3d8b9adb14f83674368fefd530f708387034c2fbf9879c9b47f29be91",
+  "sentence": "猛水龍（Bíng-tsuí-liông）",
+  "age": "thirties",
+  "gender": "male_masculine...
+train-000000047
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+戲弄節（Hì-lāng-tseh）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "23142884dde67c66a5a0392063aa8fade0679f9f84bbfe4f80d66b4954be3140",
+  "sentence": "戲弄節（Hì-lāng-tseh）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "n...
+train-000000049
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+餘溫（î-un | û-un）
+{
+  "client_id": "dee6c34e84cfcd75b751c7739c9a345bae0b25d1004439f4e8a836e4ae74f5f634481b3fc525c9fd094d8d368e94ef3354c611eef1e4b0cda5589dc370efe740",
+  "sentence_id": "09f32d80c907874bd444899d5634c65642aba5f68b11a492d6c964c80b0cef1b",
+  "sentence": "餘溫（î-un | û-un）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  ...
+train-000000050
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+烏雉（oo-thī）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "4e143a6b565d5f702c5e984c3b559f8442805b386248168683760e22b8fefd30",
+  "sentence": "烏雉（oo-thī）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "loca...
+train-000000051
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+夭壽喔（iáu-siū--ooh）
+{
+  "client_id": "77dcd6acde754fec73b9249e369498dd110f69daf1d35153fc623e03519a39911dbbd67e7191d5cfabd00c8b94538d90d618d9fffe58f2b493739528c01a997a",
+  "sentence_id": "00e5f97e4ce21378551153ed588b7335d0e249fe819f8b2cc56818c0c29fba38",
+  "sentence": "夭壽喔（iáu-siū--ooh）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw",
+...
+train-000000052
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+象山公園（Tshiūnn-suann Kong-hn̂g）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "f538b63891d2e7efe6ea7323099d85f8d3b0a30012fd88bde994c6300ec110a4",
+  "sentence": "象山公園（Tshiūnn-suann Kong-hn̂g）",
+  "age": "twenties",
+  "gender": "male_...
+train-000000054
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+九欑頭（Káu-tsàn-thâu）
+{
+  "client_id": "b75c8aa89fc53856445d9424705f88d4b8c42f7e07801bddc85e83e60ce2fe53ec3772c3066e01eae2826cc949e2e99c76c9fb61bb8c3106ffff265a5c36fc34",
+  "sentence_id": "2490a1eb864adf9986364b743e5571bc836b3b2e231440744842c29925834d39",
+  "sentence": "九欑頭（Káu-tsàn-thâu）",
+  "age": "twenties",
+  "gender": "male_masculine",...
+train-000000055
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+國之將亡，必有妖孽（Kok tsi tsiong-bông, pit-iú iau-gia̍t）
+{
+  "client_id": "747c88e3a769e91e53c6dc36d07e5d1dcc49738a46caf2227c8a1a4b2f1056602008e03bd67cdaaadf42f3b4e59c7d277d9b8f240032318b6b291b960cebc183",
+  "sentence_id": "f57aa26bb01a2a052a9cdda5089a0b75ec2e19dbc11633bbd741c64fb478b43f",
+  "sentence": "國之將亡，必有妖孽（Kok tsi tsiong-bông, pit-iú iau-gia̍t）",
+  "age": "",
+  "gend...
+train-000000056
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+企劃（khì-ue̍h）
+{
+  "client_id": "6eb0dc3a8535a60aa846a50b4415d33a5becb0b598d43ade6d0d0c45b11de2894991ead41467ef716909e3ae73f1d6d9a4f111417527080673475720067bad91",
+  "sentence_id": "1811e0f99e9945a40ceac00203c9ab31dcfaef8684668c548682b2a0801f6f26",
+  "sentence": "企劃（khì-ue̍h）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "lo...
+train-000000057
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+痟齣仔（siáu-tshut-á）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "7f03795cebe3de7f18dda59c1c1607f22c1c89a8779d4ce6674e7e65d42201a7",
+  "sentence": "痟齣仔（siáu-tshut-á）",
+  "age": "fourties",
+  "gender": "female_feminine",...
+train-000000058
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+糙米飯（tshò-bí-pn̄g）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "42fb9bd8b262f590227e010e744fdb58ef9c7b8b06e2da36b99e30e62ddac4f1",
+  "sentence": "糙米飯（tshò-bí-pn̄g）",
+  "age": "twenties",
+  "gender": "male_masculine",
+...
+train-000000059
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+連線（liân-suànn）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "5b4b54b00795b4d2636978921d309d49907ae4afbac81af7134054fae6da30d3",
+  "sentence": "連線（liân-suànn）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "...
+train-000000060
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+下塊廖（Ē-tè-liāu）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "6d213ac487163acc4e7844e1fa469c197efc7dda39e8ca5cddec67cbcca39078",
+  "sentence": "下塊廖（Ē-tè-liāu）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "...
+train-000000061
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+清清白白（tshing-tshing-pe̍h-pe̍h | tshing-tshing-pi̍k-pi̍k）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e3188ca1288c8b5779c8bb5ade0397b2291f1043c072bcc45c5f4eae6b0ac20c",
+  "sentence": "清清白白（tshing-tshing-pe̍h-pe̍h | tshing-tshing-pi̍k-pi̍k）",
+  "age": "twe...
+train-000000062
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+目前上無有二十八人不幸死亡（bo̍k-tsîng siōng-bô ū jī-tsa̍p-pueh lâng put-hīng sí-bông）
+{
+  "client_id": "2ea98c9eb80658bc400432964cb1efa9577140f8073dede3b3c630a3930bcade7fe745bb0e58e46c4a18fbd17a9a5e2ea66654a42a9f3007110ea5e18530e856",
+  "sentence_id": "348c183930797c95417f813696433cc20fb7d95365d0e85cd02d8cc3d823c5c5",
+  "sentence": "目前上無有二十八人不幸死亡（bo̍k-tsîng siōng-bô ū jī-tsa̍p-pueh lâng put-hīng sí-bông...
+train-000000063
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+伊的人生坎坎坷坷（I ê jîn-sing khám-khám-khia̍t-khia̍t）
+{
+  "client_id": "a2e8e858d1ae20cf18c073a1525ef0bc48a5572983306e2764dcf300a47eb367930157a6ba94e6c759687b359a6aec38c16ee6df9f4fdc74d38162a8bfa49345",
+  "sentence_id": "3720e3e6f4878bd92201644518933033b9113a4e7e7e052fc05fd02177be6afe",
+  "sentence": "伊的人生坎坎坷坷（I ê jîn-sing khám-khám-khia̍t-khia̍t）",
+  "age": "",
+  "gender...
+train-000000064
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+轉冷（tńg-kuânn）
+{
+  "client_id": "8d169bf4827eae9c252b9133e2beb5ecec9f103960f30996973df77f4c6da835ba49716366cda317a86ed9f87d7b28565690b85376501c613f17b68978ecb55c",
+  "sentence_id": "18ff785a6350c1ce8730bfe4b495057abfb6b3931fe71262b1c82a0d4f92b0a7",
+  "sentence": "轉冷（tńg-kuânn）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "l...
+train-000000065
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+整黨（tsińg-tóng）
+{
+  "client_id": "ea7418f81eb1840eea6e3ce09c587fd90e456ca06e660fbce860f650cfd40fc88e2c2b84f749212eba138f5261b71298971d1dc410f06172849f17c0b48e4097",
+  "sentence_id": "9cf37740d5aa435d95f51cc9a958cab7db32fef691b76379a866bef293820cdf",
+  "sentence": "整黨（tsińg-tóng）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "...
+train-000000066
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+汫水龜（tsiánn-tsuí-ku）
+{
+  "client_id": "a90b3532e9423b2b173840464d5b073a313d2827d4ced04ecc1080c2f5f39f41a9cb43ce8979f1644a15cb9db537affd7a7632fbaa5b3a2fcecf7f05e8d5e989",
+  "sentence_id": "137e74d471651d4822799b959540657c2bb355807a8a2299f033588605ca254f",
+  "sentence": "汫水龜（tsiánn-tsuí-ku）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw"...
+train-000000067
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+萬芳病院（Bān-hong Pīnn-īnn）
+{
+  "client_id": "b2d3540a67c234c3224dcac6ea3d9d12dfa6f759b22dbd1daea53a2050dacfcbdc08903c78a24b1bafbef54cbabada0afcf3a1414b38e3132e19f223c990db35",
+  "sentence_id": "3b9e2a9865b6698aa9a7d5d916da2f29c3dbec8ab8408c97b2aa6323c1498461",
+  "sentence": "萬芳病院（Bān-hong Pīnn-īnn）",
+  "age": "fifties",
+  "gender": "",
+  "locale...
+train-000000068
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+科工館（Kho-kang-kuán | Kho-kang-koán）
+{
+  "client_id": "c69453a9ae8cdd8ce47e767209e28e254719861de178ac57dfcc4018e0786a51541dda25d2468764d21722b2613ec628063aa15c64aa13dd35a5a5862fadcf04",
+  "sentence_id": "16b780ff2966da5451d489e866ef9833d39a14ab33b0973c61fcfdb35a9cc90f",
+  "sentence": "科工館（Kho-kang-kuán | Kho-kang-koán）",
+  "age": "twenties",
+  "gender": "...
+train-000000069
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+朴仔跤（Phoh-á-kha）
+{
+  "client_id": "d7f3f281fd5bac3d3c2d28de5222ddd69a7c9d8bb67c30a7117fc07708523e7e53649e6cca7ae2cb4056dee2d3a8f4f056c706cf0e29d548cd24028aace5f587",
+  "sentence_id": "c8215e74678edda406858683724a28b545803597af33fa8c0a5b94d4532f1911",
+  "sentence": "朴仔跤（Phoh-á-kha）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  ...
+train-000000070
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+姼仔詼（tshit-á-khue）
+{
+  "client_id": "91d3276387f10f100340cf4e11ec9e30d3991e0250d37732a26a63ba6076e7a2eaeb71f9223694889277dbd8444751649c201cfacee6d909fc2b5f69969e4b0e",
+  "sentence_id": "028329c861d5da67b93c8f3571e49fe62f19e27a6097543526d6224c618c95d3",
+  "sentence": "姼仔詼（tshit-á-khue）",
+  "age": "twenties",
+  "gender": "male_masculine",
+...
+train-000000071
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+改過自新（kái-kè-tsū-sin）
+{
+  "client_id": "66aad5188b1a045e3664c6c62eff8d9d657d1e0cb53eba9311fcbbe74cbb28b57b6ac1dd89226e3ff170a6437bbd62184e9d9cb70996856666670b0d93ece8cc",
+  "sentence_id": "312f1440106351e584839e91e4fca1cc86501065a42a8f22c89a0657d003d2f3",
+  "sentence": "改過自新（kái-kè-tsū-sin）",
+  "age": "sixties",
+  "gender": "",
+  "locale": ...
+train-000000072
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+益發（it-huat）
+{
+  "client_id": "5928b2d04beeb23ebb2ae4d79e75aecf616004c3eef686ba33c01df145382e9c890841474eaec8078cec19dd46baf4a13e271a2b3d12397e25add0083e9bc1cd",
+  "sentence_id": "99ed5cd38a07d43f08657242e1cb7f574ea75a408124ce46cdc94625a8ca65bc",
+  "sentence": "益發（it-huat）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  "lo...
+train-000000073
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+半減期（puànn-kiám-kî）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "7ee4e9498d2e0b577cb45df2dfd9a8badfe14b18cb1c773f375a49be521e0f50",
+  "sentence": "半減期（puànn-kiám-kî）",
+  "age": "fourties",
+  "gender": "female_feminine"...
+train-000000074
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+食狗蟻獸（tsia̍h-káu-hiā-siù）
+{
+  "client_id": "e1ac1bac056445705ccae64087f6d5bc7fda3694766f4d1e1d6f3b88eb344b05ba5b58a6c01ad76de094cfd2225df7369a9a925407b1ba7c8f6372fb304a4381",
+  "sentence_id": "97e4e494595226749a22486ba22dbd0766f054627bab0542757dc28d9319b465",
+  "sentence": "食狗蟻獸（tsia̍h-káu-hiā-siù）",
+  "age": "fourties",
+  "gender": "female_fem...
+train-000000075
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+魔法少女（Môo-huat Siàu-lú）
+{
+  "client_id": "7f33d44897348d0b72c2372c9af55e4b49a214f2c806ad10be93f2bdf89cae765fa66883bdca60331106c4189fe3474f65e1724ae554c193808c59be674bd703",
+  "sentence_id": "4c3ebdfce52b5969fbcbeb7b1c7381ab46787299afe115d7fd80a3b153dd498b",
+  "sentence": "魔法少女（Môo-huat Siàu-lú）",
+  "age": "thirties",
+  "gender": "male_masculi...
+train-000000076
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+禿額（thuh-hia̍h）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "757142a033d6bf6ac8588d10b4cd0e966800a1eacab0378a016f8daf9bd9b250",
+  "sentence": "禿額（thuh-hia̍h）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  ...
+train-000000077
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+湖田橋（Ô͘-chhân-kiô）
+{
+  "client_id": "487693facc4ca9910f9e38d51de07c8db7901b99de224284c2c0bb17404a7f6175da94c146940051726f55d42ac851ca8bcd947649c97762fee75423c07e9a9c",
+  "sentence_id": "b39f11f085d8073c82e758c796c06a268d02c3e1cfef120a539754cf963e00c3",
+  "sentence": "湖田橋（Ô͘-chhân-kiô）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw",
+...
+train-000000078
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+冷滾水（líng-kún-tsuí）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "2095bd6c4f1fee9832393b7ecf5d8a72bc01025922c765c383edba92caa61d6a",
+  "sentence": "冷滾水（líng-kún-tsuí）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "...
+train-000000079
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+烏青積血（oo-tshenn-tshik-hueh | oo-tshinn-tshik-huih）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e5873e2624186d5635e7ab100433903f8c190b084ae4e212877eafccc234c63e",
+  "sentence": "烏青積血（oo-tshenn-tshik-hueh | oo-tshinn-tshik-huih）",
+  "age": "twenties"...
+train-000000080
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+富陽街口（Hù-iông Kue-kháu）
+{
+  "client_id": "935897b07e1f2ded860e8739fd916e2c33824b98e0fc84e36b4ac6626336b3dea68f5a05a15f3d483e6dc2347f82d9c48f03d6ec338ae07428e07c2345f34cdb",
+  "sentence_id": "997fd1f8231e613b83fab81af73c03eb72a1e68bba6a335735bc804d9f3eb36e",
+  "sentence": "富陽街口（Hù-iông Kue-kháu）",
+  "age": "teens",
+  "gender": "male_masculine"...
+train-000000081
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+年頭食鹹菜，年尾才轉嗽（nî-thâu tsia̍h kiâm-tshài nî-bué tsia̍h tuínn sàu）
+{
+  "client_id": "410ec44fb512468d4127de6c5ba59b1f0d79e5de0577ca356c88b3d8caa85887fec3a1ae3b1245708f585d06a959b62679ced4f542bb00a483ec0fb790ebe8cf",
+  "sentence_id": "29edde35f4e1488a40392b67e497e8fa8b9e4b467c957c074e0856abdae3a8f5",
+  "sentence": "年頭食鹹菜，年尾才轉嗽（nî-thâu tsia̍h kiâm-tshài nî-bué tsia̍h tuínn sàu）",
+  "age...
+train-000000082
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+嶺頂（Niá-tíng）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "825807b87a2f692f5617de01bed732c2c759bd97f62c734647a5d248ed077366",
+  "sentence": "嶺頂（Niá-tíng）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  "l...
+train-000000083
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+擋袂牢（tòng-bē-tiâu | tòng-buē-tiâu）
+{
+  "client_id": "935897b07e1f2ded860e8739fd916e2c33824b98e0fc84e36b4ac6626336b3dea68f5a05a15f3d483e6dc2347f82d9c48f03d6ec338ae07428e07c2345f34cdb",
+  "sentence_id": "8f0a4659c4306c96552221863106dfcfdc585043e912dc98dada9ef891674c72",
+  "sentence": "擋袂牢（tòng-bē-tiâu | tòng-buē-tiâu）",
+  "age": "teens",
+  "gender": "male...
+train-000000084
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+鋏（giap）
+{
+  "client_id": "8c4a30530366c24080fe985b3a38959b60d594c29d822d780a8ff483f18f8bb8410b1149fa893d0c1df74c2b29ad19471caaf080dcea4ffa9a1bc4fea7e7625a",
+  "sentence_id": "8d558888062736a762dd70f2f6d9336b3840e8c6ba081e111563676b21010e4e",
+  "sentence": "鋏（giap）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "locale"...
+train-000000085
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+抱仔坑（Phō-á-khinn）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "2cb63ab158c4405ce7b3ba1087c591a08b17617c7877be935c4b618694dcf88f",
+  "sentence": "抱仔坑（Phō-á-khinn）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "na...
+train-000000086
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+愛丁堡（Ài-ting-pó）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "18da78f381c61604a4f56e06b7189210756dc872b39e1e84957f43d92171ba40",
+  "sentence": "愛丁堡（Ài-ting-pó）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "nan...
+train-000000087
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+大失所望（tāi sit sóo bōng）
+{
+  "client_id": "4a6da7293cc1d4944497991013d188623406b50b81f0442832c5a1cb10ea17cf0f83e6d590812745a7a060d60159b8df8f0c7c8e8ff0434fa27ec33ba4a75934",
+  "sentence_id": "db9d109b779b775b86b033c5853ac458948563f79013e3b07eddb0d1e30fe25d",
+  "sentence": "大失所望（tāi sit sóo bōng）",
+  "age": "fourties",
+  "gender": "male_masculi...
+train-000000088
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+濺水（tsuānn-tsuí）
+{
+  "client_id": "f2bffeb4dd1f6c33cc68aa7d6cec1419cc5861c938f8863f71866ef0317b5d12f109edf45d5fef89ac9d8260a5cd1cae0951479fd404630bdf7030451083d78e",
+  "sentence_id": "739000215ccde304a59e61ec25e34248620a5ee7e460b54d2370ab5b0ab8821a",
+  "sentence": "濺水（tsuānn-tsuí）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  ...
+train-000000089
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+抑是看一下（ia̍h-sī khuànn--tsi̍t-ē）
+{
+  "client_id": "b214617862f124ce232ada40e89e9a74b5ef4a1e502ff9a34f5b0c2ed0fcc8073d0c1aed61c81c586acfb9dcc5aae555b59551cf5b99a9314e84c77ee22e76f1",
+  "sentence_id": "67c9d2a129c60c299a7e119f337128f404273ee0eb9fa372407a3985531af9b4",
+  "sentence": "抑是看一下（ia̍h-sī khuànn--tsi̍t-ē）",
+  "age": "twenties",
+  "gender": "male...
+train-000000090
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+娘𡢃（niû-kán）
+{
+  "client_id": "2507891e3095276a01bc63e92275fec617b51ea29e8cc022f603b80d868a3e8f8417b992db2d50f20128ffe1cd12d6997694fe1316087123a822e6e0a5935ad7",
+  "sentence_id": "6abef4ad49a89976c01fa2323ba0ea34b9a5a08baa93a0afc1738203498b8d01",
+  "sentence": "娘𡢃（niû-kán）",
+  "age": "fourties",
+  "gender": "female_feminine",
+  "l...
+train-000000091
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+金厝頭銀厝角（kim-tshù-thâu gîn-tshù-kak | kim tshù-thâu gûn tshù-kak）
+{
+  "client_id": "8f67bde7cd20d47f6606adad20070a79abf4a8c2926fc02dd1927f5b74dacdeac7119a8b3056f659d381323999dc1f938fc55f9b18df295a88836057881c0b6f",
+  "sentence_id": "b2a22fb4bd5aeae830fb1bed800ccd529f58df6f5f3ffbc452d3a387eee0490b",
+  "sentence": "金厝頭銀厝角（kim-tshù-thâu gîn-tshù-kak | kim tshù-thâu gûn tshù-kak）",
+  "ag...
+train-000000092
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+水落（tsuí-lo̍h）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "c5a77e3d3e73aa265a48822dbec17b1664a338bd0f8f5a9354cf66c5988c9699",
+  "sentence": "水落（tsuí-lo̍h）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "l...
+train-000000093
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+雙叉江（Siang-tsha-kang | Siang-chha-kang）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "cf8fc39b72775113abcdbd1b9d6728090f60197c52a413861842e69516bec640",
+  "sentence": "雙叉江（Siang-tsha-kang | Siang-chha-kang）",
+  "age": "twenties",
+  "gender...
+train-000000094
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+醫學界（I-ha̍k-kài）
+{
+  "client_id": "c6e1c7f4c8ecf6d161562a11b419a83c5156c8e364e29bb8fce1902df1568eb822200981cff13234b32ac9a94d30d9ea89ff396b06695ed02768ca1dde6ae90f",
+  "sentence_id": "007033315343ef70d211d21387cda1d16ad64030acc1b02a5c5a706fc96206d8",
+  "sentence": "醫學界（I-ha̍k-kài）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  ...
+train-000000095
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+線頂遊戲（suànn-tíng iû-hì）
+{
+  "client_id": "315cb7242c595b562502500361e80fcbd6a4795c237fe9c68f753166099092b80258807aa904b916de066173e0b0fed83b611c6c3f6eefd75d54a65dfef7c97b",
+  "sentence_id": "b0e592b7406428954af261d5cd90988afa92c4ea71b41939e3cca1bda9d0049f",
+  "sentence": "線頂遊戲（suànn-tíng iû-hì）",
+  "age": "fourties",
+  "gender": "male_masculi...
+train-000000096
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+四界賴賴趖（sì-kè luā-luā-sô）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "f749a12896c42af88f99531388cb15c28380fe04c52826be8d3d6e8afa2e91b1",
+  "sentence": "四界賴賴趖（sì-kè luā-luā-sô）",
+  "age": "twenties",
+  "gender": "male_mascul...
+train-000000097
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+速配（Sù-phuè）
+{
+  "client_id": "b337d4bd68801d6aae6e570f5c76f6fae490e414beec56d0f3c60417d9554cd85075f60e101d973f1a3a108959f2ba96687729b83e6da1e0218419beb346227c",
+  "sentence_id": "82f1ad45ee2c51abbe8a4d1b060ef4bc98ed5dfc9b45bf686d102565631685e1",
+  "sentence": "速配（Sù-phuè）",
+  "age": "",
+  "gender": "",
+  "locale": "nan-tw",
+  "pat...
+train-000000098
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+酒駛（tsiú-sái）
+{
+  "client_id": "410ec44fb512468d4127de6c5ba59b1f0d79e5de0577ca356c88b3d8caa85887fec3a1ae3b1245708f585d06a959b62679ced4f542bb00a483ec0fb790ebe8cf",
+  "sentence_id": "27b7b5359b0234f5dfa21a0e2f0bf870d0cd97bee8ca15673128c8ed7a720024",
+  "sentence": "酒駛（tsiú-sái）",
+  "age": "thirties",
+  "gender": "male_masculine",
+  "lo...
+train-000000099
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+指頭仔干樂（tsíng-thâu-á-kan-lo̍k）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "e16b92e3bea5edd3e832a5bbc5524af37be158b13ed6e70d8097780ad961de6f",
+  "sentence": "指頭仔干樂（tsíng-thâu-á-kan-lo̍k）",
+  "age": "twenties",
+  "gender": "male_m...
+train-000000100
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+寬走（khuann-tsáu）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "84c1184fb363f216329e2715bd28ef0f75d28bdab4e38ccf18643e522f8a68d5",
+  "sentence": "寬走（khuann-tsáu）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "nan...
+train-000000101
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+鳳鳴（Hōng-bîng）
+{
+  "client_id": "7b428db8d0f1fbeb69017437f79990b1e5921e57faf60b8cf023aaef6d34baa241c836433fb8bdc2f61b2010bd4414766e0366bbcf3f1060338ae0f19926be9c",
+  "sentence_id": "a0f7ec7e59275b626879211d6cf0247471096c1c6cee795de947b9b7415d6d9e",
+  "sentence": "鳳鳴（Hōng-bîng）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "l...
+train-000000102
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+恁爸共你𢼌落去（lín-pē kā-lí pa--lueh）
+{
+  "client_id": "2a808553ba3d6d985e878a62c2f7a504cd751c8036e8f3c45f29e5abfecdc40973821b2febf24b3a22ff8172574560141ed7efc065cd9870842fa9804b575aa0",
+  "sentence_id": "99b4ee5ff12a82a5a98f27e19775e8ae71e63daad5aac784237d2e79ac8cca1a",
+  "sentence": "恁爸共你𢼌落去（lín-pē kā-lí pa--lueh）",
+  "age": "",
+  "gender": "",
+  "local...
+train-000000103
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+踮跤查某（tiàm-kha-tsa-bóo）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "9fc7b24ff8d9fdf8fe79f5f65e2b4005d1ac749d77180dd9bf68284be0b17358",
+  "sentence": "踮跤查某（tiàm-kha-tsa-bóo）",
+  "age": "twenties",
+  "gender": "",
+  "locale...
+train-000000104
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+下朥胥（Ē-lau-su）
+{
+  "client_id": "64018a4c52c167912f6eb10d451155413420b48897525e5f14016c77e91073ee37a93dd5568ef3b27b28a8b725ea2036b53155b122a6b740382a27837bd31d7e",
+  "sentence_id": "060783e8271fd28fb4407c6a61bdf5b5700b154383e9084ec519ede8b9af95fd",
+  "sentence": "下朥胥（Ē-lau-su）",
+  "age": "twenties",
+  "gender": "male_masculine",
+  "l...
+train-000000105
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+歡心喜願（huann-sim-hí-guān）
+{
+  "client_id": "c6e1c7f4c8ecf6d161562a11b419a83c5156c8e364e29bb8fce1902df1568eb822200981cff13234b32ac9a94d30d9ea89ff396b06695ed02768ca1dde6ae90f",
+  "sentence_id": "b5346b040ef4016c30c34d1406e7f157276e5c2e182b2ff4c16dfe311e88e105",
+  "sentence": "歡心喜願（huann-sim-hí-guān）",
+  "age": "thirties",
+  "gender": "male_mascul...
+train-000000106
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+驚奇（king-gā）
+{
+  "client_id": "6ec262e6fbdc0c017e41e95b932aeadf5c618584621b0846a3ae44703f3f7f7a5eec1eb20be8b7409fdaf40a2528cd9996638368d3bc3f343b98d26e63bb68f2",
+  "sentence_id": "3f50fdb3450d72f4e1619671128b90e2b318a5fba8a1dc1ef5b50d5db2b1a3ab",
+  "sentence": "驚奇（king-gā）",
+  "age": "twenties",
+  "gender": "",
+  "locale": "nan-tw"...
+train-000000107
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample@bd6f66281acd082d26cd5e40f8d6289e2adf40d1/train/train-000000.tar
+End of preview. 
+📂 Dataset 結構
+🏷️ 資料結構
+🚀 使用方式
+🙌 貢獻與回饋
+📜 授權
+		Taiwan-Tongues-ASR-CE-dataset-hokkien-sample
+本資料集為【Taiwan-Tongues-ASR-CE 專案】（ASR = Automatic Speech Recognition，自動語音辨識。後稱本專案）提供之示範語料集之一，來源為 Mozilla Common Voice 22.0 語料集（Mozilla Common Voice 來源連結為：
+https://commonvoice.mozilla.org/zh-TW/datasets
+），本專案從中篩選及整理適用的 nan-tw 語言語料，在此開源並提供給各界訓練語音模型等應用所需，細節如下所述。
+本專案秉持社會公益之精神，完整範圍包含基於客服、金融等領域適用之基礎模型、訓練方法、示範語料及推廣應用，旨在降低前述領域所需之 ASR 訓練的門檻，推廣該場域應用端可以藉此訓練出所需的 ASR 語音辨識模型。
+承前述，本專案工作內容提供：
+基礎 ASR Taiwan-Tongues-ASR-CE 模型
+，同步於 Hugging Face 開源（惟該模型之訓練另有資料集，並不基於本示範語料集訓練），此開源模型可提供客服、金融等領域進一步訓練模型之基礎；  
+ASR 模型訓練方法及程式
+，另於 GitHub 開源，可讓訓練者按圖索驥進行模型訓練工作；  
+即為本示範語料集
+，藉以作為基於 1. 與 2. 之開源模型及開源訓練方法，提供使用者在各自所需之預訓練、監督式微調或者 RLHF 等訓練過程，可藉以試作使用的基本示範測試用途語料。
+本資料集之來源為 
+CC0-1.0
+ 授權，本語料集亦採 
+CC0-1.0
+ 授權。
+		📂 Dataset 結構
+本資料集分為 
+Training
+ 與 
+Test
+ 兩個子集，均以 WebDataset 
+tar
+ 檔案形式存放：
+Training set
+  (WebDataset format)
+train/train-000000.tar
+train/train-000001.tar
+...
+Test set
+  (WebDataset format)
+test/test-000000.tar
+...
+tsv set
+train.tsv
+test.tsv
+...
+每個 
+tar
+ 內部均包含對應的音檔與標註，方便直接搭配 WebDataset 與 PyTorch / Hugging Face 
+datasets
+ 進行訓練與測試。
+		🏷️ 資料結構
+每筆資料在 
+tar
+ 檔中由三個同名檔案組成：
+train-000000000.mp3    # 音檔
+train-000000000.txt    # 標註文字
+train-000000000.json   # 詳細資訊
+.json
+ 欄位說明：
+sentence
+：標註文字（台語漢字，多數句子後附括號羅馬字，例如「食薰（tsia̍h-hun）」；與 
+.txt
+ 相同）  
+path
+：Mozilla Common Voice 原始檔名  
+sentence_id
+：Common Voice 句子編號  
+client_id
+：錄音者匿名代碼  
+age
+、
+gender
+：錄音者自填之年齡層與性別（可能為空白）  
+locale
+：語言代碼（可能為空白，以 
+path
+ 中的語言代碼為準）  
+split
+：所屬子集（train / test）  
+audio_ext
+：音檔副檔名（
+.mp3
+）  
+source
+：原始資料來源（Mozilla Common Voice 資料集頁面）  
+source_record
+：原始資料位置（Common Voice Corpus 22.0／語言代碼／原始檔名）  
+text_license
+：文字授權（CC0-1.0）  
+audio_license
+：音檔授權（CC0-1.0）
+		🚀 使用方式
+推薦方式：WebDataset format
+在 Python 中可透過 
+webdataset
+ 或 Hugging Face 
+datasets
+ 載入：
+import
+ json
+import
+ webdataset 
+as
+ wds
+dataset = wds.WebDataset(
+"train/train-{000000..000003}.tar"
+)
+for
+ sample 
+in
+ dataset:
+    audio_bytes = sample[
+"mp3"
+]               
+# 音檔內容
+    text = sample[
+"txt"
+].decode(
+"utf-8"
+)        
+# 標註文字
+    meta = json.loads(sample[
+"json"
+])           
+# 詳細資訊
+print
+(text)
+或使用 Hugging Face 
+datasets
+：
+from
+ datasets 
+import
+ load_dataset
+ds = load_dataset(
+"adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien"
+, split=
+"train"
+)
+print
+(ds[
+0
+])
+備用方式：TSV metadata
+如果不使用 WebDataset，也可以透過 train.tsv / test.tsv 讀取：
+import
+ pandas 
+as
+ pd
+df = pd.read_csv(
+"train.tsv"
+, sep=
+"\t"
+)
+print
+(df.head())
+# 欄位包含：client_id, path, sentence_id, sentence, age, gender, locale, source, source_record, text_license, audio_license
+建議：使用 WebDataset format，因為能直接搭配深度學習框架進行資料流式載入，同時保留 metadata 結構化資訊。
+		🙌 貢獻與回饋
+本資料集開放自由取用，歡迎使用於研究與開發。 若有任何問題或改進建議，請透過 
+GitHub Issues
+ 回饋，或於 Hugging Face 上提交貢獻。
+		📜 授權
+本資料集依 
+CC0 1.0 通用公眾領域貢獻宣告（CC0-1.0）
+ 釋出，條款全文見本 repo 之 
+LICENSE
+。
+原始錄音與句子取自 Mozilla Common Voice，同樣以 CC0 1.0 釋出。依 Common Voice 之使用要求，使用者不得嘗試識別資料中錄音者的身分。
+ Copy to bucket
+More actions
+Downloads last month
+1,366
+Total file size:
+557 MB
+ Models trained or fine-tuned on 
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample
+justin0711/LFM3-Omni-2B-Taigi-GGUF
+Any-to-Any
+•
+ 2B
+•
+Updated
+1 day ago
+•
+ 1.31k
+justin0711/LFM3-Omni-2B-Taigi
+Any-to-Any
+•
+ 2B
+•
+Updated
+1 day ago
+•
+ 22
+mradermacher/LFM3-Omni-2B-Taigi-GGUF
+ 2B
+•
+Updated
+about 17 hours ago
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

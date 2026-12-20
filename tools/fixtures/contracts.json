@@ -1,0 +1,9 @@
+[
+ {"id":"FX01","agency_short":"客委會","awarding_unit":"客家委員會","year":2020,"title":"測試案一","tender_no":"T001","amount_twd":1000,"basis":"決標","contractor":"國立交通大學","contractor_type":"大學","contractor_note":null,"award_ref":"FX-01","refs":["FX-01"]},
+ {"id":"FX02","agency_short":"教育部","awarding_unit":"教育部","year":2022,"title":"測試案二","tender_no":"T002","amount_twd":3000,"basis":"合約","contractor":"國立陽明交通大學","contractor_type":"大學","contractor_note":null,"award_ref":"FX-02","refs":["FX-02"]},
+ {"id":"FX03","agency_short":"原語會","awarding_unit":"財團法人原住民族語言研究發展基金會","year":2023,"title":"測試案三","tender_no":null,"notes":"基金會自辦採購，無 PCC 案號","amount_twd":2000,"basis":"決標","contractor":"台灣測試資訊股份有限公司","contractor_id":"12345678","contractor_type":"公司","joint_members":["測試夥伴有限公司"],"award_ref":"FX-03","refs":["FX-03"]},
+ {"id":"FX04","agency_short":"文化部","awarding_unit":"文化部","year":2024,"title":"測試案四","tender_no":"T004","amount_twd":500,"basis":"決標","contractor":"臺灣測試資訊股份有限公司","contractor_type":"公司","award_ref":"FX-04","refs":["FX-04"]},
+ {"id":"FX05","agency_short":"文化部","awarding_unit":"文化部","year":2025,"title":"測試案五","tender_no":"T005","amount_twd":700,"basis":"決標","contractor":"新名測試科技股份有限公司","contractor_id":"12345678","contractor_type":"公司","award_ref":"FX-05","refs":["FX-05"]},
+ {"id":"FX06","agency_short":"教育部","awarding_unit":"國家教育研究院","year":2021,"title":"測試案六","tender_no":"T006","amount_twd":800,"basis":"決標","contractor":null,"contractor_type":null,"contractor_note":"查過 web.pcc.gov.tw 與 taiwanbuying，該年度決標公告未列廠商","award_ref":"FX-06","refs":["FX-06"]},
+ {"id":"FX07","agency_short":"客委會","awarding_unit":"客委會","year":2026,"title":"測試案七（故意缺欄位）","tender_no":null,"amount_twd":null,"basis":"決標","contractor":null,"contractor_type":null,"refs":[]}
+]

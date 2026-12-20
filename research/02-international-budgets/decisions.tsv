@@ -1,0 +1,3 @@
+ts	phase	decision	why	evidence	result
+2026-12-20T02:48:14Z	start	started international corpus budget research run	answer: how much do JP/KR/other governments spend on local-language speech corpora and cost per hour	agent intl-research; task from team-lead	open
+2026-12-20T02:48:14Z	plan	fan out web search to 5 regional subagents (KR, JP, SG+Asia-Pacific, Europe, cost benchmarks), then verify and snapshot each cited URL myself	scope spans 20+ countries; parallel search is faster, but every URL must be re-opened by me before citing per CONVENTIONS §6	research/02-international-budgets/notes.md (pending)	open

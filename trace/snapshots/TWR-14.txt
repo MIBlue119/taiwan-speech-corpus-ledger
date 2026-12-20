@@ -1,0 +1,251 @@
+
+adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0 · Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+","eos_token":"<|endoftext|>","unk_token":"<|endoftext|>","pad_token":"<|endoftext|>"}},"createdAt":"2025-10-01T09:07:30.000Z","discussionsDisabled":false,"discussionsSorting":"recently-created","downloads":136,"downloadsAllTime":3270,"id":"adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0","isLikedByUser":false,"availableInferenceProviders":[],"showHuggingChatEntry":false,"inference":"","lastModified":"2026-12-16T09:30:35.000Z","likes":8,"pipeline_tag":"automatic-speech-recognition","librariesOther":[],"trackDownloads":true,"model-index":null,"private":false,"repoType":"model","gated":false,"tags":["safetensors","whisper","dginfra","taiwanese","hakka","automatic-speech-recognition","zh","nan","hak","en","base_model:openai/whisper-large-v2","base_model:finetune:openai/whisper-large-v2","license:apache-2.0","region:us"],"tag_objs":[{"id":"automatic-speech-recognition","label":"Automatic Speech Recognition","type":"pipeline_tag","subType":"audio"},{"id":"safetensors","label":"Safetensors","type":"library"},{"id":"zh","label":"Chinese","type":"language"},{"id":"nan","label":"Min Nan Chinese","type":"language"},{"id":"hak","label":"Hakka Chinese","type":"language"},{"id":"en","label":"English","type":"language"},{"id":"whisper","label":"whisper","type":"other","clickable":true},{"id":"dginfra","label":"dginfra","type":"other","clickable":true},{"id":"taiwanese","label":"taiwanese","type":"other","clickable":true},{"id":"hakka","label":"hakka","type":"other","clickable":true},{"id":"base_model:openai/whisper-large-v2","label":"base_model:openai/whisper-large-v2","type":"other","clickable":true},{"id":"base_model:finetune:openai/whisper-large-v2","label":"base_model:finetune:openai/whisper-large-v2","type":"other","clickable":true},{"id":"license:apache-2.0","label":"apache-2.0","type":"license"},{"type":"region","label":"🇺🇸 Region: US","id":"region:us"}],"safetensors":{"parameters":{"F16":1609692160},"total":1609692160,"sharded":false,"totalFileSize":3219534264},"hasBlockedOids":false,"region":"us","storageVersion":1,"isQuantized":false,"licenseFilePath":"LICENSE"},"discussionsStats":{"total":2,"hasOpen":false},"query":{},"inferenceContextData":{"billableEntities":[],"entityName2Providers":{},"openRouterRouting":false,"openRouterProviders":[],"author":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6899658a524e753b0437b31d/9jdvX2wEPKxQf3gEy3AF8.jpeg","name":"adi-gov-tw","type":"org"}},"hasQuantizations":false,"copyToBucketNamespaces":[]}">
+adi-gov-tw
+/
+Taiwan-Tongues-ASR-CE-pretrained-v1.0
+Like
+8
+Follow
+數位發展部數位產業署
+73
+Automatic Speech Recognition
+Safetensors
+4 languages
+whisper
+dginfra
+taiwanese
+hakka
+License:
+apache-2.0
+Model card
+Files
+Files and versions
+ Xet 
+Community
+2
+More actions
+ Copy to bucket
+Taiwan-Tongues-ASR-CE-pretrained Model v1.0
+📌 版本資訊
+📂 模型檔案結構
+🛠️ 訓練方法
+1. 安裝依賴套件
+2. 準備語料
+3. 執行訓練腳本
+4. 訓練結果
+📦 已訓練模型
+🙌 貢獻與回饋
+📜 授權
+		Taiwan-Tongues-ASR-CE-pretrained Model v1.0
+本模型為 
+Taiwan-Tongues-ASR-CE
+ 專案發布的 **預訓練模型 (Pretrained Model)
+，採用 Hugging Face 
+transformers
+ 原生權重格式（
+model.safetensors
+），可供使用者於台灣多語語料上
+繼續微調 (fine-tune)**。
+若只需要直接推論而不再訓練，請改用純推論模型 
+Taiwan-Tongues-ASR-CE
+（CTranslate2 / faster-whisper 格式）。
+📜 
+訓練腳本請參考
+https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE
+		📌 版本資訊
+版本
+Base Model
+格式
+用途
+v1.0
+openai/whisper-large-v2
+Transformers (
+model.safetensors
+)
+預訓練
+，可供繼續微調
+		📂 模型檔案結構
+模型包含以下檔案：
+config.json
+ — 模型結構與超參數設定
+model.bin
+ — 預訓練權重
+preprocessor_config.json
+ — 音訊前處理設定
+tokenizer.json
+ — 分詞器設定
+vocabulary.json
+ — 詞彙表
+		🛠️ 訓練方法
+請參考 
+Taiwan-Tongues-ASR-CE
+ 專案最新且完整訓練方法及步驟
+		1. 安裝依賴套件
+請先安裝 Python 3.8+ 及以下套件（建議使用虛擬環境）：
+pip install torch transformers datasets evaluate
+		2. 準備語料
+依照 
+專案資料集格式
+ 放置語音資料與標註檔案。
+推薦使用 
+WebDataset tar 檔
+ (
+train/train-000000.tar
+...) 搭配 metadata，能更方便地進行流式訓練。
+也可使用 
+train.tsv
+ / 
+test.tsv
+ 載入，但不建議。
+		3. 執行訓練腳本
+可直接執行 
+run.sh
+，或根據需求修改參數：
+bash run.sh
+主要參數說明：
+--model_name_or_path
+：預訓練模型名稱（如 
+openai/whisper-large-v3
+，或本模型路徑 
+./
+）
+--corpus_data_dir
+：語料資料夾（如 
+sample_corpus
+）
+--dataset_config_name
+：資料集組合（如 
+train_ds_01+train_ds_02
+）
+--language
+：語言代碼（如 
+zh
+、
+nan
+、
+hak
+、
+en
+）
+其他參數可參考 
+run.sh
+ 及 
+train_asr.py
+。
+		4. 訓練結果
+訓練完成後，模型與相關設定會儲存在 
+output/
+ 目錄：
+output/
+├── config.json
+├── model.bin
+├── preprocessor_config.json
+├── tokenizer.json
+├── vocabulary.json
+		📦 已訓練模型
+已訓練好的國語、台語、客語、英語模型存放於 
+models/
+ 目錄，包含：
+model.bin
+：模型權重
+config.json
+、
+preprocessor_config.json
+、
+tokenizer.json
+、
+vocabulary.json
+這些檔案可以直接放入 Hugging Face 
+transformers
+ 進行推論或微調。
+		🙌 貢獻與回饋
+歡迎研究人員與開發者使用本模型，並透過 Issue 或 Pull Request 回饋改進。
+		📜 授權
+本模型依照 
+Taiwan-Tongues-ASR-CE
+ 專案授權條款釋出，使用者需遵守相關規範。
+Downloads last month
+136
+","eos_token":"<|endoftext|>","unk_token":"<|endoftext|>","pad_token":"<|endoftext|>"}},"createdAt":"2025-10-01T09:07:30.000Z","discussionsDisabled":false,"discussionsSorting":"recently-created","downloads":136,"downloadsAllTime":3270,"id":"adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0","isLikedByUser":false,"availableInferenceProviders":[],"showHuggingChatEntry":false,"inference":"","lastModified":"2026-12-16T09:30:35.000Z","likes":8,"pipeline_tag":"automatic-speech-recognition","librariesOther":[],"trackDownloads":true,"model-index":null,"private":false,"repoType":"model","gated":false,"tags":["safetensors","whisper","dginfra","taiwanese","hakka","automatic-speech-recognition","zh","nan","hak","en","base_model:openai/whisper-large-v2","base_model:finetune:openai/whisper-large-v2","license:apache-2.0","region:us"],"tag_objs":[{"id":"automatic-speech-recognition","label":"Automatic Speech Recognition","type":"pipeline_tag","subType":"audio"},{"id":"safetensors","label":"Safetensors","type":"library"},{"id":"zh","label":"Chinese","type":"language"},{"id":"nan","label":"Min Nan Chinese","type":"language"},{"id":"hak","label":"Hakka Chinese","type":"language"},{"id":"en","label":"English","type":"language"},{"id":"whisper","label":"whisper","type":"other","clickable":true},{"id":"dginfra","label":"dginfra","type":"other","clickable":true},{"id":"taiwanese","label":"taiwanese","type":"other","clickable":true},{"id":"hakka","label":"hakka","type":"other","clickable":true},{"id":"base_model:openai/whisper-large-v2","label":"base_model:openai/whisper-large-v2","type":"other","clickable":true},{"id":"base_model:finetune:openai/whisper-large-v2","label":"base_model:finetune:openai/whisper-large-v2","type":"other","clickable":true},{"id":"license:apache-2.0","label":"apache-2.0","type":"license"},{"type":"region","label":"🇺🇸 Region: US","id":"region:us"}],"safetensors":{"parameters":{"F16":1609692160},"total":1609692160,"sharded":false,"totalFileSize":3219534264},"hasBlockedOids":false,"region":"us","storageVersion":1,"isQuantized":false,"licenseFilePath":"LICENSE"},"inferenceContextData":{"billableEntities":[],"entityName2Providers":{},"openRouterRouting":false,"openRouterProviders":[],"author":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6899658a524e753b0437b31d/9jdvX2wEPKxQf3gEy3AF8.jpeg","name":"adi-gov-tw","type":"org"}},"canWrite":false}">
+Safetensors
+Model size
+2B params
+Tensor type
+F16 
+·
+Files info
+","eos_token":"<|endoftext|>","unk_token":"<|endoftext|>","pad_token":"<|endoftext|>"}},"createdAt":"2025-10-01T09:07:30.000Z","discussionsDisabled":false,"discussionsSorting":"recently-created","downloads":136,"downloadsAllTime":3270,"id":"adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0","isLikedByUser":false,"availableInferenceProviders":[],"showHuggingChatEntry":false,"inference":"","lastModified":"2026-12-16T09:30:35.000Z","likes":8,"pipeline_tag":"automatic-speech-recognition","librariesOther":[],"trackDownloads":true,"model-index":null,"private":false,"repoType":"model","gated":false,"tags":["safetensors","whisper","dginfra","taiwanese","hakka","automatic-speech-recognition","zh","nan","hak","en","base_model:openai/whisper-large-v2","base_model:finetune:openai/whisper-large-v2","license:apache-2.0","region:us"],"tag_objs":[{"id":"automatic-speech-recognition","label":"Automatic Speech Recognition","type":"pipeline_tag","subType":"audio"},{"id":"safetensors","label":"Safetensors","type":"library"},{"id":"zh","label":"Chinese","type":"language"},{"id":"nan","label":"Min Nan Chinese","type":"language"},{"id":"hak","label":"Hakka Chinese","type":"language"},{"id":"en","label":"English","type":"language"},{"id":"whisper","label":"whisper","type":"other","clickable":true},{"id":"dginfra","label":"dginfra","type":"other","clickable":true},{"id":"taiwanese","label":"taiwanese","type":"other","clickable":true},{"id":"hakka","label":"hakka","type":"other","clickable":true},{"id":"base_model:openai/whisper-large-v2","label":"base_model:openai/whisper-large-v2","type":"other","clickable":true},{"id":"base_model:finetune:openai/whisper-large-v2","label":"base_model:finetune:openai/whisper-large-v2","type":"other","clickable":true},{"id":"license:apache-2.0","label":"apache-2.0","type":"license"},{"type":"region","label":"🇺🇸 Region: US","id":"region:us"}],"safetensors":{"parameters":{"F16":1609692160},"total":1609692160,"sharded":false,"totalFileSize":3219534264},"hasBlockedOids":false,"region":"us","storageVersion":1,"isQuantized":false,"licenseFilePath":"LICENSE"},"queryParams":{},"inferenceContextData":{"billableEntities":[],"entityName2Providers":{},"openRouterRouting":false,"openRouterProviders":[],"author":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6899658a524e753b0437b31d/9jdvX2wEPKxQf3gEy3AF8.jpeg","name":"adi-gov-tw","type":"org"}},"isLoggedIn":false,"canWrite":false,"examples":[],"widgetType":"automatic-speech-recognition","isMaximized":false,"isMac":false}}">
+Inference Providers
+NEW
+Automatic Speech Recognition
+This model isn't deployed.
+🙋
+Ask for provider support
+ Model tree for 
+adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0
+Base model
+openai/whisper-large-v2
+ Finetuned
+(
+296
+)
+this model
+Adapters
+1 model
+ Spaces using 
+adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0
+2
+🔥
+hope589992026/hgs2026
+🚀
+hope589992026/taiwan
+","eos_token":"<|endoftext|>","unk_token":"<|endoftext|>","pad_token":"<|endoftext|>"}},"createdAt":"2025-10-01T09:07:30.000Z","discussionsDisabled":false,"discussionsSorting":"recently-created","downloads":136,"downloadsAllTime":3270,"id":"adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0","isLikedByUser":false,"availableInferenceProviders":[],"showHuggingChatEntry":false,"inference":"","lastModified":"2026-12-16T09:30:35.000Z","likes":8,"pipeline_tag":"automatic-speech-recognition","librariesOther":[],"trackDownloads":true,"model-index":null,"private":false,"repoType":"model","gated":false,"tags":["safetensors","whisper","dginfra","taiwanese","hakka","automatic-speech-recognition","zh","nan","hak","en","base_model:openai/whisper-large-v2","base_model:finetune:openai/whisper-large-v2","license:apache-2.0","region:us"],"tag_objs":[{"id":"automatic-speech-recognition","label":"Automatic Speech Recognition","type":"pipeline_tag","subType":"audio"},{"id":"safetensors","label":"Safetensors","type":"library"},{"id":"zh","label":"Chinese","type":"language"},{"id":"nan","label":"Min Nan Chinese","type":"language"},{"id":"hak","label":"Hakka Chinese","type":"language"},{"id":"en","label":"English","type":"language"},{"id":"whisper","label":"whisper","type":"other","clickable":true},{"id":"dginfra","label":"dginfra","type":"other","clickable":true},{"id":"taiwanese","label":"taiwanese","type":"other","clickable":true},{"id":"hakka","label":"hakka","type":"other","clickable":true},{"id":"base_model:openai/whisper-large-v2","label":"base_model:openai/whisper-large-v2","type":"other","clickable":true},{"id":"base_model:finetune:openai/whisper-large-v2","label":"base_model:finetune:openai/whisper-large-v2","type":"other","clickable":true},{"id":"license:apache-2.0","label":"apache-2.0","type":"license"},{"type":"region","label":"🇺🇸 Region: US","id":"region:us"}],"safetensors":{"parameters":{"F16":1609692160},"total":1609692160,"sharded":false,"totalFileSize":3219534264},"hasBlockedOids":false,"region":"us","storageVersion":1,"isQuantized":false,"licenseFilePath":"LICENSE"}}">
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

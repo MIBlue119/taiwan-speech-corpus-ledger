@@ -1,0 +1,1929 @@
+
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+adi-gov-tw
+/
+Taiwan-Tongues-ASR-CE-dataset-hakka-sample
+Like
+2
+Follow
+數位發展部數位產業署
+73
+Tasks:
+Automatic Speech Recognition
+Languages:
+Hakka Chinese
+Size:
+1K<n<10K
+Tags:
+dginfra
+License:
+cc0-1.0
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+\", line 3, in open\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/unittest/mock.py\", line 1247, in _execute_mock_call\n    result = effect(*args, **kwargs)\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 833, in wrapped\n    tracker.files[urlpath] = {\"read\": 0, \"size\": int(f.size)}\n                                                 ~~~^^^^^^^^\n","TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n","\nThe above exception was the direct cause of the following exception:\n\n","Traceback (most recent call last):\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 1419, in compute_config_parquet_and_info_response\n    parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(\n                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        builder, max_dataset_size_bytes=max_dataset_size_bytes\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 995, in stream_convert_to_parquet\n    builder._prepare_split(split_generator=splits_generators[split], file_format=\"parquet\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1401, in _prepare_split\n    for job_id, done, content in self._prepare_split_single(\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1579, in _prepare_split_single\n    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e\n","datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset\n"],"error_code":"DatasetGenerationError"}},"jwt":"eyJhbGciOiJFZERTQSIsImtpZCI6IjVHZDBvd0g5MTM2eDZjc1FvbE1zcktNWUZoRVFoUm5PVVVybEpjOUhaUEEifQ.eyJyZWFkIjp0cnVlLCJwZXJtaXNzaW9ucyI6eyJyZXBvLmNvbnRlbnQucmVhZCI6dHJ1ZX0sInJlcG9JZHMiOlsiNjhkY2Q3YzcxODgzMzhiNmI2MTJlNTYzIl0sImlhdCI6MTc5NzczNDkzOSwianRpIjoiYzQzZGJiYTUtMzcxOC00ODdkLWJjYTUtNzk0ZTI0YjY4Mjk1Iiwic3ViIjoiL2RhdGFzZXRzL2FkaS1nb3YtdHcvVGFpd2FuLVRvbmd1ZXMtQVNSLUNFLWRhdGFzZXQtaGFra2Etc2FtcGxlIiwiZXhwIjoxNzk3NzM4NTM5LCJpc3MiOiJodHRwczovL2h1Z2dpbmdmYWNlLmNvIn0.UgrrU39w9y35hJMl6zoPg0G_V0cdYWp7hDv0A9K3i0ztb8B6VVU5QIcZQXXH-P06BSC8NVpq4wEC2dCKOnl4Bg","displayUrls":true,"splitSizeSummaries":[]},"dataset":"adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample","isGated":false,"isPrivate":false,"hasParquetFormat":false,"isTracesDataset":false,"author":{"_id":"6899675748dd714f2fb1aea2","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6899658a524e753b0437b31d/9jdvX2wEPKxQf3gEy3AF8.jpeg","fullname":"數位發展部數位產業署","name":"adi-gov-tw","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":73,"isUserFollowing":false},"compact":true,"isLoggedIn":false}">
+Dataset Preview
+API
+Embed
+Duplicate
+Data Studio
+Subset (1)
+default
+default
+Split (2)
+train
+train
+test
+The full dataset viewer is not available (click to read why). Only showing a preview of the rows.
+The dataset generation failed
+Error code:   DatasetGenerationError
+Exception:    TypeError
+Message:      int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Traceback:    Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1539, in _prepare_split_single
+                  for key, record in generator:
+                                     ^^^^^^^^^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 660, in wrapped
+                  for item in generator(*args, **kwargs):
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/webdataset/webdataset.py", line 131, in _generate_examples
+                  for example_idx, example in enumerate(self._get_pipeline_from_tar(tar_path, tar_iterator)):
+                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/webdataset/webdataset.py", line 32, in _get_pipeline_from_tar
+                  for filename, f in tar_iterator:
+                                     ^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/track.py", line 49, in __iter__
+                  for x in self.generator(*self.args):
+                           ~~~~~~~~~~~~~~^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 1419, in _iter_from_urlpath
+                  with xopen(urlpath, "rb", download_config=download_config, block_size=0) as f:
+                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 976, in xopen
+                  file_obj = fs.open(paths[0], mode)
+                File "<string>", line 3, in open
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1176, in __call__
+                  return self._mock_call(*args, **kwargs)
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+                  return self._execute_mock_call(*args, **kwargs)
+                         ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+                  result = effect(*args, **kwargs)
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 833, in wrapped
+                  tracker.files[urlpath] = {"read": 0, "size": int(f.size)}
+                                                               ~~~^^^^^^^^
+              TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 1419, in compute_config_parquet_and_info_response
+                  parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(
+                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      builder, max_dataset_size_bytes=max_dataset_size_bytes
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  )
+                  ^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 995, in stream_convert_to_parquet
+                  builder._prepare_split(split_generator=splits_generators[split], file_format="parquet")
+                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1401, in _prepare_split
+                  for job_id, done, content in self._prepare_split_single(
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  ):
+                  ^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1579, in _prepare_split_single
+                  raise DatasetGenerationError("An error occurred while generating the dataset") from e
+              datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset
+Need help to make the dataset viewer work? Make sure to review 
+how to configure the dataset viewer
+, and 
+open a discussion
+ for direct support.
+wav
+audio
+txt
+string
+json
+dict
+__key__
+string
+__url__
+string
+你知道嗎？其實每天早上花十分鐘做瑜伽，整天的心情都會變得很不一樣喔！
+{
+  "id": 1,
+  "sentence": "你知道嗎？其實每天早上花十分鐘做瑜伽，整天的心情都會變得很不一樣喔！",
+  "sentence_length": 34,
+  "duration_seconds": 9.513625,
+  "audio_relpath": "tts/tts_0001.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000000
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+老師說，瑜伽不只是動作，還要配合呼吸，這樣才能真正放鬆身體和心靈。
+{
+  "id": 2,
+  "sentence": "老師說，瑜伽不只是動作，還要配合呼吸，這樣才能真正放鬆身體和心靈。",
+  "sentence_length": 33,
+  "duration_seconds": 10.4263125,
+  "audio_relpath": "tts/tts_0002.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "au...
+train-000000001
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+請大家先找到一個舒服的位置，慢慢閉上眼睛，深深吸氣，感受空氣充滿肺部。
+{
+  "id": 3,
+  "sentence": "請大家先找到一個舒服的位置，慢慢閉上眼睛，深深吸氣，感受空氣充滿肺部。",
+  "sentence_length": 35,
+  "duration_seconds": 10.0025625,
+  "audio_relpath": "tts/tts_0003.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000002
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我常常在課後感覺整個人輕盈好多，連睡眠品質都改善了，真的很推薦你試試看。
+{
+  "id": 4,
+  "sentence": "我常常在課後感覺整個人輕盈好多，連睡眠品質都改善了，真的很推薦你試試看。",
+  "sentence_length": 36,
+  "duration_seconds": 11.198,
+  "audio_relpath": "tts/tts_0004.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000003
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有沒有人跟我一樣，剛開始做瑜伽時覺得很難，但慢慢習慣後就愛上那種伸展的感覺了？
+{
+  "id": 5,
+  "sentence": "有沒有人跟我一樣，剛開始做瑜伽時覺得很難，但慢慢習慣後就愛上那種伸展的感覺了？",
+  "sentence_length": 39,
+  "duration_seconds": 11.3605625,
+  "audio_relpath": "tts/tts_0005.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",...
+train-000000004
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請你把雙腿打開，膝蓋微彎，接著慢慢往前彎腰，感受背部拉伸的感覺。
+{
+  "id": 6,
+  "sentence": "現在請你把雙腿打開，膝蓋微彎，接著慢慢往前彎腰，感受背部拉伸的感覺。",
+  "sentence_length": 34,
+  "duration_seconds": 10.350875,
+  "audio_relpath": "tts/tts_0006.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "au...
+train-000000005
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每次參加瑜伽課，我都覺得不只是身體變得柔軟，連心情也跟著變得平靜。
+{
+  "id": 7,
+  "sentence": "每次參加瑜伽課，我都覺得不只是身體變得柔軟，連心情也跟著變得平靜。",
+  "sentence_length": 33,
+  "duration_seconds": 9.7119375,
+  "audio_relpath": "tts/tts_0007.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000006
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+老師提醒我們，做動作時要注意呼吸，不能急，慢慢來才是最重要的。
+{
+  "id": 8,
+  "sentence": "老師提醒我們，做動作時要注意呼吸，不能急，慢慢來才是最重要的。",
+  "sentence_length": 31,
+  "duration_seconds": 9.6020625,
+  "audio_relpath": "tts/tts_0008.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000007
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+嘿，你覺得瑜伽課難不難？我覺得剛開始會有點挑戰，但很值得堅持。
+{
+  "id": 9,
+  "sentence": "嘿，你覺得瑜伽課難不難？我覺得剛開始會有點挑戰，但很值得堅持。",
+  "sentence_length": 31,
+  "duration_seconds": 8.707125,
+  "audio_relpath": "tts/tts_0009.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_...
+train-000000008
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家吸氣，雙手慢慢往上伸展，感覺整個身體被拉長，保持五秒。
+{
+  "id": 10,
+  "sentence": "現在請大家吸氣，雙手慢慢往上伸展，感覺整個身體被拉長，保持五秒。",
+  "sentence_length": 32,
+  "duration_seconds": 9.4453125,
+  "audio_relpath": "tts/tts_0010.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000009
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我記得第一次來瑜伽課時，還很緊張，不知道自己能不能跟上節奏呢！
+{
+  "id": 11,
+  "sentence": "我記得第一次來瑜伽課時，還很緊張，不知道自己能不能跟上節奏呢！",
+  "sentence_length": 31,
+  "duration_seconds": 7.726625,
+  "audio_relpath": "tts/tts_0011.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000010
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你可以試著每天早晨做幾個簡單的瑜伽動作，開始一天會更有精神，真的很棒。
+{
+  "id": 12,
+  "sentence": "你可以試著每天早晨做幾個簡單的瑜伽動作，開始一天會更有精神，真的很棒。",
+  "sentence_length": 35,
+  "duration_seconds": 10.4898125,
+  "audio_relpath": "tts/tts_0012.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000011
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+大家注意，現在我們要進行坐姿扭轉，請慢慢把身體轉向右側，保持穩定。
+{
+  "id": 13,
+  "sentence": "大家注意，現在我們要進行坐姿扭轉，請慢慢把身體轉向右側，保持穩定。",
+  "sentence_length": 33,
+  "duration_seconds": 9.25375,
+  "audio_relpath": "tts/tts_0013.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000012
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有時候我會在家裡自己練習瑜伽，感覺特別放鬆，像是在給自己一個小假期。
+{
+  "id": 14,
+  "sentence": "有時候我會在家裡自己練習瑜伽，感覺特別放鬆，像是在給自己一個小假期。",
+  "sentence_length": 34,
+  "duration_seconds": 9.0908125,
+  "audio_relpath": "tts/tts_0014.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000013
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得做瑜伽最難的是什麼呢？對我來說，保持平衡真的很考驗體力。
+{
+  "id": 15,
+  "sentence": "你覺得做瑜伽最難的是什麼呢？對我來說，保持平衡真的很考驗體力。",
+  "sentence_length": 31,
+  "duration_seconds": 8.590625,
+  "audio_relpath": "tts/tts_0015.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000014
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家深吸一口氣，雙手往天空伸展，感受整個身體被拉長的感覺。
+{
+  "id": 16,
+  "sentence": "現在請大家深吸一口氣，雙手往天空伸展，感受整個身體被拉長的感覺。",
+  "sentence_length": 32,
+  "duration_seconds": 10.246,
+  "audio_relpath": "tts/tts_0016.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_...
+train-000000015
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每次瑜伽課結束後，我都覺得全身充滿能量，好像煥然一新一樣！
+{
+  "id": 17,
+  "sentence": "每次瑜伽課結束後，我都覺得全身充滿能量，好像煥然一新一樣！",
+  "sentence_length": 29,
+  "duration_seconds": 8.040125,
+  "audio_relpath": "tts/tts_0017.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000016
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+老師說，瑜伽最重要的是聆聽自己的身體，不要勉強，慢慢來才是關鍵。
+{
+  "id": 18,
+  "sentence": "老師說，瑜伽最重要的是聆聽自己的身體，不要勉強，慢慢來才是關鍵。",
+  "sentence_length": 32,
+  "duration_seconds": 9.1724375,
+  "audio_relpath": "tts/tts_0018.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000017
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+嘿，你平常有做瑜伽嗎？我發現它真的可以幫助放鬆緊繃的肌肉喔！
+{
+  "id": 19,
+  "sentence": "嘿，你平常有做瑜伽嗎？我發現它真的可以幫助放鬆緊繃的肌肉喔！",
+  "sentence_length": 30,
+  "duration_seconds": 8.9621875,
+  "audio_relpath": "tts/tts_0019.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000018
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家雙腳打開與肩同寬，雙手放鬆，慢慢地往旁邊伸展，感受側腰拉長。
+{
+  "id": 20,
+  "sentence": "現在請大家雙腳打開與肩同寬，雙手放鬆，慢慢地往旁邊伸展，感受側腰拉長。",
+  "sentence_length": 35,
+  "duration_seconds": 10.8733125,
+  "audio_relpath": "tts/tts_0020.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000019
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+記得剛開始我也不太會調整呼吸，結果老師耐心教我，現在呼吸配合動作就順多了。
+{
+  "id": 21,
+  "sentence": "記得剛開始我也不太會調整呼吸，結果老師耐心教我，現在呼吸配合動作就順多了。",
+  "sentence_length": 37,
+  "duration_seconds": 11.1921875,
+  "audio_relpath": "tts/tts_0021.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+...
+train-000000020
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你要不要一起來試試看？我保證只要堅持，你會發現身體越來越柔軟喔！
+{
+  "id": 22,
+  "sentence": "你要不要一起來試試看？我保證只要堅持，你會發現身體越來越柔軟喔！",
+  "sentence_length": 32,
+  "duration_seconds": 8.375875,
+  "audio_relpath": "tts/tts_0022.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000021
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+大家請坐好，雙腳交叉，雙手放在膝蓋上，閉上眼睛，開始感受身體的放鬆。
+{
+  "id": 23,
+  "sentence": "大家請坐好，雙腳交叉，雙手放在膝蓋上，閉上眼睛，開始感受身體的放鬆。",
+  "sentence_length": 34,
+  "duration_seconds": 9.66625,
+  "audio_relpath": "tts/tts_0023.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000022
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我每次做瑜伽時，都覺得煩躁的心情慢慢平靜下來，真的是一種療癒。
+{
+  "id": 24,
+  "sentence": "我每次做瑜伽時，都覺得煩躁的心情慢慢平靜下來，真的是一種療癒。",
+  "sentence_length": 31,
+  "duration_seconds": 9.3171875,
+  "audio_relpath": "tts/tts_0024.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000023
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你知道為什麼老師總是提醒我們要慢慢動作嗎？那樣才不會拉傷，也更有效果。
+{
+  "id": 25,
+  "sentence": "你知道為什麼老師總是提醒我們要慢慢動作嗎？那樣才不會拉傷，也更有效果。",
+  "sentence_length": 35,
+  "duration_seconds": 9.9025625,
+  "audio_relpath": "tts/tts_0025.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000024
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家雙手合十，慢慢往胸前壓，感受內心的平靜和集中。
+{
+  "id": 26,
+  "sentence": "現在請大家雙手合十，慢慢往胸前壓，感受內心的平靜和集中。",
+  "sentence_length": 28,
+  "duration_seconds": 8.1794375,
+  "audio_relpath": "tts/tts_0026.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000025
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每次上完瑜伽課，我都覺得整個身心靈像是重新充電一樣，特別有活力。
+{
+  "id": 27,
+  "sentence": "每次上完瑜伽課，我都覺得整個身心靈像是重新充電一樣，特別有活力。",
+  "sentence_length": 32,
+  "duration_seconds": 9.6306875,
+  "audio_relpath": "tts/tts_0027.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000026
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+老師說，瑜伽的關鍵是要找到自己的節奏，不用跟別人比，只要專注當下。
+{
+  "id": 28,
+  "sentence": "老師說，瑜伽的關鍵是要找到自己的節奏，不用跟別人比，只要專注當下。",
+  "sentence_length": 33,
+  "duration_seconds": 9.1666875,
+  "audio_relpath": "tts/tts_0028.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "au...
+train-000000027
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得哪個動作最讓你覺得放鬆？我最喜歡那個伸展背部的姿勢。
+{
+  "id": 29,
+  "sentence": "你覺得哪個動作最讓你覺得放鬆？我最喜歡那個伸展背部的姿勢。",
+  "sentence_length": 29,
+  "duration_seconds": 7.8995,
+  "audio_relpath": "tts/tts_0029.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000028
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請你慢慢站起來，雙腳打開，雙手舉過頭頂，深呼吸三次，感受全身能量。
+{
+  "id": 30,
+  "sentence": "現在請你慢慢站起來，雙腳打開，雙手舉過頭頂，深呼吸三次，感受全身能量。",
+  "sentence_length": 35,
+  "duration_seconds": 10.9781875,
+  "audio_relpath": "tts/tts_0030.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000029
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+剛開始做瑜伽，我總是擔心自己做不好，但老師鼓勵我，只要持續練習就會進步。
+{
+  "id": 31,
+  "sentence": "剛開始做瑜伽，我總是擔心自己做不好，但老師鼓勵我，只要持續練習就會進步。",
+  "sentence_length": 36,
+  "duration_seconds": 10.2405625,
+  "audio_relpath": "tts/tts_0031.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+ ...
+train-000000030
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+要不要一起來試試看？我覺得瑜伽不只能放鬆，還能讓身體變得更有彈性呢！
+{
+  "id": 32,
+  "sentence": "要不要一起來試試看？我覺得瑜伽不只能放鬆，還能讓身體變得更有彈性呢！",
+  "sentence_length": 34,
+  "duration_seconds": 10.3263125,
+  "audio_relpath": "tts/tts_0032.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000031
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+大家坐好，請把手放在膝蓋上，慢慢閉上眼睛，感受呼吸的節奏，放鬆心情。
+{
+  "id": 33,
+  "sentence": "大家坐好，請把手放在膝蓋上，慢慢閉上眼睛，感受呼吸的節奏，放鬆心情。",
+  "sentence_length": 34,
+  "duration_seconds": 10.020375,
+  "audio_relpath": "tts/tts_0033.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000032
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每次做完瑜伽，感覺身體的疲勞都消失了，心情也變得特別輕鬆自在。
+{
+  "id": 34,
+  "sentence": "每次做完瑜伽，感覺身體的疲勞都消失了，心情也變得特別輕鬆自在。",
+  "sentence_length": 31,
+  "duration_seconds": 7.9008125,
+  "audio_relpath": "tts/tts_0034.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000033
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得呼吸跟動作配合起來難嗎？我覺得一開始不習慣，但慢慢就順了。
+{
+  "id": 35,
+  "sentence": "你覺得呼吸跟動作配合起來難嗎？我覺得一開始不習慣，但慢慢就順了。",
+  "sentence_length": 32,
+  "duration_seconds": 9.1479375,
+  "audio_relpath": "tts/tts_0035.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000034
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家將雙手放在胸前，慢慢吸氣，感受胸腔的擴張，然後緩緩吐氣。
+{
+  "id": 36,
+  "sentence": "現在請大家將雙手放在胸前，慢慢吸氣，感受胸腔的擴張，然後緩緩吐氣。",
+  "sentence_length": 33,
+  "duration_seconds": 10.0025625,
+  "audio_relpath": "tts/tts_0036.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000035
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我記得第一次參加瑜伽課時，老師說不要急，慢慢找到自己的節奏最重要。
+{
+  "id": 37,
+  "sentence": "我記得第一次參加瑜伽課時，老師說不要急，慢慢找到自己的節奏最重要。",
+  "sentence_length": 33,
+  "duration_seconds": 9.891875,
+  "audio_relpath": "tts/tts_0037.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000036
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得做瑜伽後最大的改變是什麼？我覺得整個人變得更有耐心也更放鬆了。
+{
+  "id": 38,
+  "sentence": "你覺得做瑜伽後最大的改變是什麼？我覺得整個人變得更有耐心也更放鬆了。",
+  "sentence_length": 34,
+  "duration_seconds": 10.4420625,
+  "audio_relpath": "tts/tts_0038.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000037
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+現在請大家慢慢躺下，雙手放在身旁，感受身體與地面的接觸，完全放鬆。
+{
+  "id": 39,
+  "sentence": "現在請大家慢慢躺下，雙手放在身旁，感受身體與地面的接觸，完全放鬆。",
+  "sentence_length": 33,
+  "duration_seconds": 10.0025625,
+  "audio_relpath": "tts/tts_0039.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000038
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每當我感覺壓力大的時候，做瑜伽成了我最好的出口，讓我重新找回平衡。
+{
+  "id": 40,
+  "sentence": "每當我感覺壓力大的時候，做瑜伽成了我最好的出口，讓我重新找回平衡。",
+  "sentence_length": 33,
+  "duration_seconds": 8.76575,
+  "audio_relpath": "tts/tts_0040.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000039
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你有沒有想過，瑜伽不只是運動，還能讓心情變得超級平靜呢？
+{
+  "id": 41,
+  "sentence": "你有沒有想過，瑜伽不只是運動，還能讓心情變得超級平靜呢？",
+  "sentence_length": 28,
+  "duration_seconds": 7.7034375,
+  "audio_relpath": "tts/tts_0041.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000040
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+今天的課程我們會先從基本的呼吸練習開始，這樣才能更好地進入每個動作喔。
+{
+  "id": 42,
+  "sentence": "今天的課程我們會先從基本的呼吸練習開始，這樣才能更好地進入每個動作喔。",
+  "sentence_length": 35,
+  "duration_seconds": 10.39075,
+  "audio_relpath": "tts/tts_0042.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000041
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我記得第一次參加瑜伽課，那種放鬆的感覺讓我整個人都輕鬆了起來。
+{
+  "id": 43,
+  "sentence": "我記得第一次參加瑜伽課，那種放鬆的感覺讓我整個人都輕鬆了起來。",
+  "sentence_length": 31,
+  "duration_seconds": 8.4170625,
+  "audio_relpath": "tts/tts_0043.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audi...
+train-000000042
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+請大家跟著我慢慢吸氣，感覺氣息充滿你的肺部，然後再緩緩吐氣。
+{
+  "id": 44,
+  "sentence": "請大家跟著我慢慢吸氣，感覺氣息充滿你的肺部，然後再緩緩吐氣。",
+  "sentence_length": 30,
+  "duration_seconds": 8.4174375,
+  "audio_relpath": "tts/tts_0044.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000043
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你常常感覺肩膀僵硬嗎？瑜伽裡有幾個動作可以幫助你放鬆肩頸哦！
+{
+  "id": 45,
+  "sentence": "你常常感覺肩膀僵硬嗎？瑜伽裡有幾個動作可以幫助你放鬆肩頸哦！",
+  "sentence_length": 30,
+  "duration_seconds": 9.461,
+  "audio_relpath": "tts/tts_0045.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000044
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+記得每次做完瑜伽都要喝點水，這樣身體才能更好地排除代謝產物。
+{
+  "id": 46,
+  "sentence": "記得每次做完瑜伽都要喝點水，這樣身體才能更好地排除代謝產物。",
+  "sentence_length": 30,
+  "duration_seconds": 8.0629375,
+  "audio_relpath": "tts/tts_0046.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000045
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+那天教練告訴我，瑜伽不只是身體的伸展，更是心靈的對話。
+{
+  "id": 47,
+  "sentence": "那天教練告訴我，瑜伽不只是身體的伸展，更是心靈的對話。",
+  "sentence_length": 27,
+  "duration_seconds": 7.883375,
+  "audio_relpath": "tts/tts_0047.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000046
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得這個動作難不難？如果不舒服，記得可以稍微調整姿勢喔。
+{
+  "id": 48,
+  "sentence": "你覺得這個動作難不難？如果不舒服，記得可以稍微調整姿勢喔。",
+  "sentence_length": 29,
+  "duration_seconds": 7.638625,
+  "audio_relpath": "tts/tts_0048.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000047
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+開始之前，先找一個安靜的地方，讓自己完全放鬆進入狀態。
+{
+  "id": 49,
+  "sentence": "開始之前，先找一個安靜的地方，讓自己完全放鬆進入狀態。",
+  "sentence_length": 27,
+  "duration_seconds": 7.686,
+  "audio_relpath": "tts/tts_0049.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licens...
+train-000000048
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有一次我在課堂上不小心睡著了，結果醒來後覺得整個人都充滿能量呢！
+{
+  "id": 50,
+  "sentence": "有一次我在課堂上不小心睡著了，結果醒來後覺得整個人都充滿能量呢！",
+  "sentence_length": 32,
+  "duration_seconds": 9.1600625,
+  "audio_relpath": "tts/tts_0050.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "aud...
+train-000000049
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+來，跟著我一起深呼吸，感受空氣進入身體的每一個角落。
+{
+  "id": 51,
+  "sentence": "來，跟著我一起深呼吸，感受空氣進入身體的每一個角落。",
+  "sentence_length": 26,
+  "duration_seconds": 7.302875,
+  "audio_relpath": "tts/tts_0051.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lice...
+train-000000050
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你知道嗎？堅持練習瑜伽三個月後，我的睡眠質量真的變好了。
+{
+  "id": 52,
+  "sentence": "你知道嗎？堅持練習瑜伽三個月後，我的睡眠質量真的變好了。",
+  "sentence_length": 28,
+  "duration_seconds": 8.004375,
+  "audio_relpath": "tts/tts_0052.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_li...
+train-000000051
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+這個動作看起來簡單，但要保持平衡其實需要相當的專注力。
+{
+  "id": 53,
+  "sentence": "這個動作看起來簡單，但要保持平衡其實需要相當的專注力。",
+  "sentence_length": 27,
+  "duration_seconds": 7.8075,
+  "audio_relpath": "tts/tts_0053.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licen...
+train-000000052
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+請把膝蓋彎曲一點，這樣你的腰部會比較放鬆，不要硬撐。
+{
+  "id": 54,
+  "sentence": "請把膝蓋彎曲一點，這樣你的腰部會比較放鬆，不要硬撐。",
+  "sentence_length": 26,
+  "duration_seconds": 6.960375,
+  "audio_relpath": "tts/tts_0054.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lice...
+train-000000053
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有時候我會在早晨練瑜伽，整個人都覺得精神飽滿又清爽。
+{
+  "id": 55,
+  "sentence": "有時候我會在早晨練瑜伽，整個人都覺得精神飽滿又清爽。",
+  "sentence_length": 26,
+  "duration_seconds": 6.4665625,
+  "audio_relpath": "tts/tts_0055.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000054
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你平常有沒有試過用瑜伽來舒緩壓力？效果真的很不錯喔！
+{
+  "id": 56,
+  "sentence": "你平常有沒有試過用瑜伽來舒緩壓力？效果真的很不錯喔！",
+  "sentence_length": 26,
+  "duration_seconds": 6.9996875,
+  "audio_relpath": "tts/tts_0056.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000055
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+動作要慢慢來，不用急，感受每一次伸展帶來的放鬆感覺。
+{
+  "id": 57,
+  "sentence": "動作要慢慢來，不用急，感受每一次伸展帶來的放鬆感覺。",
+  "sentence_length": 26,
+  "duration_seconds": 7.093875,
+  "audio_relpath": "tts/tts_0057.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lice...
+train-000000056
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+上週課後，我跟教練聊了聊，他說瑜伽是保持身心平衡的好方法。
+{
+  "id": 58,
+  "sentence": "上週課後，我跟教練聊了聊，他說瑜伽是保持身心平衡的好方法。",
+  "sentence_length": 29,
+  "duration_seconds": 8.754125,
+  "audio_relpath": "tts/tts_0058.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000057
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你有沒有發現，做完瑜伽後整個人變得比較有耐心和冷靜？
+{
+  "id": 59,
+  "sentence": "你有沒有發現，做完瑜伽後整個人變得比較有耐心和冷靜？",
+  "sentence_length": 26,
+  "duration_seconds": 7.48825,
+  "audio_relpath": "tts/tts_0059.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licen...
+train-000000058
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+把注意力放在呼吸上，讓心靈慢慢安靜下來，不要急著完成動作。
+{
+  "id": 60,
+  "sentence": "把注意力放在呼吸上，讓心靈慢慢安靜下來，不要急著完成動作。",
+  "sentence_length": 29,
+  "duration_seconds": 8.492875,
+  "audio_relpath": "tts/tts_0060.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000059
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+那一天，我第一次挑戰倒立，雖然跌倒了好幾次，但感覺超級值得！
+{
+  "id": 61,
+  "sentence": "那一天，我第一次挑戰倒立，雖然跌倒了好幾次，但感覺超級值得！",
+  "sentence_length": 30,
+  "duration_seconds": 7.895375,
+  "audio_relpath": "tts/tts_0061.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_...
+train-000000060
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你平常是喜歡在早上還是晚上做瑜伽呢？我自己比較喜歡早晨。
+{
+  "id": 62,
+  "sentence": "你平常是喜歡在早上還是晚上做瑜伽呢？我自己比較喜歡早晨。",
+  "sentence_length": 28,
+  "duration_seconds": 7.74275,
+  "audio_relpath": "tts/tts_0062.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000061
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+放輕鬆，慢慢地將雙手從身體兩側舉起，感受肩膀的伸展。
+{
+  "id": 63,
+  "sentence": "放輕鬆，慢慢地將雙手從身體兩側舉起，感受肩膀的伸展。",
+  "sentence_length": 26,
+  "duration_seconds": 7.807875,
+  "audio_relpath": "tts/tts_0063.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lice...
+train-000000062
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+曾經有位學員告訴我，瑜伽讓她找回了自己失去已久的平靜感。
+{
+  "id": 64,
+  "sentence": "曾經有位學員告訴我，瑜伽讓她找回了自己失去已久的平靜感。",
+  "sentence_length": 28,
+  "duration_seconds": 7.238625,
+  "audio_relpath": "tts/tts_0064.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_li...
+train-000000063
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得今天的課程哪個動作最讓你印象深刻？可以分享給我聽。
+{
+  "id": 65,
+  "sentence": "你覺得今天的課程哪個動作最讓你印象深刻？可以分享給我聽。",
+  "sentence_length": 28,
+  "duration_seconds": 8.538,
+  "audio_relpath": "tts/tts_0065.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licen...
+train-000000064
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+身體要保持穩定，核心用力，這樣才能避免在動作中受傷。
+{
+  "id": 66,
+  "sentence": "身體要保持穩定，核心用力，這樣才能避免在動作中受傷。",
+  "sentence_length": 26,
+  "duration_seconds": 7.4654375,
+  "audio_relpath": "tts/tts_0066.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000065
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+記得每個動作都要慢慢來，別急著完成，享受過程才是重點。
+{
+  "id": 67,
+  "sentence": "記得每個動作都要慢慢來，別急著完成，享受過程才是重點。",
+  "sentence_length": 27,
+  "duration_seconds": 8.4058125,
+  "audio_relpath": "tts/tts_0067.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_li...
+train-000000066
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我曾經因為壓力大而頭痛，後來開始做瑜伽後，這種情況改善很多。
+{
+  "id": 68,
+  "sentence": "我曾經因為壓力大而頭痛，後來開始做瑜伽後，這種情況改善很多。",
+  "sentence_length": 30,
+  "duration_seconds": 9.9731875,
+  "audio_relpath": "tts/tts_0068.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000067
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你是不是也覺得，瑜伽課結束後整個人像換了個心情？真的很神奇！
+{
+  "id": 69,
+  "sentence": "你是不是也覺得，瑜伽課結束後整個人像換了個心情？真的很神奇！",
+  "sentence_length": 30,
+  "duration_seconds": 9.04925,
+  "audio_relpath": "tts/tts_0069.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000068
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+讓我們一起從頭到腳慢慢地伸展，感受每個細胞都在甦醒。
+{
+  "id": 70,
+  "sentence": "讓我們一起從頭到腳慢慢地伸展，感受每個細胞都在甦醒。",
+  "sentence_length": 26,
+  "duration_seconds": 7.8075,
+  "audio_relpath": "tts/tts_0070.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licens...
+train-000000069
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+昨天課堂上，我看到一位新手學員從一開始的不安變得越來越有自信，真的很感動。
+{
+  "id": 71,
+  "sentence": "昨天課堂上，我看到一位新手學員從一開始的不安變得越來越有自信，真的很感動。",
+  "sentence_length": 37,
+  "duration_seconds": 11.2154375,
+  "audio_relpath": "tts/tts_0071.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+...
+train-000000070
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你有沒有試過在瑜伽中找到屬於自己的節奏？那種感覺超棒的！
+{
+  "id": 72,
+  "sentence": "你有沒有試過在瑜伽中找到屬於自己的節奏？那種感覺超棒的！",
+  "sentence_length": 28,
+  "duration_seconds": 7.3421875,
+  "audio_relpath": "tts/tts_0072.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000071
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+放鬆你的肩膀，不要緊繃，慢慢地把頭轉向右側。
+{
+  "id": 73,
+  "sentence": "放鬆你的肩膀，不要緊繃，慢慢地把頭轉向右側。",
+  "sentence_length": 22,
+  "duration_seconds": 6.763,
+  "audio_relpath": "tts/tts_0073.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_license": "...
+train-000000072
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我喜歡在瑜伽課後喝杯茶，感覺整個人都沉澱下來了。
+{
+  "id": 74,
+  "sentence": "我喜歡在瑜伽課後喝杯茶，感覺整個人都沉澱下來了。",
+  "sentence_length": 24,
+  "duration_seconds": 6.9251875,
+  "audio_relpath": "tts/tts_0074.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licen...
+train-000000073
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你想不想試試今天學的這個新動作？我可以教你怎麼做比較安全。
+{
+  "id": 75,
+  "sentence": "你想不想試試今天學的這個新動作？我可以教你怎麼做比較安全。",
+  "sentence_length": 29,
+  "duration_seconds": 7.53375,
+  "audio_relpath": "tts/tts_0075.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_li...
+train-000000074
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+深呼吸，感受空氣在鼻腔流動，讓心跳慢慢變得平穩。
+{
+  "id": 76,
+  "sentence": "深呼吸，感受空氣在鼻腔流動，讓心跳慢慢變得平穩。",
+  "sentence_length": 24,
+  "duration_seconds": 7.3899375,
+  "audio_relpath": "tts/tts_0076.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_licen...
+train-000000075
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+每次練習結束，我都會感謝自己給了身體和心靈一個喘息的機會。
+{
+  "id": 77,
+  "sentence": "每次練習結束，我都會感謝自己給了身體和心靈一個喘息的機會。",
+  "sentence_length": 29,
+  "duration_seconds": 7.447625,
+  "audio_relpath": "tts/tts_0077.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000076
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得瑜伽最大的好處是什麼？對我來說，是減輕了工作壓力。
+{
+  "id": 78,
+  "sentence": "你覺得瑜伽最大的好處是什麼？對我來說，是減輕了工作壓力。",
+  "sentence_length": 28,
+  "duration_seconds": 6.7795,
+  "audio_relpath": "tts/tts_0078.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lice...
+train-000000077
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+保持背部挺直，手臂向上延伸，感覺自己像一棵向陽的樹。
+{
+  "id": 79,
+  "sentence": "保持背部挺直，手臂向上延伸，感覺自己像一棵向陽的樹。",
+  "sentence_length": 26,
+  "duration_seconds": 7.5756875,
+  "audio_relpath": "tts/tts_0079.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_lic...
+train-000000078
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有時候我會靜坐冥想，配合瑜伽動作一起做，感覺整個人更放鬆也更專注。
+{
+  "id": 80,
+  "sentence": "有時候我會靜坐冥想，配合瑜伽動作一起做，感覺整個人更放鬆也更專注。",
+  "sentence_length": 33,
+  "duration_seconds": 9.799,
+  "audio_relpath": "tts/tts_0080.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_...
+train-000000079
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你知道嗎？我每天早上跑步的時候，感覺整個人都充滿了活力，真的是一天最棒的開始。
+{
+  "id": 81,
+  "sentence": "你知道嗎？我每天早上跑步的時候，感覺整個人都充滿了活力，真的是一天最棒的開始。",
+  "sentence_length": 39,
+  "duration_seconds": 10.2164375,
+  "audio_relpath": "tts/tts_0081.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0"...
+train-000000080
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+試著慢慢增加跑步的距離，不要一開始就拼命跑，這樣容易受傷，也會讓你失去運動的樂趣。
+{
+  "id": 82,
+  "sentence": "試著慢慢增加跑步的距離，不要一開始就拼命跑，這樣容易受傷，也會讓你失去運動的樂趣。",
+  "sentence_length": 41,
+  "duration_seconds": 12.1620625,
+  "audio_relpath": "tts/tts_0082.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1....
+train-000000081
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你跑步時會聽什麼音樂？我發現節奏感強的歌能讓我跑得更穩更久，超級有效！
+{
+  "id": 83,
+  "sentence": "你跑步時會聽什麼音樂？我發現節奏感強的歌能讓我跑得更穩更久，超級有效！",
+  "sentence_length": 35,
+  "duration_seconds": 11.7775625,
+  "audio_relpath": "tts/tts_0083.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000082
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+別忘了跑步前一定要做好暖身，像是伸展腿部和手臂，這樣才不會拉傷肌肉喔！
+{
+  "id": 84,
+  "sentence": "別忘了跑步前一定要做好暖身，像是伸展腿部和手臂，這樣才不會拉傷肌肉喔！",
+  "sentence_length": 35,
+  "duration_seconds": 10.4085625,
+  "audio_relpath": "tts/tts_0084.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000083
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有一次我跑步跑到一半，突然下起雨來，雖然全身都濕透了，但心情反而變得很放鬆。
+{
+  "id": 85,
+  "sentence": "有一次我跑步跑到一半，突然下起雨來，雖然全身都濕透了，但心情反而變得很放鬆。",
+  "sentence_length": 38,
+  "duration_seconds": 9.689125,
+  "audio_relpath": "tts/tts_0085.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+ ...
+train-000000084
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你是不是覺得跑步很無聊？其實我覺得只要換個路線，風景不一樣，心情就會不一樣喔。
+{
+  "id": 86,
+  "sentence": "你是不是覺得跑步很無聊？其實我覺得只要換個路線，風景不一樣，心情就會不一樣喔。",
+  "sentence_length": 39,
+  "duration_seconds": 10.3499375,
+  "audio_relpath": "tts/tts_0086.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0"...
+train-000000085
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+跑步的時候呼吸要均勻，深呼吸能幫助你保持體力，不要急促亂喘，這樣反而累得快。
+{
+  "id": 87,
+  "sentence": "跑步的時候呼吸要均勻，深呼吸能幫助你保持體力，不要急促亂喘，這樣反而累得快。",
+  "sentence_length": 38,
+  "duration_seconds": 11.924,
+  "audio_relpath": "tts/tts_0087.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000086
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我記得那次參加馬拉松，剛開始覺得很興奮，但到後半段真的差點撐不下去，幸好朋友在旁邊陪我。
+{
+  "id": 88,
+  "sentence": "我記得那次參加馬拉松，剛開始覺得很興奮，但到後半段真的差點撐不下去，幸好朋友在旁邊陪我。",
+  "sentence_length": 44,
+  "duration_seconds": 13.0211875,
+  "audio_relpath": "tts/tts_0088.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0...
+train-000000087
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你有試過晚上跑步嗎？夜晚的空氣涼涼的，街燈下跑步感覺特別安靜舒服。
+{
+  "id": 89,
+  "sentence": "你有試過晚上跑步嗎？夜晚的空氣涼涼的，街燈下跑步感覺特別安靜舒服。",
+  "sentence_length": 33,
+  "duration_seconds": 10.227625,
+  "audio_relpath": "tts/tts_0089.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "au...
+train-000000088
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+跑步後記得做拉伸，尤其是腿部和背部，這樣能幫助肌肉放鬆，減少隔天的痠痛。
+{
+  "id": 90,
+  "sentence": "跑步後記得做拉伸，尤其是腿部和背部，這樣能幫助肌肉放鬆，減少隔天的痠痛。",
+  "sentence_length": 36,
+  "duration_seconds": 11.0823125,
+  "audio_relpath": "tts/tts_0090.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+ ...
+train-000000089
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+剛開始跑步的時候，我總是覺得呼吸好困難，後來才知道是因為節奏沒掌握好。
+{
+  "id": 91,
+  "sentence": "剛開始跑步的時候，我總是覺得呼吸好困難，後來才知道是因為節奏沒掌握好。",
+  "sentence_length": 35,
+  "duration_seconds": 9.096625,
+  "audio_relpath": "tts/tts_0091.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000090
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你覺得跑步最大的好處是什麼？我最喜歡的是跑完後那種全身放鬆又精神的感覺。
+{
+  "id": 92,
+  "sentence": "你覺得跑步最大的好處是什麼？我最喜歡的是跑完後那種全身放鬆又精神的感覺。",
+  "sentence_length": 36,
+  "duration_seconds": 10.320125,
+  "audio_relpath": "tts/tts_0092.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  ...
+train-000000091
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+開始跑步前，請記得穿合適的跑鞋，這樣才能保護你的腳和膝蓋，避免運動傷害。
+{
+  "id": 93,
+  "sentence": "開始跑步前，請記得穿合適的跑鞋，這樣才能保護你的腳和膝蓋，避免運動傷害。",
+  "sentence_length": 36,
+  "duration_seconds": 10.3450625,
+  "audio_relpath": "tts/tts_0093.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+ ...
+train-000000092
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+那天我在公園跑步，遇到一隻可愛的小狗跟著我跑了一段路，讓我心情超好。
+{
+  "id": 94,
+  "sentence": "那天我在公園跑步，遇到一隻可愛的小狗跟著我跑了一段路，讓我心情超好。",
+  "sentence_length": 34,
+  "duration_seconds": 10.3736875,
+  "audio_relpath": "tts/tts_0094.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "...
+train-000000093
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+你平常跑步都在哪裡？我喜歡去河堤邊跑，風景好又空氣新鮮。
+{
+  "id": 95,
+  "sentence": "你平常跑步都在哪裡？我喜歡去河堤邊跑，風景好又空氣新鮮。",
+  "sentence_length": 28,
+  "duration_seconds": 8.3990625,
+  "audio_relpath": "tts/tts_0095.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000094
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+跑步時記得保持良好的姿勢，背部挺直，眼睛平視前方，這樣才能跑得更有效率。
+{
+  "id": 96,
+  "sentence": "跑步時記得保持良好的姿勢，背部挺直，眼睛平視前方，這樣才能跑得更有效率。",
+  "sentence_length": 36,
+  "duration_seconds": 10.6295,
+  "audio_relpath": "tts/tts_0096.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "a...
+train-000000095
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+有一次我跑步遇到下雨，鞋子濕透了，可是那種挑戰自我的感覺很棒。
+{
+  "id": 97,
+  "sentence": "有一次我跑步遇到下雨，鞋子濕透了，可是那種挑戰自我的感覺很棒。",
+  "sentence_length": 31,
+  "duration_seconds": 9.096625,
+  "audio_relpath": "tts/tts_0097.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio...
+train-000000096
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+跑步真的能紓解壓力嗎？我覺得只要跑起來，煩惱就會慢慢消散，心情變得輕鬆許多。
+{
+  "id": 98,
+  "sentence": "跑步真的能紓解壓力嗎？我覺得只要跑起來，煩惱就會慢慢消散，心情變得輕鬆許多。",
+  "sentence_length": 38,
+  "duration_seconds": 11.4586875,
+  "audio_relpath": "tts/tts_0098.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",...
+train-000000097
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+別忘了補充水分，跑步前後喝點水，可以避免脫水，讓身體狀態保持最佳。
+{
+  "id": 99,
+  "sentence": "別忘了補充水分，跑步前後喝點水，可以避免脫水，讓身體狀態保持最佳。",
+  "sentence_length": 33,
+  "duration_seconds": 10.612125,
+  "audio_relpath": "tts/tts_0099.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "au...
+train-000000098
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+我最喜歡清晨的跑步，空氣清新安靜，還能看到太陽慢慢升起的美景。
+{
+  "id": 100,
+  "sentence": "我最喜歡清晨的跑步，空氣清新安靜，還能看到太陽慢慢升起的美景。",
+  "sentence_length": 31,
+  "duration_seconds": 9.114,
+  "audio_relpath": "tts/tts_0100.wav",
+  "audio_ext": ".wav",
+  "split": "train",
+  "source": "語音合成模型產生",
+  "synthetic": true,
+  "text_origin": "專案團隊依日常生活情境自行編製",
+  "text_license": "CC0-1.0",
+  "audio_l...
+train-000000099
+hf://datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample@dc02f48233f7067951557f2ac4e192f8b176f247/train/train-000000.tar
+End of preview. 
+📂 Dataset 結構
+🏷️ 資料結構
+🚀 使用方式
+🙌 貢獻與回饋
+📜 授權
+		Taiwan-Tongues-ASR-CE-dataset-hakka-sample
+本資料集為【Taiwan-Tongues-ASR-CE 專案】（ASR = Automatic Speech Recognition，自動語音辨識。後稱本專案）提供之示範語料集之一，所有音檔均為專案團隊運用自研客語語音合成模型所產製之 AI 合成內容。
+前述該語音合成模型係由專案團隊運用多元語料進行訓練，其中包含部分取得授權之客家委員會「
+臺灣客語語音資料庫
+」語料。本資料集開放供各界進行語音辨識模型訓練流程之試作與測試，細節如下所述。 
+本專案秉持社會公益之精神，完整範圍包含基於客服、金融等領域適用之基礎模型、訓練方法、示範語料及推廣應用，旨在降低前述領域所需之 ASR 訓練的門檻，推廣該場域應用端可以藉此訓練出所需的 ASR 語音辨識模型。
+承前述，本專案工作內容提供：
+基礎 ASR Taiwan-Tongues-ASR-CE 模型
+，同步於 Hugging Face 開源（惟該模型之訓練另有資料集，並不基於本示範語料集訓練），此開源模型可提供客服、金融等領域進一步訓練模型之基礎；  
+ASR 模型訓練方法及程式
+，另於 GitHub 開源，可讓訓練者按圖索驥進行模型訓練工作；  
+即為本示範語料集
+，藉以作為基於 1. 與 2. 之開源模型及開源訓練方法，提供使用者在各自所需之預訓練、監督式微調或者 RLHF 等訓練過程，可藉以試作使用的基本示範測試用途語料。
+本語料集採 
+CC0-1.0
+ 授權。
+		📂 Dataset 結構
+本資料集分為 
+Training
+ 與 
+Test
+ 兩個子集，均以 WebDataset 
+tar
+ 檔案形式存放：
+Training set
+  (WebDataset format)
+train/train-000000.tar
+train/train-000001.tar
+...
+Test set
+  (WebDataset format)
+test/test-000000.tar
+...
+tsv set
+train.tsv
+test.tsv
+...
+每個 
+tar
+ 內部均包含對應的音檔與標註，方便直接搭配 WebDataset 與 PyTorch / Hugging Face 
+datasets
+ 進行訓練與測試。
+		🏷️ 資料結構
+每筆資料在 
+tar
+ 檔中由三個同名檔案組成：
+train-000000000.wav    # 音檔（16 kHz、單聲道）
+train-000000000.txt    # 標註文字
+train-000000000.json   # 詳細資訊
+.json
+ 欄位說明：
+id
+：資料編號  
+sentence
+：標註文字（華語，與 
+.txt
+ 相同）  
+sentence_length
+：標註文字字數  
+duration_seconds
+：音檔長度（秒）  
+audio_relpath
+：音檔相對路徑（即 TSV 的 
+path
+ 欄位）  
+split
+：所屬子集（train / test）  
+audio_ext
+：音檔副檔名（
+.wav
+）  
+source
+：音檔來源（語音合成模型產生）  
+synthetic
+：是否為 AI 合成（true）  
+text_origin
+：文字來源（專案團隊依日常生活情境自行編製）  
+text_license
+：文字授權（CC0-1.0）  
+audio_license
+：音檔授權（CC0-1.0）
+		🚀 使用方式
+推薦方式：WebDataset format
+在 Python 中可透過 
+webdataset
+ 或 Hugging Face 
+datasets
+ 載入：
+import
+ json
+import
+ webdataset 
+as
+ wds
+dataset = wds.WebDataset(
+"train/train-{000000..000001}.tar"
+)
+for
+ sample 
+in
+ dataset:
+    audio_bytes = sample[
+"wav"
+]               
+# 音檔內容
+    text = sample[
+"txt"
+].decode(
+"utf-8"
+)        
+# 標註文字
+    meta = json.loads(sample[
+"json"
+])           
+# 詳細資訊
+print
+(text)
+或使用 Hugging Face 
+datasets
+：
+from
+ datasets 
+import
+ load_dataset
+ds = load_dataset(
+"adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka"
+, split=
+"train"
+)
+print
+(ds[
+0
+])
+備用方式：TSV metadata
+如果不使用 WebDataset，也可以透過 train.tsv / test.tsv 讀取：
+import
+ pandas 
+as
+ pd
+df = pd.read_csv(
+"train.tsv"
+, sep=
+"\t"
+)
+print
+(df.head())
+# 欄位包含：id, path, sentence, duration_seconds, source, synthetic, text_origin, text_license, audio_license
+建議：使用 WebDataset format，因為能直接搭配深度學習框架進行資料流式載入，同時保留 metadata 結構化資訊。
+		🙌 貢獻與回饋
+本資料集開放自由取用，歡迎使用於研究與開發。 若有任何問題或改進建議，請透過 
+GitHub Issues
+ 回饋，或於 Hugging Face 上提交貢獻。
+		📜 授權
+本資料集依 
+CC0 1.0 通用公眾領域貢獻宣告（CC0-1.0）
+ 釋出，條款全文見本 repo 之 
+LICENSE
+。
+本資料集全部為 AI 合成內容（音檔由語音合成模型產生），使用時請保留此標示，勿將其作為真人錄音使用。
+ Copy to bucket
+More actions
+Downloads last month
+625
+Total file size:
+1.58 GB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

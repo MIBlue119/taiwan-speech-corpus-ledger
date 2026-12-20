@@ -1,0 +1,144 @@
+
+adi-gov-tw (數位發展部數位產業署)
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+數位發展部數位產業署
+government
+https://moda.gov.tw/ADI/
+adi-gov-tw
+Activity Feed
+Follow
+ 73
+ AI & ML interests
+None defined yet.
+ Recent Activity
+suanan
+new
+ activity
+4 days ago
+adi-gov-tw/Taiwan-Tongues-ASR-CE-v1.0
+:
+Relicense from TRAIL v0.1 to Apache License 2.0
+suanan
+new
+ activity
+4 days ago
+adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0
+:
+Relicense from TRAIL v0.1 to Apache License 2.0
+suanan
+updated
+ a dataset
+14 days ago
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample
+View all activity
+Team members 
+5
+models
+2
+ Sort: 
+		Recently updated
+adi-gov-tw/Taiwan-Tongues-ASR-CE-v1.0
+Automatic Speech Recognition
+•
+Updated
+4 days ago
+•
+ 470
+•
+ 16
+adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+4 days ago
+•
+ 136
+•
+ 8
+datasets
+4
+ Sort: 
+		Recently updated
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw-sample
+Preview
+•
+Updated
+14 days ago
+•
+ 1.25k
+•
+ 7
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-en-sample
+Preview
+•
+Updated
+14 days ago
+•
+ 270
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample
+Preview
+•
+Updated
+14 days ago
+•
+ 1.37k
+•
+ 9
+adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample
+Preview
+•
+Updated
+14 days ago
+•
+ 625
+•
+ 2
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

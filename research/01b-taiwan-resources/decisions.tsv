@@ -1,0 +1,3 @@
+ts	phase	decision	why	evidence	result
+2026-12-20T02:48:25Z	start	began Taiwan resources / budget-vs-settlement run	new run, log empty	agent tw-resources	open
+2026-12-20T02:48:25Z	frame	treat the 14 prior-site resources and the budget/settlement tables as leads; re-open every primary page and snapshot it as TWR-NN	team lead asked for verification against primary sources, not reuse of the prior site	raw/source-site/index.html	open

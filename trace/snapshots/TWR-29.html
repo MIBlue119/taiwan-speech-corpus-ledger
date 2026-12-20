@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="zh-TW">
+<head data-time="0ms." >
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5" />
+<meta name="mobile-web-app-capable" content="yes">
+
+<link href="favicon.ico" type="image/vnd.microsoft.icon" rel="shortcut icon" />
+<link href="favicon.ico" type="image/vnd.microsoft.icon" rel="icon" />
+<link rel="manifest" href="./manifest.json" />
+
+<!-- 簡介 -->
+<title>《國教院》華語文語料庫2024</title>
+<meta name="theme-color" content="#ebf7d4" />
+<meta name="Description" content="" />
+<meta name="copyright" content="中華民國教育部 MOE, Taiwan">
+<meta name="rating" content="General">
+<meta name="author" content="CMEX中文數位化技術推廣基金會">
+<script src="/func.js"></script>
+<!--script src="js/print.min.js"></script-->
+<link rel="stylesheet" href="/jjTool.css" type="text/css" />
+<link rel="stylesheet" href="set.css" type="text/css" />
+<link rel="stylesheet" hr ef="css /print.min.css" type="text/css" />
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MVXT15FN1F"></script>
+<script>
+// if(location.href.indexOf("http://")==0)	location.replace(location.href.replace("http:", "https:"));
+
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-MVXT15FN1F');
+gtag('config', 'G-BD4RXFLEKF');
+
+
+_.initL.push(function()
+{
+	var l=document.body.querySelector('input[type=number]');
+	for(var i=0; l && i<l.length; i++)
+		l[i].wheelInit();
+})
+
+
+/** Service worker */
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then(reg => {
+      // registration worked
+      console.log('[Service Worker] Registration succeeded. Scope is ' + reg.scope);
+    }).catch(error => {
+      // registration failed
+      console.log('[Service Worker] Registration failed with ' + error);
+    });
+}
+
+function checkScroll()
+{ if(window.innerHeight+200>document.body.clientHeight)
+	goTop.style.display='none';
+}
+
+
+</script>
+</head>
+
+<body onkeydown="return disableArrow(event);" class="home">
+<a href="#mainKey" class="hide" id=top>到主要頁面</a>
+
+<noscript>《國教院》華語文語料庫 您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態</noscript>
+
+<header id=header>
+<flex wrap>
+<h1><a href=/><img src='img/naerLogo.png' alt='華語文與料庫與能力基準整合應用系統'></a></h1>
+
+<div style="text-align:right;">
+	<a href="news.jsp">最新消息</a>
+	<a href="page.jsp?ID=6">使用說明</a>
+	<a href="sitemap.jsp">網站導覽</a>
+	<a href="note.jsp">會員功能</a><br />
+
+</div>
+</flex>
+<section>
+<div>(試用版)</div>
+<div><red>公告訊息：</red><a href='news.jsp?ID=19'>新版TBCL華語文詞表正式上線！2026教學應用競賽新舊版本皆可使用</a></div>
+</section>
+</header>
+
+<!--
+<div id=goTop>
+<a onClick="setTimeout('document.documentElement.scrollTop=document.body.scrollTop=0;', 1);" href="#top" tabindex=-1 aria-hidden="true"><div>︿</div>TOP</a>
+</div>
+-->
+<main id=mainKey onClick="" data-time="0ms.">
+<div>
+<flex mwrap>
+<div class=menu>
+<a href='edit.jsp'>教材編輯輔助系統</a>
+<a href='spcheck.jsp'>作文錯別字自動批改系統(試用版)</a>
+<a href='word2vec.jsp'>語義場關聯詞查詢系統</a>
+<a href='segment.jsp'>國教院分詞系統</a>
+</div>
+
+<div class=menu>
+<div onClick=''>
+<a href='#' group>華語文分級標準查詢系統</a>
+<div onClick=''>
+<a href='/MTSS/hanzi.jsp'>	漢字分級標準</a>
+<a href='/MTSS/word.jsp'>	主詞表：詞語分級標準</a>
+<a href='/MTSS/affixes.jsp'>	附錄一：類詞綴參考表</a>
+<a href='/MTSS/extended.jsp'>	附錄二：延伸詞語參考表</a>
+<a href='/MTSS/grammar.jsp'>	語法點分級標準</a>
+</div></div>
+<div onClick=''>
+<a href='#' group>語料庫查詢系統</a>
+<div onClick=''>
+<a href='https://bcoct.naer.edu.tw/cqpweb/' target=_blank title='另開視窗'>	臺灣華語文語料庫(新視窗)</a>
+<a href='bc.jsp'>	華英雙語索引典系統</a>
+</div></div>
+<a href='compare.jsp'>詞表比較工具</a>
+<a href='coverage.jsp'>語料庫覆蓋率統計系統</a>
+</div>
+
+<div class=pic>
+<a href='page.jsp?ID=1' style='background-image:url(img/pic1.jpg);'><div style='background:linear-gradient(#fff0, #e28c67 30%);'>	臺灣華語文能力基準</div></a><a href='page.jsp?ID=2' style='background-image:url(img/pic2.jpg);'><div style='background:linear-gradient(#fff0, #cc9966 30%);'>	華語文教材原型</div></a><a href='page.jsp?ID=4' style='background-image:url(img/pic3.jpg);'><div style='background:linear-gradient(#fff0, #93b421 30%);'>	文件下載</div></a><a href='page.jsp?ID=61' style='background-image:url(img/pic4.jpg);'><div style='background:linear-gradient(#fff0, #98abcd 30%);'>	歷年得獎作品</div></a></div>
+</flex>
+
+</div>
+
+<div id=goTop0><div id=goTop>
+<a onClick="setTimeout('document.documentElement.scrollTop=document.body.scrollTop=0;', 1);" href="#top"><div>︿</div>TOP</a>
+</div></div>
+<script>
+_.initL.push(checkScroll);
+</script>
+
+</main>
+<footer id=footer>
+<div class="copy">
+〈華語文語料庫與能力基準整合應用系統〉國家教育研究院版權所有
+©2026 National Academy for Educational Research, R.O.C. All rights reserved
+</div>
+<flex>
+<a href="https://www.naer.edu.tw/"><img src="img/naer.png" alt="國家教育研究院" height=56 class=naer></a>
+
+<div>
+	<div class=link>
+	<a href="javascript:" title="下方區域" accesskey="B">:::</a>
+	<a href="http://www.edu.tw/News_Content.aspx?n=9F932B3D33DCCF6B&sms=15283ECA9D7F60AA&s=C046940F587A693C" target=_blank rel="noreferrer noopener" title="新開視窗">個資法及隱私聲明</a> | 
+	<a href="https://language.moe.gov.tw/" target=_blank rel="noreferrer noopener" title="新開視窗">網網相連</a> |
+	<a href="https://docs.google.com/forms/d/e/1FAIpQLSdzjU2qSURPYTmXXn8AC2KT6C4bBu-t_y4ae6_PLGVGDbLSGg/viewform" target=_blank rel="noreferrer noopener" title="新開視窗">意見回饋</a>
+	</div>
+
+	<div class=addr>
+	<nbr>三峽總院區地址：新北市三峽區三樹路2號、</nbr>
+	<nbr>臺北院區地址：臺北市大安區和平東路一段179號、</nbr>
+	<nbr>臺中院區地址：臺中市豐原區師範街67號</nbr><br/>
+	<nbr>電話總機：<a href="tel:+886-2-77407890">(02)7740-7890</a>、</nbr>
+	<nbr>傳真：(02)7740-7064、</nbr>
+	<nbr>TANet VoIP：9009-7890</nbr>
+	</div>
+</div>
+
+<div class=count>
+	<a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20240925172242" title="無障礙網站(新開視窗)" target="_blank"><img src="img/aa.jpg" border="0" width="98" height="35" alt="通過AA無障礙網頁檢測" /></a><br/><br/>
+	<span title="2026-12-17 17:50:17
++14510
+
+000ms.">
+	<nbr>線上: 1031</nbr>
+	<nbr>累計: 2,465,387</nbr></span>
+</div>
+</flex>
+</footer></body>
+</html>

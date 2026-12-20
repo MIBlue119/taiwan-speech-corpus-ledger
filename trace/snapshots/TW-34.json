@@ -1,0 +1,1 @@
+{"ok": false, "error_code": 429, "message": "Too Many Requests. 訪客請求太頻繁，請稍後再試。若需穩定 API 存取，請前往歐噴資料庫申請帳號：https://data.openfun.tw\n\nToo Many Requests. You are sending requests too frequently. For stable API access, please register an account at OpenFun Data Portal: https://data.openfun.tw"}
