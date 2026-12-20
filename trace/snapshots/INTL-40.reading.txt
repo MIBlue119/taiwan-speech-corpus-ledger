@@ -1,0 +1,684 @@
+Digital India BHASHINI Division
+Facilitates vision of GoI to Transcend the language barriers
+
+Bhashini
+Objectives
+● Transcend the Language Barrier by
+○
+
+To create free to use DPGs language (Text, Image and Speech) data and AI models in 22 scheduled Indian
+languages
+
+○
+
+To build a National Public Digital Platform for languages to develop services and products for citizens by
+leveraging the power of artificial intelligence and other emerging technologies.
+
+○
+
+To provide translation services for text, audio, video
+
+○
+
+To Enable Eco-System ie Central & State Government , Industries use the Services for Daily Transaction to
+transcend the language barrier
+
+○
+
+To enable Startup build application to objectives Bhashini
+
+● Incubate Digital India BHASHINI Division ( DIBD ) to ensure Translation Service
+Delivery
+
+Bhashini
+Facilitates GoI's vision of bridging the language barriers
+
+Bhashini Technology Partners
+
+Over 70
+technology
+partners
+
+Digital Public Good - Foundation for NHLT
+CUTTING-EDGE Indigenously Developed AI
+
+DATA SETS
+
+MODELS (300+ AI MODELS)
+
+PARALLEL DATASET
+
+OCR DATASET
+
+(Parallel Sentence)
+
+(Number of images)
+
+245886810
+
+25,50,523
+
+MONOLINGUAL DATASET
+
+ASR UNLABELED DATASET
+
+(Number of sentences)
+
+(Number of audio hours)
+
+37,12,905
+
+TRANSLITERATION DATASET
+
+(Number of audio hours)
+
+(Number of records)
+
+TTS DATA SET
+(Number of audio)
+hours - 475.08
+
+OPTICAL CHARACTER
+
+54
+
+RECOGNITION
+
+54
+TRANSLITERATION
+42
+
+13,171.34
+
+ASR DATASET
+
+12,974.18
+
+SPEECH TO TEXT
+
+2,05,55,486
+
+AUTOMATIC SPEECH
+RECOGNITION
+27
+
+NAME ENTITY
+RECOGNITION
+11
+
+GLOSSARY DATASET
+(Number of parallel sentences)
+
+TEXT TO SPEECH
+
+LANGUAGE DETECTION
+
+23,69,909
+
+31
+
+2
+
+Language Services @ NHLT
+
+ANUVAAD : LANGUAGE SERVICES AT WORK
+
+LekhaAnuvaad
+
+Highlights
+●
+●
+●
+●
+●
+
+●
+
+2 Variants offering Bhashini OCR ServicesLekhanuvaad Beta and Lekhanuvaad Pro
+Noisy/Hard scanned documents supported.
+Total 50+ active users through onboarding system.
+Key Users- Prime Ministers office- over 700+ Documents
+Translated.
+Lekhanuvaad Browser/CPGRAMS form addon being
+developed.
+In App OCR Enablement available now with Bhashini
+
+ChitraAnuvaad
+
+VaaniAnuvaad
+App Variants Available
+
+Web Translation Utility
+
+Highlights
+●
+●
+●
+●
+●
+
+India’s only Plug and play utility in 22 scheduled indian languages.
+On the fly dynamic translation powered by NHLT technology parameters.
+Dynamic Glossary management available for users- Bulk Upload facility.
+Main Glossary- master glossary accessible on request.
+Total of 20+ National level websites translated like Minority Affairs, MoPR,
+MoRD etc.
+
+Abhilekh - Voice to Text
+
+Highlights
+●
+●
+●
+●
+
+Available in both Web and App Variants.
+Supports Bhashini Offered languages.
+App and Web Syncing of Transcripts Available.
+Standalone - National police academy use case deployed in 7 States
+
+ARPAN DashBoard @ NHLT: It's all About Partnership
+
+Partnership
+Request
+
+BHASHINI MOBILE APPLICATION
+The App allows users to converse through 5 key features – Text,
+Voice, Converse, Scene and Browse. The mobile is available for iOS
+and Android Platform with over 6 Lac+ downloads and more than 61
+millions inferences to date
+
+Bhashini Application
+(Current)
+
+Key Features
+Text
+Supports translation into 22
+Indian languages
+
+Voice
+Feature cover 13
+languages
+
+Converse
+Contributes to enhanced
+linguistic accessibility and
+understanding.
+
+Scene
+Currently works at a word
+level detection
+
+Browse
+Redirects to desired
+website
+
+Using this application
+users can
+Convert their voice
+to text
+Translate from one
+language to another
+Generate
+from text
+
+voice
+
+Communicate with
+others who do not
+know your language
+Get answers in
+different languages
+
+SPEECH TO SPEECH Translation IN MULTIPLE LANGUAGES
+
+PM Modi's Mann Ki Baat 113th Episode in
+multiple languages
+Telugu: https://www.youtube.com/live/sx-C2wjbcdk
+Tamil - https://www.youtube.com/live/Ii3m83Ya4_g
+Bengali https://www.youtube.com/live/aa7njH_778k
+English https://www.youtube.com/live/UvNbk2kZCFk
+Marathi https://www.youtube.com/live/gMl2tAAVwhM
+Gujarati https://www.youtube.com/live/P5R7lrxGbnU
+Kannada https://www.youtube.com/live/W9NrpvdtzY8
+
+PM Modi Independence Speech
+
+PM Modi's GFF Speech in multiple languages
+
+English:
+https://www.youtube.com/live/QrPMTmfXQZM
+Kannada:https://youtube.com/live/Umj5TYoKpcQ?fe
+ature=share
+Gujarat:https://youtube.com/live/P5R7lrxGbnU?featu
+re=share
+Telugu:https://youtube.com/live/sxC2wjbcdk?feature=share
+Marathi:https://youtube.com/live/gMl2tAAVwhM?feat
+ure=share
+Bengali:https://youtube.com/live/aa7njH_778k?featur
+e=share
+
+English https://www.youtube.com/live/GdQ2XTeguqY
+Tamil - https://www.youtube.com/live/omeJqiN988
+Marathi https://www.youtube.com/live/h_RrLRHSLXk
+Telugu https://www.youtube.com/live/bBdmDWllgQQ
+Bengali https://www.youtube.com/live/LH4rh4j_T-w
+
+NIC Webcast- Streaming Platform
+
+BHASHADAAN 2.0 @ NHLT : Building Language Dataset in PPP mode
+
+Ingestion Dashboard
+
+Contribution Dashboard
+
+Individual Contribution
+Organization On Boarding
+
+Sahyogi @ NHLT: Partnership with Start-up
+
+BHASHINI Start-up
+
+CEO(DIBD) DASHBOARD @ NHLT
+Inferencing
+19th Sept
+
+NHLT Platform: Daily Traffic & Trends
+
+BHASHINI NHLT: Usage Growth
+
+Achievements & Impact
+➢
+➢
+➢
+➢
+➢
+➢
+➢
+
+➢
+➢
+
+➢
+
+Janmanrega :13.07 crore active users through Janmanrega, 3.2 crore
+households supported
+PM Kisan: 11 crore farmers assisted through PM Kisan
+e-Gram Swaraj Multilingual Platform: 22 regional languages supported,
+16,000+ labels translated, 2.7 lakh village panchayats impacted
+CPGRAM Portal: 4.2k+ grievances translated via CPGRAM Portal
+RailMadad: 20,000+ station and train names transliterated, 200 million+
+citizens served, 10,000+ grievances, suggestions registered daily
+Pehchan Mobile App:Comprehensive registration for birth and death,
+Multilingual voice support, 9.7 lakhs+ downloads
+National Train Enquiry System (NTES): 9 Indian languages integrated,
+20,000+ station and train names transliterated, 200 million+ people served
+UPI 123 highest transaction value: 92.4K (Jan 2024)
+Tamil Nadu IGRS(Inspector General of Registration) : Name of the
+person and the Token Number on a webpage are reflected and announced
+in Tamil on LED monitors placed in their 584 offices, Total transliterations
+so far 4 Lakh+
+UIDAI : ECMP (Enrollment Client, Multiple Platforms) service: Used by
+80k to 1 Lac operators, 50-60k active users per day, Myaadhar (portal
+based application): 80k to 1 Lac address updates per day
+
+Highlights
+●
+●
+●
+●
+
+E gram swaraj portal now available in 22 Langauges.
+Local government directly portal POC completed.
+Audit Online Portal- Integration started for Multilingual Forms.
+Total 2.5 Lacs Glossary created (Village/Panchayat Names)
+
+CUSTOMIZING AI MODELS (ITN)
+Raj wants
+to transfer
+money to
+his Mother
+Speec
+h
+
+89xxx xxxxx
+
+P2P
+Money
+Transfer
+
+I want to
+transfer two
+hundred.
+
+Normalized
+Transcript
+
+I want to
+transfer two
+hundred.
+
+ITN
+
+What is the Phone
+Number?/
+What is the Money
+you want to Transfer
+
+ITN
+
+Amount of
+Money : 200
+
+Entity
+Recogniser
+
+Intent
+recogniser
+Final
+Output
+
+Un-Normalized
+Transcript
+
+Hot Words
+
+Transfer
+
+Transaction
+Success
+I want to transfer
+two hundred to my
+Mother
+
+P2P (Person to
+Person)
+Transfer
+
+18th April
+
+29th April
+
+Awards & Recognition
+#
+
+Awards category
+
+1.
+
+Digital Trailblazer Awards presented by Express Computer : Outstanding contributions towards nurturing
+and advancing the domestic AI ecosystem in India.
+
+2.
+
+Elets AtmaNirbhar Awards under the category Digital Governance (Technology initiatives by government
+departments - AI, ML, IoT etc.)
+
+3.
+
+Impact Leader of the Year at Global Spin Innovation Summit 2024
+
+4.
+
+Leadership in AI, Change Maker and Innovation
+
+5.
+
+'Adoption of AI, Data Analytics, and Predictive Technologies' By ET Government : Literacy divide,
+Language divide and Digital divide
+
+6.
+
+Elets Education Innovation Awards : Innovative Initiative for Providing Accessible & Inclusive Education
+
+7.
+
+Elets Technology Excellence Awards : Bridging the digital divide
+
+8.
+
+●
+●
+
+Elets Technology Excellence Award 2024 in Bengaluru
+Elets Education Innovation Awards in Delhi
+
+9.
+
+Recognizing Bhashini as an Atal Bihari Vajpayee Tech Titan of India
+
+10.
+
+Information Technology Awards by Culture Department, Govt. of MP
+
+11.
+
+Just AI Awards during Global AI Summit by DEF and Department of IT, Telangana
+
+DIVERSE USE CASES VIDEOS
+
+Grievance redressal
+
+Voice based Payments
+
+Language Learning
+
+Inclusivity with Panchayats
+
+Sign Language Integration
+
+NTES
+
+Grievance Redressal - Railways
+
+Voice Based Form Filling
+
+Bhashini for Judiciary
+
+Speech to Speech
+
+PM Kisan
+
+Kisan e mitra
+
+MULTIPLE USE CASES
+
+Live Multilingual
+Speech-to-Text
+Transcription and
+Management
+System
+
+Voice-Activated
+Human-Machine
+Interaction Hardware
+Concept
+
+Next-Gen Multilingual
+Audiobook Converter
+Application
+
+OCR
+
+Speech
+
+Voice Driven Management
+AI Bot building/
+information System powered by Management Framework
+blockchain
+application
+
+Cross-Language Translation for Mobile Calls
+
+Hello
+
+AI-powered OCR
+technology
+ह िंदी
+
+Speech to
+Speech
+
+অসমীয়া
+
+ગુજરાતી
+
+मराठी
+
+Conversion of
+FAQs section on
+the website.
+
+Voice to text and bucketing
+of complaints into correct
+type/sub types through
+Al/ML
+
+નમસ્તે.
+
+MULTIPLE USE CASES
+E-COMMERCE
+
+क्या आप इस जूते की
+
+कीमत कम कर सकते
+हैं ?
+
+Can you reduce
+the cost of this
+shoe?
+
+A software facilitating multilingual
+new business onboarding on an ecommerce platform
+
+Clinical Decision Support System in multiple
+Indian languages
+Negotiation
+engine
+
+How can we
+help you?
+
+Inventory management with
+voice commands and
+advanced image detection
+for sellers
+
+Video to text and bucketing
+of
+complaints into correct
+type/sub types through
+Al/ML
+
+हम आपकी कैसे मदद
+कर सकते हैं?
+
+A chat-bot facilitating multilingual customer
+
+Voice-based
+Payments
+
+support for the seller and buyer
+
+Empowering voiceactivated shopping in
+AR/VR for multilingual
+users
+
+Chatbot assistance in
+regional languages
+for MoPR users
+
+HON’BLE PM USES BHASHINI
+
+Kashi Tamil Sangamam
+
+75th Supreme Court Anniversary
+
+Mann ki Baat
+
+Smart India Hackathon
+
+VARIOUS CENTRAL AND STATE MINISTERS ACKNOWLEDGING BHASHINI
+
+Nyaya Setu launch in
+the presence of Law
+Minister
+
+Panchayat Raj Minister
+during E-Gram Swaraj
+portal launch
+
+MOU exchange with
+Maharashtra IT Secretary,
+in the presence of CM
+
+Kisan-e mitra launch in
+the presence of UP CM
+
+MoU Signed with
+Telangana, IT
+Secretary
+announcing it.
+
+Bots- Bhashini Bots
+●
+●
+
+●
+
+●
+
+Available in 14 Languages
+on bhashini
+Robust
+Framework
+powered by Bhashini RAG
+Pipeline.
+Multiple RAGs in one
+pipeline both voice and
+text driven queries.
+Action driven promptsDynamic
+database
+oriented RAG action items
+
+Start-ups using BHASHINI services
+
+➤ Cane Bot : Voice activated sugarcane vending
+machine
+➤ SignAssistive App : Multilingual sign language
+app
+➤ Wadhwani AI : AI multilingual Chatbot for
+farmers
+➤ CoRover : AskDisha
+➤ Conversationally AI : Multilingual Health
+assistance
+➤ Kiffer AI : Baatcheet , Cross multilingual calling
+➤ Trupeer AI : Audiobook
+➤ Stocksen Solutionz : Voice Inventory
+Management
+➤ The boysz : Voice AR/VR shopping experience
+➤ Bharat Pi's Dhwani : Voice Hardware
+Development Software
+
+AI multilingual Chatbot
+
+Cane Bot
+Sign Assistive
+App
+
+AR/VR shopping
+Voice Hardware Development Software
+experience
+
+AskDisha
+Voice Inventory Management
+
+Audiobook
+
+Baatcheet
+
+Conversationally AI
+
+THANK YOU
+
+

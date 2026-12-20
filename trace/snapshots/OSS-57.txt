@@ -1,0 +1,1446 @@
+                                         Lahjoita puhetta – a large-scale corpus of spoken
+                                         Finnish with some benchmarks
+
+                                         Anssi Moisio*1 · Dejan Porjazovski1 ·
+                                         Aku Rouhe1 · Yaroslav Getman1 · Anja
+                                         Virkkunen1 · Tamás Grósz1 · Krister
+                                         Lindén2 · Mikko Kurimo1
+
+
+
+                                         Abstract The Donate Speech campaign has so far succeeded in gathering ap-
+
+
+
+
+arXiv:2203.12906v1 [cs.CL] 24 Mar 2022
+                                         proximately 3600 hours of ordinary, colloquial Finnish speech into the Lahjoita
+                                         puhetta (Donate Speech) corpus. The corpus includes over twenty thousand
+                                         speakers from all the regions of Finland and from all age brackets. The pri-
+                                         mary goals of the collection were to create a representative, large-scale resource
+                                         to study spontaneous spoken Finnish and to accelerate the development of lan-
+                                         guage technology and speech-based services. In this paper, we present the col-
+                                         lection process and the collected corpus, and showcase its versatility through
+                                         multiple use cases. The evaluated use cases include: automatic speech recog-
+                                         nition of spontaneous speech, detection of age, gender, dialect and topic and
+                                         metadata analysis. We provide benchmarks for the use cases, as well down-
+                                         loadable, trained baseline systems with open-source code for reproducibility.
+                                         One further use case is to verify the metadata and transcripts given in this
+                                         corpus itself, and to suggest artificial metadata and transcripts for the part of
+                                         the corpus where it is missing.
+                                         Keywords spoken colloquial language · speech collection · automatic speech
+                                         recognition · gender, age, dialect and topic recognition
+
+
+                                         1 Introduction
+
+                                         The preservation of spoken colloquial language is an important task, which
+                                         requires the collection of relevant materials and their careful curation. The
+                                         Donate Speech (Lahjoita puhetta) campaign embarked on the quest of pre-
+                                         serving the current state of the spoken Finnish language and boosting the
+                                         development of AI that understands spoken Finnish. To this end, a large col-
+                                         lection campaign was initiated that resulted in the creation of a large-scale
+                                         *Corresponding author
+
+                                         1 Department of Signal Processing and Acoustics, Aalto University, Espoo, Finland
+                                         1 E-mail: firstname.lastname@aalto.fi
+                                         2 Department of Digital Humanities, University of Helsinki, Finland
+                                         2 E-mail: firstname.lastname@helsinki.fi
+2                                                                         Moisio et al.
+
+
+colloquial Finnish speech corpus. In this paper, we explain how the collection
+and curation of the data were performed to maximise the amount participants
+while still ensuring a high quality of the dataset. Furthermore, we will also
+demonstrate with pilot projects and their results how the materials can be
+used to study and develop new technology and services in the Finnish lan-
+guage.
+    Currently, there is only one large freely available transcribed Finnish speech
+corpus, the Finnish Parliament ASR Corpus1 . It contains over 3000 hours of
+professionally transcribed speech which is rather formal in style and often read
+from the speaker’s notes. However, colloquial, spontaneous Finnish differs sig-
+nificantly from formal Finnish in multiple aspects. Considering phonological
+features, for instance, durations of phones are longer in read speech than in
+spontaneous speech (Lennes, 2009). From the morphological and lexical point
+of view, it is common to truncate or combine words, and to use incorrect word
+inflections in addition to words not used in written text. Since Finnish has a
+near-phonemic orthography, the differences can be transcribed mostly unam-
+biguously into text, and there is no fixed correct transcription style. Therefore,
+the phonological spelling variations of a single word can be numerous, since dif-
+ferent pronunciations of a word can easily be rendered in written form, which
+further increases the distance between the domains of formal and colloquial
+Finnish.
+    There are a few smaller corpora that include carefully transcribed spon-
+taneous, colloquial Finnish speech. The SPEECON (Iskra et al, 2002) corpus
+is a collection of speech for multiple languages, recorded in varying environ-
+ments. It includes both read and spontaneous speech from 550 speakers. The
+spontaneous Finnish part includes 10 sentences from each speaker, in total
+about 18.8 hours. The FinDialogue2 part of the FinINTAS (Lennes, 2009) cor-
+pus contains 6338 utterances by 22 speakers. The speech is from spontaneous
+and unmonitored conversations between participants, and includes about 10.4
+hours of speech in total. The DSPCON3 corpus consists of free-form conver-
+sations between students, recorded at the Aalto University between 2013 and
+2016. It includes 5281 spontaneous sentences from 218 different male students
+and 24 female students, totalling 9.8 hours (Enarvi, 2018). Combining these
+three corpora, there are about 40 hours of transcribed spontaneous Finnish
+speech currently available for research (non-commercial) use4 , to the best of
+our knowledge. We note that substantial amounts of Finnish colloquial speech
+has been collected in the 1960s and 1970s by the National Institute for the
+languages of Finland as well as some cultural foundations, but that data is
+not yet available for commercial development use according to the European
+data protection legislation.
+
+
+    1 urn.fi/urn:nbn:fi:lb-2021051903
+    2 urn.fi/urn:nbn:fi:lb-2016041421
+    3 urn.fi/urn:nbn:fi:lb-201708251
+    4 While SPEECON is quite expensive, the other two corpora are free.
+Lahjoita puhetta                                                                    3
+
+
+   For major languages like English, large spontaneous and colloquial speech
+corpora are available for research and commercial use. The Switchboard corpus
+(Godfrey et al, 1992) consists of about 260 hours of telephone conversations
+among 302 male and 241 female speakers. The Fisher corpus (Cieri et al,
+2004) includes approximately 2000 hours of colloquial telephone conversations.
+These two corpora, for example, have been actively used in speech research for
+many years now, and technologies built for spontaneous English have greatly
+benefited from the datasets. Even though Finnish has far fewer speakers than
+the major languages (not even in the top 100), the new Lahjoita puhetta corpus
+covers many more speakers per language than probably any other publicly
+available spontaneous speech corpus.
+   All of the tools and resources described in this work can be accessed online5 .
+The contributions of this work include:
+1. An open large colloquial speech data set for Finnish
+2. A successful concept for large-scale speech data curation
+3. Relevant benchmarks for speech, gender, age, dialect and topic recognition
+4. Trained, downloadable baseline systems for the benchmarks, and open
+   source code for reproducing the systems
+
+
+2 Data Collection
+
+The Lahjoita puhetta 2021 release consists of 3600 hours of data out of which
+about 1600 hours have been transcribed. The data covers all regions of Finland
+and has both male and female, mostly native, speakers in all age brackets.
+    The speech material donated during the campaign is shared by the Lan-
+guage Bank of Finland (Kielipankki)6 , coordinated by the University of Helsinki.
+Since speech samples may contain personal data, they are protected by Eu-
+ropean and national data protection legislation, most notably by the General
+Data Protection Regulation (GDPR)7 . The speech material has been collected
+based on the legitimate interest of individual researchers, universities, research
+organisations and private companies to study language or artificial intelligence,
+to develop AI solutions and to provide higher education in the aforementioned
+areas.
+    To inform the individuals who donated their speech to the campaign, two
+essential documents were drafted: a short information page including simple
+conditions of participation, and a more comprehensive data protection policy.
+To use legitimate interest as the lawful basis of the processing of personal
+data, it was necessary to accomplish a balance test to ensure that the legiti-
+mate interests are not overridden by the interests or fundamental rights and
+freedoms of the data subject. It was considered that the risks to the rights and
+ 5  github.com/aalto-speech/lahjoita-puhetta-resources
+ 6  kielipankki.fi
+  7 Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April
+
+2016
+4                                                                        Moisio et al.
+
+
+freedoms of natural persons are rather low, but to be sure, a data protection
+impact assessment (DPIA) was also made. For a more detailed descriptions of
+the campaign and its legal background, see (Lindén et al, 2022).
+    The goal of the campaign was not merely to collect a vast amount of any
+kind of speech, but to reach out to as many different groups of Finnish speakers
+and to as many individuals as possible. In marketing the campaign to citizens,
+it was emphasised that all variants of spoken Finnish are welcome, including
+speech from second language Finnish learners. However, in order to understand
+the privacy notice and the instructions, a certain level of language proficiency
+was required from the speech donors.
+    Key issues and challenges for the design of the user interface were in de-
+termining elicitation methods that entice a person to speak freely, gaining the
+trust of the speaker, making him feel comfortable while also satisfying legal
+constraints for presenting enough required information in an easy to under-
+stand format, as well as more technical choices of supported platforms, pre-
+sentation forms, visual and auditory feedback of the on-going recording or its
+quality. After some ideas for themes had been formulated and tested, Yle (the
+Finnish Broadcasting Company) settled on the fail-safe recurring functions of
+showing a video, a picture or some textual content enticing a person to speak
+with an easy-to-use one-button starting and stopping of the recording.
+
+
+
+
+Fig. 1 The number of recordings received in each month during the campaign.
+
+
+
+    Cooperating with Yle was crucial for the marketing of the campaign and
+for attracting the attention of the Citizens of Finland for the campaign. In
+the end, Yle developed around 40 straightforward topics, within ten different
+themes, for stimulating the collecting of speech data. As part of the campaign,
+Yle made comical infomercials with requests to the general public to donate
+speech. These were broadcast during programme breaks in national radio and
+Lahjoita puhetta                                                                 5
+
+
+TV channels during the summer and autumn of the Covid-19 pandemic in
+2020 with some trailing reruns during spring 2021. In 2021 the data collection
+campaign was awarded the best European Digital Audio Project prize by PRIX
+EUROPA, which was founded by the European Parliament, the European
+Commission and the European Cultural Foundation in 1987.
+    To illustrate the campaign results with regard to collection speed, the num-
+ber of recordings received each month during the campaign is shown in Figure
+1. The peaks in the beginning and at the end of 2020 reflect the effects of the
+increased public advertising activity.
+
+
+2.1 Metadata complementing the speech corpus
+
+Identities of speakers were not collected explicitly, but we assume that one
+application client identity (of the browser or smart phone application used for
+recording) corresponds to one speaker. This assumption is not watertight since
+one person may use multiple application clients, or multiple persons may use
+one client, but the correspondence generally holds. Assuming this, the number
+of speakers is well over 20k, which means quite a good sample of Finnish
+speakers, which are fewer than six million in total.
+    Opening the Lahjoita puhetta website or phone app, the user is offered a
+few different themes to choose from. To focus the campaign, all of the themes
+are not always available on the website. The complete list of themes, and their
+English translations and abbreviations used in this text, is the following:
+ – “Eläinystävät” (“Animal friends”, A)
+ – “Urheiluhetket” (“Sports moments”, SP)
+ – “K-18” (“Rated R”, R)
+ – “Luonto, sää ja mää” (“Nature”, N)
+ – “Lähelläni juuri nyt” (“My surroundings”, M)
+ – “Mediataidot 4-6 lk.” (“Media skills – grade 4-6”, MS4)
+ – “Mediataidot 8-9 lk.” (“Media skills – grade 8-9”, MS8)
+ – “Mediataidot lukio” (“Media skills – high school”, MSH)
+ – “Kirottu korona” (“The cursed covid”, C)
+ – “Sukella kesään” (“Summer”, S)
+Each theme includes up to eight different topics that ask a question or in
+some other way invites the user to speak about the topic. Each recording
+therefore pertains to some general theme, as well as to a certain topic within
+that theme. The theme and topic are metadata which can be used to categorise
+the recordings.
+    Between the recording prompts, the participant is asked multiple ques-
+tions about his or her background. The metadata questions include dialect
+background, gender, native language, age, place of residence, birthplace, oc-
+cupation and education. In this paper, we focus on the first four of these
+metadata types.
+    The dialect background question offers 20 options to choose from. In order
+to have fewer classes, we clustered these dialect regions into eight larger dialect
+6                                                                    Moisio et al.
+
+
+groups, based on the information provided by The Institute for the Languages
+of Finland8 . The dialect groups and their abbreviations used in this paper are:
+1. The Southwestern dialects (SW)
+    – Varsinais-Suomi
+    – Ahvenanmaa
+2. The transitional dialects between the Southwestern and Häme dialects
+   (TRAN)
+    – Uusimaa
+    – Satakunta
+3. The Häme (Tavastian) dialects (HÄME)
+    – Pirkanmaa
+    – Häme
+4. The dialects of South Ostrobothnia (Pohjanmaa) (SO)
+    – Etelä-Pohjanmaa
+    – Pohjanmaa
+5. The dialects of Central and North Ostrobothnia (Pohjanmaa) (CNO)
+    – Keski-Pohjanmaa
+    – Pohjois-Pohjanmaa
+6. The dialects of Peräpohjola (the Far North) (FN)
+    – Lappi
+7. The Savo dialects (SAVO)
+    – Pohjois-Savo
+    – Etelä-Savo
+    – Kainuu
+    – Keski-Suomi
+    – Pohjois-Karjala
+    – Kymenlaakso
+    – Päijät-Häme
+8. The Southeastern dialects and a few transitional dialects bordering on them
+   (SE)
+    – Etelä-Karjala
+9. Non-native Finnish speakers (NN)
+
+
+2.2 Corpus statistics
+
+In the Lahjoita puhetta 2021 release, there are about 3600 hours of record-
+ings in total, and over 20k different speakers. The median speaker donated 8
+recordings, while the top donor donated 1039 recordings. The median duration
+of a recording is about 40 seconds and the longest are about 10 minutes.
+    Silent parts were trimmed from the beginnings and endings of the record-
+ings using the silence effect of SoX9 , with a threshold of 0.5% and dura-
+tion of 0.05 seconds. After trimming, 3270 hours remained, and the randomly
+    8   kotus.fi/en/on_language/dialects/finnish_dialects_7541
+    9   sox.sourceforge.net
+Lahjoita puhetta                                                                   7
+
+
+selected recordings were sent to human transcribers. When we received the
+transcribed subset, there were 512 recordings that had empty transcriptions.
+Some of these were silent audio and some were left empty by mistake by the
+transcribers, but all 512 were discarded at this point. To verify the quality
+of the human transcriptions, we generated ASR transcriptions with a hybrid
+HMM/DNN (hidden Markov model / deep neural network) system trained on
+the previously existing colloquial Finnish speech data: DSPCON, FinDialogue,
+SPEECON (see the Introduction). The average WER (word error rate) was
+around 38% and CER (character error rate) about 15%. We then filtered out
+recordings for which both the WER and the CER were over 94% in order to
+mitigate the chance of having low-quality samples in the ASR training cor-
+pus. From the set of about 100k transcribed recordings, 392 had WER and
+CER over the threshold and were excluded. Combined with the 512 empty-
+transcript recordings, these excluded 904 recordings were about 9.1 hours in
+duration.
+
+
+Table 1 The sizes of the corpus and its subsets.
+
+             Subset                 # of speakers   # of recordings   # of hours
+          Total original                20890           218146          3604.8
+          Total usable                  20269           205962          3229.8
+          train transcribed             17821            98606          1601.5
+         train untranscribed            18825           105380          1597.1
+       train transcribed 100h           1129              6229           103.5
+                 dev                     103               703           10.5
+                 test                    103              690             10.4
+        test multi-transcriber           57                58             1.0
+  test multi-transcriber speakers         57               583           10.2
+
+
+
+    We sampled a 10-hour test set and 10-hour development set from the tran-
+scribed speech data, each including at least ten minutes of speech for each
+metadata class in each of the five metadata domains. The gender ratio has
+also been debiased, so that the dev and test sets have over 40% male speakers
+although the training set has just over 20%. As a second test dataset, we used
+a 1-hour set that was transcribed by four different transcribers, which includes
+58 recordings from 57 speakers. If we add all recordings by those 57 speakers
+to this subset, we get a 10-hour test set, that we call ”test multi-transcriber
+speakers” in Table 1. The rest of the transcribed speech is used as training
+data. The train, dev and test sets have no overlap of speakers. There are still
+recordings that are by the speakers of the dev or test sets but which are not
+transcribed. These are left unused, leaving about 3230 hours in the complete
+dataset that we use. Table 1 lists the sizes of the corpus subsets.
+    Figure 2 presents the amount of speech for each metadata type as a portion
+of the whole training set (both transcribed and untranscribed pooled together)
+and the 10-hour main test set. As the transcribed training set is a 1600-hour
+random sample of the whole data set, which has about 3199 hours out of the
+8                                                                              Moisio et al.
+
+
+
+
+Fig. 2 The distribution of the speaker metadata in the corpus. The “training set” includes
+both the ”train transcribed” and ”train untranscribed” described in Table 1. “N/A” means
+the user has not answered to the question about his or her background, or has given multiple
+contradicting answers.
+
+
+
+
+complete 3230 hours, the training data accurately represents the overall distri-
+bution of the whole data set. We can note that the corpus has varying amounts
+of speech from the different metadata classes. Younger than 11-year old chil-
+dren have donated some but a relatively small amount, as have older than
+80-year-old people. Of the dialects, Savo and Tran have most data, roughly
+a quarter each. Women have donated significantly more than men: over three
+times as much. Four themes seem to have a low amount of speech: Rated R
+and the three Media skills themes, as they were added only when the official
+marketing campaign had already ended. In all metadata domains, the test set
+Lahjoita puhetta                                                                      9
+
+
+was smoothed to have at least 10 minutes of speech from each metadata class,
+visible in the figure.
+
+
+
+
+Fig. 3 The recording length distribution. The recording durations are pooled to 1-second
+bins to generate this figure.
+
+
+    Figure 3 displays the distribution of the recording lengths. The majority
+of the recordings are less than two minutes, but longer recordings are not
+uncommon. There are spikes at the 2-minute mark and the 10-minute mark.
+The spike at 10 minutes was effected by the limit of the duration of recordings:
+those that would have spoken for longer were cut at 10 minutes. The other
+spike, at two minutes, corresponds to the duration of a video clip that was
+played for the user in one topic. The theme was “Summer”, and in this topic
+the user was asked to describe what is happening in the video clip to an alien
+while the video displayed sceneries of Finnish summer pastime activities.
+
+
+3 Annotation procedure
+
+Because a high-quality manual transcription of 1600 hours of spontaneous
+speech is a significant investment, we made an effort to develop a careful pro-
+cess described in detail in this section. The aim was exact transcription, which
+included not only the verbal content of the speech but also full words, repe-
+titions, hesitations, partially pronounced or only partially audible words, and
+non-verbal communication such as laughs, growls, and coughs. The guidelines
+that were given to the transcribers are reproduced in Appendix A.
+10                                                                         Moisio et al.
+
+
+Table 2 Pairwise comparison between transcribers (T) using the word and character level
+edit distances.
+
+         Word level comparisons                   Character level comparisons
+ Transcriber       T2       T3        T4       Transcriber      T2       T3      T4
+      T1          19.5%    19.8%     20.5%          T1         6.3%     5.8%     6.1%
+      T2            -      13.6%     15.6%          T2           -      4.7%     5.4%
+      T3            -        -       16.0%          T3           -        -      4.9%
+
+
+
+3.1 First phase: annotator selection
+
+To choose the best transcriber companies, we ran a pilot transcription compe-
+tition, where we shared a 20-hour subset of the data with all candidates along
+with the carefully constructed annotation instructions. The datasets consisted
+of 19 hours of randomly selected data per participant mixed with a common
+one-hour evaluation set (the composition of the data was not disclosed to the
+companies). After the competitors submitted their transcripts, we evaluated
+them automatically and manually using the overlapping one-hour set to de-
+termine the quality of their work as well as an hour of random samples from
+the non-overlapping parts to verify the automated comparisons manually.
+    The automatic evaluation focused on comparing the transcripts of different
+annotators with each other and with multiple ASR systems. Our goal was to
+find the best transcribers, so we used standard ASR metrics like word error
+rate (WER) and character error rate (CER) to compare the performance of
+the annotators. Specifically, we treated one annotator as an ASR model and
+compared the produced transcription with another annotator’s text, which was
+considered the gold standard. This allowed us to create rankings from the gold
+standard annotator’s perspective, assuming that lower error rates correspond
+to better transcription quality. During these analyses, we ignored the non-word
+symbols, as they were annotated with considerable discrepancies by different
+annotators.
+    The inter-annotator disagreements in terms of WER and CER were gen-
+erally high due to the nature of the data, see Table 2. Still, we can observe
+considerable differences. These metrics allowed us to create rankings per anno-
+tator. Fortunately, we only wanted to ensure the high quality of the translit-
+eration, so we did not have to use complex methods (like the Borda count
+etc.) to produce a complete order. In the end, we opted for a straightforward
+scheme to aggregate the individual preference orders by simply eliminating the
+worst in each round until we get the desired number of annotators.
+    Looking at the values in Table 2, we can see that T1 had the highest dis-
+agreement with the others, both in terms of WER and CER. The transcription
+quality was also substantiated by manually inspecting 1-hour random samples
+from each candidate. Thus T1 was the first to be eliminated. Of the remaining
+annotators, T2 and T3 disagree most with T4. Nevertheless, the differences
+between these three annotators were relatively small, so in the end, we opted
+to accept all three in this round of selection.
+Lahjoita puhetta                                                                 11
+
+
+Table 3 Pairwise comparison between transcribers (T) and ASR systems using the word
+and character level edit distances.
+
+     Word level comparisons                       Character level comparisons
+ Transcriber       Hybrid   E2E                 Transcriber    Hybrid      E2E
+      T1           33.56%   33.65%                   T1         11.95%     10.12%
+      T2           28.02%   27.33%                   T2         10.14%     8.59%
+      T3           29.04%   28.83%                   T3         10.69%     8.89%
+      T4           29.87%   29.87%                   T4         10.93%     9.15%
+
+
+
+    Next, we repeated the experiments, but this time, we compared the tran-
+scripts with ASR outputs. Two models were selected for this purpose, a hybrid
+HMM/DNN, and a Wav2Vec2-based (Baevski et al, 2020) end-to-end network.
+The hybrid HMM/DNN system was trained on the existing spontaneous collo-
+quial Finnish speech datasets: DSPCON, FINDialogue and SPEECON (spon-
+taneous part), totalling about 37 hours. The 1st pass n-gram LM and 2nd pass
+RNN LM are trained on the WEBCON (Enarvi, 2018) corpus and the speech
+transcripts, in total about 76 million words. For the end-to-end model, we
+decided to utilise the publicly available multilingual Wav2Vec2 Large model
+pre-trained on 100K hours of the VoxPopuli dataset (Wang et al, 2021). The
+model was fine-tuned on the same 37-hour colloquial Finnish corpus used to
+train the hybrid system.
+    Comparing with ASR models reaffirmed our previous findings (Table 3).
+We can see that comparing the ASR models with T1 leads to the highest
+error rates. An interesting observation is that both models seem to favour T2,
+yielding the lowest error rates, followed by T3 and T4.
+    Lastly, we also validated the conclusions of all automatic experiments by
+manually checking the utterances with the largest differences (revealed by the
+previous examinations). The manual inspection revealed that T4 had tran-
+scribed files mostly correctly, but they often used the formally correct spelling
+instead of writing the verbatim spoken version. This resulted in slightly higher
+error rates compared with T2 and T3. Comparing T2 and T3 we saw that the
+latter skipped the extremely noisy part of an utterance, resulting in T2 being
+selected as the most diligent annotator.
+    Combining all observations, we concluded that T2, T3, and T4 are all
+capable of creating sufficiently high-quality transcripts, so we continued to
+work with them to transliterate a large portion of the collected corpus.
+
+
+3.2 Second phase: quality control
+
+After the initial selection phase, we continued to utilise our ASR models to
+perform automatic quality control checks. Our goal was to highlight recordings
+with unusual error rates and investigate the reasons for the high errors. In
+practice, once we received the transcriptions from the companies, we applied
+the same ASR models as in the phase one to get the WER and CER for each
+12                                                                               Moisio et al.
+
+
+
+
+Fig. 4 The distribution of word-level (left) and character-level (right) error rates per anno-
+tators on the transcribed dataset. Note: utterances with more than 100% errors were pooled
+together for this visualisation. Note also that the transcribers’ ids of the second phase do
+not match to the first phase.
+
+
+
+utterance. To avoid unnecessary checks, we only selected files with a high WER
+and CER compared with both models.
+    Our manual examinations revealed several problems that we could address
+during the annotation process. One of the primary issues that we managed to
+identify was a mismatch between the transcription and the audio files (approx.
+20 transcripts had been assigned to the wrong recording). Naturally, with the
+help of the annotators, we could fix this problem quickly. The second source
+of the high ASR error rates was the presence of extreme noises, which made
+it hard for the ASR systems to recognise the speech. We kept these noisy
+recordings in the corpus to enable the building of noise-robust models.
+    Figure 4 depicts the error rates of the hybrid ASR model for each tran-
+scriber. Note that due to legal constraints, we were unable to match the tran-
+scribers’ ids used here to those in the first phase. Thus we could not analyse
+how their performance changed on the large dataset. Overall, we can see that
+the distributions are quite similar, meaning that from the ASR model’s view-
+point, they were equally good at providing the gold standard texts. We can
+see that there is a considerable amount of utterances with more than 100%
+WER, but overall, the vast majority of recordings are recognisable with less
+than 50% error. The CER statistics further reassured us that the transcription
+is high quality; more than 75% of the utterances had a CER below 20%. The
+high errors could be explained by the discovered problems (noise, low volume,
+speaking far from the microphone).
+
+
+4 ASR experiments and results
+
+In this section several ASR experiments with various architectures are pre-
+sented. The goal of the ASR experiments is first to establish that the tran-
+scribed Lahjoita puhetta data is useful for creating ASR systems, and then
+to provide baseline results and recipe starting points for a few different ASR
+techniques. The trained ASR systems are also used to provide both time align-
+Lahjoita puhetta                                                               13
+
+
+ments of the manually transcribed part, as well as ASR decoding outputs for
+the untranscribed part, which can later be used for indexing, searching, or
+statistical studies on the data, as attested by for example Carrive et al (2021).
+    One initial difficulty in using the transcribed Lahjoita puhetta data for ASR
+is that many of the recordings are longer in duration than is ideal for many
+speech recognition methods. Bootstrapping alignments for long recordings is
+more difficult. Long recordings exacerbate the vanishing gradient problem and
+they also present practical issues related to memory consumption (Narayanan
+et al, 2019). In these experiments, we are able to bootstrap alignments and cre-
+ate shorter segmentations for different systems by starting from simple mono-
+phone HMM/GMM (Gaussian mixture model) systems trained on the shortest
+utterances.
+    It is good to note that as Finnish is an agglutinative language, the WER
+results are not directly comparable to those of, say, English. Hirsimäki et al
+(2006) found that as one long Finnish word corresponds to several English
+words the WER becomes multiplied. For this reason, we report also the CER
+results, which do not have this problem. Furthermore, some previous works
+(Enarvi et al, 2017) have used normalisation of colloquial Finnish words in
+order to mitigate the effect of various spelling variations on the WER results.
+However, this method is partly manual and thus not easily scalable to large
+corpora, and we did not use such normalisation. Additionally, the transcripts
+contain special markers (e.g. for noise and pauses) and some decisions should
+be made about them in speech recognition: either to predict them, or to simply
+discard them. We opted for the latter. Before calculating the WER and CER,
+we removed all the special tokens, such as ”.laugh” as well as the dash sym-
+bols ”-” that indicate dysfluencies in speech, for example false starts (”predi-
+presidentti” was changed to ”predi presidentti”).
+
+
+4.1 Hybrid HMM/DNN ASR systems
+
+We trained some baseline HMM/DNN ASR systems using the Kaldi (Povey
+et al, 2011) toolkit. In the first phase, we trained two models using mostly stan-
+dard Kaldi recipes without hyperparameter tuning, one with a 100-hour subset
+(denoted as initial-100h-TDNN) and another with the complete transcribed
+training corpus (initial-1600h-TDNN). To train the HMM/GMM system for
+monophones and triphones, we used the Kaldi WSJ recipe. This recipe trains
+the initial monophone model on the shortest utterances in the data, which
+helps in bootstrapping the alignments. As a deviation from the standard WSJ
+recipe, we trained the final triphone system using the discriminative, MMI
+(Bahl et al, 1986) training criterion, which is available as an optional addition
+in the WSJ recipe. The time-delay neural network (TDNN) (Waibel et al, 1989;
+Peddinti et al, 2015) models were trained using the HMM/GMM alignments.
+The TDNN architecture and other hyperparameters were adopted from the
+Switchboard recipe, since this trains a larger neural network, more suitable
+for the large training corpus. The TDNN has 15 layers with a dimension of
+14                                                                           Moisio et al.
+
+
+1536 and a bottleneck dimension of 160. In total the TDNN has about 17M
+parameters.
+    Using the SRILM (Stolcke, 2002) toolkit, we trained 4-gram language mod-
+els (LMs) on the 100-hour transcriptions, the whole 1600h training corpus tran-
+scriptions, as well as on pooled corpora of other available colloquial Finnish
+text corpora, namely the WEBCON corpus and the DSPCON transcriptions,
+and the Lahjoita puhetta (LP) transcriptions (both 100h and 1600h sepa-
+rately). The systems that utilised also the external language modelling data
+are marked with “ext. LM data” in Table 5. We used the Morfessor (Creutz and
+
+
+Table 4 Sizes of the language models and their training corpora. A 4-gram LM includes
+also unigrams, bigrams and trigrams, but we list only the number of 4-grams for comparison
+here.
+
+               Corpus                  # of tokens     # of types      # of 4-grams
+        LP 100h transcriptions           898 700          20 700           24 800
+        LP 1600h transcriptions         14 216 500        36 200         1 865 400
+     WEBCON+DSPCON+LP100h               126 078 900       42 700         7 379 600
+     WEBCON+DSPCON+LP1600h              138 991 000       45 600         8 305 900
+
+
+
+Lagus, 2002, 2007) toolkit to segment words into subword units. We trained
+the morfessor model using the same LP transcriptions appended with the WE-
+BCON and DSPCON corpora as for the large LMs, with a corpus weight of
+0.05. The resulting sizes of the LMs and their training corpora are listed in
+Table 4. We also tried to use a word vocabulary, but subword units yielded
+better results. For example, the word-based initial-1600h-TDNN system got a
+WER of 25.12 on the test set, compared with 24.00 using subword units. The
+sizes of the training corpora are listed in Table 4. For more details about the
+language models, see the published recipes.
+    We used the initial-1600h-TDNN to segment the training data, so the data
+could be used for training the E2E ASR systems. The initial-100h-TDNN with
+large LM was used to generate transcriptions for the rest of the training corpus,
+which we then used for training the topic and dialect classification systems (see
+Section 5).
+    After training the initial ASR systems, we made some simple hyperparam-
+eter tuning for the HMM/GMM system to get an idea of how much room
+for improvement there is, compared with the Kaldi WSJ recipe. The tuning
+experiments focused mainly on increasing the number of parameters of the
+GMMs. By increasing the number of Gaussians from 4200 (in the WSJ recipe)
+to 14000, and the number of leaves per Gaussian from 40000 to 200000, the
+penultimate, speaker-adaptive triphone system WER on the development set
+decreased from 42.86 to 39.71. Training the MMI triphone system on top of
+the alignments from these systems, the WERs decreased to 37.08 and 35.36,
+respectively for the smaller and larger GMM/HMM system. Finally, training
+the TDNN system on top of these MMI triphone models, the word error rates
+Lahjoita puhetta                                                                      15
+
+
+dropped to 22.09 (smaller GMM/HMM) and 21.98 (larger GMM/HMM) for
+the dev set and 24.00/23.88 for the test set.
+
+
+Table 5 Error rates of various ASR systems. Larger LMs were trained on external LM
+data, namely the WEBCON corpus and the DSPCON transcriptions, in addition to the AM
+training set (either 100h or 1600h) transcriptions. All HMM/DNN system LMs are subword-
+based 4-gram models. The Wav2Vec2+CTC system uses a word-based 4-gram language
+model trained on the 1600h LP transcripts and the external data.
+
+                                                        Dev set         Test set
+  Training set     System details                    WER     CER      WER     CER
+                   initial-GMM                       44.80   18.43    48.94   20.94
+                   initial-TDNN                      29.16   9.01     32.58   11.04
+                        + ext. LM data               26.88   8.46     30.48   10.49
+       100h
+                   semisup-TDNN + ext. LM data       25.37   7.89     28.16   9.78
+                   Wav2Vec2+CTC (no LM)              22.50   6.08     24.03   7.02
+                   Wav2Vec2+CTC + ext. LM data       20.34   5.83     21.75   6.80
+                   initial-GMM                       37.08   15.61    40.87   17.19
+                   large-GMM                         35.36   14.34    38.99   16.33
+                   initial-TDNN                      22.09   6.52     24.00   7.64
+      1600h
+                   TDNN (large-GMM alignments)       21.98   6.47     23.88   7.59
+                        + ext. LM data               21.77   6.40     23.82   7.52
+                   AED                               28.80   12.15    34.87   17.04
+
+
+
+    Decoding with a large language model trained on external data brings
+additional improvement compared with the LM trained on 100h transcriptions
+(see the second and third row in Table 5). However, the 1600h transcriptions
+seem to be enough to train a decent language model, and adding external data
+only brings a small improvement in WER and CER results (see the last two
+rows in Table 5). It is good to note, however, that the external text data is
+not exactly in the same domain as the test corpus, although it is colloquial in
+style.
+    Additionally, we wanted to demonstrate that the sizeable untranscribed
+portion of the corpus can be leveraged via semi-supervised training. For this
+experiment, we choose the approach presented in (Manohar et al, 2018). To
+demonstrate that the recordings without annotations could be used for improv-
+ing the ASR systems, we started the semi-supervised training by generating
+transcriptions of the additional data with the initial-100h-TDNN. Afterwards,
+we pooled the self-supervised portion (approx. 1587 hours) and the 100h set for
+the model training. The resulting model (semisup-100h-model ) had the same
+architecture as the initial-100h-TDNN to ensure a fair comparison. From the
+achieved results (see Table 5), we can conclude that the additional unsuper-
+vised data is indeed valuable, the error rates dropped significantly. On the
+other hand, we can also see that having more, accurately transcribed data is
+far more beneficial. The initial-1600h-TDNN outperforms the semi-supervised
+system by a large margin, and the hyperparameter tuning offers some addi-
+tional improvements.
+16                                                                   Moisio et al.
+
+
+4.2 AED ASR systems
+
+
+
+Various end-to-end ASR approaches, such as Connectionist Temporal Clas-
+sification (CTC) (Graves et al, 2006), the Recurrent Neural Network Trans-
+ducer (RNN-T) (Graves et al, 2013), and Attention-based Encoder-Decoder
+(AED) (Bahdanau et al, 2016; Chan et al, 2016) models became popular in the
+2010s, both in research as well as industrial applications. We train AED mod-
+els on the transcribed data to serve as end-to-end baselines. Our AED models
+are trained with the SpeechBrain toolkit (Ravanelli et al, 2021). They consist
+of a stack of convolution, recurrent, and feed-forward layers in the encoder, a
+location-and-content aware attention mechanism, and recurrent layers in the
+decoder with altogether ≈ 28M parameters. The inputs are log-Mel-filterbank-
+energies and for each output step the network computes a distribution over
+a vocabulary of 1750 SentencePiece subword units. We trained with dynamic
+batching, targeting 50 seconds of audio per batch altogether, for 100 nominal
+epochs of 10000 updates each. For the first 20 nominal epochs the encoder
+learning was aided by using an additional multi-task CTC loss (Kim et al,
+2017). We do not use any external language with our AED system, making it
+fully end-to-end. For further details we refer to the published recipe.
+
+
+    End-to-end models seem to have difficulties with long-form speech, both in
+learning as well as in generalising (Chiu et al, 2019; Narayanan et al, 2019).
+Our preliminary experiments with AED systems showed similar issues. Models
+would not converge with full length utterances. Via segmentations produced
+with the HMM-based ASR systems, we split the data into shorter utterances.
+Training converges well on short (up to 10 second) segments and slightly slower
+on medium length (up to 50 second) segments. Decoding an ad-hoc segmented
+version of the development set yields a WER of ≈ 22% on both models. How-
+ever, on the official development set, which has longer utterances, both models
+have pathological behaviour on a minority of utterances, which increased the
+error rate considerably. Similar to reports by Keung et al (2020), our mod-
+els produce echographic output, i.e. the model repeats a single token or in
+some cases a long sequence of tokens. The model trained on medium length
+segments suffers less, so we choose it as our final baseline. Additionally, we
+implement a simple post-processing filter where we allow repetitions to pro-
+duce in total a maximum of five tokens. On the development set, this modifies
+70 transcripts. This reduces the WER from 45.82% to 28.80% - echographic
+transcripts account for a significant amount of errors. Listening to the utter-
+ances which produced echographic output reveals that these utterances are
+long, in some cases noisy, and in some cases contain long pauses. Despite the
+post-processing, our AED baselines fall behind their HMM/DNN counterparts
+in performance in table 5. Due to the initial difficulties with long-form speech,
+we did not make a system for the 100h subset.
+Lahjoita puhetta                                                             17
+
+
+4.3 Pretrained Wav2Vec2 fine-tuned with CTC
+
+Wav2Vec2 (Baevski et al, 2020) is a self-supervised framework which learns
+deep acoustic representations by leveraging large amounts of unlabelled acous-
+tic data. After pre-training on untranscribed speech, the model can be fine-
+tuned on labelled acoustic data for a downstream task, such as ASR. Fine-
+tuning for the ASR starts with adding a randomly initialised classification
+layer on top of the model with classes representing the characters of the target
+language alphabet and a word boundary token. The model is then optimised
+with a CTC loss.
+    In this work, we experimented with a Wav2Vec2 Large model (317M pa-
+rameters) pre-trained on the multilingual VoxPopuli (Wang et al, 2021) corpus.
+The corpus is composed of 100K hours of untranscribed European Parliament
+plenary session recordings in 23 languages, including 4.4K hours of Finnish
+speech. We fine-tuned this model with CTC on the 100-hour subset for 80
+epochs with an effective batch size of 48 and a learning rate of 5e-4. We used
+full length utterances with durations up to 50 seconds and the segmented
+recordings for the rest of the training data. We also tried to fine-tune the
+model on the 1600h set, but it took too much time on our hardware, so we
+left fine-tuning on the full training set to future work.
+    The fine-tuned model (see Wav2Vec2+CTC (no LM) in Table 5) achieved
+WER of 22.50% and 24.03% and CER of 6.08% and 7.02% on the development
+and the test set, respectively. We also incorporated an external language model
+in order to further improve the model performance. The LM was trained on the
+1600h LP transcriptions and external (WEBCON and DSPCON) data. The
+dataset included about 84M word tokens and 2.6M word types, and the LM
+included 2.5M 4-grams. With a word-level 4-gram LM (see Wav2Vec2+CTC
++ ext. LM data in Table 5), the word and the character error rates dropped
+to 20.34/5.83% on the development set and 21.75/6.80% on the test set. In
+addition, we plan to incorporate the subword-based LM in future experiments,
+since it provided an improvement in WER compared to word-based LM for
+some HMM/DNN ASR systems.
+
+
+4.4 Analysis of ASR accuracy w.r.t speaker metadata
+
+The rich metadata of Lahjoita puhetta (see for example Figure 2) allows us
+to examine differences in the ASR accuracy between speech from different
+groups of people, different recording devices and on different topics. A basic
+assumption is that the more training data there are from a specific group
+the better the speech recognition results are for this group. This means the
+correlation between the amount of training data and WER result should be
+negative.
+   Dividing the 10-hour test corpus into each metadata class yields quite
+small subsets. To get a larger test corpus for each metadata class, we decoded
+the rest of the transcribed data set using the initial-100h-TDNN ASR system
+18                                                                       Moisio et al.
+
+
+with external LM data (see Section 4.1). In this case there is overlap between
+training and test corpus speakers, although no overlap between the recordings.
+The average WER for this large set was 26.13% which is somewhat lower than
+for the fully independent 10-hour test set (see Table 5).
+
+
+Table 6 Pearson product-moment correlation coefficients between the WER and the total
+duration of speech in the training corpus.
+
+                     Metadata type      Correlation coefficient
+                          Age                    -0.685
+                         Gender                  -0.618
+                         Dialect                 -0.267
+                         Theme                   -0.829
+                         Device                     1
+
+
+
+     Table 6 lists the Pearson product-moment correlation coefficients between
+the WER and the amount of training data, for each metadata type. Age, gender
+and theme have the expected results, with quite a strong negative correlation.
+Dialect has a weaker negative correlation, and for the recording device (phone
+vs. PC), WER correlates positively with the amount of training data.
+     Figures 5 and 6 enable a more detailed analysis of the results for the meta-
+data groups of gender, age and dialect. The difference between the number of
+males and females in the training data is large, which clearly affects the ASR
+results. The average WER for females, 24.12%, is below the overall average
+(26.13%) while for males the average WER is well above: 31.78%. Similarly,
+the number of recordings on a topic in the training corpus correlates with the
+speech recognition accuracy. The experiments presented in Section 5 actually
+verify that the transcriptions were more useful than the full audio in the topic
+classification task. Therefore, although the gender difference is probably due
+to acoustic model training, the differences of ASR results of different topics is
+more likely to be due to language model training.
+     The dialect seems to have a relatively weaker effect on the speech recog-
+nition results than than gender and topic. The large dialect groups, Savo and
+Tran, do not have significantly better results than the average: the WERs are
+25.99 and 25.13 respectively. This can be seen also from the correlation coef-
+ficient in Table 6. The exception is the group of non-native Finnish speakers,
+which has a high WER of 30.97%.
+     From these experiments, the reasons for the differences in the WER results
+are not entirely clear. In general, a larger relative share in the training corpus
+results in better ASR performance, but other factors presumably affect the
+results too. For example, there is fewer training data for the speech of young
+children which might be one reason for the relatively poor ASR performance,
+but children probably speak less clear Finnish than adults, which also makes
+speech recognition more difficult. This could apply also to other groups, such
+as non-native Finnish speakers. Furthermore, speech recorded on smart phones
+has better ASR accuracy (WER: 24.57%) than speech recorded on a computer
+Lahjoita puhetta                                                                          19
+
+
+
+
+Fig. 5 The distribution of WERs in the test set w.r.t. the age and gender of the speaker.
+
+
+
+
+Fig. 6 The distribution of WERs in the test set w.r.t. the dialect and gender of the speaker.
+
+
+
+(WER: 27.27%) even though there are fewer phone recordings than computer
+recordings. We speculate that the reason for this is that phones are better
+than computers, on average, at recording speech.
+    In recent years, a new research area has emerged that investigates the
+discriminatory performance of AI systems and its causes (Hovy and Spruit,
+2016; Garnerin et al, 2021). In the ASR field, traditional metrics like the
+aggregated WER and CER are used to measure the overall performance of
+the models. As we have noted in this section, these metrics can hide biases
+that a model develops during training. To build an excellent general ASR
+system, we ought to mitigate the risk of the system having a systematically
+worse recognition rate for any speaker category (for example, gender, age, or
+20                                                                     Moisio et al.
+
+
+dialect). The results analysed in this section can point us to the weaknesses of
+the system and aid us in future de-biasing efforts.
+
+
+
+
+5 Gender, age, dialect, and topic classification
+
+The big strengths of the Lahjoita puhetta dataset, besides its size, are the vari-
+ety of speakers and the rich metadata provided by them. Using this metadata,
+we can build various metadata classifiers, which can later be used in different
+applications, such as: filling the missing metadata, verifying the correctness
+of the available metadata, enhancing the speech processing applications with
+speaker information, and bias detection. For that purpose, we built and bench-
+marked baseline models for gender, age, dialect, and topic classification.
+    The models are built using a 5-layer TDNN with dilated connections, fol-
+lowed by statistical pooling and two linear layers. This is similar to the x-vector
+models (Snyder et al, 2018). We will call this part audio encoder. For the di-
+alect and topic classification tasks, besides the models trained on audio-only,
+we additionally trained models that utilise the available transcripts. We did
+that using an additional text encoder. In the text encoder, word embeddings
+are extracted using the FinBERT model (Virtanen et al, 2019) and processed
+through a bi-directional long short-term memory (BLSTM) network (Hochre-
+iter and Schmidhuber, 1997). In the last stage, the outputs of the audio and
+text encoders are concatenated and passed through a softmax function which
+produces class probabilities.
+    As input features, we extracted logarithmic-Mel-filterbanks with 40 filters,
+using 25ms window with a stride of 10ms. To improve the signal-to-noise ratio,
+we applied mean normalisation to each sample.
+    The hyperparameters for the audio encoder are given in Table 7. The text
+encoder is a 2-layer BLSTM with an input size of 768 and an output of 512.
+As optimiser, we used Adam (Kingma and Ba, 2014), with a learning rate of
+1e-4 and a cross entropy loss.
+
+
+Table 7 Hyperparameters of the audio encoder.
+
+             Layer           Input size   Output size   Context    Dilation
+           TDNN 1                40           512          5          1
+           TDNN 2               512           512          3          2
+           TDNN 3               512           512          3          3
+           TDNN 4               512           512          1          1
+           TDNN 5               512          1500          1          1
+       Statistical pooling      1500         3000          /          /
+             Linear             3000          512          /          /
+Lahjoita puhetta                                                               21
+
+
+5.1 Gender classification
+
+Gender information plays an important role in many applications, from speech
+processing (Abdulla et al, 2001) to bias detection (Park et al, 2018). Thus,
+having a good gender classifier can help us enhance the speech processing
+models, as well as aid us in detecting the biases related to gender, that those
+models may contain. For that purpose, we built two gender classifiers, using
+different segment lengths.
+    The audio samples used to train the first model are cut to 50 seconds.
+The reason for not using the whole audio samples is that some of them might
+be too long to process. Additionally, the 50 seconds limit of the audio should
+contain a sufficient amount of information for the model to learn the task.
+    The gender classification models usually work with small (few seconds)
+audio segments, whereas the average length of the audio samples in our dataset
+is about 40 seconds. To make our model more comparable to the others, we
+constructed another model that uses audio segments up to 3 seconds. This
+choice is expected to degrade the performance of the model but will make it
+more reusable to other applications, where long segments are not available.
+
+
+Table 8 Accuracy of the models on the gender classification task.
+
+                       Model          Test    Multi-transcriber test
+                   3 seconds model    90.03            99.59
+                   50 seconds model   92.65            99.59
+
+
+
+   In Table 8, we can see how both models performed in terms of accuracy on
+the test sets (see Table 1 for set descriptions). From the results, we can observe
+that on the test set, the model using up to 50 second segments performs slightly
+better than the one using 3 second segments. This is expected, considering that
+longer segments contain more information. On the multi-transcriber test set,
+on the other hand, both models perform equally well, achieving almost perfect
+accuracy score. The significant difference in performance between both test sets
+could be attributed to the disproportion between male and female speakers.
+The multi-transcriber test set has many more female speakers than male, and
+as we will see later, the system is better at detecting the female speakers.
+
+
+5.2 Age classification
+
+Like gender, age information can also be beneficial in many areas. The age of
+the speaker can have a large impact on the performance of the ASR system
+(Wilpon and Jacobsen, 1996). Having a good age classifier can help us find
+which age group the ASR system struggles with the most, allowing us to
+improve the model on that end. Additionally, the age information can provide
+us with clues related to age biases that the model might contain.
+22                                                                           Moisio et al.
+
+
+   The age classification is a challenging task since there is no clear boundary
+that separates one age class from its neighbouring classes. For example, it is
+almost impossible to find a difference in speech between a 38-year-old person
+(age group 31-40) and a 41-year-old person (age group 41-50). Due to that,
+besides the standard accuracy metric, we also used relaxed accuracy, where
+the neighbouring classes are also considered as correct predictions.
+   For this task, we also developed two models similarly as we did in the gender
+task. One operating on up to 3-second segments, and another operating on
+longer, up to 50-second segments. This will give as a clue about what segment
+lengths are sufficient for learning the task.
+
+
+Table 9 Accuracy of the models on the age classification task.
+
+                                 Accuracy                    Relaxed Accuracy
+         Model          Test    Multi-transcriber test   Test    Multi-transcriber test
+     3 seconds model    33.59           40.16            79.28           78.48
+     50 seconds model   42.39           52.66            86.34           89.55
+
+
+
+   In Table 9, we can see the performance of both models on the test sets,
+using the standard and the relaxed accuracy. From the results, we can see
+that the model using 50 second segments performs significantly better, which
+indicates that more information is required for the model to learn this task.
+Additionally, by using the relaxed accuracy, we gained a large improvement,
+which suggests that most of the mistakes happen by confusing the actual class
+with one of the neighbouring classes.
+
+
+
+5.3 Dialect classification
+
+The participants in the Lahjoita puhetta campaign were encouraged to use
+their dialect and provide that information when recording the audio. Auto-
+matic dialect classification for Finnish is a challenging and underexplored task.
+The only previous attempt of combining audio and text modalities for Finnish
+dialect classification is a system combining FinBERT embeddings and a pre-
+trained Wav2Vec2 model, achieving good results (Hämäläinen et al, 2021).
+    Since traces of dialect do not occur in every word (or even sentence), we
+used longer segments for the dialect classification task. We limited the samples
+to up to 50 seconds. The reason that we did not use the whole audio is that
+some samples can be multiple minutes long, which makes them hard to process.
+    Besides the acoustic information, for this task, we additionally experi-
+mented with enriching the input with morphological information by utilising
+the transcripts. To utilise both the audio and the transcript information, we
+used only the audio files that have corresponding transcripts. In this exper-
+iment, instead of cutting the audio to 50 seconds, we discarded the samples
+Lahjoita puhetta                                                                23
+
+
+that are longer than that. We did so in order for the transcripts to match the
+audio.
+    To see if adding the transcripts has any benefit, we trained an audio-only
+model on the same samples as the model using audio and transcripts (we will
+refer to this as “audio subset”).
+    Lastly, instead of using the original transcripts, we experimented with the
+decoded transcripts from the initial-100h TDNN model (see Section 4.1). This
+model is trained on the same data as the model utilising audio and transcripts,
+except the 100 hours used for training the ASR model. This will give us an op-
+portunity to investigate how much the performance differs on ASR-generated
+transcripts and whether it is a good idea to decode the untranscribed part
+of the data and train the model on the whole audio and the ASR-generated
+transcripts.
+
+
+
+Table 10 Accuracy of the models on the dialect classification task.
+
+                       Model              Test    Multi-transcriber test
+                    whole audio           40.74             35.14
+                audio + transcripts       32.66             29.20
+              audio + ASR transcripts     29.19             30.97
+                    audio subset          39.73             38.83
+
+
+
+
+    The accuracy of the models is given in Table 10. Looking at the results, we
+can observe that the model trained on all the audio performs better than the
+one trained on the audio and the available transcripts. This could indicate that
+the dialect information is predominant in the audio since the transcripts are
+not able to capture information such as pronunciation and accent. Addition-
+ally, we can observe that using the ASR transcripts degrades the performance
+on the test set, but it improves it slightly on the multi-transcriber test set, in
+comparison to using the original transcripts. This could mean that the words
+affected by the dialect are also difficult for the ASR model, resulting in in-
+correct transcriptions. Further, the audio subset model performs better than
+its counterpart that additionally uses the transcripts. This could indicate that
+instead of providing additional information, the transcripts introduce noise to
+the model.
+    Generally, the accuracy of the models is relatively low in comparison to the
+other metadata classification tasks. This indicates that the dialect classification
+in this dataset is a very difficult task and more advanced methods might be
+required in order to get optimal results. In general, the use of dialects in
+Lahjoita puhetta may be weaker and less frequent than in datasets where the
+particular focus on dialects may have affected the choice of participants and
+collection methods.
+24                                                                         Moisio et al.
+
+
+5.4 Topic classification
+
+During the collection of Lahjoita puhetta, the participants were asked to
+choose a theme and then talk about topics within the theme. Due to the large
+number of topics, we used the themes (listed in Section 2.1) as labels, with the
+only difference being that we combined the three ”Media skills” themes into
+one.
+    Similar to the dialect classification, for this task we also cut the audio
+segments to 50 seconds and trained an audio-only model on the whole data.
+    Topic classification is often done on text. For that purpose, we trained a
+text-only model on the samples that are 50 seconds or less. Additionally, we
+tried utilising the acoustic and the morphological information by processing
+the audio and the transcripts together, just like in the dialect classification
+task. Furthermore, we investigated the performance of the model, when pro-
+vided with ASR decoded transcripts, instead of the gold-standard ones. The
+ASR transcripts are generated using the same initial-100h TDNN model as
+the one in the dialect classification task.
+    Lastly, we investigated the effect of the audio on the topic classification
+task. For that purpose, we developed an audio-only model that is trained on
+the same data as the models using the original transcripts.
+
+
+Table 11 Accuracy of the models on the topic classification task.
+
+                      Model              Test     Multi-transcriber test
+                    whole audio          65.65             73.93
+                     transcripts         82.06             88.65
+                  ASR transcripts        82.06             86.52
+                audio + transcripts      81.34             87.94
+              audio + ASR transcripts    80.14             86.52
+                    audio subset         57.10             69.47
+
+
+
+    The results for the topic classification task are given in Table 11. From
+the table, we can observe that the model that uses the original transcripts
+achieves slightly better results than the one using the ASR-generated tran-
+scripts on the multi-transcriber test set, whereas on the test set, they perform
+identically. Additionally, the models using only the transcripts achieve signif-
+icantly better results than the model using the whole audio, even though the
+audio-only model was trained on far more data. When jointly using the audio
+and the transcript information, we can see that there is a small degradation
+in comparison to using only the transcripts. This could indicate that the au-
+dio does not provide any additional information that would help the model.
+Another thing to consider is that the audio encoder that we are using is quite
+small, so a bigger model might be necessary if we want to benefit more from the
+acoustic information. When we combined the audio and the ASR-generated
+transcripts, we observed only a small degradation in the performance, in com-
+Lahjoita puhetta                                                             25
+
+
+parison to using the audio with the original transcripts. This could indicate
+that certain keywords affect the topic classification and the ASR system is
+good at detecting them. Using this knowledge, in future experiments we can
+generate transcripts for the untranscribed part of the data and use them in
+addition to the audio, to train a big model that utilises audio and transcript
+information. From the results obtained on the model trained on the subset of
+the audio, we can see that there is a significant degradation in the results in
+comparison to the model that uses only the transcripts. This confirms that
+the textual information content is sufficiently dense for this task. Generally,
+the models were able to learn the task relatively well, while still leaving some
+space for improvement, especially on the audio side.
+
+
+5.5 Analysis of metadata classification errors
+
+To further investigate which classes are challenging for the metadata classi-
+fication models, we evaluated them on each class individually. The results of
+the analysis are given in Figure 7. Additionally, in Figure 8 we can observe
+the number of samples per class that were used during the evaluation.
+
+
+
+
+Fig. 7 Metadata accuracy per class on the test set.
+
+
+
+    In the gender classification case, we can see that the model performs sig-
+nificantly better on the female examples. The reason could be that there is a
+high disproportion between male and female samples in the training set.
+    On the age classification task, we can observe that the model performs
+better on the lower age groups and struggles with the elderly, especially the
+ones in the 91-100 age group, where the model misclassified all the samples.
+    On the dialect classification plot, we can see that the model misclassified
+all the samples from several dialect groups. This is not surprising, considering
+26                                                                              Moisio et al.
+
+
+
+
+Fig. 8 Metadata class distribution for the test sets.
+
+
+
+
+that many of those dialect groups have only a couple of samples and the general
+accuracy of the model is low. To further investigate the mistakes that the model
+made on this task, we plotted a confusion matrix, presented in Figure 9. From
+the matrix, we can see that the HÄME dialects are mostly confused with
+TRAN and SAVO, which are neighbouring dialects in our dialect grouping.
+Similar observations can be made with the CNO dialect group, which is mostly
+confused with its neighbouring SAVO group.
+
+
+
+
+Fig. 9 Confusion matrix for the dialect classification model on the test set.
+Lahjoita puhetta                                                                27
+
+
+   On the topic classification plot, we can see that the model is performing
+well on almost all the classes. The weakest one seems to be the Rated R class,
+which generally has a low number of samples in the training and testing sets.
+
+
+6 Possible future directions
+
+Although we have demonstrated with multiple use-cases the usefulness of the
+collected corpus in this article, there are still numerous possibilities to utilise
+the dataset. Out of those possibilities, we plan to realise a few in the near
+future. Perhaps the most evident utilisation of the corpus is a speaker recog-
+nition system. The large number of speakers of various ages speaking different
+dialects would enable us to build a robust and accurate model for Finnish
+data. The carefully transcribed portion of the data would make an interesting
+resource for colloquial Finnish text to speech (TTS) systems. We hypothe-
+sise that the marked non-speech parts and disfluencies could be leveraged to
+create a more natural TTS that can hesitate, restart words, and make non-
+speech sounds at the appropriate places. The AED ASR experiments uncover
+clear difficulties with the long-form recordings in this dataset. The results on
+an ad-hoc segmented version of the development data portion were on par
+with the HMM/DNN systems’ results on the official data, which suggests that
+solving these technical difficulties would make AED systems viable approach
+for this data. The last future direction that we wish to mention concern the
+untranscribed part of the dataset. We have already demonstrated that it can
+be used for semi-supervised learning, and we plan to investigate its usefulness
+with other self-supervised and unsupervised methods. Specifically, we intend to
+build a truly Finnish Wav2Vec2 model, which would be pre-trained on purely
+Finnish data and fine-tuned with the large transcribed part of the corpus.
+    A similar effort for large-scale collection of donated speech for other lan-
+guages such as the second national language of Finland, i.e. the variety of
+Swedish spoken in Finland is already on-going. Efforts for applying this col-
+lection concept and tools for collecting minority languages spoken in Finland
+are also planned.
+
+
+7 Conclusions
+
+In this paper, we presented a new, large-scale, conversational Finnish speech
+corpus. The 3600 hours, out of which 1600 are transcribed, include over twenty
+thousand speakers from all age groups and from all the regions of Finland. To
+ensure the high quality of the transcripts, the transcribers were thoroughly
+evaluated using manual and automatic techniques. The techniques for data
+collection and annotation applied in this paper provide a valuable resource for
+future similar attempts at collecting large-scale data.
+    To establish that the Lahjoita puhetta data is useful for training ASR sys-
+tems, we built several hybrid HMM/DNN and end-to-end baseline models and
+28                                                                  Moisio et al.
+
+
+made them publicly available. The varied ASR experiments, with the best sys-
+tem achieving 21.75% WER, showed that the data is suitable for building such
+systems. This should also be compared with the initial word-level interanno-
+tator disagreement ranging between 13-20% on this data type. Furthermore,
+the large untranscribed part of the corpus can be utilised for unsupervised
+and semi-supervised training. The rich metadata provided by the participants
+allowed us to successfully train various metadata classification models, demon-
+strating further use-cases for the dataset. The benchmark metadata classifica-
+tion models are publicly released together with the ASR models.
+    The large and diverse Lahjoita puhetta dataset will be freely available for
+research purposes, and for commercial use at a low cost. We hope this encour-
+ages researchers and companies to further develop language technologies and
+bridge the gap between research and commercial use.
+
+
+
+Acknowledgements
+
+We are grateful for the Academy of Finland project funding number 337073
+“FIN-CLARIN as a Collaborative Platform for Speech Processing” and the
+Academy of Finland grant 329267 in Digital Humanities programme’s project
+“Movie Making Finland: Finnish fiction films as audiovisual big data, 1907–2017”.
+The computational resources were provided by Aalto ScienceIT.
+
+
+
+Statements and Declarations
+
+The authors have no relevant financial or non-financial interests to disclose.
+
+
+
+References
+
+Abdulla W, Kasabov N, Zealand DN (2001) Improving speech recognition
+  performance through gender separation. changes 9:10
+Baevski A, Zhou Y, Mohamed A, Auli M (2020) wav2vec 2.0: A framework for
+  self-supervised learning of speech representations. In: Larochelle H, Ranzato
+  M, Hadsell R, Balcan MF, Lin H (eds) Advances in Neural Information
+  Processing Systems, Curran Associates, Inc., vol 33, pp 12,449–12,460
+Bahdanau D, Chorowski J, Serdyuk D, Brakel P, Bengio Y (2016) End-to-end
+  attention-based large vocabulary speech recognition. In: 2016 IEEE Inter-
+  national Conference on Acoustics, Speech and Signal Processing (ICASSP),
+  pp 4945–4949, DOI 10.1109/ICASSP.2016.7472618
+Bahl L, Brown P, De Souza P, Mercer R (1986) Maximum mutual informa-
+  tion estimation of hidden markov model parameters for speech recognition.
+  In: ICASSP’86. IEEE International Conference on Acoustics, Speech, and
+  Signal Processing, IEEE, vol 11, pp 49–52
+Lahjoita puhetta                                                             29
+
+
+Carrive J, Beloued A, Goetschel P, Heiden S, Laurent A, Lisena P, Mazuet
+  F, Meignier S, Pincemin B, Poels G, Troncy R (2021) Transdisciplinary
+  Analysis of a Corpus of French Newsreels: The ANTRACT Project. Digital
+  Humanities Quarterly 15(1), URL https://hal.archives-ouvertes.fr/
+  hal-03166755, editors: Taylor Arnold, Jasmijn van Gorp, Stefania Scagli-
+  ola, and Lauren Tilton
+Chan W, Jaitly N, Le Q, Vinyals O (2016) Listen, attend and spell: A neural
+  network for large vocabulary conversational speech recognition. In: 2016
+  IEEE International Conference on Acoustics, Speech and Signal Processing
+  (ICASSP), pp 4960–4964, DOI 10.1109/ICASSP.2016.7472621
+Chiu CC, Han W, Zhang Y, Pang R, Kishchenko S, Nguyen P, Narayanan A,
+  Liao H, Zhang S, Kannan A, Prabhavalkar R, Chen Z, Sainath T, Wu Y
+  (2019) A comparison of end-to-end models for long-form speech recognition.
+  In: 2019 IEEE Automatic Speech Recognition and Understanding Workshop
+  (ASRU), pp 889–896, DOI 10.1109/ASRU46091.2019.9003854
+Cieri C, Miller D, Walker K (2004) The Fisher corpus: A resource for the next
+  generations of speech-to-text. In: LREC, vol 4, pp 69–71
+Creutz M, Lagus K (2002) Unsupervised discovery of morphemes. In: Proceed-
+  ings of the ACL-02 Workshop on Morphological and Phonological Learning,
+  Association for Computational Linguistics, pp 21–30, DOI 10.3115/1118647.
+  1118650, URL https://www.aclweb.org/anthology/W02-0603
+Creutz M, Lagus K (2007) Unsupervised models for morpheme segmentation
+  and morphology learning. ACM Transactions on Speech and Language Pro-
+  cessing (TSLP) 4(1):1–34
+Enarvi S (2018) Modeling conversational finnish for automatic speech recog-
+  nition. PhD thesis, Aalto University
+Enarvi S, Smit P, Virpioja S, Kurimo M (2017) Automatic speech recog-
+  nition with very large conversational Finnish and Estonian vocabular-
+  ies. IEEE/ACM Transactions on Audio, Speech, and Language Processing
+  25(11):2085–2097
+Garnerin M, Rossato S, Besacier L (2021) Investigating the impact of gen-
+  der representation in ASR training data: a case study on librispeech.
+  In: Proceedings of the 3rd Workshop on Gender Bias in Natural Lan-
+  guage Processing, Association for Computational Linguistics, Online, pp
+  86–92, DOI 10.18653/v1/2021.gebnlp-1.10, URL https://aclanthology.
+  org/2021.gebnlp-1.10
+Godfrey JJ, Holliman EC, McDaniel J (1992) SWITCHBOARD: Telephone
+  speech corpus for research and development. In: Acoustics, Speech, and Sig-
+  nal Processing, IEEE International Conference on, IEEE Computer Society,
+  vol 1, pp 517–520
+Graves A, Fernández S, Gomez F, Schmidhuber J (2006) Connectionist tempo-
+  ral classification: labelling unsegmented sequence data with recurrent neural
+  networks. In: Proceedings of the 23rd international conference on Machine
+  learning, ACM, pp 369–376
+Graves A, Mohamed A, Hinton G (2013) Speech recognition with deep recur-
+  rent neural networks. In: 2013 IEEE International Conference on Acoustics,
+30                                                                 Moisio et al.
+
+
+  Speech and Signal Processing, pp 6645–6649
+Hämäläinen M, Alnajjar K, Partanen N, Rueter J (2021) Finnish dialect iden-
+  tification: The effect of audio and text. arXiv preprint arXiv:211103800
+Hirsimäki T, Creutz M, Siivola V, Kurimo M, Virpioja S, Pylkkönen J (2006)
+  Unlimited vocabulary speech recognition with morph language models ap-
+  plied to Finnish. Computer Speech & Language 20(4):515–541
+Hochreiter S, Schmidhuber J (1997) Long short-term memory. Neural compu-
+  tation 9(8):1735–1780
+Hovy D, Spruit SL (2016) The social impact of natural language processing.
+  In: Proceedings of the 54th Annual Meeting of the Association for Computa-
+  tional Linguistics (Volume 2: Short Papers), Association for Computational
+  Linguistics, Berlin, Germany, pp 591–598, DOI 10.18653/v1/P16-2096, URL
+  https://aclanthology.org/P16-2096
+Iskra D, Grosskopf B, Marasek K, van den Heuvel H, Diehl F, Kiessling A
+  (2002) SPEECON – speech databases for consumer devices: Database spec-
+  ification and validation. In: Proceedings of the Third International Confer-
+  ence on Language Resources and Evaluation (LREC’02), European Lan-
+  guage Resources Association (ELRA), Las Palmas, Canary Islands - Spain,
+  pp 329–333
+Keung P, Niu W, Lu Y, Salazar J, Bhardwaj V (2020) Attentional speech
+  recognition models misbehave on out-of-domain utterances. arXiv preprint
+  arXiv:200205150
+Kim S, Hori T, Watanabe S (2017) Joint ctc-attention based end-to-end speech
+  recognition using multi-task learning. In: 2017 IEEE International Confer-
+  ence on Acoustics, Speech and Signal Processing (ICASSP), pp 4835–4839,
+  DOI 10.1109/ICASSP.2017.7953075
+Kingma DP, Ba J (2014) Adam: A method for stochastic optimization. arXiv
+  preprint arXiv:14126980
+Lennes M (2009) Segmental features in spontaneous and read-aloud Finnish.
+  Phonetics of Russian and Finnish general description of phonetic systems:
+  experimental studies on spontaneous and read-aloud speech
+Lindén K, Jauhiainen T, Lennes M, Kurimo M, Rossi A, Kurki T, Pitkänen O
+  (2022) Donate speech: Collecting and sharing a large-scale speech database
+  for Social Sciences, Humanities and Artificial Intelligence research and in-
+  novation. In: Witt A, Fisher D (eds) CLARIN Book, DeGruyter, chap 3.6,
+  pp xxx–xxx
+Manohar V, Hadian H, Povey D, Khudanpur S (2018) Semi-supervised train-
+  ing of acoustic models using lattice-free mmi. In: 2018 IEEE International
+  Conference on Acoustics, Speech and Signal Processing (ICASSP), pp 4844–
+  4848
+Narayanan A, Prabhavalkar R, Chiu CC, Rybach D, Sainath TN, Strohman
+  T (2019) Recognizing long-form speech using streaming end-to-end models.
+  In: 2019 IEEE Automatic Speech Recognition and Understanding Workshop
+  (ASRU), pp 920–927, DOI 10.1109/ASRU46091.2019.9003913
+Park JH, Shin J, Fung P (2018) Reducing gender bias in abusive language
+  detection. arXiv preprint arXiv:180807231
+Lahjoita puhetta                                                                          31
+
+
+Peddinti V, Povey D, Khudanpur S (2015) A time delay neural network ar-
+  chitecture for efficient modeling of long temporal contexts. In: Sixteenth
+  Annual Conference of the International Speech Communication Association
+Povey D, Ghoshal A, Boulianne G, Burget L, Glembek O, Goel N, Hanne-
+  mann M, Motlicek P, Qian Y, Schwarz P, Silovsky J, Stemmer G, Vesely K
+  (2011) The Kaldi speech recognition toolkit. In: IEEE 2011 Workshop on
+  Automatic Speech Recognition and Understanding, IEEE Signal Processing
+  Society, iEEE Catalog No.: CFP11SRW-USB
+Ravanelli M, Parcollet T, Plantinga P, Rouhe A, Cornell S, Lugosch L, Sub-
+  akan C, Dawalatabad N, Heba A, Zhong J, Chou JC, Yeh SL, Fu SW, Liao
+  CF, Rastorgueva E, Grondin F, Aris W, Na H, Gao Y, Mori RD, Bengio Y
+  (2021) Speechbrain: A general-purpose speech toolkit. 2106.04624
+Snyder D, Garcia-Romero D, Sell G, Povey D, Khudanpur S (2018) X-vectors:
+  Robust DNN embeddings for speaker recognition. In: 2018 IEEE Interna-
+  tional Conference on Acoustics, Speech and Signal Processing (ICASSP),
+  IEEE, pp 5329–5333
+Stolcke A (2002) Srilm-an extensible language modeling toolkit. In: Seventh
+  international conference on spoken language processing
+Virtanen A, Kanerva J, Ilo R, Luoma J, Luotolahti J, Salakoski T, Ginter
+  F, Pyysalo S (2019) Multilingual is not enough: BERT for Finnish. arXiv
+  preprint arXiv:191207076
+Waibel A, Hanazawa T, Hinton G, Shikano K, Lang KJ (1989) Phoneme recog-
+  nition using time-delay neural networks. IEEE transactions on acoustics,
+  speech, and signal processing 37(3):328–339
+Wang C, Riviere M, Lee A, Wu A, Talnikar C, Haziza D, Williamson M, Pino
+  J, Dupoux E (2021) VoxPopuli: A Large-Scale Multilingual Speech Corpus
+  for Representation Learning, Semi-Supervised Learning and Interpretation.
+  In: Proceedings of the 59th Annual Meeting of the Association for Compu-
+  tational Linguistics and the 11th International Joint Conference on Natural
+  Language Processing (Volume 1: Long Papers), Association for Computa-
+  tional Linguistics, Online, pp 993–1003, DOI 10.18653/v1/2021.acl-long.80
+Wilpon JG, Jacobsen CN (1996) A study of speech recognition for children
+  and the elderly. In: 1996 IEEE international conference on acoustics, speech,
+  and signal processing conference proceedings, IEEE, vol 1, pp 349–352
+
+
+
+A Transcriber instructions
+
+The transcribers were given the following guidelines:
+    Speech produced continuously is written on the same line without line breaks. A line
+break is marked at each point where the speaker clearly pauses. In addition to line breaks,
+breaks or their durations are not marked or separated in any other way. The Finnish alphabet
+(a-zåäö) is used to record the verbal content of speech. Normal spelling punctuation, such
+as periods, commas, or question marks, is not included in the transcription. Numbers are
+not used either. Words are written as accurately as possible in the exact form in which the
+speaker produced them, e.g., write “pitsaa”, not “pizzaa”. Do not attempt to correct any
+mistakes made by the speaker. Do not add any additional comments to the text. All words
+32                                                                               Moisio et al.
+
+
+can be written in lower case. If the word is clearly a proper noun, a capital letter may be
+used. However, words beginning an utterance or a sentence are not capitalised.
+     Hyphens or periods are used for punctuation only in the following special cases: A hyphen
+indicates, for example, a missed or “incorrectly started” word, e.g. “predi- president” or a
+word from which only the remainder can be heard, or from which the speaker speaks only
+the remainder: “-sident.” In the case of a compound whose suffix ends in the same vowel in
+which the suffix begins, a hyphen may be used between the parts: “tila-autolla” (”with a
+minivan”).
+     When there is a point in the speech where the speaker makes vague fill-in or hesitation
+sounds, pouts, coughs, laughs, yawns, or sighs so that the sound is clearly heard, and the
+speaker does not produce the speech at the same time, the sound can be marked with, for
+example: .fp (filled pause) can mark a complex or ambiguous fill or hesitation sound that is
+not sufficient to describe “mm”, “aa” or “öö”, .ct (clear throat), .cough (coughing), .laugh
+(laughing), .yawn (yawning), .sigh (sigh, loud inhalation and exhalation), .br (breath, single
+clearly audible in- or exhalation sound).
+     However, if the speaker, for example, laughs or yawns while speaking, do not try to
+include the laughter or yawn in the transliteration of the speech (for example, using the
+letters h). In such situations, precisely transcribing is not useful for the purpose of the
+material. The aim is to transcribe only the verbal content of the speech and, if necessary,
+the sounds to be heard between the words.
+

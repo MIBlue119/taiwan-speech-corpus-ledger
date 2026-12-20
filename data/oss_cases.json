@@ -12,7 +12,7 @@
   "funders": "Mozilla Foundation；NVIDIA；Bill & Melinda Gates Foundation；GIZ FAIR Forward（BMZ）；UK FCDO",
   "effort": "志工貢獻者 50,000 人（2019）→ 164,000 人（2021）→ 90 萬人（2024）；專職團隊人數未公開",
   "method": "crowdsourced",
-  "licence": "CC0",
+  "licence": "CC0（歷史版本自 commonvoice.mozilla.org 下載）；24.0 起經 Mozilla Data Collective 下載需帳號與服務條款，條款內容未查證",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：已知撥款僅為部分專案挹注（490 萬美元），Mozilla 基金會整體投入與人事費未公開，除以總時數會嚴重低估。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
@@ -25,7 +25,8 @@
    "OSS-06",
    "OSS-07",
    "OSS-08"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O02",
@@ -42,14 +43,15 @@
   "method": "crowdsourced",
   "licence": "CC0",
   "cost_per_hour_twd_est": 125100,
-  "derivation": "上限推估：3,400,000 USD ÷ 900 小時（Kiswahili，2023 年 3 月）= 3,778 USD/小時 ≈ 125,100 新臺幣/小時。該筆經費另含社群補助金、模型與應用開發、人事，且 Kinyarwanda 2,400 小時主要由 GIZ 另案與志工完成，故此數字只能當「每小時驗證語音最多攤到多少計畫經費」的天花板，不是錄音成本。",
+  "derivation": "計畫層級比值（非上限亦非成本）：3,400,000 USD ÷ 900 小時（Kiswahili，2023 年 3 月 GIZ 報告）= 3,778 USD/小時 ≈ 125,100 新臺幣/小時。分子含社群補助金、模型與應用開發與人事；分母只取史瓦希利語，而 Kinyarwanda 2,400 小時與 Luganda 550 小時另有 GIZ 支持（金額未公開）。此數字只說明「把一筆計畫經費除以時數會得到什麼量級」。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "low",
   "refs": [
    "OSS-03",
    "OSS-04",
    "OSS-05"
-  ]
+  ],
+  "funding_scope": "programme-level (Kiswahili programme incl. grants and model work); not recording cost"
  },
  {
   "id": "O03",
@@ -71,7 +73,8 @@
   "confidence": "high",
   "refs": [
    "OSS-53"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O04",
@@ -96,8 +99,10 @@
    "OSS-10",
    "OSS-11",
    "OSS-12",
-   "OSS-13"
-  ]
+   "OSS-13",
+   "OSS-59"
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O05",
@@ -106,7 +111,7 @@
   "languages": "22 種印度官方語言",
   "hours": 7348,
   "hours_note": "7,348 小時（朗讀 9%、即席 74%、對話 17%），16,237 位語者、145 區；已轉寫 1,639 小時（論文發表時）",
-  "funding_amount_original": "AI4Bharat 整體：36 crore INR（2022）→ 累計 70 crore INR（2025）；另有 MeitY Bhashini 支持（金額未公開）。非 IndicVoices 單案經費。",
+  "funding_amount_original": "AI4Bharat 整體：36 crore INR（3.6 億盧比，2022）→ 累計 70 crore INR（7 億盧比，2025）；另有 MeitY Bhashini 支持（金額未公開）。非 IndicVoices 單案經費。",
   "currency": "INR",
   "funding_twd_approx": 249900000,
   "funders": "Nilekani Philanthropies／EkStep Foundation；MeitY（Bhashini）",
@@ -114,7 +119,7 @@
   "method": "paid recording（田野付費錄音）",
   "licence": "CC-BY-4.0（資料）；MIT（工具）",
   "cost_per_hour_twd_est": null,
-  "derivation": "不計算金額。可推估的只有受訪者報酬結構：每人約 20 分鐘換半日工資，即每錄音小時約需 3 個半日＝1.5 個日薪（不含協調、品管、轉寫）。論文自述若每人只錄 4–5 分鐘，預算會變成 4–5 倍。",
+  "derivation": "不計算金額。受訪者報酬結構：論文以每人至少 20 分鐘換半日工資計酬，依此每錄音小時約 3 個半日＝1.5 個日薪；若改用論文總量（7,348 小時 × 60 ÷ 16,237 人 ≈ 27 分鐘/人），則約 1.1 個日薪／小時。兩者皆不含協調、品管、轉寫。論文自述若每人只錄 4–5 分鐘，預算會變成 4–5 倍。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "high（時數、人力）／low（金額歸屬）",
   "refs": [
@@ -122,7 +127,8 @@
    "OSS-15",
    "OSS-16",
    "OSS-55"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O06",
@@ -131,9 +137,9 @@
   "languages": "105 種語言與方言，165 區（目標 773 區）",
   "hours": 31278,
   "hours_note": "31,278 小時自發語音、2,122 小時轉寫、156,208 位語者（官網 2026-12）；目標 15 萬小時",
-  "funding_amount_original": "Google 出資（官方未載金額）；媒體標題稱 8 crore INR（無來源）",
+  "funding_amount_original": "Google 出資（官方未載金額）。媒體標題稱 8 crore INR，無來源，不採用。",
   "currency": "INR",
-  "funding_twd_approx": 28560000,
+  "funding_twd_approx": null,
   "funders": "Google（經 Google.org／Google India）",
   "effort": "外包廠商 Shaip、Megdap、Karya 在各區建立協調員網絡；GTS 收集圖片；每區至少 800 位語者、每人最多 15 分鐘；轉寫 10%",
   "method": "paid recording（廠商外包，看圖即席描述）",
@@ -148,7 +154,8 @@
    "OSS-19",
    "OSS-20",
    "OSS-56"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O07",
@@ -175,8 +182,10 @@
    "OSS-24",
    "OSS-25",
    "OSS-51",
-   "OSS-52"
-  ]
+   "OSS-52",
+   "OSS-57"
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O08",
@@ -201,7 +210,8 @@
    "OSS-27",
    "OSS-28",
    "OSS-29"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O09",
@@ -210,9 +220,9 @@
   "languages": "威爾斯語",
   "hours": 85,
   "hours_note": "2019 年 6 月：41 小時已驗證、708 位志工；2020 年 8 月：85 小時、1,285 人",
-  "funding_amount_original": "威爾斯政府撥款：Macsen 239,997 GBP（2016–2020）、GALLU 77,703 GBP（2013–14）、Lleisiwr 20,000 GBP（2017–18）；用於語音應用與研究，非直接購買錄音",
+  "funding_amount_original": "威爾斯政府撥款：Macsen 239,997 GBP（2016–2020，使用 Common Voice 資料開發語音助理）、Lleisiwr 20,000 GBP（2017–18）；另 GALLU 77,703 GBP（2013–14）早於 Common Voice 合作。皆為應用與研究經費，非購買錄音。",
   "currency": "GBP",
-  "funding_twd_approx": 14284710,
+  "funding_twd_approx": 10997873,
   "funders": "Welsh Government",
   "effort": "大學研究團隊＋志工 1,285 人",
   "method": "crowdsourced",
@@ -224,7 +234,8 @@
   "refs": [
    "OSS-30",
    "OSS-31"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O10",
@@ -247,7 +258,8 @@
   "refs": [
    "OSS-32",
    "OSS-33"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O11",
@@ -269,8 +281,10 @@
   "confidence": "medium",
   "refs": [
    "OSS-34",
+   "OSS-58",
    "OSS-35"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O12",
@@ -294,7 +308,8 @@
    "OSS-48",
    "OSS-49",
    "OSS-50"
-  ]
+  ],
+  "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone"
  },
  {
   "id": "O13",
@@ -317,7 +332,8 @@
   "refs": [
    "OSS-44",
    "OSS-54"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O14",
@@ -339,7 +355,8 @@
   "confidence": "high",
   "refs": [
    "OSS-36"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O15",
@@ -354,14 +371,15 @@
   "funders": "研究機構或企業自籌",
   "effort": "以自動對齊、爬取與篩選為主；人力未公開",
   "method": "found data",
-  "licence": "見官方倉庫（論文頁未載）",
+  "licence": "未查證（論文摘要頁未載）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：非專為建庫錄音，無可比經費。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-37"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O16",
@@ -376,14 +394,15 @@
   "funders": "研究機構或企業自籌",
   "effort": "以自動對齊、爬取與篩選為主；人力未公開",
   "method": "found data（志工朗讀＋研究者對齊）",
-  "licence": "CC BY 4.0（公眾領域來源）",
+  "licence": "來源為公眾領域有聲書；資料集授權未在論文載明",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：非專為建庫錄音，無可比經費。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-38"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O17",
@@ -398,14 +417,15 @@
   "funders": "研究機構或企業自籌",
   "effort": "以自動對齊、爬取與篩選為主；人力未公開",
   "method": "found data",
-  "licence": "CC0（歐洲議會資料）",
+  "licence": "未在論文摘要頁查證（歐洲議會公開資料）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：非專為建庫錄音，無可比經費。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-39"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O18",
@@ -420,14 +440,15 @@
   "funders": "研究機構或企業自籌",
   "effort": "以自動對齊、爬取與篩選為主；人力未公開",
   "method": "found data",
-  "licence": "CC BY 4.0",
+  "licence": "未在論文摘要頁查證",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：非專為建庫錄音，無可比經費。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-40"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O19",
@@ -442,14 +463,15 @@
   "funders": "研究機構或企業自籌",
   "effort": "以自動對齊、爬取與篩選為主；人力未公開",
   "method": "found data",
-  "licence": "CC BY 4.0（論文頁）",
+  "licence": "未查證（摘要頁的 CC BY 4.0 為論文授權，資料集授權須另查）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：非專為建庫錄音，無可比經費。",
   "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-41"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O20",
@@ -471,7 +493,8 @@
   "confidence": "high",
   "refs": [
    "OSS-42"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O21",
@@ -493,7 +516,8 @@
   "confidence": "medium",
   "refs": [
    "OSS-43"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O22",
@@ -515,7 +539,8 @@
   "confidence": "medium",
   "refs": [
    "OSS-45"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O23",
@@ -537,7 +562,8 @@
   "confidence": "medium",
   "refs": [
    "OSS-46"
-  ]
+  ],
+  "funding_scope": null
  },
  {
   "id": "O24",
@@ -559,6 +585,7 @@
   "confidence": "medium",
   "refs": [
    "OSS-47"
-  ]
+  ],
+  "funding_scope": null
  }
 ]

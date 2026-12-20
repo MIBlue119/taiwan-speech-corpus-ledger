@@ -1,0 +1,760 @@
+                                              Is Semi-Automatic Transcription Useful in Corpus Creation?
+                                                   Preliminary Considerations on the KIParla Corpus
+
+                                                        Martina Simonotti1 , Ludovica Pannitto1 , Eleonora Zucchini2
+                                                                     Silvia Ballarè1 , Caterina Mauri1
+                                                                          University of Bologna, Bologna - Italy
+                                                                              1
+
+                                                                        Masaryk University, Brno - Czech Republic
+                                                                          2
+
+                                                              martina.simonotti@studio.unibo.it, ludovica.pannitto@unibo.it,
+                                                     eleonora.zucchini@mail.muni.cz, silvia.ballare@unibo.it, caterina.mauri@unibo.it
+
+                                                                                              Abstract
+                                         This paper analyses the implementation of Automatic Speech Recognition (ASR) into the transcription workflow of
+
+
+
+
+arXiv:2603.16258v1 [cs.CL] 17 Mar 2026
+                                         the KIParla corpus, a resource of spoken Italian. Through a two-phase experiment, 11 expert and novice transcribers
+                                         produced both manual and ASR-assisted transcriptions of identical audio segments across three different types of
+                                         conversation, which were subsequently analyzed through a combination of statistical modeling, word-level alignment
+                                         and a series of annotation-based metrics. Results show that ASR-assisted workflows can increase transcription
+                                         speed but do not consistently improve overall accuracy, with effects depending on multiple factors such as workflow
+                                         configuration, conversation type and annotator experience. Analyses combining alignment-based metrics, descriptive
+                                         statistics and statistical modeling provide a systematic framework to monitor transcription behavior across annotators
+                                         and workflows. Despite limitations, ASR-assisted transcription, potentially supported by task-specific fine-tuning,
+                                         could be integrated into the KIParla transcription workflow to accelerate corpus creation without compromising
+                                         transcription quality.
+
+                                         Keywords: corpus creation, spoken Italian, automatic speech recognition
+
+                                                         1.    Introduction                          workflow that supports the creation of the KIParla
+                                                                                                     Corpus (Mauri et al., 2019; Ballarè et al., 2020), a
+                                         As automatic speech recognition (henceforth, ASR)           modular and growing resource of spoken Italian.
+                                         systems have become increasingly accurate, re-              The resource and current transcription workflow
+                                         searchers have begun to question whether they               are described in Section 2. Section 3 is devoted
+                                         could be effectively integrated into the construction       to a brief literature review on the topic. Section 4
+                                         pipeline of spoken resources. Manually transcrib-           presents the experimental setup designed to evalu-
+                                         ing spoken data is an extremely time-consuming              ate the effect of introducing an ASR step into the
+                                         task, with transcription-time to real-time ratios           workflow, while section 5 provides preliminary re-
+                                         reaching up to 47 times the duration of the audio           sults and considerations. Finally, Section 7 details
+                                         for the most challenging multilogues (Gorisch and           limitations and future work1 .
+                                         Schmidt, 2024). ASR-based transcription is also
+                                         estimated to be twenty to forty times cheaper, given          2.    The KIParla Corpus Methodology
+                                         that manual transcription typically involves hiring
+                                         professional transcribers (Umair et al., 2022). In          KIParla (Mauri et al., 2019; Ballarè et al., 2020)2
+                                         addition, proper training for transcribers is often         is a growing corpus of spoken Italian, the product
+                                         required, and the transcription protocol must be            of a collaborative effort between primarily the Uni-
+                                         both thorough, to ensure consistency, and practi-           versities of Bologna and Turin. At the moment of
+                                         cal, to be feasible for fully manual pipelines. More-       writing, it consists of around 228 hours of record-
+                                         over, while transcription is often perceived as the         ing and approximately 2M transcribed tokens, and
+                                         most objective part of the resource creation pro-           is freely available for consultation through aligned
+                                         cess, there is ample evidence suggesting that even          transcriptions, as well as full transcripts both in
+                                         for languages with a solid written tradition, native        orthographical (i.e., following Italian standard or-
+                                         speakers tend to paraphrase and regularize the sig-         thography) and conversational format. KIParla
+                                         nal (Himmelmann, 2018; Jung and Himmelmann,                 conversations are recorded in ecological settings,
+                                         2011) with human error rates ranging from 3% to             which range from university classes to participants’
+                                         10%, depending on the nature of the input speech
+                                         and the amount of time dedicated to the transcrip-              1
+                                                                                                           Data and code for this study are pro-
+                                         tion task (Ghyselen et al., 2020).                           vided     at    https://github.com/KIParla/
+                                            In this paper, we describe the first steps taken to-      asr-assisted-transcription.
+                                                                                                         2
+                                         wards the introduction of ASR models in the current               https://kiparla.it/
+homes and can involve up to 5 speakers of various         speech is spontaneous and interactionally com-
+ages, genders, origins, occupations and education         plex and it can also be affected by audio quality,
+levels. Therefore, the corpus encompasses a di-           overlapping turns and linguistic variation (Ghyselen
+verse range of Italian spoken varieties and often         et al., 2020; Liesenfeld et al., 2023). Elements such
+capture non-standard linguistic features. Conversa-       as backchannels, interjections, filled pauses, and
+tion types in the resource are also quite variable, in-   paralinguistic cues (Umair et al., 2022; Zayats et al.,
+cluding near-monologues (recorded from university         2019) pose significant transcription challenges.
+lectures), semi-structured interactions (e.g., oral       Even among human transcribers disagreements
+exams, office hours and interviews) as well as com-       mainly involve function words and backchannels,
+pletely free conversations. This variability signifi-     while content words are less prone to error (Za-
+cantly affects the number of conversational over-         yats et al., 2019). ASR systems, however, are
+laps between speakers, which inevitably reduces           trained primarily on standard, monologic speech
+the accuracy of off-the-shelf ASR models, as they         and tend to ignore conversational features, treating
+typically struggle with speaker diarization. All con-     them as noise (Lopez et al., 2022; Yamasaki et al.,
+versations in KIParla are transcribed manually, to        2023). As a result, although they perform well in
+guarantee a high level of accuracy and allow spe-         controlled settings, their performance decreases
+cial cases to be treated individually. The software       in spontaneous and real-world conversational con-
+adopted for the transcription is elan (ela, 2024),        texts (Cumbal et al., 2024; Gaur et al., 2016).As far
+that allows for precise time-alignment. The con-          as the evaluation is concerned, transcription accu-
+versations are segmented into transcription units         racy is commonly evaluated using the Word Error
+(TUs) based on prosodic and/or semantic criteria          Rate (WER, (Klakow and Peters, 2002)), where
+and content is transcribed in accordance with Ital-       a lower WER indicates higher transcription qual-
+ian orthographic norms and a set of conventions           ity. Gaur et al. (2016) suggest that a WER above
+to represent prosodic and interactional features          30% marks the point where manual transcription
+inspired by Jefferson notation (Jefferson, 2004):         becomes more efficient than ASR-assisted tran-
+the conversational conventions adopted include            scription. However, it has been criticized for con-
+symbols to mark, for instance, overlapping speech,        versational data: Liesenfeld et al. (2023) argue that
+pauses, prolongations, non-verbal behaviour e.g.,         WER oversimplifies performance and ignores key
+((applaude)), ‘claps’ ((ride)), ‘laughs’, and so on       discourse features such as disfluencies or overlaps,
+(see Table 1 for an example from the current ex-          while Gorisch and Schmidt (2024) note that WER
+periment and Table 2 for a complete reference to          tends to exaggerate omissions, especially of hesi-
+the set of symbols employed in transcription). In         tation markers and backchannels. Despite these
+order to get from source audio to fully queryable         limitations, WER remains the standard metric for
+transcript, a team of linguists with various areas of     ASR evaluation, and, to out knowledge, no widely
+expertise are involved, including properly trained        accepted alternatives designed for conversational
+and regularly monitored student interns. Transcrip-       contexts currently exist. For all these reasons, the
+tions produced by interns are then fully revised by       literature provides limited support for ASR-assisted
+an expert linguist, in order to mitigate differences      transcription workflows. The most comprehensive
+introduced by transcribers that might tend to over-       study to date (Gorisch and Schmidt, 2024) reports
+or under-represent given phenomena, and to cross-         that correcting ASR output requires comparable
+check internal consistency. However, it is important      time and effort to manual transcription. Similar find-
+to underline how even revised content cannot be           ings are reported by Ghyselen et al. (2020), while
+considered “Gold standard” in the sense that is           Liesenfeld et al. (2023) emphasize that current ASR
+usually intended in NLP research. In linguistic re-       systems prioritize lexical content over temporal and
+search, data are not direct reflections of physical       interactional features. However, these studies often
+phenomena, but rather representation of linguistic        rely on datasets with dialectal variation or subopti-
+events. Consequently, within this context, transcrip-     mal recording conditions, which may limit the gen-
+tions are not an objective reflection of speech, but      eralizability of their conclusions. Within the KIParla
+rather abstract and interpretative acts shaped by         context, an additional methodological difference is
+methodological choices and theoretical frameworks.        relevant: in the design adopted by Gorisch and
+In this sense, it is impossible to escape subjectivity,   Schmidt (2024), manual and ASR-assisted work-
+which is not considered ’noise’ to eliminate, but an      flows are not applied to the same audio segments,
+integral part of the data itself (Lehmann, 2004).         preventing direct one-to-one comparison. Their re-
+                                                          sults nevertheless highlight that transcription time
+                                                          is more strongly influenced by transcriber identity
+            3.   Literature Review                        and expertise than by the transcription method it-
+                                                          self. This factor is particularly relevant for KIParla,
+When dealing with conversational data, transcrip-         where the corpus is mainly produced by student
+tion extends beyond speech-to-text conversion:
+  speaker start   end     transcription                                         translation
+  SP2     3.14    6.07    sì (.) non era pesantissima                           yes (.) it wasn’t too rich
+  SP1     6.34    7.52    per niente [(ha-)]                                    not at all [(the-)]
+  SP2     7.22    10.09   [uni]ca cosa, ho esagerato un po’ con l’olio forse    [the on]ly thing is, I exaggerated a bit with oil
+                          però                                                  maybe but
+  SP1     10.85   12.28   ma nell’impasto? no fuori,                            but in the dough? no outside,
+  SP2     12.46   15.76   °fuori° (.) nell’im[pasto ce ne ho messo il] giusto   °outside° (.) in the d[ough I put just] enough
+                          però in padella                                       but in the pan
+  SP3     13.39   14.36   [nella padella]                                       [in the pan]
+  SP2     16.97   28.63   xxxx ha detto metti: quello là: l’olio da friggere    xxxx said pu:t that there: the frying oil so they
+                          così vengono meglio ho detto okay (.) e ho fatto      cook better I said okay (.) and I did it but in
+                          però praticamente ho f- (pure) °ho messo:° tutto      practice I d- (also) °I pu:t° the whole bottom of
+                          il fondo della padella era pieno di olio              the pan was full of oil
+
+Table 1: Extract of a transcription of a free conversation from KPS021, KIPasti module (Mauri et al.,
+2024a). Seven transcription units are shown, with their respective time boundaries, uttered by three
+different speakers. Text is enriched with Jefferson-style notation.
+
+
+ Symbol              Meaning                                       Conversation    Extract Tokens/min Types/min
+ word,               Weakly rising intonation                      type
+ word?               Rising intonation                             Free              A       183.23     64.39
+ word.               Falling intonation                            conversation      B       199.31     78.08
+ wo:rd               Prolonged sound                               Semi-structured   A       172.30     52.85
+ (.)                 Short pause                                   interview         B       170.80     51.04
+ word=word           Prosodically linked units                     Interviews with   A       199.45     61.49
+ °word°              Lower volume                                  L2 material       B       180.61     70.15
+ WORD                Higher volume
+ wor-                Interrupted word                             Table 3: Tokens and Types per minute in “Gold”
+ >word<              Faster speech                                transcriptions for the 6 considered 10-minute ex-
+ <word>              Slower speech                                tracts.
+ [word]              Overlapping speech
+ (word)              Uncertain transcription (tran-
+                     scriber’s guess)                                We selected seven 10-minute extracts from avail-
+ xxx                 Unintelligible sequence (one x per           able conversations, showcasing different features:
+                     syllable)                                    two extract were selected from free conversation
+ ((laughs))          Non-verbal behavior                          (see Table 1), two extracts of semi-structured in-
+                                                                  terviews (see Table 4) and three interviews with
+        Table 2: Transcription conventions                        L2 material (see Table 5). Full statistics about the
+                                                                  extracts are reported in Table 3. As the examples il-
+                                                                  lustrate, the conversations differ in several respects,
+interns with limited transcription experience and                 each of which may influence the outcome of the
+high turnover. Consequently, developing a reliable                experiment in distinct ways. Kitchen-table conver-
+methodology that can support novice transcribers                  sations tend to show shorter turns, more frequent
+may be especially beneficial.                                     overlaps, and a higher rate of speaker changes. In
+                                                                  contrast, semi-structured interviews are predom-
+                                                                  inantly monologic. Finally, interview SBIB003 is
+   4.    Data, Experimental Setup and                             characterised by reduced fluency, a greater number
+             Research Questions                                   of self-repairs, and less predictable lexical choices.
+                                                                     The experiment consisted of two transcription
+The aim of our experiment is to explore the pos-                  sessions. During Phase 1 (“Manual”), participants
+sibility of introducing an ASR transcription step in              transcribed an extract from scratch using elan, fol-
+the current KIParla workflow, as a preliminary step:              lowing the usual pipeline. During Phase 2 (“ASR-
+transcribers would be therefore asked to correct the              assisted”) they received an ASR-generated tex-
+ASR output instead of starting the transcription task             tual transcription, obtained via openai-whisper
+from scratch. To carry out the experiment, 11 tran-               large model (Radford et al., 2023): they manually
+scribers (4 “expert” transcribers and 7 “novices”,                assigned speaker turns, then revised the ASR out-
+based on their transcription experience3 ) were re-               put by importing .srt files, one per speaker, into
+cruited among interns on a voluntary basis.                       elan, where they also added Jefferson notation.4
+
+   3                                                                  4
+    Interns who had already transcribed at least 45 min-              The only exception with respect to the usual pipeline
+utes of speech were considered experts, see Table 10 in           was the use of =, which was excluded both to simplify the
+Appendix.                                                         task and because it proved particularly difficult to apply
+ speaker    start end          transcription                                    translation
+ SP1        684.82 687.56      il tuo posto del cuore di bologna                the place of your heart in Bologna
+ SP1        688.01 689.78      non so anche solo un bar                         I don’t know maybe just a cafeteria
+ SP2        689.80 690.29      [mh]                                             [mhm]
+ SP1        689.83 691.95      [a cui se]i particolarmente affezionata,         [that you]’re particularly fond of
+ SP2        692.63 693.13      mh                                               mhm
+ SP2        695.10 697.55      e:h forse: mh:h                                  e:h maybe uh:m
+ SP2        698.37 702.64      mangiare un gelato seduti sul gradino di         having an ice-cream while sitting on a step
+                               piazza santo stefano ((ride))                    in Piazza Santo Stefano ((laughs))
+ SP1        701.80 702.39      a:h                                              a:h
+ SP1        702.64 703.74      lì è bellis[simo]                                it’s really beautiful th[ere]
+ SP2        703.21 705.34      [perchè lì] piazza santo stefano mi piace        [because I] really like Piazza Santo Ste-
+                               molto                                            fano
+ SP2        705.36 707.39      poi c’ha di fianco la mia gelateria preferita,   it’s also near my favourite ice-cream place
+ SP2        707.64 709.97      e quindi spesso d’estate col mio ragazzo         so we often go in the summer with my
+                               andiamo                                          boyfriend
+ SP2        710.02 714.66      andiamo lì prendiamo il gelato e ci sedi-        we go there have an ice-cream and sit
+                               amo: in piazz[a: santo s]tefano >°quindi         do:wn in Piazza: Santo Stefano >°so
+                               forse quello [sì°]<                              maybe that [yes°]<
+
+Table 4: Extract of a transcription of a semi-structured interview from PBA001, ParlaBO module (Mauri
+et al., 2024b)). Text is enriched with Jefferson-style notation.
+
+
+The extracts were assigned adopting a schema                    ternal consistency of the resource?
+that guaranteed to obtain at least two versions, one
+manual and one ASR-assisted, for each extract.
+It was also ensured that the same participant did                                     5.    Results
+not work on the same extract twice. Each tran-
+scription session lasted 120 minutes. Participants              5.1.    Descriptive Statistics and
+were asked to record their transcription progress                       Comparison with “Gold”
+every 30 minutes, indicating the number of sec-                 As a first step to assess similarity across transcrip-
+onds transcribed, as shown in Table 6. For each                 tions, a comprehensive set of statistics was gener-
+of the selected segments, we also collected an in-              ated, including general metrics (e.g., total number
+dependently produced Gold standard transcription,               of TUs, average TU length), several per-minute
+which is the one revised by the expert linguist and             statistics (covering TU duration, counts of linguistic
+currently available for consultation5 .                         tokens and non-verbal-behaviors, number of short
+   Prior to analysis, all transcriptions were cleaned           pauses, errors and unknown tokens), and average
+and standardized to ensure consistency. This in-                measures (e.g., average number of tokens per TU,
+cluded removing characters such as spurious new-                average TU duration). Finally, each transcription
+lines, tabs, double spaces, non-Jefferson symbols               was linked to annotator metadata, particularly their
+and short pauses at the beginning or end of a tran-             transcription experience.
+scription unit (TU). Orthographic corrections were
+                                                                   To evaluate the similarity of “Manual” and “ASR-
+then applied to restore standard spellings (e.g., pò >
+                                                                assisted” annotations to the “Gold”, delta values
+po’, perchè > perché, etc.). Bracket Jefferson sym-
+                                                                were calculated as the difference in the computed
+bols were verified for proper balance and formatting
+                                                                value for the Gold transcript and for each of the
+across types (e.g., °°, [], (.), (),<>,><). Spac-
+                                                                transcripts produced by participants, namely, ∆M
+ing consistency around brackets and punctuation
+                                                                for Manual transcripts, and ∆A for ASR-assisted
+was normalised and numbers were converted from
+                                                                ones. These deltas were averaged across ex-
+digits into words. After pre-processing, transcrip-
+                                                                tracts for the three data types (interviews, free-
+tions were normalised, tokenised, and Jefferson
+                                                                conversations, L2-interviews) for both expert and
+notation was transformed into token-level features.
+                                                                novice transcribers. To ensure consistency and
+   Given this setting, we investigate two main re-
+                                                                avoid missing data, all deltas were computed over
+search question: (RQ1) Can automatic transcrip-
+                                                                the first two minutes of transcription (that all partici-
+tion help speed up the corpus creation process,
+                                                                pants reached) and rounded to two decimal places.
+without compromising quality? and (RQ2) Can au-
+                                                                   Deltas closer to zero indicate greater similarity to
+tomatic transcription help us better monitor the in-
+                                                                the gold standard. When |∆A | < |∆M |, the ASR-
+by interns.                                                     assisted transcription is more similar to the gold;
+    5
+      For “L2-interviews”, which are not yet available for      when |∆M | < |∆A |, the Manual approach yields a
+consultation, we autonomously produced a Gold version           more faithful transcription. Opposing signs suggest
+for comparison.                                                 that the two methods behave differently in relation
+ speaker       start end     transcription                                translation
+ SP1           830.44 832.43 parla- m:h che lingua parlate?               you spea- uh:m which language do you
+                                                                          speak?
+ SP2           832.79 835.93 [bangla] sì è la lingua:: bangla che par- [bangla] yes it’s the bangla:: language they
+                             lan[o]                                       spe[ak]
+ SP1           832.79 833.33 [quale li:-]                                 [which la:-]
+ SP1           835.86 836.34 [e:]                                         [a:nd]
+ SP2           836.17 839.12 [p]erò eh tutti quanti lo sanno anche ital- [b]ut eh everybody has no problem with
+                             iano °tranquilla[mente°]                     Italian °as [well]°
+ SP1           838.72 843.35 [okay] e lo mi- mischiate un po’ [con [okay] and you mi- mix it [with Italian] a bit
+                             l’italiano] quando parlate fra di [voi o]    when you speak among each [other or]
+ SP2           840.68 841.36 [sì sì]                                      [yes sure]
+                             [. . . ]                                     [. . . ]
+ SP2           870.55 879.56 no esempio è quando noi parliamo no an example is when we speak some
+                             qualche argomenti di proprio cioè proprio topics of exactly I mean exactly ital- there
+                             ital- c’è un posto qui allora parliamo come: is a place here so we speak like:
+ SP2           879.81 881.86 come italiano cioè proprio le cose           like Italian I mean exactly the things
+ SP2           881.91 890.27 però eh quando noi parliamo la roba di per but eh when we speak stuff of for the family
+                             la famiglia (.) allora vabbè utilizziamo il (.) so then we use bangla language for for
+                             lingua bangla per per la famiglia assoluta- the family absolutely
+                             mente
+
+Table 5: Extract of a transcription of an L2 interview from SBIB003, StraParlaBO module (see Zucchini
+et al. accepted; Mauri et al. 2025 and Zucchini et al. (2026)). Text is enriched with Jefferson-style notation.
+
+                                      Manual Phase                                       ASR-assisted Phase
+ Transcriber    conversation         30 min 60 min   90 min   120 min   conversation        30 min 60 min 90 min   Final
+ A              L2-interview2          60      129    193       232     L2-interview1         74      110   153     195
+ E              interview1            117      268    378       503     free-conversation1   113      257   360     465
+ I              L2-interview1          69      138    229       254     interview1            71      133   206     290
+ O              free-conversation1    120      220    396       406     L2-interview2         90      180   254     304
+ L              L2-interview1          51      118    224       280     interview1            41       79   130     175
+ M              interview1             48       90    149       212     free-conversation1    67      162   239     284
+ N              interview2             70      144    213       242     L2-interview3         64      117   180     187
+ R              free-conversation1     40       72    135       185     L2-interview2         64      104   173     191
+ S              free-conversation2    180      300    410       491     interview2            49      110   155     197
+ U              L2-interview3          82      147    236       265     free-conversation2    42       77   110     145
+ V              L2-interview2          53       73    138       185     L2-interview1         69      149   217     251
+
+Table 6: Audio extracts assigned to both expert (top pane of the table) and novice transcribers (bottom
+pane) in the two phases of the experiment, along with transcription times comparison. In the ASR-assisted
+phase only three measures were collected, as the first part of the session was used to pre-process the
+Whisper output. Measures are expressed in seconds. See also Figures 3 and 4 in Appendix.
+
+
+to the Gold: a positive ∆ indicates that intervention           number of TUs per minute, ASR-assisted transcrip-
+of the reviewer would add something (e.g., provide              tions in the interview show the highest deltas (e.g.,
+a more fine-grained segmentation into TUs, add to-              +28.17 at minute 2), reflecting finer segmentation
+kens etc.,), while a negative ∆ signals the opposite.           than the Gold, while Manual also oversegments
+Table 7 shows delta values for two metrics: number              but less dramatically. In free conversation, deltas
+of tokens per minute and number of transcription                are generally small, with Manual slightly closer to
+units (TUs) per minute. Concerning the former, the              the reference by minute 2. In the L2-interview, both
+interview module shows relatively small deltas for              workflows begin with high TU deltas but decrease
+ASR-assisted transcriptions (e.g., –1 at minute 1),             over time, with ASR-assisted falling more sharply,
+suggesting closer alignment with the Gold output.               suggesting an increase in undersegmentation.
+Manual transcriptions diverge more notably (e.g.,
+–16 at minute 2), indicating underproduction. In free
+conversation, both workflows tend to overproduce,               5.2.    Word-level Alignment and Word
+but ASR-assisted shows larger deltas (e.g., +41                         Error Rate
+at minute 2), pointing to greater deviation from the
+Gold. In L2-interviews, both workflows show incon-              Transcriptions of the same recording were aligned
+sistent alignment: Manual deltas are positive and               against their “Gold” counterpart through a word-
+stable (+16), while ASR-assisted values fluctuate,              level alignment pipeline. The process relies on the
+ending with a drop at minute 2 (–22). Turning to the            Needleman-Wunsch algorithm (Needleman and
+                                                                Wunsch, 1970) to identify matches, insertions, dele-
+                          tokens per minute   TUs per minute
+ Module              ∆       0    1       2       0       1         2
+ interview           ∆M     ↓5   ↓8     ↓16   ↑4.67 ↑11.33     ↑20.17
+ interview           ∆A     ↑2   ↓1      ↓8   ↑7.67 ↑18.33     ↑28.17
+ free-conversation   ∆M     ↑6 ↑15      ↑29   ↑6.83 ↑11.00     ↑14.33
+ free-conversation   ∆A     ↑4 ↑22      ↑41   ↑1.83   ↑2.00     ↑0.33
+ L2-interview        ∆M     ↑2 ↑15      ↑16   ↓7.47 ↓16.67     ↓20.53
+ L2-interview        ∆A   ↓11    ↑8     ↓22   ↑4.53   ↑7.73     ↑2.87
+
+
+Table 7: Deltas in tokens per minute and number
+of transcription units per minute across modules
+and transcription methods (Gold vs. Manual/ASR-
+assisted) at time intervals 0–2 minutes. Positive                       Figure 1: Percentage of overlap errors, novices’
+values are identifies by a ↑ symbol while negative                      transcriptions
+values by a ↓ one.
+
+
+tions and substitutions needed to align the two to-
+ken sequences. To guarantee a valid comparison,
+the alignment was constrained to the portion of
+the transcript shared by both files, based on their
+temporal overlap. This alignment process was car-
+ried out to facilitate the following computation of
+the Word Error Rate (Klakow and Peters, 2002),
+which is defined as W ER = S+D+I              S+D+I
+                                          = S+D+C                       Figure 2: Percentage of overlap errors, experts’
+                                     N
+with S (substitutions), D (deletions), and I (inser-                    transcriptions
+tions) representing errors, C the number of correct
+words, and N the total number of words in the ref-
+erence (i.e., Gold) transcript. The output consists                     scriber inserted only one notation on the longer
+of aligned token sequences where mismatches are                         TU; non-severe, in case of repeated consecutive
+explicitly marked with gap symbols, allowing for                        parenthesis ([[) or unclosed parenthesis. Cases of
+systematic comparison across annotation layers.                         overlap with non-verbal behaviour (such as ((ride)),
+Despite the limitations discussed in 3, we introduce                    ’laughs’) were ignored. The analysis of the distribu-
+it as an exploratory metric.                                            tion of overlap errors did not take into account the
+   Table 8 shows how the shift from a Manual                            type of conversation transcribed, since, in this re-
+pipeline to an ASR-assisted one improves the faith-                     spect, the data are not balanced among novice and
+fulness of transcription for 7 participants out of 11.                  expert transcribers. By counting the raw number of
+While no clear trend emerges, ASR-assisted tran-                        overlap errors in transcriptions made by each group,
+scriptions tend to yield lower WER values than Man-                     we notice that the use of ASR systems seems to
+ual ones, especially among non-expert annotators.                       benefit more expert transcribers, for which the total
+For example, transcribers S, U, V, none of whom                         number of errors drops from 26 to 15. For novices,
+had prior transcription experience, produced man-                       instead, the total number remains stable (61 in the
+ual transcriptions with notably high WERs, respec-                      manual phase, 60 in the ASR-assisted one).
+tively, 39.37%, 29.3% and 32.67%. With the sup-                            The manual revision allows to make a closer
+port of ASR, these values dropped significantly to                      inspection of the degree of severity of the overlap
+29.45%, 22.72% and 22.26%. Conversely, expert                           errors made by each group (three levels: severe,
+annotators show more heterogeneous results, sug-                        mild and non-severe); Table 9 and Figures 1 and
+gesting that many factors might interact to shape                       2 show the results of this comparison and also
+the effectiveness of ASR implementation, such as                        include the percentage of each kind of error made
+individual transcription strategies.                                    by the expert reviewer, which is reported only to be
+                                                                        considered as a baseline.
+                                                                           Generally speaking, the expert reviewer makes
+5.3.     Overlap Classification
+                                                                        a more balanced amount of each kind of error, in
+As far as overlap errors are concerned, each incon-                     comparison to both groups and with both pipelines.
+sistency reported by the automatic pre-processing                       Considering experts alone, this analysis does not
+script was manually checked and rated according                         add much to the picture drawn before, since the
+to the following criteria: severe, when there was a                     type of error they make is not affected by the use of
+temporal overlap, but it had not been annotated, or                     ASR to a great extent, especially when compared to
+the opposite; mildly-severe, when the conditions                        the group of novices: the latter, as a matter of fact,
+above applied, but the temporal overlap was mi-                         when using ASR, make significantly less severe
+nor (around 0.1 seconds); when one longer TU                            mistakes compared to manual transcription (75%
+overlapped with two shorter ones, but the tran-                         vs 52%). With the help of ASR, the behaviour of
+                                     Manual                     ASR-assisted
+ Transcriber     Expert    Data                  WER      Data              WER            WERM − WERA
+ A               Yes       L2-interview          26,35    L2-interview      15,14             11,21
+ E               Yes       interview             15,92    free-conversation 17,99             -2,07
+ I               Yes       L2-interview          20,09    interview         24,46             -4,37
+ L               No        L2-interview          25,04    interview         22,74               2,3
+ M               No        interview             20,9     free-conversation 29,77             -8,87
+ N               No        interview             22,36    L2-interview      16,37              5,99
+ O               Yes       free-conversation     31,39    L2-interview      19,49              11,9
+ R               No        free-conversation     18,29    L2-interview      22,87             -4,58
+ S               No        L2-interview          39,37    interview         29,45              9,92
+ U               No        L2-interview          29,3     free-conversation 22,72              6,58
+ V               No        free-conversation     32,67    L2-interview      22,36             10,31
+
+           Table 8: WER Analysis by Transcriber Expertise, Transcription Method and Deltas
+
+
+                     severe     mild   non-severe        ber of transcribed tokens (including and excluding
+ novice_manual       75%        20%    5%                non-verbal behaviours), some Jefferson-derived
+ novice_ASR          52%        40%    8%                measures (number of annotated intonation patterns
+ expert_manual       54%        42%    4%                and prolongations) and number of annotated over-
+ expert_ASR          60%        40%    0%                laps (RQ2), and (iii) per minute ∆ values of the
+ reviewer            38%        41%    21%               same aforementioned measures (RQ2).The ratio-
+                                                         nale was to assess whether the introduction of ASR
+Table 9: Percentage of overlap errors according to       in the pipeline would influence transcription speed,
+type and expertise                                       while also checking if specific features of the ASR
+                                                         output (i.e., lack of overlapping speech in transcrip-
+                                                         tion, normalization of disfluencies, and tendency to
+novice transcribers becomes more similar to that         segment in larger, meaning-based chunks) would
+of the expert reviewer in qualitative terms. Overall,    influence the transcribers’ work. Due to the rela-
+this seems to suggest that using an ASR system           tively small sample size, no interaction factors were
+impacts both expert transcribers, in terms of total      considered.
+number of errors, and novice transcribers, in terms         When fitted to seconds of transcribed audio
+of error severity.                                       (RQ1), results from the GAMM indicate that both
+                                                         expertise and experimental phase significantly af-
+                                                         fected performance. Experts transcribed faster
+5.4.   Statistical Modeling
+                                                         than novices (β = −26.38, p = 0.002), and the ASR-
+In order to evaluate the influence of factors such as    assisted pipeline was associated with a significant
+transcriber’s expertise, data type and transcription     increase in transcription activity compared to the
+settings on the produced output, we fitted a series      Manual pipeline (β = 27.11, p < 0.001). The type
+of Generalized Additive Mixed Models (GAMMs),            of data also played a role: the L2-interview was
+as they allow us to account for both fixed effects       associated with a reduction in transcription delta
+(i.e., experimental phase, expertise and data type)      relative to the reference category (p = 0.012). How-
+and nonlinear trends over time using a smooth func-      ever, the random intercepts for transcribers were
+tion of minutes, which represents the time elapsed       significant (edf = 7.10, p < .001), indicating consid-
+since the experiment began. Additionally, by in-         erable individual variability. The model accounted
+cluding a random intercept for each transcriber,         for 67.2% of the deviance, with an adjusted R2 of
+the model accounts for individual differences in         0.5956 . Introducing ASR in the pipeline is associ-
+transcription behavior, providing more reliable esti-    ated with significantly higher transcription activity,
+mates of the effects of interest. The models were        with an effect that is comparable to that associ-
+fitted with a Gaussian distribution, selected via Re-    ated with transcriber expertise (see also Figure 5
+stricted Maximum Likelihood (REML) over Poisson          in Appendix).
+and Gamma alternatives due to superior fit. Our             As far as RQ2 is concerned, among the 20 fitted
+formula (X ∼ phase + expert + data + s(minutes) +           6
+(1|transcriber)) was employed for a number of de-            Residual diagnostics indicated no major violations of
+pendent variables (X), namely (i) seconds of audio       model assumptions: residuals were approximately nor-
+                                                         mally distributed and homoscedastic, with no evidence
+transcribed over a 30 minutes time span (RQ1), (ii)
+                                                         of nonlinearity or high-leverage outliers, supporting the
+per minute statistics (see Section 5.1) measuring        adequacy of the model fit. Full results are reported in
+TU length (in terms of tokens and seconds), num-         Appendix, Table 11.
+models, 11 exhibited R2 > 0.45; the analysis will          annotation encourages a more detailed segmenta-
+focus solely on these. The model fitting average           tion, possibly because transcribers are consciously
+TU length exhibited the strongest fit (R2 = 0.822).        reviewing and structuring the material. These pat-
+Smooth terms for transcribers were significant in          terns are important for designing tools and work-
+almost all models7 , confirming considerable indi-         flows in speech corpus development, as they indi-
+vidual differences that were appropriately modeled         cate that annotation protocols themselves shape
+with random effects. The models consistently found         the resulting data.
+expertise to be non-significant across all outcome
+variables (p > 0.1 in each case), except for the one
+about the number of overlaps, which was consistent         5.5.   Comparison of Transcription
+with what was described in Section 5.3. This sug-                 Content
+gests that, at least within the scope of the current
+dataset and experimental setup, being an expert            As a final comparison, we aligned (again us-
+or novice does not systematically affect transcrip-        ing (Needleman and Wunsch, 1970)’s algorithm)
+tion performance in terms of structure or output.          whisper’s raw output with the orthographic tran-
+This result is notable and somewhat unexpected             scriptions produced in Manual and ASR-assisted
+given assumptions about expertise yielding greater         phases, and with the Gold output. From the aligned
+efficiency or higher-quality output. However, it is        texts we identified mismatches, either due to substi-
+possible that the metric used (a binary classifica-        tutions or insertions/deletions, and manually classi-
+tion) may not fully capture the nuanced skills of          fied them with respect to the kind of error produced
+transcribers. Additionally, individual variability cap-    by the model. We only compared free conversa-
+tured in the random effects could be masking more          tion and semi-structured interviews extracts, and
+subtle group differences. The experimental phase           selected a comparable amount of text (ca. 600
+emerged as a significant predictor in multiple mod-        tokens) to manually investigate. A number of er-
+els. Specifically, the manual phase was associated         rors depend on spelling and orthographic norms:
+with an increase in the number of transcription units      Whisper and annotators make different choices with
+(p = .032) and a decrease in average transcrip-            respect to the conventional transcription of items
+tion unit length (p < .001). This pattern implies          such as the continuer “mh”, which is transcribed as
+that during manual transcription, transcribers pro-        “mmm” by Whisper. These cases could be easily
+duced more but shorter units, perhaps indicating           treated by postprocessing steps to the transcription.
+a shift toward finer-grained segmentation. Interest-       One interesting case is that of “fiordilatte” (i.e., a
+ingly, phase had no significant effect on token count,     kind of mozzarella) which Whisper transcribes as
+overall duration of TUs, or prolongations. These           a polirematic item “fior di latte”: both versions are
+findings suggest that phase manipulation affected          acceptable in standard Italian orthography. Interest-
+how transcribers structured the data rather than the       ingly, transcribers working on revision decided not
+overall quantity of their output. The data source          to change Whisper suggestion. On the other hand,
+had substantial and significant effects on most tran-      Whisper tends to normalize standard spellings (e.g.,
+scription measures. Compared to a baseline of free         it correctly transcribed “a parte” as a two elements
+conversation, both interview and L2-interview con-         item, while one of the transcribers in the Man-
+ditions affected the output. In terms of the number        ual phase used the emerging non-standard uni-
+of TUs, interviews led to significantly fewer units        verbated orthography “apparte”), while transcribers
+(p = .035), while both the interview (p = .008) and        seem to be more sensitive to subtle phonetic nu-
+the L2-interview (p = .017) conditions resulted in         ances that may be produced by the speakers in the
+significantly fewer tokens. Additionally, both data        audio (e.g., transcription of “bah” vs. “beh” filler).
+types increased the average TU length, with highly         As far as interruptions are concerned, we can
+significant p-values (p < .001 and p = .013, respec-       distinguish cases where the interrupted content
+tively). Together, these findings underscore the           is completely missed by the automatic transcrip-
+complex interplay of task design and data charac-          tion, and cases where instead Whisper proposed
+teristics on transcription behavior. While transcriber     the complete version of the token (e.g., “salare”, to
+expertise showed no significant effects, both the          salt in free-conversation was consistently corrected
+task phase and data type had considerable influ-           as “sala-” by transcribers, same as “cremonini”, a
+ence on key outcome variables. The lack of an              proper name, which is corrected in “cremoni-”, in
+expertise effect might suggest either a high level         semi-structured interview). This seems to depend
+of baseline competence among novices or the in-            on the presence of a repetition right after: if no
+sensitivity of the chosen metrics to qualitative differ-   repetition is present, Whisper provides complete
+ences in transcription. The phase effects point to         transcription. We also noticed that Whisper tends
+task design as a modulator of granularity. Manual          to retain vowels that transcribers elide. This in-
+                                                           cludes cases such as “la avevi” (en. you had it)
+   7
+       p < .05                                             which was consistenly transcribed as “l’avevi” by
+humans, and cases where elision is not signaled by             practical than the completely manual one by the ma-
+the apostrophe such as “sono” (to be, 1st person               jority of participants (7/11), slightly more practical
+singular or 3rd person plural) for “son”, “particolare”        by two and definitely less practical by the remaining
+(en. particular) for “particolar”, which is often elided       two.
+in front of “modo” in Italian. This does not happen
+systematically so further investigation is needed on
+the audio signal to assess what could be triggering                7.   Conclusion and Future Work
+the behavior. Some difficulties were encountered
+with proper names: in the case of “Cremonini” (i.e.,           This study analyzed the potential integration of ASR
+an Italian singer), Whisper seems to not recognize             into the transcription workflow of the KIParla corpus
+the tokens as a proper name and adds a masculine               by directly comparing manual and ASR-assisted
+plural article (i.e., “i”, en. the.PL), interpreting it as a   outputs on the same audio stretch.
+plural lexical item in accordance with its morpholog-             Results suggest that the ASR-assisted workflow
+ical appearance due to the final -ini. Similarly the           can increase transcription speed without consis-
+name “via Indipendenza” (one of the main streets               tently compromising transcription accuracy (RQ1).
+of Bologna) is misrecognized as “in pendenza” or               The statistical modeling indicates that the ASR-
+“indipendenti”, both existing lexical items in the Ital-       assisted phase is associated with significantly
+ian repertoire. Another class of errors seems to               higher transcription activity, with an effect compa-
+be due to similarities in sounds, that were classi-            rable to that of transcription expertise. Word-level
+fied as content approximation. These are cases                 alignment and WER analysis further show that ASR
+like “suo giorn” for “soggiorno” (en. “his/her day”            assistance often benefits novice annotators, reduc-
+for “stay”), “ovunque” for “comunque” (en. “every-             ing error rates and variability in their outputs, while
+where” for “anyway”), and “incontrato” for “incroci-           expert transcribers display more heterogeneous re-
+ato” (en. “met” for “bumped into”). The number                 sults. These findings suggest that semi-automatic
+of these cases seems to be consistently higher                 transcription may represent a useful strategy to
+for Manual transcriptions, meaning that it might be            accelerate corpus creation, particularly when the
+the case that in ASR-assisted phase transcribers               transcription process involves less experienced an-
+may be more prone to accept Whisper’s misheard                 notators. The analyses also show that combining
+content. Cases where the misunderstanding pro-                 alignment-based metrics, descriptive statistics and
+duces non existent words such as "diabetto" for                statistical modeling provides a systematic frame-
+“diabete” (en. “diabetes”), “supernano” for “adesso            work to monitor transcription behavior across an-
+prendiamo” (en. “super dwarf” for “now we take”),              notators and workflows (RQ2). The results high-
+or “friamenti” for “friarielli” (en. “broccoli rabe”) are      light that transcription output is influenced by the
+consistently corrected by annotators. A different              pipeline adopted, characteristics of the data and
+case is where Whisper gets the right lexeme, but               by individual annotation strategies. In particular,
+the error lies in the grammatical features of the              the experimental phase (manual/ASR-assisted) af-
+form (e.g, a singular form is transcribed as plural,           fects segmentation behavior, with manual transcrip-
+feminine as masculine etc). The number of these                tion tending to produce a larger number of shorter
+kind of correction does not seem to depend on the              transcription units, suggesting a more fine-grained
+kind of pipeline, but further ad hoc investigation is          segmentation of the speech signal. Overall, these
+required as such errors could greatly impact sub-              findings indicate that the impact of ASR integration
+sequent annotation. Finally, whisper hallucinates              in corpus creation is not uniform and depends on
+content by adding or skipping tokens. In both                  a complex interaction between workflow design,
+cases, this seems to concern particles more than               annotator expertise and data type. However, the
+content words. The average length of missed and                current results remain exploratory due to the lim-
+added content is in fact shorter than the average              ited size and balance of the dataset. Since only a
+length of transcription content (e.g., 3 characters            small number of extracts were included for each
+versus 4.2 characters per word on average for free-            conversation type, observations may reflect proper-
+conversation), with no differences with respect to             ties of individual recordings rather than systematic
+phase.                                                         differences across interactional settings.
+                                                                  Future work will therefore focus on expanding
+                                                               the dataset and refining the experimental design in
+         6.    Participants’ Feedback                          order to better disentangle the effects of transcrip-
+                                                               tion expertise, conversation type and ASR output
+At the end of the second experimental phase,                   quality. In addition, further qualitative analysis of
+each of the participants had the opportunity to                transcription behavior and targeted fine-tuning of
+give generic feedback regarding the ASR-assisted               ASR models on conversational Italian data may
+transcription pipeline. Generally speaking, the                help facilitate the integration of automatic tools into
+machine-assisted pipeline was considered more                  the KIParla transcription pipeline.
+          8.   Acknowledgements                          scriber behaviour and confidence at this level would
+                                                         be helpful in contextualising the quantitative find-
+The research leading to these results has received       ings and improve future annotation protocols.
+ funding from Project ”DiverSIta-Diversity in spoken
+ Italian” (PI: Caterina Mauri), prot. P2022RFR8T,
+ CUP J53D23017320001, funded by EU in NextGen-                  10.    Ethical Considerations
+ erationEU plan through the Italian "Bando Prin 2022
+- D.D. 1409 del 14-09-2022". We would like to thank      The audio data used in the experiment are part
+ the participants to the experiment and the support      of the KIParla corpus, whose recordings were col-
+ from Laboratorio Sperimentale - LILEC for hosting       lected in compliance with the corpus ethical and
+ the transcription sessions.                             legal protocol. Speakers included in the corpus
+                                                         were informed about the aims of data collection
+                                                         and signed an informed consent form authorizing
+                9.   Limitations                         the recording, transcription, storage and research
+                                                         use of the data. The corpus is managed according
+The study has several limitations that should be         to applicable data protection regulations, and per-
+acknowledged. First, the binary distinction be-          sonal data are handled with appropriate safeguards.
+tween expert and non-expert transcribers was             The excerpts used in this study were selected exclu-
+based solely on the amount of audio previously           sively for research purposes within this framework.
+transcribed (ranging from 45 minutes to 3 hours).           Transcribers involved in the experiment were re-
+While this criterion provides a rough estimate, it       cruited among student interns and collaborators
+might not be enough to measure the actual exper-         already participating in corpus-related activities.
+tise, which may also depend on other factors, such       Their participation in the experiment was volun-
+as the overall complexity of the conversation, data      tary and did not affect their curricular evaluation or
+type, the number of speakers or the extent of Jef-       internship status. All participants were informed
+ferson annotations required. Additionally, expertise     about the purpose of the study and the nature of
+could be better assessed by factoring in transcrip-      the tasks involved.
+tion speed in relation to quality: a transcriber who        With regard to data processing, the ASR sys-
+is highly accurate but extremely slow, or one who is     tem used in this study was openai-whisper,
+fast but produces low-quality output, might not meet     run locally on institutional devices. No audio data
+the criteria for true expertise. Future studies should   were uploaded to external platforms or processed
+adopt a more precise approach, considering both          through third-party online services. This ensured
+the quantity and quality of transcription experience     that the speech data remained under the direct
+and possibly establishing clearer criteria.              control of the research team throughout the tran-
+   Second, transcribers did not work on the same         scription workflow.
+type of conversation in both phases. While, on the          More generally, the study was designed to eval-
+one hand, this decision aimed to avoid repetition        uate transcription workflows rather than to assess
+and reduce familiarity bias, on the other hand, it       individual participants. Results are therefore re-
+also inevitably limited direct comparative analysis,     ported in anonymized form and are discussed only
+as only one transcriber worked on the same type          in aggregate or pseudonymized terms.
+of conversation in both conditions (Transcriber A).
+Future experiments could address this by selecting
+audio samples pertaining to the same module and              11.    Bibliographical References
+of comparable difficulty, as well as defining diffi-
+culty metrics through more standardized criteria or
+annotation guidelines.
+   Finally, the study would have benefited from          2024. ELAN (version 6.9) [computer software].
+more-detailed qualitative insights on the partici-         https://archive.mpi.nl/tla/elan. Re-
+pants’ feedback regarding the type of pipeline than        trieved from https://archive.mpi.nl/tla/elan.
+what is available: more thorough interviews with
+transcribers, as a matter of fact, could help under-     Silvia Ballarè, Caterina Mauri, et al. 2020. La
+stand the cognitive and strategic effort involved in       creazione del corpus kiparla: criteri metodologici
+editing ASR output better. This is especially rel-         e prospettive future. RID, RIVISTA ITALIANA DI
+evant for Jefferson annotations, where individual          DIALETTOLOGIA, 44:53–69.
+strategies may influence results in some way. Fu-
+ture research could also explore the role of tran-       Ronald Cumbal, Birger Moell, Jose Lopes, and
+scribers’ familiarity and comfort with automated          Olof Engwall. 2024. You don’t understand me!:
+tools, as this may significantly affect the quality       Comparing asr results for l1 and l2 speakers of
+of ASR-assisted transcription. Understanding tran-        swedish.
+Yashesh Gaur, Walter S. Lasecki, Florian Metze,           pages 135–143, Potsdam, Germany. KONVENS
+  and Jeffrey P. Bigham. 2016. The effects of auto-       2022 Organizers.
+  matic speech recognition quality on human tran-
+                                                        Caterina Mauri, Silvia Ballarè, Eugenio Goria, Mas-
+  scription latency. In Proceedings of the 13th
+                                                          simo Cerruti, and Francesco Suriano. 2019.
+  International Web for All Conference, W4A ’16,
+                                                          Kiparla corpus: A new resource for spoken ital-
+  New York, NY, USA. Association for Computing
+                                                          ian. In Proceedings of the 6th Italian Conference
+  Machinery.
+                                                          on Computational Linguistics CLiC-it.
+Anne Sophie Ghyselen, Anne Breitbarth, Melissa          Caterina Mauri, Silvia Ballarè, and Eleonora Zuc-
+  Farasyn, Jacques Van Keymeulen, and Arjan              chini. 2024a. Kipasti.
+  van Hessen. 2020. Clearing the transcription
+  hurdle in dialect corpus building: The corpus of      Caterina Mauri, Silvia Ballarè, and Eleonora Zuc-
+  southern dutch dialects as case study. Frontiers       chini. 2024b. Parlabo.
+  in Artificial Intelligence, 3.
+                                                        Caterina Mauri, Eugenio Goria, Eleonora Zucchini,
+Jan Gorisch and Thomas Schmidt. 2024. Evalu-              and Beatrice Bernasconi. 2025. Il progetto Diver-
+  ating workflows for creating orthographic tran-         SIta. documentare la diversità nell’italiano par-
+  scripts for oral corpora by transcribing from           lato. In Silvia Ballarè and Caterina Mauri, edi-
+  scratch or correcting ASR-output. In Proceedings        tors, CLUB Working Papers in Linguistics, vol-
+  of the 2024 Joint International Conference on           ume 9, pages 147–156. CLUB – Circolo Linguis-
+  Computational Linguistics, Language Resources           tico dell’Università di Bologna, Bologna.
+  and Evaluation (LREC-COLING 2024), pages              Saul B. Needleman and Christian D. Wunsch. 1970.
+  6564–6574, Torino, Italia. ELRA and ICCL.               A general method applicable to the search for
+Nikolaus P. Himmelmann. 2018. Meeting the tran-           similarities in the amino acid sequence of two pro-
+  scription challenge. In Bradley McDonnell, An-          teins. Journal of Molecular Biology, 48(3):443–
+  drea L. Berez-Kroeker, and Gary Holton, edi-            453.
+  tors, Reflections on Language Documentation 20        Alec Radford, Jong Wook Kim, Tao Xu, Greg Brock-
+  Years after Himmelmann 1998, volume 15 of Lan-          man, Christine McLeavey, and Ilya Sutskever.
+  guage Documentation & Conservation Special              2023. Robust speech recognition via large-scale
+  Publication, pages 33–40. University of Hawai‘i         weak supervision. In International conference on
+  Press, Honolulu.                                        machine learning, pages 28492–28518. PMLR.
+Gail Jefferson. 2004. Glossary of transcript sym-       Muhammad Umair, Julia Mertens, Saul Albert, and
+ bols with an introduction. In Gene H. Lerner, ed-       J. Ruiter. 2022. Gailbot: An automatic transcrip-
+ itor, Pragmatics & Beyond New Series, volume            tion system for conversation analysis. Dialogue
+ 125, pages 13–31. John Benjamins Publishing             & Discourse, 13:63–95.
+ Company, Amsterdam.
+                                                        Vincenzo Norman Vitale, Loredana Schettino, and
+Dagmar Jung and Nikolaus P Himmelmann. 2011.              Francesco Cutugno. 2024. Modelling filled par-
+  Retelling data: Working on transcription. Docu-         ticles and prolongation using end-to-end auto-
+  menting endangered languages: Achievements              matic speech recognition systems: A quantita-
+  and perspectives, pages 201–220.                        tive and qualitative analysis. In Proceedings of
+                                                          the 10th Italian Conference on Computational
+Dietrich Klakow and Jochen Peters. 2002. Testing          Linguistics (CLiC-it 2024), pages 990–996, Pisa,
+  the correlation of word error rate and perplexity.      Italy. CEUR Workshop Proceedings.
+  Speech Communication, 38(1):19–28.
+                                                        Yu Wang, Leyi Lao, Langchu Huang, Gabriel
+Christian Lehmann. 2004. Data in linguistics.             Skantze, Yang Xu, and Hendrik Buschmeier.
+Andreas Liesenfeld, Alianda Lopez, and Mark               2025.    Investigating the representation of
+  Dingemanse. 2023. The timing bottleneck: Why            backchannels and fillers in fine-tuned language
+  timing and overlap are mission-critical for conver-     models.
+  sational user interfaces, speech recognition and      Hiroyoshi Yamasaki, Jérôme Louradour, Julie
+  dialogue systems.                                       Hunter, and Laurent Prévot. 2023. Transcrib-
+                                                          ing and aligning conversational speech: A hybrid
+Alianda Lopez, Andreas Liesenfeld, and Mark
+                                                          pipeline applied to french conversations.
+  Dingemanse. 2022. Evaluation of automatic
+  speech recognition for conversational speech          Vicky Zayats, Trang Tran, Richard Wright, Courtney
+  in Dutch, English and German: What goes miss-           Mansfield, and Mari Ostendorf. 2019. Disfluen-
+  ing? In Proceedings of the 18th Conference on           cies and human speech transcription errors. In
+  Natural Language Processing (KONVENS 2022),             Interspeech 2019, pages 3088–3092.
+Eleonora Zucchini, Silvia Ballarè, and Caterina
+  Mauri. 2026. Straparlabo.
+
+Eleonora Zucchini, Silvia Ballarè, and Caterina
+  Mauri. accepted. Parlare italiano in contesto mi-
+  gratorio: il corpus stra-parlabo. Études romanes
+  de Brno.
+
+
+                A.     Appendix
+
+    Participant      Transcription experience
+    O                1:06:23
+    E                2:53:32
+    A                1:00:51
+    I                0:46:48
+    R,M              few minutes
+    L,V,N,U,S        only trial transcriptions
+
+Table 10: Transcription experience of the eleven
+participants of our experiment, expressed in
+hour:minutes:seconds format.
+
+
+
+
+                                                      Figure 4: Transcribed minutes by experts (in blue)
+                                                      and novices (in orange) over time for the three dif-
+                                                      ferent data sources.
+Figure 3: Transcribed minutes by experts (in blue)
+and novices (in orange) over time during phases 1
+(continuous lines) and 2 (dashed lines)
+Figure 5: Marginal effects of expertise level (expert/novice), data type (free-conversation/interview/L2-
+interview), and experimental phase (manual/ASR-assisted) on predicted transcription accuracy
+variable                                 R2      deviance    transcriber (edf)   transcriber (p-value)   data (L2-interview)   data (interview)   expertise   phase
+average tokens per TU (delta)            0,770        82,0                8,33                    0,00                  0,62               0,00       0,92      0,00
+average tokens per TU                    0,767        81,5                8,49                    0,00                  0,95               0,00       0,81      0,00
+average TU duration                      0,713        77,2                8,33                    0,00                  0,23               0,00       0,66      0,00
+number of linguistic tokens              0,699        72,2                0,00                    0,79                  0,82               0,00       0,22      0,28
+number of TUs                            0,697        75,3                6,95                    0,00                  0,22               0,00       0,71      0,26
+number of tokens                         0,693        71,7                0,00                    0,67                  0,74               0,00       0,21      0,30
+number of intonation patterns            0,693        71,7                0,00                    0,67                  0,74               0,00       0,21      0,30
+duration of TUs                          0,690        71,4                0,00                    0,68                  0,01               0,00       0,58      0,50
+average TU duration (delta)              0,599        67,9                8,01                    0,00                  1,00               0,02       0,87      0,03
+number of overlaps                       0,521        60,6                5,54                    0,01                  0,00               0,79       0,03      0,06
+number of TUs (delta)                    0,470        56,8                7,02                    0,00                  0,22               0,00       0,58      0,24
+number of overlaps (delta)               0,449        50,4                1,46                    0,31                  0,00               0,18       0,04      0,22
+duration of TUs (delta)                  0,427        51,8                5,25                    0,03                  0,00               0,00       0,13      0,32
+number of prolongations (delta)          0,421        52,9                7,14                    0,00                  0,07               0,00       0,32      0,13
+number of prolongations                  0,410        50,8                5,86                    0,01                  0,24               0,76       0,24      0,11
+number of tokens (delta)                 0,332        42,5                4,05                    0,09                  0,00               0,00       0,09      0,23
+number of intonation patterns (delta)    0,332        42,5                4,05                    0,09                  0,00               0,00       0,09      0,23
+number of linguistic tokens (delta)      0,316        41,5                4,45                    0,06                  0,00               0,00       0,16      0,23
+number of non-verbal-behaviors           0,199        32,5                5,21                    0,02                  0,35               0,06       0,52      0,37
+number of non-verbal-behaviors (delta)   0,136        20,3                0,00                    0,46                  0,01               0,53       0,17      0,47
+
+                                                  Table 11: Generalized Additive Mixed Model (GAMM) results.
+

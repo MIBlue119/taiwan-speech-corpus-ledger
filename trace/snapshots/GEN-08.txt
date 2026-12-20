@@ -1,0 +1,319 @@
+                                              Cost Analysis of Human-corrected Transcription for
+                                                       Predominately Oral Languages
+
+                                                          Yacouba Diarra              Nouhoum Coulibaly               Michael Leventhal
+                                                              diarray                    n.coulibaly                     mleventhal
+                                                                             RobotsMali AI4D Lab — @robotsmali.org
+
+
+
+                                                                                                     but not complete exclusion of writing, has been the
+                                                                                                     dominant means of transmission of knowledge. The
+
+
+
+
+arXiv:2510.12781v1 [cs.CL] 14 Oct 2025
+                                                               Abstract                              designation low-resource language is too broad to al-
+                                                                                                     low useful characterization of the challenges to the cre-
+                                             Creating speech datasets for low-resource lan-          ation of NLP resources presented by POL as a group.
+                                             guages is a critical yet poorly understood chal-        We propose a subdivision of POL into three categories
+                                             lenge, particularly regarding the actual cost           using literacy as the classification factor:
+                                             in human labor. This paper investigates the
+                                             time and complexity required to produce high-            1. Moderate Literacy: There exists within the
+                                             quality annotated speech data for a subset of               language community a tradition of writing, there
+                                             low-resource languages, low literacy Predomi-               is adult literature, and there is a significant body
+                                             nately Oral Languages, focusing on Bambara,                 of readers and writers in the language. African
+                                             a Manding language of Mali. Through a one-                  languages that fall into this category include a
+                                             month field study involving ten transcribers                few languages with hundreds of years of writing
+                                             with native proficiency, we analyze the cor-                tradition (Swahili, Amharic, Hausa) and others
+                                             rection of ASR-generated transcriptions of 53               that have developed a writing culture in the 20th
+                                             hours of Bambara voice data. We report that                 century (Yoruba, Zulu, Setswana, Gikuyu, Igbo)
+                                             it takes, on average, 30 hours of human labor               [Irele and Gikandi, 2004].
+                                             to accurately transcribe one hour of speech              2. Low Literacy: There exists a small body of
+                                             data under laboratory conditions and 36 hours               written texts such as translations, children’s
+                                             under field conditions. The study provides a                books, and official documents, there is a rel-
+                                             baseline and practical insights for a large class           atively stable orthography, and there is some
+                                             of languages with comparable profiles under-                measure of institutional support, but there are
+                                             taking the creation of NLP resources.                       only a small number of people who can read the
+                                                                                                         language fluently and a handful capable of robust
+                                         1   Introduction                                                written expression. African languages that fall
+                                                                                                         into this category include Shona [Magwa, 2002],
+                                         In 2020, Joshi et al defined a low-resource lan-                Ndebele [Hadebe, 2002], Lingala [Meeuwis, 2020],
+                                         guage as one for which large amounts of textual                 Bambara      [Konta and Vydrin, 2014],      Wolof
+                                         data needed to train NLP systems are not avail-                 [Evers, 2017], and Oromo [Bijiga, 2015].
+                                         able and estimated that of the world’s 7,000+
+                                         languages, only 20 are well-resourced and only               3. Negligible Literacy: These languages may have
+                                         100 have NLP resources [Joshi et al., 2020].           In       no organic written texts and, possibly, a hand-
+                                         2022, Adebara and Abdul-Mageed estimated, for                   ful of translations such as excerpts of the Bible,
+                                         African languages, that only 10 have moderate re-               no standardized script or orthography, no writers,
+                                         sources [Adebara and Abdul-Mageed, 2022]. Roughly               and either no readers or a handful of people capa-
+                                         3,000 languages have an established writing system              ble of reading a venerated text such as the Bible.
+                                         [Eberhard et al., 2023], a necessary prerequisite for de-       As only a small number of POL fall into the first
+                                         veloping conventional NLP resources. We use the term            two categories, this is, necessarily, the category
+                                         Predominately Oral Language (POL) to describe                   for the vast majority of African languages with
+                                         these languages: languages where speech, to the near            writing systems.
+    This study of Bambara considers the situation of             natural speech with linguistic variety. It assumes an
+languages in the second category of low literacy POL             accessible pool of speakers with at least reading skills
+where a major bottleneck to the creation of NLP re-              in the language - that is, the POL must fall into the
+sources is the scarcity of people capable of reading and         moderate literacy category. In an attempt to make
+writing in the language. This makes the development              this approach practical for Igbo, Yoruba and Hausa,
+of speech technologies for these languages a task con-           Emezue et al revisited the concept by adding a human
+strained by human resources.                                     agent in the pipeline, the so called facilitators were in
+    Most speech recognition models need several hun-             charge of handling the data collection app, coaching
+dred hours of training data to achieve performance suf-          contributors and helping with pronunciation for those
+ficient for practical application. Investments in AI for         with borderline literacy [Emezue et al., 2025].
+development are now supporting multiple language ini-               In the next section, we try to answer the more gen-
+tiatives in Africa and beyond1 . While there are now             eral question of the time required to create a speech an-
+limited financial resources to support African NLP ini-          notated dataset by reviewing existing literature. Sec-
+tiatives, the need for a good understanding of the work          tion 3 presents our detailed analysis of one month of
+necessary to develop functional speech technology for            Bambara transcription, including the technical setup
+target languages leads to the research question of this          and the professional profile of the ten transcribers in-
+study: How much does it actually cost to create                  volved. In section 4, we conclude and discuss the re-
+NLP resources for POLs?                                          sults of this study in section 5.
+    Synthetic data generation is often the go-to option
+for many researchers when it comes to POLs. Build-               2    How much time to transcribe one
+ing on the recent progress of Large Language Models
+in generating text in many African languages and ad-
+                                                                      hour of speech?
+vances in TTS systems, DeRenzi et al. investigated               While an abundance of data such as number of hours
+the creation of synthetic text and voice data for 10             and tokens collected, average lengths and other classi-
+African languages and they argue that it is feasible             fications, is available for Institutional languages such
+to create high-quality synthetic voice data for some             as English, it is difficult to find a scientific article that
+African languages, specifically Hausa, Dholuo, and               clearly reports human-hours vs audio-hours for tran-
+Chichewa for less than 1% the cost of human data                 scription.
+[DeRenzi et al., 2025].                                             Professional transcription for English typically
+    Nevertheless, synthetic data, by nature, often ex-           takes 3 to 6 hours per hour of audio (3-6x) and costs
+hibits an unnatural or highly patterned structure re-            $1.5 to $3 per audio minute or $90 to $180 per audio
+flective of the Language Model’s training distribu-              hour in the US23 . Those seem to be the industry stan-
+tion rather than real-world linguistic variation, which          dards, the service may add additional fees for added
+make models struggle when encountering genuine hu-               complexities, for instance, a recording with over five
+man speech or text. Relying heavily on these artifi-             people speaking can go up to 8 hours of labor per hour
+cial patterns risks creating systems that are effective          of recording.
+only within their synthetic domain, resulting in poor               The variance is already quite large for institutional
+generalizability and the propagation of inherent biases          languages depending on the exact conditions for the
+present in the generating distribution [Moslem, 2024].           task. A 2024 SOTA review of Automatic Speech
+While we might observe improvements when used for                Recognition by Russell et al reports that even for
+data augmentation, the value of synthesized speech as            English, manual transcription can take 14 times the
+ASR training data remains dramatically less than that            length of the audio [Russell et al., 2024].
+of real speech [Rosenberg et al., 2019].                            In her analysis of transcription as an interpretive
+    Another viable approach to creating high qual-               act rather than a straightforward technical task, Julia
+ity speech data that completely eliminates the                   Bailey analyzes the various technical factors that can
+need for transcription consists of creating READ                 make transcription of 1 hour audio or video recording
+datasets where native speakers are recorded read-                take anywhere between 3 to 10 hours. Although her
+ing     pre-crafted    sentences    [Ardila et al., 2020],       analysis focuses specifically on the primary care and
+[Panayotov et al., 2015].     In that framework, the             health sector, many of those factors such as captur-
+heavy load shifts from transcription to engineering              ing non-verbal and context relevant information in the
+read sentences to produce discourse that approximates
+                                                                    2 GMR Transcription:
+  1 A collaborative of development funders recently announced    https://www.gmrtranscription.com/blog/transcribing-an-hour-
+an investment of over USD 100 million for AI for development,    of-audio
+covering not just language AI but also other relevant applica-      3 Notta:    https://www.notta.ai/en/blog/how-long-does-it-
+tions, see https://www.ai4d-collaborative.org/                   take-to-transcribe-1-hour-of-audio
+Figure 1: Transcription Effort Spectrum: Human Labor Multiplier per Language Category. The values on the
+top represent the time factor for transcribing an hour of audio against language community literacy labeled
+below the chart. We do a simple linear projection based on the data from published reports, our experiments
+and interpolation to make this visualization.
+
+transcript can easily transfer to any transcription task   side of the spectrum are Institutional Languages with
+that is not purely verbatim [Bailey, 2008].                high literacy (eg. English, French, Portuguese), fol-
+   For POLs we have few sources for estimates. In          lowed by moderate, low, and negligible literacy POLs,
+2019, Li et al presented SANTLR (Speech Annota-            with languages without established writing systems on
+tion Toolkit for Low Resource Languages), which de-        the right side of spectrum. Within language cate-
+veloped a three-stage ranking system for audio and         gories, there is a continuum relating to language re-
+text to optimize annotator’s time and data variety.        sources specific to the language as well as other factors
+The toolkit prioritizes audio segments based on fac-       affecting transcription time. Thus, moderate literacy
+tors like duration, SNR, and phoneme overlap , while       languages such as Swahili and Hausa may be found
+text is ranked using an LM perplexity score and edit       on different points on the spectrum, as may be the
+distance overlap [Li et al., 2019]. While they do not      case for low literacy languages such as Bambara and
+clearly report transcription time during their exper-      Tamasheq and for negligible literacy languages such
+iment they do emphasize that in general annotators         as Bomu and Daza. Non-POL languages without es-
+who had high computer literacy would perform those         tablished writing systems on the extreme right of the
+annotation tasks much faster and with more ease.           spectrum will require phonemic transcription, usually
+                                                           by trained linguists, which may take between 30 min-
+   Prior work on a Bambara speech project, Jeli-           utes to 2 hours for one minute of speech, depending
+ASR, estimated a team of 10 trained annota-                on the transcriber’s familiarity with the language and
+tors took approximately 600 combined human hours           the difficulty of the content [Adams et al., 2017].
+to transcribe 10 hours of audio.        This yields
+a 60x ratio [Diarra et al., 2022].     The annota-
+tors were trained using the ELAN open source               3   Analysis of the Experiment
+software for offline full-length audio transcription       We conducted a study with ten Bambara transcribers
+[Brugman and Russel, 2004].                                to answer the main question of this article. In this sec-
+   Though limited, the research indicates that the lit-    tion, we present the results and put them into perspec-
+eracy level of a language community correlates to the      tive by defining the transcription setup and incorpo-
+transcription rate for voice recordings. Figure 1 pro-     rating findings from an anonymous survey conducted
+vides a visualization of this relationship. On the left    with the transcribers.
+3.1    Setup and Task Definition                                           Time (hours)     Avg segments     Efficiency
+                                                                    A1        10.1             622.6            61.6
+The transcription platform was built on Label Studio                A2         6.0             362.0            60.3
+[Tkachenko et al., 2022], using Google Cloud Storage                A3         7.0             322.0            46.0
+(GCS) for data management and delivery. We had                      A4         8.0             352.8            44.1
+collected 612 hours of Bambara voice data from 500                  A5         8.2             376.4            45.9
+speakers consisting of spontaneous speech in response               A6         9.1             327.1            36.0
+to prompts spoken by facilitators designed for cul-                 A7        10.1             353.0            35.0
+tural relevance. The audio files were segmented using               A8        15.1             319.0            21.1
+Voice Activity Detection (VAD) [Li et al., 2019] and                A9         5.0             329.6            65.9
+pre-transcribed using one of our pretrained ASR mod-                A10       11.0             249.5            22.7
+els, then the pre-labeled segments were imported in
+the labeling interface from GCS as individual and in-             Table 1: The Time column report the average time
+dependent tasks.                                                  with the Labeling Interface open. Efficiency ratio ex-
+   The transcription task in our experiment is sim-               press the number of segments per hour.
+plified as a first review task where the transcriber se-
+quentially listens to an audio segment and corrects any              We had 33% of the transcribers outside of Bamako
+mistakes in the automatic transcription. One task cor-            region, with one working from Equatorial Guinea. Fi-
+responds to one audio segment. The average segment                nally, we had 3 transcribers, respectively, in each of
+duration was 2.2 seconds, ranging from 1 to 30 sec-               the following age groups: 25-34, 35-44 and 45 or more.
+onds. The transcribers demonstrated mastery of the
+process after 2 hours of training on the platform.                3.3   Performance Analysis
+                                                                  Over 25 working days, the team annotated 53.6 hours
+3.2    Transcribers Profile                                       of voice data. This averages to 2.14 hours of anno-
+                                                                  tated data per day. With a standard 8-hour workday
+We present statistics on the profiles of the transcribers
+                                                                  for each of the 10 annotators, this yields a performance
+(education level, computer literacy, age, etc.)
+                                                                  ratio of 36x—meaning 36 hours of human labor were
+   Nine out of our 10 transcribers participated in the            required for each hour of annotated audio. Table 1
+anonymous survey, 100% of them have at least an un-               presents a more detailed statistical summary of the
+dergraduate University degree. Three of them (33%)                annotations. We can derive an estimate of the aver-
+studied Literature/Languages, 2 studied Social Sci-               age audio duration per transcriber by multiplying the
+ences and one of them studied, respectively, Human                number of segments with the average segment dura-
+Resources, Biological Sciences, Law, and Arts.                    tion.
+   Six out of 9 annotators (66%) said they have been                 The transcribers performed their work at home.
+studying Bambara for less than 3 years4 and half of               Typical challenges that can impact work performance
+those have been developing Bambara literacy skills for            in a Malian home include frequent and prolonged
+less than a year. Two out of nine said they have                  power cuts, lack of an appropriate work space, and
+been studying the language for 3-9 years and only one             poor internet connectivity. While the Label Studio
+of them reported to have been studying Bambara for                software enabled us to gather precise data on the real-
+12 years or more. Nine out of nine did it through a               time activity of each transcriber, we set up an obser-
+formal activity (certification/degree) and 100% think             vation lab to measure performance under supervision
+they have either a good or excellent level of proficiency         in ideal conditions. Three transcribers participated in
+in the language (4-5 on a scale of 1 to 5).                       the experiment, performing a full day of transcription
+   Eight out of nine (88%) said they have experience              work while senior project scientists observed them. We
+with office software, typing or other simple computer             aimed to test the previous baseline against the perfor-
+related tasks while one of them reported more ad-                 mance achieved under controlled laboratory conditions
+vanced experience (programming or other specialized               and to gain additional insights into the transcription
+software manipulation). Five of them said this project            task for Bambara.
+was their first time doing an online annotation project.             The transcribers worked for 8 hours except A7 who
+Nine out of nine reported that the transcription guide-           worked 6.5 hours. Table 2 shows the results of that
+lines were perfectly understood and that Label Studio             experiments and sets the laboratory baseline around
+was easy to use, fast, and reliable.                              30x.
+   4 This is the norm in Mali as French remains the language of      Observation and discussion with the transcribers
+instruction in schools, opportunities to formally study Bambara   brought out the challenges they faced in navigating
+are limited to the university level.                              subtle dialectal variations and mentally mapping spo-
+         Time    Avg segments      Minutes    Ratio        the transcription task itself. Those can certainly be
+    A5     8         409            13.48     35.5x        refined to improve the baseline and update the spec-
+    A7    6.5        371            13.33     29.6x        trum.
+    A9     8         527            18.33     26.2x
+                                                           6   Ethics Statement
+Table 2: The Time column here represent the time at
+the office, including a 15 minutes lunch break and two     This study was conducted in full respect of the ethi-
+5 minutes prayer breaks. The third column reports the      cal principles of voluntary participation, informed con-
+actual amount of minutes annotated during that work        sent, and data confidentiality. All Bambara tran-
+period, the ratio is thus expressed in hours this time     scribers were adult participants who provided in-
+                                                           formed consent prior to participation and were com-
+ken phonemes to a written script that is not their pri-    pensated fairly for their time and expertise. No per-
+mary mode of daily literacy. These linguistic complex-     sonally identifiable or sensitive data were collected or
+ities fundamentally distinguish this work from tran-       shared. The research involved no vulnerable popu-
+scription in a high literacy Institutional language or a   lations and posed no foreseeable risk to participants.
+moderate literacy POL and are the primary driver of        Audio data used for transcription were sourced from
+the high time-cost ratio. This cost seems to be funda-     consenting speakers under the RobotsMali AI4D Lab’s
+mentally rooted in the inherent complexities of work-      data collection framework, in compliance with institu-
+ing with a low literacy POL.                               tional and national ethical guidelines for language data
+                                                           collection and processing.
+4   Conclusion
+                                                           7   Acknowledgements
+This study establishes a critical empirical baseline:
+producing one hour of high-quality, corrected Bam-         The authors express their gratitude to the team of an-
+bara speech data requires approximately 30 hours           notators whose meticulous work was the basis of this
+of human labor under ideal conditions, with a              study. Our sincere thanks to Seni Tognine, Diakaridia
+20% overhead cost for performing the work under pre-       Bengaly, Tahirou Mallé, Lanseni Mallé, Tidiane Koné,
+vailing conditions. The cognitive demand, even for a       Aboubacar Traoré, Alassane Koné, Karounga Kanté,
+simplified correction task are considerable.               Boureima Traoré, and Benogo Fofana.
+   Accurately budgeting for and scaling data creation         Finally, our thanks go to our technical team who
+for low literacy POLs requires grounding our expec-        developed and managed the annotation platform, the
+tations in these linguistic realities, not just logisti-   processing of the data, and the cloud storage, ensur-
+cal ones. This 30x figure provides a scientifically-       ing the smooth operation of the annotation platform
+measured, experience-based starting point for such         despite the challenging local conditions.
+planning.
+                                                           References
+5   Limitations                                            [Adams et al., 2017] Adams, O., Cohn, T., Neubig,
+A few factors warrant caution when interpreting the          G., and Michaud, A. (2017). Phonemic transcrip-
+metrics and results presented in this study, while also      tion of low-resource tonal languages. In Wong, J. S.-
+highlighting directions for future work. Firstly, anno-      M. and Haffari, G., editors, Proceedings of the Aus-
+tators noted that the transcription task became signif-      tralasian Language Technology Association Work-
+icantly more complex for longer audio segments (over         shop 2017, pages 53–60, Brisbane, Australia.
+15 seconds) and recordings with poor audio quality,        [Adebara and Abdul-Mageed, 2022] Adebara, I. and
+such as those affected by strong accents or background       Abdul-Mageed, M. (2022).          Towards african-
+noise. Secondly, although all annotators had at least        language nlp: State of the art, challenges, and fu-
+an undergraduate education and were proficient in            ture directions. In Findings of the Association for
+Bambara, two-thirds had been studying its written            Computational Linguistics: ACL 2022.
+form for less than three years, and about half were
+participating in their first online annotation project.    [Ardila et al., 2020] Ardila, R., Branson, M., Davis,
+Limited literacy in the writing system and modest            K., Kohler, M., Meyer, J., Henretty, M., Morais, R.,
+computer skills likely contributed to the overall time       Saunders, L., Tyers, F. M., and Weber, G. (2020).
+expenditure. These constraints reflect the realities         Common Voice: A massively-multilingual speech
+of working within a low-literacy language community.         corpus. In Calzolari, N., Sutcliffe, R., Hajic, J.,
+The results presented in this paper serve as a baseline      and Maire, F., editors, Proceedings of The 12th Lan-
+taking into account these factors and the definition of      guage Resources and Evaluation Conference (LREC
+  2020), pages 4211–4215, Marseille, France. Euro-          [Joshi et al., 2020] Joshi, P., Santy, S., Budhiraja, A.,
+  pean Language Resources Association (ELRA).                  Bali, K., and Choudhury, M. (2020). The state and
+                                                               fate of linguistic diversity and inclusion in the nlp
+[Bailey, 2008] Bailey, J. (2008). First steps in quali-        world. In Proceedings of the 58th Annual Meeting of
+  tative data analysis: transcribing. Family Practice,         the Association for Computational Linguistics (ACL
+  25(2):127–131.                                               2020).
+
+[Bijiga, 2015] Bijiga, T. D. (2015). The Development        [Konta and Vydrin, 2014] Konta, M. and Vydrin, V.
+  of Oromo Writing System. Phd dissertation, Uni-             (2014). Propositions pour l’orthographe du ba-
+  versity of Kent.                                            manankan. Mandenkan, (52):3–38.
+
+[Brugman and Russel, 2004] Brugman, H. and Rus-             [Li et al., 2019] Li, X., Zhou, Z., Dalmia, S., Black,
+  sel, A. (2004). Annotating multi-media/multi-                A. W., and Metze, F. (2019). Santlr: Speech anno-
+  modal resources with ELAN. In Lino, M. T., Xavier,           tation toolkit for low resource languages.
+  M. F., Ferreira, F., Costa, R., and Silva, R., editors,   [Magwa, 2002] Magwa, W. (2002). The shona writ-
+  Proceedings of the Fourth International Conference          ing system. Journal of the University of Zimbabwe,
+  on Language Resources and Evaluation (LREC’04),             29(1):45–58.
+  Lisbon, Portugal. European Language Resources
+  Association (ELRA).                                       [Meeuwis, 2020] Meeuwis, M. (2020). A Grammatical
+                                                              Overview of Lingála: The Lingála Language and Its
+[DeRenzi et al., 2025] DeRenzi, B., Dixon, A., Farhi,         Current Use. Lincom GmbH, Munich, 2nd edition.
+  M. A., and Resch, C. (2025). Synthetic voice data
+  for automatic speech recognition in african lan-          [Moslem, 2024] Moslem, Y. (2024). Leveraging syn-
+  guages.                                                     thetic audio data for end-to-end low-resource speech
+                                                              translation.
+[Diarra et al., 2022] Diarra, S.,   Leventhal,
+                                                            [Panayotov et al., 2015] Panayotov, V., Chen, G.,
+  M., and Tapo, A. A. (2022).      Robotsmali
+                                                              Povey, D., and Khudanpur, S. (2015). Librispeech:
+  griots speech dataset, and asr.       https:
+                                                              an asr corpus based on public domain audio books.
+  //github.com/robotsmali-ai/jeli-asr/.    Un-
+                                                              In 2015 IEEE International Conference on Acous-
+  published Internal Notes.
+                                                              tics, Speech and Signal Processing (ICASSP), pages
+                                                              5206–5210. IEEE.
+[Eberhard et al., 2023] Eberhard, D. M., Simons,
+  G. F., and Fennig, C. D., editors (2023). Ethno-          [Rosenberg et al., 2019] Rosenberg, A., Zhang, Y.,
+  logue: Languages of the World. SIL International,           Ramabhadran, B., Jia, Y., Moreno, P. J., Wu, Y.,
+  Dallas, TX, 26th edition.                                   and Wu, Z. (2019). Speech recognition with aug-
+                                                              mented synthesized speech. 2019 IEEE Automatic
+[Emezue et al., 2025] Emezue, C., Community, N.,              Speech Recognition and Understanding Workshop
+  Awobade, B., Owodunni, A., Emezue, H., Emezue,              (ASRU), pages 996–1002.
+  G. M. T., Emezue, N. N., Ogun, S., Akinremi,
+  B., Adelani, D. I., and Pal, C. (2025). The               [Russell et al., 2024] Russell, S. O., Gessinger, I., Kra-
+  naijavoices dataset: Cultivating large-scale, high-         son, A., Vigliocco, G., and Harte, N. (2024). What
+  quality, culturally-rich speech data for african lan-       automatic speech recognition can and cannot do for
+  guages.                                                     conversational speech transcription. Research Meth-
+                                                              ods in Applied Linguistics, 3(3):100163.
+[Evers, 2017] Evers, C. (2017). Orthographic policy
+  and planning in sénégal/senegaal. Working Papers        [Tkachenko et al., 2022] Tkachenko,     M.,    Ma-
+  in Educational Linguistics, 32(2):23–42.                    lyuk, M., Holmanyuk, A., and Liubimov, N.
+                                                              (2020-2022). Label Studio: Data labeling soft-
+[Hadebe, 2002] Hadebe, S. (2002). The Standardisa-            ware.     Open source software available from
+  tion of the Ndebele Language Through Dictionary-            https://github.com/heartexlabs/label-studio.
+  Making. Phd dissertation, University of Zimbabwe.
+
+[Irele and Gikandi, 2004] Irele, A. and Gikandi, S., ed-
+   itors (2004). The Cambridge History of African and
+   Caribbean Literature. Cambridge University Press,
+   Cambridge.
+

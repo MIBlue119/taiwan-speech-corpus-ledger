@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T03:17:39+00:00",
+  "generated_at": "2026-12-20T03:17:56+00:00",
   "main_total_twd": 300684017,
   "contract_count": 27,
   "unknown": {
     "contract_count": 0,
     "total_twd": 0,
-    "share_of_main_total": 0
+    "share_of_main_total": 0.0
   },
   "by_type": [
     {
