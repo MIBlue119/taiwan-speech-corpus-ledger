@@ -255,10 +255,12 @@ import csv; print(sum(int(r['金額新臺幣元']) for r in csv.DictReader(open(
 | 3 網站 | 無 | 未做 Codex 內容查核，數字在建置時由 `data/` 算出 | 無 |
 | 4 開源案例 | 1 | 不通過 | `review/stage4-opensource-cost-codex.md` |
 | | 2 | 不通過 | `review/stage4b-opensource-cost-recheck-codex.md` |
-| | 3 | 執行中，見檔案 | `review/stage4c-opensource-cost-verdict-codex.md` |
+| | 3 | 有條件通過（6/8 阻擋項解除，5 項必修交作者） | `review/stage4c-opensource-cost-verdict-codex.md` |
+| | 4 | 有條件通過（5 項必修全部結案；剩低嚴重度引文補強） | `review/stage4d-opensource-cost-final-codex.md` |
 | 5 國際預算 | 1 | 不通過 | `review/stage5-international-codex.md` |
 | | 2 | 不通過 | `review/stage5b-international-recheck-codex.md` |
-| | 3 | 執行中，見檔案 | `review/stage5c-international-verdict-codex.md` |
+| | 3 | 不通過（8 個阻擋項中 7 個解除；9 項欄位層級問題交作者） | `review/stage5c-international-verdict-codex.md` |
+| | 4 | 不通過（5 項結案、4 項部分修正；7 項欄位層級問題再交作者，待第 5 輪確認） | `review/stage5d-international-final-codex.md` |
 
 「有條件通過」表示阻擋問題已解除，但報告仍列出刊前要改的地方。第一階段剩下的是 C10、C13 沒有單一快照同時含機關、廠商與金額，以及搜尋統計與引文措辭，後兩項在 `164064c` 修正。第二階段剩下授權分類措辭與司法院決標日期兩處，在 `93ebc5f` 修正。這兩次修正還沒有再經 Codex 確認。
 
