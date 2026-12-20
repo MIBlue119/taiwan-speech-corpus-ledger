@@ -49,7 +49,14 @@
       "TW-52",
       "TW-56",
       "TWR-21"
-    ]
+    ],
+    "excluded_contracts": [
+      "X01",
+      "X02",
+      "X03",
+      "X04"
+    ],
+    "excluded_total_twd": 15604350
   },
   {
     "contractor": "國立陽明交通大學",
@@ -90,7 +97,9 @@
       "TW-59",
       "TWR-32",
       "TWR-33"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "意傳科技有限公司",
@@ -134,7 +143,9 @@
       "TW-48",
       "TW-51",
       "TW-53"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "哈瑪星科技股份有限公司",
@@ -184,7 +195,9 @@
       "TW-24",
       "TW-53",
       "TW-54"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "旭聯科技股份有限公司",
@@ -229,7 +242,9 @@
       "TW-18",
       "TW-47",
       "TW-53"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "國立臺北科技大學",
@@ -267,7 +282,9 @@
     "refs": [
       "TW-33",
       "TW-49"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "國立中央大學",
@@ -309,7 +326,9 @@
       "TW-52",
       "TW-57",
       "TWR-73"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "財團法人慈濟傳播人文志業基金會",
@@ -366,7 +385,9 @@
       "TW-60",
       "TW-62",
       "TW-63"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "凱睿行銷創意有限公司",
@@ -404,7 +425,9 @@
     "refs": [
       "TW-05",
       "TW-06"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "五倍紅寶石股份有限公司 (5XRUBY CO., LTD.)",
@@ -451,7 +474,9 @@
       "TW-36",
       "TW-49",
       "TW-61"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
   },
   {
     "contractor": "北健有線電視股份有限公司",
@@ -488,6 +513,207 @@
     "joint_partners": [],
     "refs": [
       "TW-12"
-    ]
+    ],
+    "excluded_contracts": [],
+    "excluded_total_twd": 0
+  },
+  {
+    "contractor": "台灣智慧雲端服務股份有限公司 (Taiwan Web Service Corporation)",
+    "contractor_key": "臺灣智慧雲端服務股份有限公司(TaiwanWebServiceCorporation)",
+    "contractor_id": null,
+    "contractor_type": "公司",
+    "name_variants": [
+      "台灣智慧雲端服務股份有限公司 (Taiwan AI Cloud Corporation)",
+      "台灣智慧雲端服務股份有限公司 (Taiwan Web Service Corporation)"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-34",
+      "TW-55",
+      "TW-58",
+      "TW-76",
+      "TWR-15"
+    ],
+    "excluded_contracts": [
+      "X15",
+      "X15b"
+    ],
+    "excluded_total_twd": 893773000
+  },
+  {
+    "contractor": "國立中正大學",
+    "contractor_key": "國立中正大學",
+    "contractor_id": null,
+    "contractor_type": "大學",
+    "name_variants": [
+      "國立中正大學"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-40",
+      "TW-54"
+    ],
+    "excluded_contracts": [
+      "X12"
+    ],
+    "excluded_total_twd": 7600000
+  },
+  {
+    "contractor": "國立政治大學",
+    "contractor_key": "國立政治大學",
+    "contractor_id": null,
+    "contractor_type": "大學",
+    "name_variants": [
+      "國立政治大學"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-29",
+      "TW-30",
+      "TW-31",
+      "TW-32",
+      "TW-43",
+      "TW-46",
+      "TW-52",
+      "TWR-96"
+    ],
+    "excluded_contracts": [
+      "X05",
+      "X06",
+      "X07",
+      "X08",
+      "X09"
+    ],
+    "excluded_total_twd": 91010000
+  },
+  {
+    "contractor": "捷徑文化出版事業有限公司",
+    "contractor_key": "捷徑文化出版事業有限公司",
+    "contractor_id": null,
+    "contractor_type": "公司",
+    "name_variants": [
+      "捷徑文化出版事業有限公司"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-38",
+      "TW-39",
+      "TW-54"
+    ],
+    "excluded_contracts": [
+      "X10",
+      "X11"
+    ],
+    "excluded_total_twd": 18094667
+  },
+  {
+    "contractor": "網際智慧股份有限公司",
+    "contractor_key": "網際智慧股份有限公司",
+    "contractor_id": null,
+    "contractor_type": "公司",
+    "name_variants": [
+      "網際智慧股份有限公司"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-05",
+      "TW-42",
+      "TW-93",
+      "TWR-33"
+    ],
+    "excluded_contracts": [
+      "X14",
+      "X14b"
+    ],
+    "excluded_total_twd": 27410000
+  },
+  {
+    "contractor": "財團法人工業技術研究院",
+    "contractor_key": "財團法人工業技術研究院",
+    "contractor_id": null,
+    "contractor_type": "法人",
+    "name_variants": [
+      "財團法人工業技術研究院"
+    ],
+    "contracts": [],
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0.0,
+    "agencies": [],
+    "awarding_units": [],
+    "agency_count": 0,
+    "parent_agencies": [],
+    "cross_agency": false,
+    "years": [],
+    "basis_mix": {},
+    "amount_missing": [],
+    "joint_partners": [],
+    "refs": [
+      "TW-41"
+    ],
+    "excluded_contracts": [
+      "X13"
+    ],
+    "excluded_total_twd": 5000000
   }
 ]

@@ -5,11 +5,11 @@
   "holder": "客家委員會（所有權）／社團法人中華民國計算語言學學會（發行）",
   "language": "客語（四縣含南四縣、海陸；大埔、饒平、詔安腔尚未列入學會申請表）",
   "hours": 976,
-  "hours_note": "學會申請表列：四縣腔(含南四縣)語音辨識 396 時、海陸腔語音辨識 300 小時、四縣腔媒體語料 280 小時，396+300+280=976 小時；另有四縣、海陸語音合成語料各 60 小時、客華平行辭庫各 50,000 詞。客委會網站「語料授權」頁寫四縣、海陸語音辨識各 300 小時，與申請表不同；HAT 簡介 PDF 寫四縣 396 小時 208 位發音員、海陸 300 小時 151 位發音員。客委會 114 年度決算稱至 114 年已完成語音辨識語料累計 2,146 小時（含各腔調），但學會目前只發行上列項目。",
+  "hours_note": "學會申請表列：四縣腔(含南四縣)語音辨識 396 時、海陸腔語音辨識 300 小時、四縣腔媒體語料 280 小時，396+300+280=976 小時；另有四縣、海陸語音合成語料各 60 小時、客華平行辭庫各 50,000 詞。客委會網站「語料授權」頁寫四縣、海陸語音辨識各 300 小時，與申請表不同；HAT 簡介 PDF 寫四縣 396 小時 208 位發音員、海陸 300 小時 151 位發音員。客委會 114 年度決算稱至 114 年已完成語音辨識語料累計 2,146 小時（各腔調合計；是否含媒體語料未拆列，待確認），但學會目前只發行上列項目。",
   "content": "朗讀語音（辨識語料：8 支麥克風同步錄音、16000Hz、24-bit PCM、兩次人工校正文本）、語音合成語料（單聲道、48000Hz、32-bit PCM）、廣播電視媒體語料（含逐字稿、JSON metadata）、客華平行辭庫。客委會 FAQ 概稱 WAV 16kHz PCM；各組規格以 HAT 簡介 PDF 為準。",
   "licence_class": "commercial",
   "fee": "每項工本費 1,000 元；3 組語音辨識語料（四縣、海陸、四縣媒體）共 3,000 元；7 項全申請 7,000 元",
-  "restrictions": "非專屬授權，可作研究、技術開發及商業性與非商業性目的使用（團體組織版協議書）。不得再轉授權；禁止轉售、出版、發布、分享音檔與文本；成果須註明資料來源。客委會網站另寫：合作對象須另行申請、成果發表應通知客委會。FAQ：個人與企業皆可申請，審核約 2 至 4 週，永久授權，可與其他語種混合訓練，AI 模型著作權「通常」屬申請人或單位所有，但語料版權仍屬客委會。",
+  "restrictions": "協議書（團體組織版）：非專屬授權，可作研究、技術開發並得為商業性與非商業性目的使用；不得再轉授權；禁止轉售、出版、發布、分享音檔與文本；成果須註明資料來源。客委會網站「語料授權」頁另載較窄的限制：被授權單位僅得將此語音資料庫運用於 AI 系統相關開發用途，不得作其他未經許可用途；成果須於顯著處標註「台灣客語語音資料庫（客委會授權）」；合作對象須另行申請；成果發表應通知客委會。協議書與網站說明的適用範圍不同，申請前宜以書面確認。FAQ：個人與企業皆可申請，審核約 2 至 4 週，永久授權，可與其他語種混合訓練，AI 模型著作權「通常」屬申請人或單位所有，但語料版權仍屬客委會。",
   "links": [
    {
     "label": "學會費率總表",
@@ -54,7 +54,7 @@
   "language": "臺灣台語",
   "hours": 208,
   "hours_note": "申請頁：約 400 位錄音員、每句 4 至 6 位發音人、共 208 小時、6 支麥克風同時錄製；完整音檔與 JSON 共 103 GB，單一領夾式麥克風版 17 GB，另有國教院整理文字檔 2.2 MB。另附 57 位作者、約 30 萬字台語原生文章。",
-  "content": "朗讀語音（教育部辭典例句等）、JSON 標註、文字檔。",
+  "content": "朗讀語音（文本為 57 位作者的台語原生文章，約 30 萬字）、6 支麥克風同步音檔、JSON 標註、文字檔。",
   "licence_class": "unclear",
   "fee": "申請頁未列費用（線上表單、簽名回傳申請書，審核後寄送 7 日內有效之下載連結）",
   "restrictions": "條款：著作權屬原始著作人；不得將全部或部分移轉第三人（經教育部同意者除外）；成果（含程式、模型、產品、服務）須說明語料來源並向教育部致謝；改進或擴充願無條件回饋教育部；國教院得終止授權。條款未明文禁止商業使用，也未明文允許開放模型權重或再散布，故列「需確認」。聯合新聞網 2024-08-27 報導寫「教育部昨天宣布」開放各界申請下載，即 2024-08-26；教育部原始公告本次未取得。HF 上另有第三方鏡像 NickWeng/tat-moe（gated，限非商業研究）。",
@@ -243,7 +243,7 @@
   "language": "國語、臺灣台語、客語、英語",
   "hours": null,
   "hours_note": "釋出的是模型，不是訓練語料。GitHub 說明示範語料取自 Mozilla Common Voice 22.0 與專案自研語音合成模型，屬示範性質；數產署 2026-12-04 晚間說明示範語料未用於模型訓練（iThome 2026-12-05 報導）。正式訓練資料清單、時數、授權未公開；數產署原始說明文件本次未取得。",
-  "content": "基於 openai/whisper-large-v2 微調之預訓練模型（safetensors，約 16 億參數）、Taiwan-Tongues-ASR-CE-v1.0 模型、訓練／微調／評估腳本、四語示範語料（zhtw、en、hokkien、hakka sample）。",
+  "content": "基於 openai/whisper-large-v2 微調之預訓練模型（safetensors，約 16 億參數；Hugging Face 儲存庫建立於 2025-10-01，首次公開下載日期未查）、Taiwan-Tongues-ASR-CE-v1.0 模型、訓練／微調／評估腳本、四語示範語料（zhtw、en、hokkien、hakka sample）。",
   "licence_class": "open-weights",
   "fee": "免費下載",
   "restrictions": "模型與程式現行授權 Apache-2.0；HF 組織活動紀錄載兩個模型「Relicense from TRAIL v0.1 to Apache License 2.0」，iThome 2026-12-05 報導當時程式碼與模型仍依 TRAIL–Taiwan Responsible AI License v0.1 釋出。示範語料另以 CC0-1.0 釋出（2026-12 移除 zh-CN 音檔後重新上架；客語示範語料為合成語音）。",
@@ -350,7 +350,7 @@
   "holder": "中央研究院（創作人高明達；智財技轉處）",
   "language": "臺灣台語",
   "hours": 212,
-  "hours_note": "技轉公告：台語戲劇對話、新聞播報與談話性節目語音標註約 212 小時。HF 上 FormoSpeech 組織另有 twisas 資料集 126.79 小時（gated）。",
+  "hours_note": "技轉公告：台語戲劇對話、新聞播報與談話性節目語音標註約 212 小時。Hugging Face 上 FormoSpeech 組織另有名為 twisas 的資料集 126.79 小時（gated）；資料卡未載其與中研院 twASIS2017 的對應關係，兩者是否同一批原始音檔待查。",
   "content": "有腳本與無腳本自然語音、播報式語音，含標註。",
   "licence_class": "unclear",
   "fee": "洽中研院智財技轉處（公告日期 2025-09-09，智財權狀態 know-how；未列費率）",
@@ -372,6 +372,7 @@
   "verified": "partial",
   "refs": [
    "TWR-20",
+   "TWR-52",
    "TWR-82",
    "TWR-90"
   ]
@@ -452,7 +453,7 @@
   "language": "馬祖語",
   "hours": 73,
   "hours_note": "文化部 2026 年 11 月向立法院的業務報告：截至 2026 年 10 月底口語語料 73 小時、書面語料 13,874 詞。語料庫「語料庫說明」頁（瀏覽器渲染後存檔）：第一期口語語料 40 小時、語料詞項 11,136 詞；第二期預計累積至 70 小時、12,000 詞。",
-  "content": "10 類主題口語語料（飲食、服飾、建築、環境生態、職業與社會、宗教信仰、生命禮俗、歷史文化、戲曲歌謠、日常生活）與 5 類書面語料（教材、詞典、歌詞、俗諺、繪本），網站檢索並可播放。",
+  "content": "10 類主題口語語料（飲食、服飾、建築、環境生態、職業與社會、宗教信仰、生命禮俗、歷史文化、戲曲歌謠、日常生活）與 5 類書面語料（教材、詞典、歌詞、俗諺、繪本）；網站提供語料進階查詢（本次未操作播放功能）。",
   "licence_class": "noncommercial",
   "fee": "網站檢索；未查得費率，也未查得整批下載方式",
   "restrictions": "著作權聲明（瀏覽器渲染後存檔 trace/snapshots/TWR-27.rendered.txt）：智慧財產權屬文化部；聲音、影像未經同意不得轉載；僅提供使用者利用檢索結果或網站明示同意下載之資料，進行研究、教育之非商業性質用途，須註明出處。",
@@ -493,7 +494,7 @@
   "content": "線上檢索系統（臺灣華語文語料庫、華英雙語索引典、分詞系統等）。",
   "licence_class": "unclear",
   "fee": "網站檢索；未查得費率與整批下載方式",
-  "restrictions": "已找到檢索入口；未查得批次取得原音、字幕或商業訓練授權的管道。電視節目語料的歷年採購（招標單位國家教育研究院，得標單位財團法人慈濟傳播人文志業基金會、北健有線電視股份有限公司）見 contracts C07–C12。",
+  "restrictions": "已找到檢索入口；未查得批次取得原音、字幕或商業訓練授權的管道。2015 至 2020 年的電視節目採購本次未逐案查得公告。2021 至 2026 年的「電視台華語口語節目語音檔暨文字檔資料」逐年採購，招標單位國家教育研究院，得標單位 2021 至 2025 年為財團法人慈濟傳播人文志業基金會、2026 年為北健有線電視股份有限公司（決標公告 TW-07 至 TW-12；contracts C07 至 C12）。",
   "links": [
    {
     "label": "華語文語料庫入口",
@@ -507,7 +508,13 @@
   "verified": "partial",
   "refs": [
    "TWR-29",
-   "TWR-30"
+   "TWR-30",
+   "TW-07",
+   "TW-08",
+   "TW-09",
+   "TW-10",
+   "TW-11",
+   "TW-12"
   ]
  },
  {
@@ -518,9 +525,9 @@
   "hours": 132.01,
   "hours_note": "Common Voice 28.0（資料截止 2026-12-04）：總錄音 132.01 小時、已驗證 77.95 小時、141,320 個音檔、2,348 位貢獻者。",
   "content": "朗讀句子，MP3，附句子文本與人口統計欄位。",
-  "licence_class": "open-weights",
-  "fee": "免費下載（Mozilla Data Collective）",
-  "restrictions": "CC0 公眾領域貢獻：依 Common Voice 專案 README（「CC0 public domain Creative Commons license」）；Common Voice 資料集自 2025 年 10 月起改由 Mozilla Data Collective 提供下載，28.0 版下載頁的授權條文本次未能從可抓取頁面取得，列為待補。注意：數產署示範語料爭議即源於 zh-TW 與 zh-CN 混用。",
+  "licence_class": "unclear",
+  "fee": "免費下載（Mozilla Data Collective）；28.0 版錄音的授權與下載條款本次未取得",
+  "restrictions": "Common Voice 專案 README 載「CC0 public domain Creative Commons license」，但該句主詞是伺服器內的句子文本；28.0 版錄音資料集本身的授權條款未能從可抓取頁面取得（HF 資料卡已改為導向 Mozilla Data Collective）。在取得錄音授權條款前，授權類別列為需確認。注意：數產署示範語料爭議即源於 zh-TW 與 zh-CN 混用。",
   "links": [
    {
     "label": "cv-dataset 28.0 發行統計",
@@ -547,9 +554,9 @@
   "hours": 24.32,
   "hours_note": "Common Voice 28.0：總錄音 24.32 小時、已驗證 21.1 小時、32,856 個音檔、303 位貢獻者。Common Voice 28.0 無臺灣客語語別。",
   "content": "朗讀句子，MP3。",
-  "licence_class": "open-weights",
-  "fee": "免費下載",
-  "restrictions": "CC0 公眾領域貢獻：依 Common Voice 專案 README（「CC0 public domain Creative Commons license」）；Common Voice 資料集自 2025 年 10 月起改由 Mozilla Data Collective 提供下載，28.0 版下載頁的授權條文本次未能從可抓取頁面取得，列為待補。",
+  "licence_class": "unclear",
+  "fee": "免費下載（Mozilla Data Collective）；28.0 版錄音的授權與下載條款本次未取得",
+  "restrictions": "Common Voice 專案 README 載「CC0 public domain Creative Commons license」，但該句主詞是伺服器內的句子文本；28.0 版錄音資料集本身的授權條款未能從可抓取頁面取得（HF 資料卡已改為導向 Mozilla Data Collective）。在取得錄音授權條款前，授權類別列為需確認。",
   "links": [
    {
     "label": "cv-dataset 28.0 發行統計",
@@ -573,7 +580,7 @@
   "content": "音檔（48kHz 24bit 與 44.1kHz 16bit 兩種錄音格式）、漢字與臺羅對照文本。",
   "licence_class": "commercial",
   "fee": "免費下載",
-  "restrictions": "音檔 CC BY-SA；逐字稿只能用於語音合成專案（學術或商業皆可），不得修改漢字內容，其他用途須聯絡文章作者。HF 第三方鏡像 NickWeng/suisiann 另標示限非商業研究，與官方條款不同。",
+  "restrictions": "音檔 CC BY-SA 4.0；逐字稿只能用於語音合成專案（學術或商業皆可）、不得修改漢字內容、必須註明來源（Pit-su siá-bîng lâi-guân），其他用途須聯絡文章作者。受補助單位網站只署名意傳科技（iTHUAN），法定受款者全名與補助金額未查。HF 第三方鏡像 NickWeng/suisiann 另標示限非商業研究，與官方條款不同。",
   "links": [
    {
     "label": "官方下載頁",
@@ -637,14 +644,14 @@
  {
   "id": "R21",
   "name": "FormoSpeech（臺師大李鴻欣）Hugging Face 語料集：hat_asr、hakkatv、klokah、tat_asr、tat_moe、twisas",
-  "holder": "FormoSpeech 組織（國立臺灣師範大學 李鴻欣；Voxmosa 陳力瑋支援）；原始資料分屬客委會、客家電視、原語會、北科大、教育部、中研院",
+  "holder": "FormoSpeech 組織（國立臺灣師範大學 李鴻欣；Voxmosa 陳力瑋支援）。原始資料權利人未在資料卡標示；依資料集名稱推測對應 HAT（客委會）、客家電視、族語 E 樂園（原語會）、TAT（北科大）、twASIS（中研院），均列待查。",
   "language": "客語、原住民族語、臺灣台語、國語",
   "hours": 2436.95,
   "hours_note": "HF 資料卡訓練集時數：hat_asr 1,181.68（reading_clean 476.02、reading_mc 476.30、broadcast 229.36；四縣 202.88、海陸 199.80、南四縣 73.33 為 reading_clean 分項）；hakkatv 549.65（含 cmn-tw 132.13）；klokah 497.46（另評估集 87.01）；tat_asr 81.37（另評估 10.25、測試 9.76，三者合計 101.38）；twisas 126.79。訓練集合計 1,181.68＋549.65＋497.46＋81.37＋126.79＝2,436.95 小時，未計 tat_moe、未去除 hat_asr 兩組麥克風版本可能的重複（資料卡未明載逐筆對應，重複程度屬推估）。",
   "content": "整理為 parquet 的語音辨識訓練集。",
   "licence_class": "unclear",
-  "fee": "免費但 gated；組織頁明載目前不核准或釋出申請",
-  "restrictions": "組織頁原文：「although access requests are currently enabled for most datasets, they will NOT be granted or released at this time」，資料集用於內部學術研究。資料卡未標示授權條款；原始權利人（客委會、客家電視、原語會、北科大、中研院）的授權條件應以其官方管道為準。",
+  "fee": "目前不核准申請（組織頁明載），未查得費率",
+  "restrictions": "組織頁原文：「Our datasets are currently used ONLY for internal academic research … although access requests are currently enabled for most datasets, they will NOT be granted or released at this time」。資料卡未標示授權條款；原始權利人的授權條件應以其官方管道為準。",
   "links": [
    {
     "label": "FormoSpeech 組織頁",
@@ -690,8 +697,8 @@
   "hours_note": "文化部 2026 年 11 月向立法院的業務報告：截至 2026 年 10 月底已收錄 25,740 個詞彙及 280 組對話。公視 2026-04-21 報導：16 種主題、132 支手語影片。",
   "content": "手語影片（篇章與對話）、多層標記（每個詞彙約二十餘層）。",
   "licence_class": "unclear",
-  "fee": "網站檢索（需 JavaScript；headless 瀏覽器取得 403，紀錄見 trace/snapshots/TWR-88.browse-log.txt）；未查得費率與下載方式",
-  "restrictions": "網站程式碼內嵌「臺灣手語語料庫 Taiwan Sign Language Corpus | Copyright (c) 中華民國文化部」；授權條文未能取得，待人工瀏覽確認。第一、二期建置案得標廠商捷徑文化出版事業有限公司（excluded X10/X11）。",
+  "fee": "已找到網站網址；headless 瀏覽器取得 HTTP 403（trace/snapshots/TWR-88.browse-log.txt），未能操作檢索；未查得費率與下載方式",
+  "restrictions": "網站 HTML 與程式碼載「臺灣手語語料庫 Taiwan Sign Language Corpus | Copyright (c) 中華民國文化部」；授權條文未能取得，待人工瀏覽確認。決標公告：第一、二期建置計畫得標廠商捷徑文化出版事業有限公司（TW-38、TW-39；excluded X10/X11）；公視報導所稱國立中正大學語言學研究所團隊為建置研究團隊。",
   "links": [
    {
     "label": "臺灣手語語料庫",
@@ -710,7 +717,9 @@
   "refs": [
    "TWR-28",
    "TWR-57",
-   "TWR-88"
+   "TWR-88",
+   "TW-38",
+   "TW-39"
   ]
  },
  {
@@ -723,7 +732,7 @@
   "content": "「建置臺灣客語語料庫」及「臺灣客語語料庫語料蒐集暨系統維運」第一期程收錄之客委會出版品或採錄品，含書面文本及口語文本（CSV、JSON）。",
   "licence_class": "commercial",
   "fee": "免費下載",
-  "restrictions": "政府資料開放授權條款第 1 版（可商業利用，須註明來源）。",
+  "restrictions": "政府資料開放授權條款第 1 版：可利用並產生衍生物，須依附件「顯名聲明」標示原資料提供機關；條款與創用 CC 姓名標示 4.0 相容。",
   "links": [
    {
     "label": "data.gov.tw 資料集 176307",
@@ -732,21 +741,22 @@
   ],
   "verified": "verified",
   "refs": [
+   "TWR-108",
    "TWR-42",
    "TWR-96"
   ]
  },
  {
   "id": "R24",
-  "name": "教育部「臺灣台語語料庫建置計畫」累積口語語料（2022–2026）",
+  "name": "教育部「臺灣台語語料庫建置計畫」累積口語語料（截至 2026 年業務報告）",
   "holder": "教育部（計畫主管機關）；執行單位待查：教育部決算列有國立陽明交通大學「教育部閩南語語料庫建置計畫」合約 64,000,000 元，但業務報告未載 6,136 小時的承包單位",
   "language": "臺灣台語",
   "hours": 6136,
   "hours_note": "教育部向立法院第 11 屆第 6 會期的業務報告：「臺灣台語語料庫建置計畫」累積蒐集文字語料 4,300 萬字及口語語料 6,136 小時，並建置語音處理 AI 工具。此為教育部計畫累積成果；是否全數屬陽明交大合約、與 TAT_MOE 208 小時是否重疊，報告均未說明，列為待查。",
   "content": "口語語料、文字語料、語音處理 AI 工具（報告用語）。",
   "licence_class": "unclear",
-  "fee": "尚無公開申請入口；國教院 tggl 僅提供 2019 年前期 TAT_MOE",
-  "restrictions": "合約至 115-10-31；成果釋出方式、授權、商用條件未公布。",
+  "fee": "本次未查得 6,136 小時完整語料的申請入口；國教院 tggl 目前提供 2019 年前期 TAT_MOE，並稱持續擴充語料資源",
+  "restrictions": "教育部決算列國立陽明交通大學合約至 115-10-31；6,136 小時的釋出方式、授權、商用條件，本次未查得公開說明。",
   "links": [
    {
     "label": "教育部業務報告（p.59）",
