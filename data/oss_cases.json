@@ -10,12 +10,12 @@
   "currency": "USD",
   "funding_twd_approx": 162288000,
   "funders": "NVIDIA；Bill & Melinda Gates Foundation；GIZ FAIR Forward（BMZ）；UK FCDO。Mozilla Foundation 為受投資與執行方。",
-  "effort": "志工貢獻者 50,000 人（2019）→ 164,000 人（2021）→ 90 萬人（2024）；專職團隊人數未公開",
+  "effort": "志工人數各來源口徑不一，不構成單一序列：2019 年逾 5 萬 [OSS-01]、2020 年近 50 萬 [OSS-07]、2021 年逾 16.4 萬 [OSS-02]、2024 年逾 90 萬 [OSS-07]、MDC 頁面 75 萬 [OSS-08]；專職團隊人數未公開",
   "method": "crowdsourced",
   "licence": "CC0（Common Voice 資料集釋出授權 [OSS-05]）；2025 年 10 月起僅經 Mozilla Data Collective 提供 [TWR-100]，是否需帳號與新條款未取得直接證據",
   "cost_per_hour_twd_est": null,
-  "derivation": "不計算：已知撥款僅為部分專案挹注（490 萬美元），Mozilla 基金會整體投入與人事費未公開，除以總時數會嚴重低估。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "derivation": "不計算：已知投資（NVIDIA 150 萬、東非 340 萬美元）只是部分計畫投資，未涵蓋全部成本，無法計算每小時成本。",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high（時數）／low（總成本）",
   "refs": [
    "OSS-01",
@@ -43,12 +43,12 @@
   "currency": "USD",
   "funding_twd_approx": 112608000,
   "funders": "Gates Foundation、GIZ（BMZ）、UK FCDO；Mozilla 為受投資與執行方",
-  "effort": "社群協調員、動員者與志工；誘因為行動數據（至 5 GB）、小禮品、點心，非工資；Mozilla 聘用社群 Fellows",
+  "effort": "社群協調員、動員者與志工；多數社群用過金錢或實物誘因（上網流量 up to 5 Gb、禮品、點心）；Mozilla 聘用社群 Fellows",
   "method": "crowdsourced",
   "licence": "CC0",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算成本。來源沒有這筆 340 萬美元對應的新增錄音時數、支出明細或驗收資料；比值僅示範把計畫經費除以單一語言時數會得到的量級，另放 ratio_twd_per_hour。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "low",
   "refs": [
    "OSS-03",
@@ -75,7 +75,7 @@
   "licence": "CC0",
   "cost_per_hour_twd_est": null,
   "derivation": "無經費可除。重點在時數不等於可用量。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-53"
@@ -88,19 +88,19 @@
   "id": "O04",
   "name": "Te Hiku Media：Kōrero Māori 募集與 Papa Reo 平台",
   "org": "Te Hiku Media（Te Reo Irirangi o Te Hiku o Te Ika）；Dragonfly Data Science 支援",
-  "languages": "te reo Māori（後擴及紐西蘭英語、太平洋語言）",
+  "languages": "te reo Māori；公告稱將納入紐西蘭英語與太平洋語言（規劃）",
   "hours": null,
-  "hours_note": "2018 年 2 月目標約 200 小時；以競賽在 10 天內收到「數百小時」錄音（Spinoff 2022）。常被引用的「300 小時」出自 Wired，本研究未能開啟原文，不予斷言。",
+  "hours_note": "2018 年 2 月目標約 200 小時（模型需求估計）；以競賽在 10 天內收到「數百小時」錄音（Spinoff 2022）。確切時數未查得。",
   "funding_amount_original": "13,000,000 NZD（2019，MBIE Strategic Science Investment Fund 投資）。RNZ 稱為期 7 年並含數位化 25 年典藏等用途，頁面僅 JavaScript 驗證頁，未獨立核實。",
   "currency": "NZD",
   "funding_twd_approx": 230360000,
   "funders": "紐西蘭 MBIE；早期由 Te Punaha Matatini、Te Puni Kōkiri 支持",
   "effort": "2018 年時 Te Hiku 為小型機構；具體人時未公開。合作者含劍橋、牛津、Mozilla 機器學習團隊。",
   "method": "crowdsourced（2018 年競賽募集）；平台用途細節未獨立核實",
-  "licence": "Kaitiakitanga Licence（守護而非所有權；資料不公開釋出，申請制）",
+  "licence": "Kaitiakitanga Licence（守護而非所有權；資料不公開釋出，申請制）；Spinoff 所述「進入 app 的資料受授權保護」指後續的發音 app Rongo",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：1,300 萬紐元是整個 Papa Reo 平台的投資，與 2018 年志工募集的時數無對應關係；七年期限未獨立核實。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-13",
@@ -126,18 +126,19 @@
   "currency": "INR",
   "funding_twd_approx": 249900000,
   "funders": "Nilekani Philanthropies／EkStep Foundation；MeitY（Bhashini）",
-  "effort": "1,893 名人員（語言專家、動員者、每區 5–7 名協調員、每語 3–5 名品管、700 名轉寫員）；受訪者錄音至少 20 分鐘，以當地半日工資計酬",
+  "effort": "1,893 名人員（語言專家、動員者、每區 5–7 名協調員、每語 3–5 名品管、700 名轉寫員）；受訪者錄音至少 20 分鐘，以當地半日工資計酬；實際蒐集目標每人至少 25–35 分鐘，全流程 1–4 小時",
   "method": "paid recording（田野付費錄音）",
-  "licence": "CC-BY-4.0（資料）；MIT（工具）",
+  "licence": "論文宣布資料將採 CC-BY-4.0、工具採 MIT [OSS-55]；Hugging Face 資料集頁標示 CC BY 4.0，需同意條款後存取 [OSS-60]",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算金額。受訪者報酬兩種情境推估：若每人恰好錄 20 分鐘換半日工資，每錄音小時約 1.5 個日薪；若用總量平均（7,348 h × 60 ÷ 16,237 人 ≈ 27 分鐘/人），約 1.1 個日薪。兩者不是實際報酬分布的上下限，皆不含協調、品管、轉寫。論文自述若每人只錄 4–5 分鐘，預算會變成 4–5 倍。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high（時數、人力）／low（金額歸屬）",
   "refs": [
    "OSS-14",
    "OSS-15",
    "OSS-16",
-   "OSS-55"
+   "OSS-55",
+   "OSS-60"
   ],
   "funding_scope": "programme-level or institution-level funding unless stated; NOT the cost of the corpus alone",
   "ratio_twd_per_hour": null,
@@ -146,20 +147,20 @@
  {
   "id": "O06",
   "name": "Project Vaani",
-  "org": "Indian Institute of Science（IISc）× ARTPARK（執行）；Google（出資）；規劃經 MeitY Bhashini 平台釋出",
+  "org": "Indian Institute of Science（IISc）× ARTPARK（執行）；Google（出資）；資料目前於 Hugging Face 發布，規劃經 MeitY Bhashini 提供",
   "languages": "105 種語言與方言，165 區（目標 773 區）",
   "hours": 31278,
-  "hours_note": "官網（2026-12）：31,278.37 小時、轉寫 2,122.21 小時（約 6.8%）、165 區、105 語、156,208 位語者；論文摘要：31,255 小時、2,043 小時轉寫、105 語；論文內文另處：31,270 小時、2,067 小時、158,441 人、109 語。本表採官網數字（有更新日期）。目標逾 15 萬小時、773 區。",
+  "hours_note": "官網（2026-12-20 查閱）：31,278.37 小時、轉寫 2,122.21 小時（約 6.8%）、165 區、105 語、156,208 位語者；論文 v3（2026-05-26）摘要：31,255 小時、2,043 小時轉寫、105 語；論文 v2（2026-03-31）內文：31,270 小時、2,067 小時、158,441 人、109 語。本表採官網統計，因其為三者中最新。目標逾 15 萬小時、773 區。",
   "funding_amount_original": "Google 出資（官方未載金額）。媒體標題稱 8 crore INR，無來源，不採用。",
   "currency": "INR",
   "funding_twd_approx": null,
   "funders": "Google（官方公告未載金額與撥款管道）",
   "effort": "外包廠商 Shaip、Megdap、Karya 在各區建立協調員網絡；GTS 收集圖片；每區至少 800 位語者、每人最多 15 分鐘；轉寫 10%",
-  "method": "paid recording（廠商外包，看圖即席描述）",
+  "method": "廠商外包蒐集（看圖即席描述）；付費對象為廠商，語者報酬未查得",
   "licence": "CC-BY-4.0",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：唯一金額（8 crore）出自未註明來源的新聞標題。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high（時數）／low（金額）",
   "refs": [
    "OSS-17",
@@ -175,20 +176,20 @@
  {
   "id": "O07",
   "name": "Lahjoita puhetta（Donate Speech，芬蘭）",
-  "org": "Yle × 赫爾辛基大學 Kielipankki × Vake Oy × Aalto 大學；技術夥伴 Solita",
+  "org": "發起：Yle × 赫爾辛基大學 × Vake Oy；參與研究：赫爾辛基大學、Aalto 大學、Turku 大學；資料管理：Kielipankki；技術夥伴 Solita",
   "languages": "芬蘭語（口語、各方言）",
   "hours": 3600,
-  "hours_note": "論文（2021 版）3,600 小時、2 萬多位語者、1,600 小時轉寫；Aalto 2021-10 新聞逾 4,000 小時、1,500 小時轉寫；2022 年專章逾 4,000 小時、22 萬段、2.5 萬人；Kielipankki 釋出版約 3,200 小時；半年內收 3,500 小時",
+  "hours_note": "論文（2021 版）3,600 小時、2 萬多位語者、1,600 小時轉寫；Aalto 2021-11-02 新聞逾 4,000 小時、1,500 小時轉寫；2022 年專章逾 4,000 小時、22 萬段、2.5 萬人；Kielipankki 釋出版約 3,200 小時；半年內收 3,500 小時",
   "funding_amount_original": "100,000 EUR 現金預算（Yle 2020 年報導，大部分付給 Solita）；Yle 與大學人力為實物投入",
   "currency": "EUR",
   "funding_twd_approx": 3535000,
-  "funders": "Vake Oy（國有發展公司，出資初期調查與平台）、Academy of Finland（資助相當部分轉寫，計畫 337073，金額未載）、Yle 與赫爾辛基大學（人力）、Aalto",
+  "funders": "Vake Oy（國有發展公司，出資初期調查與平台）、Academy of Finland（資助相當部分轉寫；論文列相關計畫 337073 與 329267，未指明哪筆，金額未載）、Yle 與赫爾辛基大學（人力）",
   "effort": "Yle 行銷與電視宣傳、大學研究人員（人時未公開）；志工捐聲 2.5 萬人",
   "method": "crowdsourced（自發語音捐贈 app）",
   "licence": "學術免費申請；商業付處理費（非 CC 公開下載）",
   "cost_per_hour_twd_est": null,
   "derivation": "不作成本估計。分子為 2020 年 9 月報導當時的現金預算（大部分付給 Solita，當時僅收 2,000 小時），分母為 2021 年版本時數；未計 Yle 宣傳與人力、大學人力、芬蘭科學院資助的轉寫。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-21",
@@ -200,7 +201,7 @@
    "OSS-52",
    "OSS-57"
   ],
-  "funding_scope": "cash budget reported in Sept 2020 for the app/platform only; transcription funded separately by Academy of Finland (amount not stated)",
+  "funding_scope": "cash budget reported in Sept 2020, most of it paid to technology partner Solita; transcription funded substantially by Academy of Finland (amount not stated)",
   "ratio_twd_per_hour": 982,
   "ratio_label": "跨時點預算比值：100,000 EUR（2020 年 9 月報導的現金預算）÷ 3,600 h（2021 年版本）= 27.8 EUR/h ≈ 982 新臺幣/h。非成本下限。"
  },
@@ -220,7 +221,7 @@
   "licence": "CC（兒童語料為 CC 授權）",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：計畫經費涵蓋機翻、語音合成、拼字檢查等五大核心。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high（時數）／low（金額歸屬）",
   "refs": [
    "OSS-26",
@@ -243,12 +244,12 @@
   "currency": "GBP",
   "funding_twd_approx": 10997873,
   "funders": "Welsh Government",
-  "effort": "大學研究團隊＋志工 1,285 人",
+  "effort": "大學研究團隊＋逾 1,285 位語音貢獻者",
   "method": "crowdsourced",
   "licence": "CC0（Common Voice 資料集授權 [OSS-05]；適用於 Common Voice 釋出版本）",
   "cost_per_hour_twd_est": null,
   "derivation": "funding_twd_approx = (239,997 + 20,000) × 42.30 = 10,997,873；references 的三筆合計 337,700 GBP（14,284,710）含 GALLU。不計算每小時成本。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-30",
@@ -265,7 +266,7 @@
   "org": "Generalitat de Catalunya × Barcelona Supercomputing Center",
   "languages": "加泰隆尼亞語",
   "hours": 2400,
-  "hours_note": "2022 年 2 月 1,000 小時；2022 年夏末逾 2,400 小時、100 萬段",
+  "hours_note": "2022 年 2 月 1,000 小時；2022 年夏末逾 100 萬段、2,400 小時",
   "funding_amount_original": "2022 年度預算 3,000,000 EUR；2022 年 12 月宣布至 2026 年投入 12,000,000 EUR（每年 3M，宣布金額非已撥付）。為 AINA 全案（語言模型、工具）經費。",
   "currency": "EUR",
   "funding_twd_approx": 424200000,
@@ -275,7 +276,7 @@
   "licence": "CC0（Common Voice 資料集授權 [OSS-05]）",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：經費為 AINA 全案。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-32",
@@ -302,7 +303,7 @@
   "licence": "META-SHARE NonCommercial NoRedistribution（STT4SG）",
   "cost_per_hour_twd_est": null,
   "derivation": "每錄音小時參與者報酬 = 每人報酬 ÷ 應錄時數（1 CHF = 38.09 TWD）。僅參與者報酬，不含招募、驗證、平台。計畫總金額未載，不計算總成本。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-34",
@@ -330,7 +331,7 @@
   "licence": "開放授權為補助條件",
   "cost_per_hour_twd_est": null,
   "derivation": "不計算：缺各案時數與金額。可知的只有徵案申請預算範圍。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "low",
   "refs": [
    "OSS-48",
@@ -347,7 +348,7 @@
   "org": "CLEAR Global（Translators without Borders）",
   "languages": "Hausa、Kanuri、Shuwa Arabic 等",
   "hours": 131,
-  "hours_note": "111 小時 ASR 資料＋20 小時 TTS 資料，135 位貢獻者（2025）",
+  "hours_note": "逾 111 小時 ASR 資料＋20 小時 TTS 資料（合計逾 131，為下限），135 位貢獻者（2025）",
   "funding_amount_original": "未公開",
   "currency": null,
   "funding_twd_approx": null,
@@ -357,7 +358,7 @@
   "licence": "CC-BY-4.0（Gamayun 套件）",
   "cost_per_hour_twd_est": null,
   "derivation": "無金額。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-44",
@@ -383,7 +384,7 @@
   "licence": "CC-BY-SA（含 CC-BY 子集）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-36"
@@ -395,7 +396,7 @@
  {
   "id": "O15",
   "name": "GigaSpeech",
-  "org": "GitHub 發布帳號 SpeechColab（機構歸屬未查）",
+  "org": "SpeechColab（GitHub 組織；頁面列機構貢獻者含 IEIT、清華大學）",
   "languages": "英語",
   "hours": 10000,
   "hours_note": "10,000 小時標註（總 40,000 小時），有聲書、播客、YouTube",
@@ -405,13 +406,14 @@
   "funders": "未查得",
   "effort": "以強制對齊與分段管線篩選（論文摘要）",
   "method": "found data",
-  "licence": "未查證（論文摘要頁未載）",
+  "licence": "資料授權未查證；程式碼 Apache-2.0 [OSS-61]",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
-   "OSS-37"
+   "OSS-37",
+   "OSS-61"
   ],
   "funding_scope": null,
   "ratio_twd_per_hour": null,
@@ -433,7 +435,7 @@
   "licence": "CC BY 4.0",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-38"
@@ -458,10 +460,11 @@
   "licence": "未在論文摘要頁查證（歐洲議會公開資料）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
-   "OSS-39"
+   "OSS-39",
+   "OSS-53"
   ],
   "funding_scope": null,
   "ratio_twd_per_hour": null,
@@ -483,7 +486,7 @@
   "licence": "未在論文摘要頁查證",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-40"
@@ -498,7 +501,7 @@
   "org": "Hugging Face 發布帳號 amphion（機構歸屬未查）",
   "languages": "6 語",
   "hours": 101000,
-  "hours_note": "101k 小時網路野生語音，自動管線處理",
+  "hours_note": "逾 101k 小時（下限）網路野生語音，自動管線處理",
   "funding_amount_original": "未查得",
   "currency": null,
   "funding_twd_approx": null,
@@ -508,7 +511,7 @@
   "licence": "未查證（摘要頁的 CC BY 4.0 為論文授權，資料集授權須另查）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-41"
@@ -533,7 +536,7 @@
   "licence": "CC BY 3.0（原始內容）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "high",
   "refs": [
    "OSS-42"
@@ -545,7 +548,7 @@
  {
   "id": "O21",
   "name": "Meta MMS 標註資料（宗教文本朗讀）",
-  "org": "論文作者團隊（Meta AI，依摘要頁標題）",
+  "org": "模型發布帳號 facebook/mms（Hugging Face）；機構未另查",
   "languages": "辨識模型 1,107 語（資料集標註語言數未在摘要頁載明）",
   "hours": null,
   "hours_note": "摘要頁未載時數",
@@ -558,7 +561,7 @@
   "licence": "未查證（摘要頁未載）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-43"
@@ -573,7 +576,7 @@
   "org": "Wikimédia France",
   "languages": "315+ 語",
   "hours": null,
-  "hours_note": "140 萬段錄音（多為單詞）、3,800 位語者，2015 年起",
+  "hours_note": "逾 140 萬段錄音（多為單詞）、逾 315 語、逾 3,800 位語者（下限），2015 年起",
   "funding_amount_original": "未查得",
   "currency": null,
   "funding_twd_approx": null,
@@ -583,7 +586,7 @@
   "licence": "自由授權（Wikimedia Commons）",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-45"
@@ -596,9 +599,9 @@
   "id": "O23",
   "name": "Project Euphonia",
   "org": "Google Research",
-  "languages": "英語（語障語音）",
+  "languages": "本篇未載",
   "hours": 1000,
-  "hours_note": "近 1,000 位參與者錄逾 1,000 小時（2020）；資料未公開釋出",
+  "hours_note": "近 1,000 位參與者錄逾 1,000 小時（2020）",
   "funding_amount_original": "未查得",
   "currency": null,
   "funding_twd_approx": null,
@@ -608,7 +611,7 @@
   "licence": "本篇未載下載與授權方式",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-46"
@@ -633,7 +636,7 @@
   "licence": "依個別音檔標示；原則限非商業，cc-by-sa 例外，ND 標示者不得改作",
   "cost_per_hour_twd_est": null,
   "derivation": "不適用：無可比經費。",
-  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594 新臺幣 [GEN-06]",
+  "fx_note": "匯率：open.er-api.com 2026-12-20，1 USD=33.12、1 EUR=35.35、1 GBP=42.30、1 NZD=17.72、1 INR=0.357、1 ISK=0.2594、1 CHF=38.09 新臺幣 [GEN-06]",
   "confidence": "medium",
   "refs": [
    "OSS-47"
