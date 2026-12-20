@@ -269,3 +269,5 @@ tbody tr:target { background: var(--red-soft); }
 tbody tr:target td:first-child { box-shadow: inset 3px 0 0 var(--red); }
 tbody tr { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .chart svg tspan.label--muted { fill: var(--ink-3); font-size: 11px; }
+tr.sub td { border-bottom-style: dashed; color: var(--ink-2); }
+tr.sub td:first-child { padding-left: 1.25rem; }

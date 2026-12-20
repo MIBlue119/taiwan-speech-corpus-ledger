@@ -4,35 +4,48 @@ import { fmtWan, fmtInt } from '../lib/format';
 import Cite from './Cite.astro';
 import Missing from './Missing.astro';
 const bp = budgetPlan ?? [];
-const years = ['y2022', 'y2023', 'y2024', 'y2025', 'y2026'] as const;
-const colTotals = years.map((y) => bp.reduce((a, r) => a + (r[y] || 0), 0));
-const grand = bp.reduce((a, r) => a + (r.total || 0), 0);
+// Two plan periods. Rows for 116-120 carry plan "116-120（2027–2031）" and y2027..y2031;
+// earlier rows carry the 111-115 figures in y2022..y2026 (their `plan` field, when not a
+// period label, holds the transcription note from the source table).
+type Row = (typeof bp)[number] & { plan?: string; note?: string; doc_page?: string; y2027?: number; y2028?: number; y2029?: number; y2030?: number; y2031?: number };
+const isPhase2 = (r: Row) => /116\s*[-–]\s*120/.test(r.plan ?? '');
+const phases: { key: string; label: string; years: string[]; cols: (keyof Row)[]; rows: Row[] }[] = [
+  { key: 'p1', label: '111–115 年方案（2022–2026）', years: ['2022', '2023', '2024', '2025', '2026'], cols: ['y2022', 'y2023', 'y2024', 'y2025', 'y2026'], rows: (bp as Row[]).filter((r) => !isPhase2(r)) },
+  { key: 'p2', label: '116–120 年方案（2027–2031）', years: ['2027', '2028', '2029', '2030', '2031'], cols: ['y2027', 'y2028', 'y2029', 'y2030', 'y2031'], rows: (bp as Row[]).filter(isPhase2) },
+].filter((p) => p.rows.length > 0);
+const rowNote = (r: Row) => (isPhase2(r) ? r.note : [r.plan && !/^\d{3}\s*[-–]\s*\d{3}/.test(r.plan) ? r.plan : null, r.note].filter(Boolean).join('；')) || null;
 const moe = moeSettlement ?? [];
 const other = settlementOther ?? [];
 const moeByProg = [...new Set(moe.map((r) => r.programme))].map((p) => ({ programme: p, total: moe.filter((r) => r.programme === p).reduce((a, r) => a + r.amount_twd, 0) }));
 ---
-<h3 id="budget-plan">方案經費需求（單位：萬元）</h3>
-{budgetPlan === null ? <Missing file="budget_plan" what="《國家語言整體發展方案》經費需求表" /> : (
-<div class="tbl">
-  <table>
-    <thead><tr><th>機關</th><th>方案項目</th>{years.map((y) => <th class="r">{y.slice(1)}</th>)}<th class="r">五年合計</th><th>來源</th></tr></thead>
-    <tbody>
-      {bp.map((r) => (
-        <tr>
-          <td>{r.agency}</td>
-          <td>{r.item}{r.note && <div class="muted small">{r.note}</div>}</td>
-          {years.map((y) => <td class="r tnum">{fmtWan(r[y])}</td>)}
-          <td class="r tnum"><b>{fmtWan(r.total)}</b></td>
-          <td><Cite refs={r.refs} /></td>
-        </tr>
-      ))}
-    </tbody>
-    <tfoot>
-      <tr><td colspan="2">表列合計（僅供對照，項目口徑不一）</td>{colTotals.map((t) => <td class="r tnum">{fmtWan(t)}</td>)}<td class="r tnum">{fmtWan(grand)}</td><td></td></tr>
-    </tfoot>
-  </table>
-</div>
-)}
+{budgetPlan === null ? <><h3 id="budget-plan">方案經費需求（單位：萬元）</h3><Missing file="budget_plan" what="《國家語言整體發展方案》經費需求表" /></> : phases.map((ph, i) => {
+  const colTotals = ph.cols.map((c) => ph.rows.reduce((a, r) => a + ((r[c] as number) || 0), 0));
+  const grand = ph.rows.reduce((a, r) => a + (r.total || 0), 0);
+  return (
+    <>
+      <h3 id={i === 0 ? 'budget-plan' : `budget-plan-${ph.key}`} style={i ? 'margin-top:2.5rem' : ''}>方案經費需求：{ph.label}（單位：萬元）</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>機關</th><th>方案項目</th>{ph.years.map((y) => <th class="r">{y}</th>)}<th class="r">五年合計</th><th>來源</th></tr></thead>
+          <tbody>
+            {ph.rows.map((r) => (
+              <tr>
+                <td>{r.agency}</td>
+                <td>{r.item}{rowNote(r) && <div class="muted small">{rowNote(r)}</div>}{r.doc_page && <div class="muted small">{r.doc_page}</div>}</td>
+                {ph.cols.map((c) => <td class="r tnum">{fmtWan(r[c] as number)}</td>)}
+                <td class="r tnum"><b>{fmtWan(r.total)}</b></td>
+                <td><Cite refs={r.refs} /></td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">表列合計（僅供對照，項目口徑不一）</td>{colTotals.map((t) => <td class="r tnum">{fmtWan(t)}</td>)}<td class="r tnum">{fmtWan(grand)}</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </>
+  );
+})}
 
 <h3 id="budget-settlement" style="margin-top:2.5rem">教育部決算可逐期核對的實現數（單位：元）</h3>
 {moeSettlement === null ? <Missing file="moe_settlement" what="教育部決算附冊中的實現數" /> : (

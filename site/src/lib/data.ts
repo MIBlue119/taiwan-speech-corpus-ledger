@@ -157,6 +157,37 @@ export const AGENCY_FULL: Record<string, string> = {
   數產署: '數位發展部數位產業署', 司法院: '司法院', 原民會: '原住民族委員會', 公視: '財團法人公共電視文化事業基金會',
 };
 
+/**
+ * Parent-agency map derived from data, not hard-coded (CONTRACTOR_REQUIREMENT §4.3 says the
+ * PARENT table lives in tools/build_contractors.py). contractors.json rows carry `agencies`
+ * (agency_short of their contracts) and `parent_agencies`; by pairing rows whose contracts
+ * leave exactly one unresolved agency with exactly one unresolved parent we recover the table.
+ * Agencies that cannot be resolved map to themselves.
+ */
+export function parentAgencyMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!contractorsFile) return map;
+  const agOf = new Map(contracts.map((c) => [c.id, c.agency_short]));
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const r of contractorsFile) {
+      const ags = [...new Set(r.contracts.map((id) => agOf.get(id)).filter(Boolean) as string[])];
+      const parents = r.parent_agencies ?? [];
+      const unresolved = ags.filter((a) => !map.has(a));
+      const used = new Set(ags.filter((a) => map.has(a)).map((a) => map.get(a)!));
+      const remaining = parents.filter((p) => !used.has(p));
+      if (unresolved.length === 1 && remaining.length === 1) { map.set(unresolved[0], remaining[0]); changed = true; }
+    }
+  }
+  return map;
+}
+const _parentMap = parentAgencyMap();
+export const parentOf = (agencyShort: string) => _parentMap.get(agencyShort) ?? agencyShort;
+export const parentMapKnown = _parentMap.size > 0;
+/** Agencies whose parent differs from themselves, e.g. [['國教院','教育部'],['原語會','原民會']]. */
+export const parentRegroupings = [..._parentMap.entries()].filter(([a, p]) => a !== p);
+
 /** Slug for in-page anchors (#contractor-xxx). */
 export const slug = (s: string) => encodeURIComponent(s.replace(/\s+/g, '').replace(/[（）()]/g, ''));
 

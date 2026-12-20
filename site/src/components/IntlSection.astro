@@ -15,6 +15,10 @@ const budgetItems = [
   ...rows.filter((r) => r.amount_twd_approx && r.amount_twd_approx > 0).map((r) => ({ label: `${r.country} · ${r.programme}`, value: r.amount_twd_approx as number, sub: `${r.period} · ${r.amount_original}`, cls: '' })),
   { label: '台灣 · 本頁 24 件主案合計', value: mainTotal, sub: '2021–2026 決標與合約金額', cls: 'tw' },
 ];
+// A shared exchange-rate note repeated on every row is shown once under the table instead.
+const fxCounts = new Map<string, number>();
+for (const r of rows) if (r.fx_note) fxCounts.set(r.fx_note, (fxCounts.get(r.fx_note) ?? 0) + 1);
+const sharedFx = [...fxCounts.entries()].sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 3)?.[0] ?? null;
 const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map(({ r, rg }) => ({ label: `${r.country} · ${r.programme}`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: '' }));
 ---
 {international === null ? <Missing file="international" what="日本、韓國等地的語料計畫預算與每小時成本" /> : (
@@ -24,14 +28,16 @@ const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map
     {hourItems.length > 0 && <Chart type="bars-h" data={{ items: hourItems, unit: 'twd-hour', maxLabel: 18 }} caption="推估的每小時語料成本（新臺幣）。橫條表示範圍，單點表示只有一個推估值。算式見下表「推估方式」欄。" />}
     <div class="tbl tbl--cards">
       <table>
-        <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>
+        <colgroup><col style="min-width:5rem" /><col style="min-width:14rem" /><col style="min-width:6rem" /><col style="min-width:7rem" /><col style="min-width:12rem" /><col /><col style="min-width:16rem" /><col /><col style="min-width:12rem" /><col /><col /><col style="min-width:6rem" /></colgroup>
+        <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>口徑</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>
         <tbody>
           {rows.map((r) => { const rg = range(r); return (
             <tr>
-              <td data-h="國家">{r.country}</td>
+              <td data-h="國家" class="nowrap">{r.country}</td>
               <td data-h="計畫"><b>{r.programme}</b><div class="muted small">{r.body}</div></td>
               <td data-h="期間" class="tnum">{r.period}</td>
-              <td data-h="原幣" class="tnum">{r.amount_original}{r.fx_note && <div class="muted small">{r.fx_note}</div>}</td>
+              <td data-h="口徑" class="small">{(r as any).basis ?? '—'}</td>
+              <td data-h="原幣" class="tnum">{r.amount_original}{r.fx_note && r.fx_note !== sharedFx && <div class="muted small">{r.fx_note}</div>}</td>
               <td data-h="新臺幣" class="r tnum">{r.amount_twd_approx ? fmtTwd(r.amount_twd_approx) : '—'}</td>
               <td data-h="範圍" class="small">{r.scope}{r.access_terms && <div class="muted">{r.access_terms}</div>}</td>
               <td data-h="時數" class="r tnum">{r.hours ? fmtInt(r.hours) : '—'}</td>
@@ -44,6 +50,7 @@ const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map
         </tbody>
       </table>
     </div>
+    {sharedFx && <p class="fig-note">匯率：{sharedFx}</p>}
   </div>
 </>
 )}

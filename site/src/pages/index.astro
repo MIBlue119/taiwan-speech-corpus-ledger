@@ -15,7 +15,7 @@ import OssSection from '../components/OssSection.astro';
 import ReferenceList from '../components/ReferenceList.astro';
 import Footer from '../components/Footer.astro';
 import { reset } from '../lib/cite';
-import { spansYears, contracts, excludedItems, budgetPlan, moeSettlement, international, ossCases, resources, mainTotal, sumBy, AGENCY_ORDER, AGENCY_FULL, CHECK_DATE, REPO_URL, missingFiles } from '../lib/data';
+import { parentOf, parentMapKnown, parentRegroupings, settlementOther, spansYears, contracts, excludedItems, budgetPlan, moeSettlement, international, ossCases, resources, mainTotal, sumBy, AGENCY_ORDER, AGENCY_FULL, CHECK_DATE, REPO_URL, missingFiles } from '../lib/data';
 import { fmtTwd, fmtInt, pct } from '../lib/format';
 
 reset();
@@ -33,9 +33,16 @@ const sections = [
 const refsOf = (rows: typeof contracts) => [...new Set(rows.flatMap((c) => c.refs ?? []))];
 const byAgency = sumBy(contracts, (c) => c.agency_short, (c) => c.amount_twd).sort((a, b) => AGENCY_ORDER.indexOf(a.key) - AGENCY_ORDER.indexOf(b.key));
 const byAgencyDesc = [...byAgency].sort((a, b) => b.total - a.total);
-const top = byAgencyDesc[0];
+// Parent-agency layer (國教院→教育部, 原語會→原民會), derived from contractors.json; label "X體系" when a group merges several awarding agencies.
+const groupLabel = (parent: string, children: string[]) => (children.length > 1 || children[0] !== parent ? `${parent}體系` : parent);
+const byParentRaw = sumBy(contracts, (c) => parentOf(c.agency_short), (c) => c.amount_twd);
+const byParent = byParentRaw.map((g) => { const children = [...new Set(g.rows.map((c) => c.agency_short))]; return { ...g, parent: g.key, children, label: groupLabel(g.key, children) }; });
+const top = byParent[0];
 const years = [...new Set(contracts.map((c) => c.year))].sort();
-const yearSeries = byAgency.map((g) => ({ key: g.key, values: Object.fromEntries(years.map((y) => [String(y), g.rows.filter((c) => c.year === y).reduce((a, c) => a + c.amount_twd, 0)])) }));
+const seriesOf = (groups: { key: string; rows: typeof contracts }[], label: (g: any) => string) => groups.map((g) => ({ key: label(g), values: Object.fromEntries(years.map((y) => [String(y), g.rows.filter((c) => c.year === y).reduce((a, c) => a + c.amount_twd, 0)])) }));
+const yearSeries = seriesOf(byAgency, (g) => g.key);
+const yearSeriesParent = seriesOf(byParent, (g) => g.label);
+const donationRefs = [...new Set((settlementOther ?? []).filter((r) => /捐助/.test(r.programme ?? '')).flatMap((r) => r.refs ?? []))];
 const byYear = sumBy(contracts, (c) => String(c.year), (c) => c.amount_twd);
 const peakYear = byYear[0];
 const corpus = contracts.filter((c) => c.category !== '族語 AI');
@@ -55,6 +62,7 @@ const moeProgs = new Set((moeSettlement ?? []).map((r) => r.programme)).size;
 const excludedTotal = sum(excludedItems ?? []);
 
 const agencyBars = byAgencyDesc.map((g) => ({ label: g.key, value: g.total, sub: `${g.count} 件 · ${AGENCY_FULL[g.key] ?? ''}` }));
+const parentBars = byParent.map((g) => ({ label: g.label, value: g.total, sub: `${g.count} 件 · ${g.children.map((c) => `${c} ${fmtTwd(byAgency.find((a) => a.key === c)?.total ?? 0)}`).join('、')}` }));
 const resCount = resources?.length ?? 0;
 const commercialN = (resources ?? []).filter((r) => r.licence_class === 'commercial').length;
 const openW = (resources ?? []).filter((r) => r.licence_class === 'open-weights').length;
@@ -78,7 +86,7 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
             <div class="flow__step">預算編列</div>
             <h3>方案說要花多少</h3>
             <div class="flow__num tnum">{budgetPlan ? <>{fmtTwd(plannedWan * 1e4)}</> : '整理中'}</div>
-            <p>《國家語言整體發展方案》2022–2026 年列出的經費需求<Cite refs={plannedRefs.length ? plannedRefs : ['TODO-REF:國家語言整體發展方案經費需求表']} />。這是規劃值，涵蓋語音也涵蓋書面語料、手語與平台，之後逐年由立法院審議。</p>
+            <p>《國家語言整體發展方案》2022–2026 年列出的經費需求<Cite refs={plannedRefs.length ? plannedRefs : ['TWR-73']} />。這是規劃值，涵蓋語音也涵蓋書面語料、手語與平台，之後逐年由立法院審議。</p>
           </div>
           <div class="flow__box flow__box--hi" role="listitem">
             <div class="flow__step">決標／合約</div>
@@ -102,31 +110,89 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
     <!-- 2 錢花在哪 -->
     <Section id="where" no="02" title="錢花在哪">
       <Fragment slot="intro">
-        <p>依決標機關分組，{top.key}承接的主案金額最高，{top.count} 件合計 {fmtInt(top.total)} 元，占全部主案的 {pct(top.total / mainTotal)}<Cite refs={refsOf(top.rows).slice(0, 3)} />。{byAgencyDesc.slice(1).map((g) => `${g.key} ${g.count} 件 ${fmtTwd(g.total)}`).join('、')}<Cite refs={byAgencyDesc.slice(1).flatMap((g) => refsOf(g.rows).slice(0, 1))} />。</p>
+        <p>依上層機關分組，{top.label}承接的主案金額最高，{top.count} 件合計 {fmtInt(top.total)} 元，占全部主案的 {pct(top.total / mainTotal)}<Cite refs={refsOf(top.rows).slice(0, 3)} />。{byParent.slice(1).map((g) => `${g.label} ${g.count} 件 ${fmtTwd(g.total)}`).join('、')}<Cite refs={byParent.slice(1).flatMap((g) => refsOf(g.rows).slice(0, 1))} />。</p>
+        {parentRegroupings.length > 0 && (
+          <p>這裡把{parentRegroupings.map(([a, p]) => `${AGENCY_FULL[a] ?? a}（${a}）歸入${p}`).join('，')}。國教院是教育部所屬機構；原語會是財團法人，原民會每年以捐助方式出資，再由基金會自行辦理採購<Cite refs={donationRefs.length ? donationRefs : ['TWR-87']} />。圖表預設顯示上層歸類，可切換成原始決標機關；逐案查帳表一律寫決標機關全名。</p>
+        )}
         <p>按決標年看，{peakYear.key} 年的決標金額最高，達 {fmtTwd(peakYear.total)}<Cite refs={refsOf(byYear[0].rows as typeof contracts).slice(0, 3)} />。年度起伏主要來自多年期合約在同一年決標，例如客委會的三年期語音資料庫建置暨維運案，所以不能把某一年的高峰讀成當年支出暴增。</p>
       </Fragment>
-      <div class="wide">
-        <Chart type="bars-h" data={{ items: agencyBars, unit: 'twd', maxLabel: 6 }} caption="各決標機關的主案金額合計（新臺幣）。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。" />
-        <Chart type="stacked-year" data={{ years, series: yearSeries }} caption="各年度決標或簽約金額，依機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
-        <div class="tbl tbl--cards" style="max-width:48rem">
-          <table>
-            <thead><tr><th>機關</th><th>全銜</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
-            <tbody>
-              {byAgencyDesc.map((g) => (
-                <tr>
-                  <td data-h="機關"><b>{g.key}</b></td>
-                  <td data-h="全銜" class="small">{AGENCY_FULL[g.key] ?? '—'}</td>
-                  <td data-h="件數" class="r tnum">{g.count}</td>
-                  <td data-h="金額" class="r tnum">{fmtInt(g.total)}</td>
-                  <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
-                  <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
-          </table>
+      <div class="wide" id="where-app">
+        <div class="controls" role="group" aria-label="機關分組方式">
+          <span class="small muted">分組：</span>
+          <button type="button" class="chip" data-view="parent" aria-pressed="true">上層機關</button>
+          <button type="button" class="chip" data-view="raw" aria-pressed="false">原始決標機關</button>
         </div>
+        <div data-view-panel="parent">
+          <Chart type="bars-h" data={{ items: parentBars, unit: 'twd', maxLabel: 7 }} caption="各上層機關體系的主案金額合計（新臺幣）。教育部體系含國家教育研究院辦理的採購；原民會體系為原住民族委員會捐助的財團法人原住民族語言研究發展基金會所辦理的案件。" />
+          <Chart type="stacked-year" data={{ years, series: yearSeriesParent }} caption="各年度決標或簽約金額，依上層機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
+          <div class="tbl tbl--cards" style="max-width:52rem">
+            <table>
+              <thead><tr><th>上層機關</th><th>決標機關</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
+              <tbody>
+                {byParent.map((g) => (
+                  <>
+                    <tr>
+                      <td data-h="上層機關"><b>{g.label}</b></td>
+                      <td data-h="決標機關" class="small">{g.children.length > 1 ? `${g.children.length} 個機關` : AGENCY_FULL[g.children[0]] ?? g.children[0]}</td>
+                      <td data-h="件數" class="r tnum">{g.count}</td>
+                      <td data-h="金額" class="r tnum"><b>{fmtInt(g.total)}</b></td>
+                      <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
+                      <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
+                    </tr>
+                    {g.children.length > 1 && g.children.map((child) => { const a = byAgency.find((x) => x.key === child)!; return (
+                      <tr class="sub">
+                        <td data-h="上層機關" class="muted small">└ {child}</td>
+                        <td data-h="決標機關" class="small">{AGENCY_FULL[child] ?? child}</td>
+                        <td data-h="件數" class="r tnum">{a.count}</td>
+                        <td data-h="金額" class="r tnum">{fmtInt(a.total)}</td>
+                        <td data-h="占比" class="r tnum">{pct(a.total / mainTotal, 1)}</td>
+                        <td data-h="類別" class="tnum small">{a.rows.filter((c) => c.category !== '族語 AI').length} / {a.rows.filter((c) => c.category === '族語 AI').length}</td>
+                      </tr>
+                    ); })}
+                  </>
+                ))}
+              </tbody>
+              <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <div data-view-panel="raw" hidden>
+          <Chart type="bars-h" data={{ items: agencyBars, unit: 'twd', maxLabel: 6 }} caption="各決標機關的主案金額合計（新臺幣），未歸入上層機關。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。" />
+          <Chart type="stacked-year" data={{ years, series: yearSeries }} caption="各年度決標或簽約金額，依決標機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
+          <div class="tbl tbl--cards" style="max-width:52rem">
+            <table>
+              <thead><tr><th>決標機關</th><th>全銜</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
+              <tbody>
+                {byAgencyDesc.map((g) => (
+                  <tr>
+                    <td data-h="機關"><b>{g.key}</b></td>
+                    <td data-h="全銜" class="small">{AGENCY_FULL[g.key] ?? '—'}</td>
+                    <td data-h="件數" class="r tnum">{g.count}</td>
+                    <td data-h="金額" class="r tnum">{fmtInt(g.total)}</td>
+                    <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
+                    <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        {!parentMapKnown && <p class="fig-note">上層機關對照表由 contractors.json 的 parent_agencies 推得；該檔尚未產出時，兩種檢視相同。</p>}
       </div>
+      <script>
+        const app = document.getElementById('where-app');
+        if (app) {
+          const chips = [...app.querySelectorAll<HTMLButtonElement>('.chip[data-view]')];
+          const panels = [...app.querySelectorAll<HTMLElement>('[data-view-panel]')];
+          chips.forEach((chip) => chip.addEventListener('click', () => {
+            const v = chip.dataset.view;
+            chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.view === v)));
+            panels.forEach((p) => { p.hidden = p.dataset.viewPanel !== v; });
+            dispatchEvent(new Event('resize')); // charts measure their container; redraw the newly visible one
+          }));
+        }
+      </script>
     </Section>
 
     <!-- 3 誰承包 -->
@@ -159,9 +225,10 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
     <!-- 5 預算→決算 -->
     <Section id="budget" no="05" title="從預算到決算">
       <Fragment slot="intro">
-        <p>《國家語言整體發展方案》是行政院核定的跨部會計畫，裡面有一張 2022 到 2026 年的經費需求表<Cite refs={plannedRefs.length ? plannedRefs.slice(0, 1) : ['TODO-REF:國家語言整體發展方案核定本']} />。這張表的數字是各部會向行政院提出的規劃，之後每年還要編進法定預算、送立法院審查、年底結算成決算。同一個項目，方案寫一個數、決標公告寫一個數、決算又是另一個數，三者差距本身就是資訊。</p>
+        <p>《國家語言整體發展方案》是行政院核定的跨部會計畫，裡面有一張 2022 到 2026 年的經費需求表<Cite refs={plannedRefs.length ? plannedRefs.slice(0, 1) : ['TWR-73']} />。這張表的數字是各部會向行政院提出的規劃，之後每年還要編進法定預算、送立法院審查、年底結算成決算。同一個項目，方案寫一個數、決標公告寫一個數、決算又是另一個數，三者差距本身就是資訊。</p>
         <p>這三組數字不能相加，有三個原因。第一，方案經費以萬元為單位、按年度攤列，決標金額則是整個合約的總價，年度切法不同。第二，方案項目的範圍比語音大，例如文化部的項目同時包含馬祖語、臺灣手語與整合平台。第三，決算的科目層級更粗，客委會的「客語建設及系統應用」把語音資料庫、書面語料、辭庫與輸入法放在同一科目，從決算看不出錄音花了多少。</p>
-        <p>所以本頁的做法是：主表只用決標與合約金額，這一節把方案經費與可核對的決算另外列出，讓讀者自己對照。能對上的，我們標出頁碼；對不上的，我們說明為什麼。</p>
+        <p>方案已進入第二期。《國家語言整體發展方案（116–120 年）》由行政院在 2026 年 11 月 10 日核定，五年規劃投入 349 億元<Cite refs={['TWR-86']} />；核定本列出的五年執行工作預算需求是 349 億 348 萬 5 千元<Cite refs={['TWR-91']} />。與語音語料直接相關的項目另列在下方第二張表。這是整個國家語言政策的總額，語音只占其中一小部分。</p>
+        <p>所以本頁的做法是：主表只用決標與合約金額，這一節把兩期方案的經費需求與可核對的決算另外列出，讓讀者自己對照。能對上的，我們標出頁碼；對不上的，我們說明為什麼。</p>
       </Fragment>
       <div class="wide">
         <BudgetTable />
@@ -175,7 +242,7 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
     <Section id="find" no="06" title="找語料：開發者指南">
       <Fragment slot="intro">
         <p>花了錢，外界拿得到什麼？這一節把目前查到可以申請或下載的語音資源列成一張表，依授權分成四類：可商用、開放權重、非商用、待確認。費用欄是申請人要付的工本費或授權費，和前面的政府投入是兩回事。{resources ? <>目前 {resCount} 項資源中，{commercialN} 項可申請商業使用，{openW} 項提供可下載的模型權重<Cite refs={[...new Set((resources ?? []).flatMap((r) => r.refs ?? []))].slice(0, 3)} />。</> : null}</p>
-        <p>申請前先分清三件事：拿語料訓練模型後提供商業推論服務、把訓練好的權重公開、把原始錄音轉發給別人。多數授權允許第一件，對第二件沒有明說，禁止第三件。要公開權重的團隊，建議在申請表上直接寫明用途、資料保管方式與是否會和其他語言混合訓練，並取得書面確認<Cite refs={['TODO-REF:客委會HAT問答審核期程與混用規定']} />。</p>
+        <p>申請前先分清三件事：拿語料訓練模型後提供商業推論服務、把訓練好的權重公開、把原始錄音轉發給別人。多數授權允許第一件，對第二件沒有明說，禁止第三件。要公開權重的團隊，建議在申請表上直接寫明用途、資料保管方式與是否會和其他語言混合訓練，並取得書面確認<Cite refs={['TWR-04']} />。</p>
         <p>各資源的時數以各單位公告為準，同一批錄音可能以不同版本、不同時數出現在不同文件，交付時應核對版本。多軌同步錄音只計一次。</p>
       </Fragment>
       <div class="wide">
@@ -213,8 +280,8 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
         <ul>
           <li>全政府實際支付給語音語料的總額。只有教育部的決算附冊能逐期對到實現數，其他機關的科目太粗。</li>
           <li>各案金額中用於錄音、轉寫、人工校對的比例。決標公告只有總價，沒有分項。</li>
-          <li>教育部台語語料庫累計蒐集的時數與可申請時數之間的關係：兩者口徑不同，不能相減<Cite refs={['TODO-REF:教育部業務報告台語累計時數']} />。</li>
-          <li>數位產業署四語模型的訓練資料清單、時數與授權，以及公帑分攤的金額<Cite refs={['TODO-REF:數產署跨域軟體基盤招標問答']} />。</li>
+          <li>教育部台語語料庫累計蒐集的時數與可申請時數之間的關係：兩者口徑不同，不能相減<Cite refs={['TW-59']} />。</li>
+          <li>數位產業署四語模型的訓練資料清單、時數與授權，以及公帑分攤的金額<Cite refs={['TW-55']} />。</li>
           {nullContractor > 0 && <li>{nullContractor} 件主案的得標廠商。查過的地方記在各列的 contractor_note 欄。</li>}
         </ul>
         <h3>怎麼再查一次</h3>
