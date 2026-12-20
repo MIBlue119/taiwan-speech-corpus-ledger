@@ -120,7 +120,7 @@
   "language": "臺灣台語",
   "hours": 40,
   "hours_note": "男女各 2 位發音員、每人約 10 小時，合計約 40 小時。",
-  "content": "錄音室朗讀語音合成語料。",
+  "content": "朗讀語音合成語料（男女各 2 位發音員，每人約 10 小時；錄製規格未載）。",
   "licence_class": "commercial",
   "fee": "商業授權每位發音員 200,000 元（四位合計 800,000 元）；學術授權每位 20,000 元；教育版每位 500 元",
   "restrictions": "TAT-TTS-M1、TAT-TTS-F1 商業授權協議書（學會另備 M2、F2 及學術版）：著作權屬國立臺北科技大學，甲方僅能使用於申請之所屬單位，不得將全部或部分轉移第三人。",
@@ -148,11 +148,11 @@
  {
   "id": "R05",
   "name": "國科會計畫 國語語音資料庫 MAT-2000Com（及 MAT 系列）",
-  "holder": "科技部／國科會（著作權）／中華民國計算語言學學會（發行）",
+  "holder": "行政院國家科學委員會補助計畫成果（學會頁面）；協議書載著作權屬科技部；中華民國計算語言學學會發行",
   "language": "國語（臺灣華語）",
   "hours": null,
   "hours_note": "學會頁面與協議書未列小時數；MAT 系列另有 MAT-160、MAT-400、MAT-2000Edu、MAT-2500ExtV（研究版／商用版）。",
-  "content": "電話語音資料庫（2 片 DVD），含語音檔編輯程式 VEDITOR 4.1p。",
+  "content": "國語語音資料庫（2 片 DVD），含語音檔編輯程式 VEDITOR 4.1p；錄音規格本次未取得 MAT 簡介。",
   "licence_class": "commercial",
   "fee": "MAT-2000Com 工本費 100,000 元（商用版不要求研究用途證明）；MAT-2000Edu 20,000 元限研究；MAT-2500ExtV-Com 100,000 元",
   "restrictions": "協議書：僅獲授權使用，不得將資料庫及程式之全部或部分轉移第三人。",
@@ -242,7 +242,7 @@
   "holder": "數位發展部數位產業署（HF 組織 adi-gov-tw）；由台灣大哥大執行與維護",
   "language": "國語、臺灣台語、客語、英語",
   "hours": null,
-  "hours_note": "釋出的是模型，不是訓練語料。GitHub 說明示範語料取自 Mozilla Common Voice 22.0 與專案自研語音合成模型，屬示範性質；數產署 2026-12-04 晚間說明示範語料未用於模型訓練（iThome 2026-12-05 報導）。正式訓練資料清單、時數、授權未公開；數產署原始說明文件本次未取得。",
+  "hours_note": "釋出的是模型，不是訓練語料。GitHub 說明示範語料取自 Mozilla Common Voice 22.0 與專案自研語音合成模型，屬示範性質；數產署 2026-12-04 晚間說明示範語料未用於模型訓練（iThome 2026-12-05 報導）。正式訓練資料清單、時數、授權，本次查閱的 GitHub、Hugging Face 頁面與 iThome 報導均未列出；數產署原始說明文件本次未取得。",
   "content": "基於 openai/whisper-large-v2 微調之預訓練模型（safetensors，約 16 億參數；Hugging Face 儲存庫建立於 2025-10-01，首次公開下載日期未查）、Taiwan-Tongues-ASR-CE-v1.0 模型、訓練／微調／評估腳本、四語示範語料（zhtw、en、hokkien、hakka sample）。",
   "licence_class": "open-weights",
   "fee": "免費下載",
@@ -414,7 +414,7 @@
   "content": "語音辨識語料、語音合成語料、族華平行語料（阿美語 1.8 萬句、太魯閣語 1 萬句、賽德克語 1.3 萬句）、計畫程式碼與模型。",
   "licence_class": "noncommercial",
   "fee": "公教單位與學術研究機構憑公函全額免費；一般機構：既有語料每項 1,000 元／次，語音辨識、語音合成、平行語料各依族別 3,000 元",
-  "restrictions": "CC BY-NC 4.0：僅限學術研究與非營利 AI 模型訓練，衍生模型或產品不得用於商業營利；禁止轉授權及公開傳輸原始語料；須標示來源。模型僅供學術研究及非營利使用，不得公開發布可還原語料內容之模型。著作權聲明：所有內容著作權屬原語會，使用須先取得正式授權。",
+  "restrictions": "語料：CC BY-NC 4.0，僅限學術研究與非營利 AI 模型訓練，衍生模型或產品不得商業營利；禁止轉授權及公開傳輸原始語料；須標示來源「財團法人原住民族語言研究發展基金會」。計畫程式碼及模型：依各自適用之授權條款提供，使用者並應遵守所含第三方元件及基礎模型之授權；模型僅供學術研究及非營利目的，不得公開發布可還原或再現語料內容之模型。著作權聲明：計畫產出內容著作權屬原語會，其中部分語料由原語會取得完整著作權授權並保有再授權權利；任何使用須先取得正式授權。",
   "links": [
    {
     "label": "語料申請頁",
@@ -494,7 +494,7 @@
   "content": "線上檢索系統（臺灣華語文語料庫、華英雙語索引典、分詞系統等）。",
   "licence_class": "unclear",
   "fee": "網站檢索；未查得費率與整批下載方式",
-  "restrictions": "已找到檢索入口；未查得批次取得原音、字幕或商業訓練授權的管道。2015 至 2020 年的電視節目採購本次未逐案查得公告。2021 至 2026 年的「電視台華語口語節目語音檔暨文字檔資料」逐年採購，招標單位國家教育研究院，得標單位 2021 至 2025 年為財團法人慈濟傳播人文志業基金會、2026 年為北健有線電視股份有限公司（決標公告 TW-07 至 TW-12；contracts C07 至 C12）。",
+  "restrictions": "已找到檢索入口；未查得批次取得原音、字幕或商業訓練授權的管道。「電視台華語口語節目語音檔暨文字檔資料」歷年採購，招標單位國家教育研究院：2015 年 T104022、2016 年 A105010、2018 年 A107007、2019 年 A108002、2020 年 A109009 及 2021 至 2025 年各案得標單位均為財團法人慈濟傳播人文志業基金會，2026 年 115-A20 為北健有線電視股份有限公司（決標公告 TW-62、TW-63、TW-67、TW-07 至 TW-12；contracts C26、C27、C07 至 C12）；2017 年 A106006 只見公開取得報價單公告，未見決標。各年度錄音是否全部納入報告所稱約 4 千萬字語料，報告未說明。",
   "links": [
    {
     "label": "華語文語料庫入口",
@@ -509,6 +509,9 @@
   "refs": [
    "TWR-29",
    "TWR-30",
+   "TW-62",
+   "TW-63",
+   "TW-67",
    "TW-07",
    "TW-08",
    "TW-09",
@@ -524,10 +527,10 @@
   "language": "國語（zh-TW）",
   "hours": 132.01,
   "hours_note": "Common Voice 28.0（資料截止 2026-12-04）：總錄音 132.01 小時、已驗證 77.95 小時、141,320 個音檔、2,348 位貢獻者。",
-  "content": "朗讀句子，MP3，附句子文本與人口統計欄位。",
+  "content": "朗讀句子語音；28.0 版資料格式說明本次未取得（統計 JSON 只列時數、音檔數與人口屬性分布）。",
   "licence_class": "unclear",
-  "fee": "免費下載（Mozilla Data Collective）；28.0 版錄音的授權與下載條款本次未取得",
-  "restrictions": "Common Voice 專案 README 載「CC0 public domain Creative Commons license」，但該句主詞是伺服器內的句子文本；28.0 版錄音資料集本身的授權條款未能從可抓取頁面取得（HF 資料卡已改為導向 Mozilla Data Collective）。在取得錄音授權條款前，授權類別列為需確認。注意：數產署示範語料爭議即源於 zh-TW 與 zh-CN 混用。",
+  "fee": "由 Mozilla Data Collective 提供下載；28.0 版的費率與下載條款本次未取得",
+  "restrictions": "Common Voice 專案 README 載「CC0 public domain Creative Commons license」，但該句主詞是伺服器內的句子文本；28.0 版錄音資料集本身的授權條款未能從可抓取頁面取得（HF 資料卡已改為導向 Mozilla Data Collective）。在取得錄音授權條款前，授權類別列為需確認。另：數產署 Taiwan Tongues 示範語料取自 Common Voice 22.0（非 28.0），其 zh-TW 示範集曾混入 zh-CN 音檔並於 2026-12 移除（iThome 報導）。",
   "links": [
    {
     "label": "cv-dataset 28.0 發行統計",
@@ -542,6 +545,8 @@
   "refs": [
    "TWR-100",
    "TWR-64",
+   "TWR-71",
+   "TWR-72",
    "TWR-94",
    "TWR-99"
   ]
@@ -553,9 +558,9 @@
   "language": "臺灣台語（nan-tw）",
   "hours": 24.32,
   "hours_note": "Common Voice 28.0：總錄音 24.32 小時、已驗證 21.1 小時、32,856 個音檔、303 位貢獻者。Common Voice 28.0 無臺灣客語語別。",
-  "content": "朗讀句子，MP3。",
+  "content": "朗讀句子語音；28.0 版資料格式說明本次未取得（統計 JSON 只列時數、音檔數與人口屬性分布）。",
   "licence_class": "unclear",
-  "fee": "免費下載（Mozilla Data Collective）；28.0 版錄音的授權與下載條款本次未取得",
+  "fee": "由 Mozilla Data Collective 提供下載；28.0 版的費率與下載條款本次未取得",
   "restrictions": "Common Voice 專案 README 載「CC0 public domain Creative Commons license」，但該句主詞是伺服器內的句子文本；28.0 版錄音資料集本身的授權條款未能從可抓取頁面取得（HF 資料卡已改為導向 Mozilla Data Collective）。在取得錄音授權條款前，授權類別列為需確認。",
   "links": [
    {
@@ -580,7 +585,7 @@
   "content": "音檔（48kHz 24bit 與 44.1kHz 16bit 兩種錄音格式）、漢字與臺羅對照文本。",
   "licence_class": "commercial",
   "fee": "免費下載",
-  "restrictions": "音檔 CC BY-SA 4.0；逐字稿只能用於語音合成專案（學術或商業皆可）、不得修改漢字內容、必須註明來源（Pit-su siá-bîng lâi-guân），其他用途須聯絡文章作者。受補助單位網站只署名意傳科技（iTHUAN），法定受款者全名與補助金額未查。HF 第三方鏡像 NickWeng/suisiann 另標示限非商業研究，與官方條款不同。",
+  "restrictions": "音檔 CC BY-SA 4.0；逐字稿只能用於語音合成專案（學術或商業皆可）、不得修改漢字內容、必須註明來源（Pit-su siá-bîng lâi-guân），其他用途須聯絡文章作者。網站只載「This project received financial aid by Taiwan Ministry of Culture in 2018」並署名意傳科技（ÌTHUÂN KHOKI）；法定受款者全名與補助金額未查得（查過 suisiann-dataset.ithuan.tw 頁面與 HF 鏡像，未查文化部補助公告）。HF 第三方鏡像 NickWeng/suisiann 另標示限非商業研究，與官方條款不同。",
   "links": [
    {
     "label": "官方下載頁",
@@ -698,7 +703,7 @@
   "content": "手語影片（篇章與對話）、多層標記（每個詞彙約二十餘層）。",
   "licence_class": "unclear",
   "fee": "已找到網站網址；headless 瀏覽器取得 HTTP 403（trace/snapshots/TWR-88.browse-log.txt），未能操作檢索；未查得費率與下載方式",
-  "restrictions": "網站 HTML 與程式碼載「臺灣手語語料庫 Taiwan Sign Language Corpus | Copyright (c) 中華民國文化部」；授權條文未能取得，待人工瀏覽確認。決標公告：第一、二期建置計畫得標廠商捷徑文化出版事業有限公司（TW-38、TW-39；excluded X10/X11）；公視報導所稱國立中正大學語言學研究所團隊為建置研究團隊。",
+  "restrictions": "網站靜態 HTML 的 meta copyright 載「臺灣手語語料庫 Taiwan Sign Language Corpus | Copyright (c) 中華民國文化部」；授權條文未能取得，待人工瀏覽確認。決標公告：第一、二期建置計畫得標廠商捷徑文化出版事業有限公司（TW-38、TW-39；excluded X10/X11）；公視報導所稱國立中正大學語言學研究所團隊為建置研究團隊。（app.js 另存 trace/snapshots/TWR-88.app.js，檔頭註解同此字樣。）",
   "links": [
    {
     "label": "臺灣手語語料庫",
