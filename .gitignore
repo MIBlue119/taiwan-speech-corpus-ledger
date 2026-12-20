@@ -4,3 +4,5 @@ site/.astro/
 .DS_Store
 .wrangler/
 *.log
+.gstack/
+review/*.raw
