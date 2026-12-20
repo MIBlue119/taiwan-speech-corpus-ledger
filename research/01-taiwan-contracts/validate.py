@@ -5,6 +5,11 @@ import json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 main=json.load(open(ROOT+'/data/contracts.json')); ex=json.load(open(ROOT+'/data/excluded_items.json'))
 srcs={json.loads(l)['ref']:json.loads(l) for l in open(ROOT+'/research/01-taiwan-contracts/sources.jsonl')}
+# refs owned by other research folders (TWR-*, etc.) are accepted when present in the merged data/references.json
+merged=os.path.join(ROOT,'data/references.json')
+if os.path.exists(merged):
+    for r in json.load(open(merged)):
+        srcs.setdefault(r['ref'],r)
 req=["id","agency_short","awarding_unit","year","title","tender_no","amount_twd","basis","category","contractor","contractor_type","contractor_note","period","deliverables","language","verified","notes","refs"]
 bad=0
 for r in main+ex:

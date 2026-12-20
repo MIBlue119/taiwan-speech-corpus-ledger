@@ -12,11 +12,13 @@
   "award_ref": "TW-25",
   "category": "語料與資料庫",
   "contractor": "華碩雲端股份有限公司",
+  "contractor_display": "華碩雲端股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "70538068",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2022-05-31 ~ 2023-10-31",
+  "period": "2022-05-31 ~ 2023-10-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 C01。",
   "language": "客語",
   "verified": "verified",
@@ -24,7 +26,7 @@
   "refs": [
    "TW-25"
   ],
-  "exclusion_reason": "C01 之第 1 次協議變更；決標公告金額為變更增加之價金，與原契約是否可直接相加未逐筆核對結算，故另列。"
+  "exclusion_reason": "C01 之第 1 次協議變更。決標公告登載的是變更案公告金額，契約淨增額與結算總價未確認，故不與原決標金額相加。"
  },
  {
   "id": "X02",
@@ -39,11 +41,13 @@
   "award_ref": "TW-26",
   "category": "語料與資料庫",
   "contractor": "華碩雲端股份有限公司",
+  "contractor_display": "華碩雲端股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "70538068",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2023-01-09 ~ 2023-10-31",
+  "period": "2023-01-09 ~ 2023-10-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 C01。",
   "language": "客語",
   "verified": "verified",
@@ -51,7 +55,7 @@
   "refs": [
    "TW-26"
   ],
-  "exclusion_reason": "C01 之第 2 次協議變更，理由同 X01。"
+  "exclusion_reason": "C01 之第 2 次協議變更。決標公告登載的是變更案公告金額，契約淨增額與結算總價未確認，故不與原決標金額相加。"
  },
  {
   "id": "X03",
@@ -66,11 +70,13 @@
   "award_ref": "TW-27",
   "category": "語料與資料庫",
   "contractor": "華碩雲端股份有限公司",
+  "contractor_display": "華碩雲端股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "70538068",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2023-09-26 ~ 2023-10-31",
+  "period": "2023-09-26 ~ 2023-10-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 C01。",
   "language": "客語",
   "verified": "verified",
@@ -78,7 +84,7 @@
   "refs": [
    "TW-27"
   ],
-  "exclusion_reason": "C01 之第 3 次協議變更（定期彙送），理由同 X01。"
+  "exclusion_reason": "C01 之第 3 次協議變更（定期彙送）。決標公告登載的是變更案公告金額，契約淨增額與結算總價未確認，故不與原決標金額相加。"
  },
  {
   "id": "X04",
@@ -93,11 +99,13 @@
   "award_ref": "TW-28",
   "category": "語料與資料庫",
   "contractor": "華碩雲端股份有限公司",
+  "contractor_display": "華碩雲端股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "70538068",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2025-11-21 ~ 2026-01-31",
+  "period": "2025-11-21 ~ 2026-01-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 C03。",
   "language": "客語",
   "verified": "verified",
@@ -105,7 +113,7 @@
   "refs": [
    "TW-28"
   ],
-  "exclusion_reason": "C03 之第 2 次協議變更，理由同 X01。"
+  "exclusion_reason": "C03 之第 2 次協議變更。決標公告登載的是變更案公告金額，契約淨增額與結算總價未確認，故不與原決標金額相加。"
  },
  {
   "id": "X05",
@@ -120,20 +128,23 @@
   "award_ref": "TW-43",
   "category": "語料與資料庫",
   "contractor": "國立政治大學",
+  "contractor_display": "國立政治大學",
   "contractor_type": "大學",
   "contractor_id": "03807654",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2019-11-01 ~ 2021-10-31",
-  "deliverables": "臺灣客語語料庫（書面與口語文本）。",
+  "period": "2019-11-01 ~ 2021-10-31（預估）",
+  "period_estimated": true,
+  "deliverables": "臺灣客語語料庫（書面與口語混合語料）。客委會 111 年施政績效：2022 年累計書面語料 600 萬字、口語語料 40 萬字，系統於 2022 年 10 月上線。",
   "language": "客語",
   "verified": "verified",
   "notes": "決標方式 最低標；預算 22,000,000元；決標日 2019-11-01；投標家數 1。",
   "refs": [
    "TW-43",
-   "TW-46"
+   "TW-46",
+   "TWR-96"
   ],
-  "exclusion_reason": "以書面及口語「文本」語料庫為主，口語部分為轉寫文字（2022 年 40 萬字），非錄音語音庫；無法切分出可歸屬語音的金額。"
+  "exclusion_reason": "臺灣客語語料庫為書面與口語混合語料庫。客委會 111 年施政績效稱珍貴語音資料納入該庫典藏，客委會 114 年度決算載該庫含口語語料 20 小時音檔及其產製文字 30 萬餘字；無法從決標金額拆分出錄音與標註的費用，故另列，不計入語音語料庫總額。"
  },
  {
   "id": "X06",
@@ -148,20 +159,23 @@
   "award_ref": "TW-29",
   "category": "語料與資料庫",
   "contractor": "國立政治大學",
+  "contractor_display": "國立政治大學",
   "contractor_type": "大學",
   "contractor_id": "03807654",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2021-11-01 ~ 2022-10-31",
+  "period": "2021-11-01 ~ 2022-10-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 X05。",
   "language": "客語",
   "verified": "verified",
   "notes": "決標方式 最低標；預算 11,000,000元；決標日 2021-11-01；投標家數 1。",
   "refs": [
    "TW-29",
-   "TW-46"
+   "TW-46",
+   "TWR-96"
   ],
-  "exclusion_reason": "理由同 X05。"
+  "exclusion_reason": "臺灣客語語料庫為書面與口語混合語料庫。客委會 111 年施政績效稱珍貴語音資料納入該庫典藏，客委會 114 年度決算載該庫含口語語料 20 小時音檔及其產製文字 30 萬餘字；無法從決標金額拆分出錄音與標註的費用，故另列，不計入語音語料庫總額。"
  },
  {
   "id": "X07",
@@ -176,20 +190,23 @@
   "award_ref": "TW-30",
   "category": "語料與資料庫",
   "contractor": "國立政治大學",
+  "contractor_display": "國立政治大學",
   "contractor_type": "大學",
   "contractor_id": "03807654",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2022-12-21 ~ 2024-10-31",
-  "deliverables": "同 X05；立法院預算中心：至 2024 年 8 月累計書面 746 萬字、口語 50 萬字。",
+  "period": "2022-12-21 ~ 2024-10-31（預估）",
+  "period_estimated": true,
+  "deliverables": "同 X05。立法院預算中心引客委會資料：至 2024 年 8 月累計書面 746 萬字、口語 50 萬字。",
   "language": "客語",
   "verified": "verified",
   "notes": "決標方式 準用最有利標；預算 19,800,000元；決標日 2022-12-21；投標家數 1。",
   "refs": [
    "TW-30",
-   "TW-52"
+   "TW-52",
+   "TWR-96"
   ],
-  "exclusion_reason": "理由同 X05。"
+  "exclusion_reason": "臺灣客語語料庫為書面與口語混合語料庫。客委會 111 年施政績效稱珍貴語音資料納入該庫典藏，客委會 114 年度決算載該庫含口語語料 20 小時音檔及其產製文字 30 萬餘字；無法從決標金額拆分出錄音與標註的費用，故另列，不計入語音語料庫總額。"
  },
  {
   "id": "X08",
@@ -204,20 +221,23 @@
   "award_ref": "TW-31",
   "category": "語料與資料庫",
   "contractor": "國立政治大學",
+  "contractor_display": "國立政治大學",
   "contractor_type": "大學",
   "contractor_id": "03807654",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2024-10-30 ~ 2026-10-31",
+  "period": "2024-10-30 ~ 2026-10-31（預估）",
+  "period_estimated": true,
   "deliverables": "同 X05。",
   "language": "客語",
   "verified": "verified",
   "notes": "決標方式 最低標；預算 19,800,000元；決標日 2024-10-30；投標家數 1。",
   "refs": [
    "TW-31",
-   "TW-52"
+   "TW-52",
+   "TWR-96"
   ],
-  "exclusion_reason": "理由同 X05。"
+  "exclusion_reason": "臺灣客語語料庫為書面與口語混合語料庫。客委會 111 年施政績效稱珍貴語音資料納入該庫典藏，客委會 114 年度決算載該庫含口語語料 20 小時音檔及其產製文字 30 萬餘字；無法從決標金額拆分出錄音與標註的費用，故另列，不計入語音語料庫總額。"
  },
  {
   "id": "X09",
@@ -232,19 +252,22 @@
   "award_ref": "TW-32",
   "category": "語料與資料庫",
   "contractor": "國立政治大學",
+  "contractor_display": "國立政治大學",
   "contractor_type": "大學",
   "contractor_id": "03807654",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2026-10-07 ~ 2028-10-31",
-  "deliverables": "同 X05；履約至 2028-10。",
+  "period": "2026-10-07 ~ 2028-10-31（預估）",
+  "period_estimated": true,
+  "deliverables": "同 X05；履約至 2028-10（預估）。",
   "language": "客語",
   "verified": "verified",
   "notes": "決標方式 準用最有利標；預算 19,800,000元；決標日 2026-10-07；投標家數 1。",
   "refs": [
-   "TW-32"
+   "TW-32",
+   "TWR-96"
   ],
-  "exclusion_reason": "理由同 X05。"
+  "exclusion_reason": "臺灣客語語料庫為書面與口語混合語料庫。客委會 111 年施政績效稱珍貴語音資料納入該庫典藏，客委會 114 年度決算載該庫含口語語料 20 小時音檔及其產製文字 30 萬餘字；無法從決標金額拆分出錄音與標註的費用，故另列，不計入語音語料庫總額。"
  },
  {
   "id": "X10",
@@ -259,12 +282,14 @@
   "award_ref": "TW-38",
   "category": "語料與資料庫",
   "contractor": "捷徑文化出版事業有限公司",
+  "contractor_display": "捷徑文化出版事業有限公司",
   "contractor_type": "公司",
   "contractor_id": "28475978",
   "joint_members": [],
   "contractor_note": null,
   "period": "2024-01-11 ~ 2024-11-10",
-  "deliverables": "文化部 115 年業務報告：臺灣手語語料庫至 2026 年 10 月累計 25,740 個詞彙及 280 組對話。",
+  "period_estimated": false,
+  "deliverables": "文化部 115 年業務報告：截至 2026 年 10 月底臺灣手語語料庫累計收錄 25,740 個詞彙及 280 組對話。",
   "language": "臺灣手語",
   "verified": "verified",
   "notes": "決標方式 準用最有利標；預算 9,700,000元；決標日 2024-01-11；投標家數 1。",
@@ -287,11 +312,13 @@
   "award_ref": "TW-39",
   "category": "語料與資料庫",
   "contractor": "捷徑文化出版事業有限公司",
+  "contractor_display": "捷徑文化出版事業有限公司",
   "contractor_type": "公司",
   "contractor_id": "28475978",
   "joint_members": [],
   "contractor_note": null,
   "period": "2025-02-26 ~ 2025-12-25",
+  "period_estimated": false,
   "deliverables": "同 X10。",
   "language": "臺灣手語",
   "verified": "verified",
@@ -300,7 +327,7 @@
    "TW-39",
    "TW-54"
   ],
-  "exclusion_reason": "理由同 X10。"
+  "exclusion_reason": "手語為視覺語言，語料為影像而非語音；屬國家語言語料庫但不屬語音語料庫，另列並標示。"
  },
  {
   "id": "X12",
@@ -315,11 +342,13 @@
   "award_ref": "TW-40",
   "category": "語料與資料庫",
   "contractor": "國立中正大學",
+  "contractor_display": "國立中正大學",
   "contractor_type": "大學",
   "contractor_id": "06313774",
   "joint_members": [],
   "contractor_note": null,
-  "period": "2026-03-19 ~ 2027-03-19",
+  "period": "2026-03-19 ~ 2027-03-19（預估）",
+  "period_estimated": true,
   "deliverables": "同 X10；本期改由國立中正大學得標。",
   "language": "臺灣手語",
   "verified": "verified",
@@ -328,7 +357,7 @@
    "TW-40",
    "TW-54"
   ],
-  "exclusion_reason": "理由同 X10。"
+  "exclusion_reason": "手語為視覺語言，語料為影像而非語音；屬國家語言語料庫但不屬語音語料庫，另列並標示。"
  },
  {
   "id": "X13",
@@ -343,11 +372,13 @@
   "award_ref": "TW-41",
   "category": "語料與資料庫",
   "contractor": "財團法人工業技術研究院",
+  "contractor_display": "財團法人工業技術研究院",
   "contractor_type": "法人",
   "contractor_id": "02750963",
   "joint_members": [],
   "contractor_note": null,
   "period": "2025-07-04 ~ 2025-10-09",
+  "period_estimated": false,
   "deliverables": "氣象手語語料庫與虛擬手語氣象主播系統。",
   "language": "臺灣手語",
   "verified": "verified",
@@ -368,14 +399,16 @@
   "basis": "決標",
   "award_date": "2024-12-30",
   "award_ref": "TW-42",
-  "category": "族語 AI",
+  "category": "語音辨識應用",
   "contractor": "網際智慧股份有限公司",
+  "contractor_display": "網際智慧股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "89463756",
   "joint_members": [],
   "contractor_note": null,
   "period": "2024-12-31 ~ 2025-12-30",
-  "deliverables": "臺灣台語語音輸入法 APP。教育部 114 年度決算另列「114 年臺灣台語語音輸入 APP 功能增修工作」合約 12,610,000 元（網際智慧，1141229–1151230）。",
+  "period_estimated": false,
+  "deliverables": "113 年臺灣台語語音輸入法 APP 建置（語音辨識應用）。教育部 114 年度決算列第 2 期款 2,950,000 元，實際完成日 1141216。",
   "language": "台語",
   "verified": "verified",
   "notes": "決標方式 準用最有利標；預算 14,900,000元；決標日 2024-12-30；投標家數 1。",
@@ -383,7 +416,37 @@
    "TW-42",
    "TW-05"
   ],
-  "exclusion_reason": "語音辨識應用程式建置，非語料庫建置；決標公告未見語料採集或標註項目。114 年功能增修案未另立紀錄，僅於此註明。"
+  "exclusion_reason": "語音辨識應用程式建置，非語料庫建置；決標公告未見語料採集或標註項目。114 年功能增修案另列 X14b。"
+ },
+ {
+  "id": "X14b",
+  "agency_short": "教育部",
+  "awarding_unit": "教育部",
+  "year": 2025,
+  "title": "114年臺灣台語語音輸入APP功能增修工作採購案",
+  "tender_no": null,
+  "amount_twd": 12610000,
+  "basis": "合約",
+  "award_date": null,
+  "award_ref": "TW-05",
+  "category": "語音辨識應用",
+  "contractor": "網際智慧股份有限公司",
+  "contractor_display": "網際智慧股份有限公司",
+  "contractor_type": "公司",
+  "contractor_id": null,
+  "joint_members": [],
+  "contractor_note": "承辦單位、合約金額與期間取自教育部 114 年度單位決算附冊 2 第 105、107 頁；g0v 鏡像以「語音輸入」標題搜尋未見本案決標公告，案號未取得。",
+  "period": "2025-12-29 ~ 2026-12-30",
+  "period_estimated": false,
+  "deliverables": "113 年語音輸入法 APP 之功能增修。114 年度決算列第 1 期款 4,695,000 元、執行中。",
+  "language": "台語",
+  "verified": "partial",
+  "notes": "決算載合約金額 12,610,000 元、訂約日 1141229、預定完成 1151230、執行中。無決標公告，案號未取得。",
+  "refs": [
+   "TW-05",
+   "TW-93"
+  ],
+  "exclusion_reason": "理由同 X14；為 X14 的後續功能增修案。"
  },
  {
   "id": "X15",
@@ -396,48 +459,55 @@
   "basis": "決標",
   "award_date": "2024-12-31",
   "award_ref": "TW-34",
-  "category": "族語 AI",
-  "contractor": "台灣智慧雲端服務股份有限公司",
+  "category": "跨域系統建置",
+  "contractor": "台灣智慧雲端服務股份有限公司 (Taiwan Web Service Corporation)",
+  "contractor_display": "台灣智慧雲端服務股份有限公司",
   "contractor_type": "公司",
   "contractor_id": "91120763",
   "joint_members": [],
   "contractor_note": null,
   "period": "2025-01-01 ~ 2025-12-31",
-  "deliverables": "數產署跨域母案，實證應用含語音轉文字 ASR 服務（Taiwan Tongues ASR CE 模型）。招標問答載明 ASR 由本署提供算力伺服器，得標廠商自行負擔系統建置及維運費用。",
+  "period_estimated": false,
+  "deliverables": "114 年度數位產業跨域軟體基盤系統建置案，實證應用含語音轉文字 ASR 服務。數產署 GitHub 專案頁稱 Taiwan Tongues ASR CE 模型支援國語、台語、客語與英語，為本案實證成果。招標問答中廠商詢問服務費用估算表未列 ASR 服務費用項目，機關答覆由本署提供算力伺服器、得標廠商應自行負擔系統建置及維運費用。",
   "language": "國語、台語、客語、英語",
   "verified": "verified",
-  "notes": "決標方式 準用最有利標；預算 366,273,000元；決標日 2024-12-31；投標家數 2。",
+  "notes": "決標方式 準用最有利標；預算 366,273,000元；決標日 2024-12-31；投標家數 2。另一投標者財團法人資訊工業策進會，其共同投標廠商為智聯服務股份有限公司。",
   "refs": [
    "TW-34",
-   "TW-55"
+   "TW-55",
+   "TWR-15",
+   "TW-58"
   ],
-  "exclusion_reason": "母案涵蓋多項數位建設，無法切分語音資料費用；招標問答顯示 ASR 服務費用不在本案預算內。115 年同名後續案 ADI-115211501 決標 527,500,000 元（同一廠商），見 TW-58，同理不計。"
+  "exclusion_reason": "母案涵蓋多項數位建設，無法切分語音資料費用；依 114 年度招標問答，ASR 服務由機關提供算力、廠商自行負擔建置及維運費用，無可歸屬的政府語料費用。115 年度續案另列 X15b，其費用分攤未查得。"
  },
  {
-  "id": "X16",
-  "agency_short": "司法院",
-  "awarding_unit": "司法院",
-  "year": 2024,
-  "title": "中文語音辨識應用推廣實施計畫（113 年度實現數）",
-  "tender_no": null,
-  "amount_twd": 51088000,
-  "basis": "決算",
-  "award_date": null,
-  "award_ref": "TW-35",
-  "category": "族語 AI",
-  "contractor": null,
-  "contractor_type": "其他",
-  "contractor_id": null,
+  "id": "X15b",
+  "agency_short": "數產署",
+  "awarding_unit": "數位發展部數位產業署",
+  "year": 2026,
+  "title": "數位產業跨域軟體基盤系統建置案",
+  "tender_no": "ADI-115211501",
+  "amount_twd": 527500000,
+  "basis": "決標",
+  "award_date": "2026-04-30",
+  "award_ref": "TW-58",
+  "category": "跨域系統建置",
+  "contractor": "台灣智慧雲端服務股份有限公司 (Taiwan AI Cloud Corporation)",
+  "contractor_display": "台灣智慧雲端服務股份有限公司",
+  "contractor_type": "公司",
+  "contractor_id": "91120763",
   "joint_members": [],
-  "contractor_note": "此為司法院 113 年度預算科目實現數，非單一標案；該計畫下有多件法庭中文語音辨識系統建置採購，各有不同廠商，本表未逐案列入。",
-  "period": "2021 ~ 2025",
-  "deliverables": "法庭中文語音辨識系統建置與推廣；立法院預算中心指計畫 110–113 年共 6 次修正，各年執行率 3.91% 至 88.43%。",
-  "language": "華語、台語",
+  "contractor_note": null,
+  "period": "2026-04-30 ~ 2026-12-20",
+  "period_estimated": false,
+  "deliverables": "114 年母案之 115 年度續案，同一廠商（統一編號相同）。本年度 ASR 服務費用分攤未查得。",
+  "language": "國語、台語、客語、英語",
   "verified": "verified",
-  "notes": "可支用預算 81,000 千元、實現數 51,088 千元、實現率 63.07%。原規劃總經費 2 億元（110–114 年）。",
-  "exclusion_reason": "為法庭語音辨識系統建置與推廣支出，非語料庫建置；且為決算實現數而非決標金額，口徑不同。",
+  "notes": "決標方式 最低標；預算 528,000,000元；決標日 2026-04-30；投標家數 1。",
   "refs": [
-   "TW-35"
-  ]
+   "TW-58",
+   "TW-34"
+  ],
+  "exclusion_reason": "114 年母案（X15）之 115 年度續案；母案涵蓋多項數位建設，無法切分語音資料費用，且本年度費用分攤未查得。"
  }
 ]

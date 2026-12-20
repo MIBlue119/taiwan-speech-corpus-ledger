@@ -6,13 +6,19 @@ Every record carries `refs: ["TW-01", ...]` pointing at IDs in `data/references.
 ## contracts.json  (主案，納入總計)
 { "id":"C01", "agency_short":"客委會", "awarding_unit":"客家委員會", "year":2021,
   "title":"建置臺灣客語語音資料庫", "tender_no":"110394030", "amount_twd":29000000,
-  "basis":"決標|合約", "category":"語料與資料庫|族語 AI",
-  "contractor":"國立陽明交通大學", "contractor_type":"大學|公司|法人|研究機構|其他", "contractor_note":null,
+  "basis":"決標|合約", "category":"語料與資料庫|族語 AI|語音辨識應用|跨域系統建置",
+  "contractor":"決標公告原文全名，含公告所附英文名，例如 五倍紅寶石股份有限公司 (5XRUBY CO., LTD.)",
+  "contractor_display":"顯示用中文法人名（去掉英文括號），網站顯示以此欄優先；contractor 為 null 時亦為 null",
+  "contractor_type":"大學|公司|法人|研究機構|其他", "contractor_note":null,
   "contractor_id":"統一編號 or null", "joint_members":[], "award_date":"YYYY-MM-DD or null", "award_ref":"TW-02",
-  "period":"2021-xx ~ 2023-xx or null", "deliverables":"成果一兩句（有來源）", "language":"客語",
+  "amount_ref":"選填；決標金額若非來自 award_ref（例如 award_ref 的頁面金額欄需登入），填金額實際來源的 ref",
+  "period":"2021-xx ~ 2023-xx（預估） or null；公告履約起迄註記「(預估)」者保留「（預估）」字樣", "period_estimated":true,
+  "deliverables":"成果一兩句（有來源）", "language":"客語",
   "verified":"verified|partial|unverified", "notes":"", "refs":["TW-01","TW-02"] }
 
 ## excluded_items.json  (另列，不納入總計) — same fields + "exclusion_reason"
+category 另可用 "語音辨識應用"（終端使用者的辨識／輸入應用）與 "跨域系統建置"（含 ASR 的多目的系統母案）。
+決算或預算執行數（非單一標案）不放這裡，放 settlement_other.json。
 
 ## resources.json  (找語料／開發者指南)
 { "id":"R01", "name":"客委會 HAT", "holder":"客家委員會／計算語言學學會", "language":"客語",
