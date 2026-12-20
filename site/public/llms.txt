@@ -1,0 +1,36 @@
+# 台灣語音語料，政府投入多少？
+
+> 逐筆核對 2019–2026 年中央部會與原語會的語音語料採購與委辦合約（27 件主案合計約 3.01 億），整理誰承包、開發者能申請什麼，並與其他國家及開源社群的做法比較。資料與文字採 CC BY 4.0 授權。
+
+這是一頁式資料新聞，語言為繁體中文（台灣）。金額單位為新臺幣元。每一筆資料都有 refs 欄，對到 references.json 的來源 ID 與 GitHub 上的網頁存檔。讀數字請以 JSON 或 CSV 為準；Markdown 版是同一份資料的人類可讀排版。引用時請註明「台灣語音語料帳本」並附網址 https://taiwan-speech-ledger.miblue119.workers.dev/ 。
+
+## 報告全文
+
+- [報告 Markdown 版](https://taiwan-speech-ledger.miblue119.workers.dev/index.md): 全文、所有表格與編號參考資料，由資料檔自動產生
+- [報告 Markdown 版（llms-full.txt）](https://taiwan-speech-ledger.miblue119.workers.dev/llms-full.txt): 與 index.md 內容相同
+- [網頁版](https://taiwan-speech-ledger.miblue119.workers.dev/): 互動圖表與篩選表格
+
+## 資料檔
+
+- [contracts.csv](https://taiwan-speech-ledger.miblue119.workers.dev/data/contracts.csv): 主表 27 件主案的 CSV（UTF-8 BOM，中文欄名）
+- [contracts.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/contracts.json): 主表 27 件主案，含得標廠商、履約期間、驗證狀態與來源 ID
+- [excluded_items.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/excluded_items.json): 另列、不併入總計的 17 項與不併入原因
+- [contractors.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/contractors.json): 依得標單位彙總的 17 列
+- [contractors_summary.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/contractors_summary.json): 得標單位類型分布、跨機關得標與集中度
+- [budget_plan.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/budget_plan.json): 《國家語言整體發展方案》經費需求 20 列（萬元）
+- [moe_settlement.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/moe_settlement.json): 教育部決算實現數 7 列
+- [settlement_other.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/settlement_other.json): 其他機關科目層級預算／決算 21 列
+- [resources.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/resources.json): 可申請或下載的語音資源 24 項與授權條件
+- [international.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/international.json): 其他國家政府語料計畫 40 筆
+- [oss_cases.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/oss_cases.json): 開源語料計畫 24 筆
+- [references.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/references.json): 全部 381 筆來源（含原文摘錄與存檔路徑）
+- [manifest.json](https://taiwan-speech-ledger.miblue119.workers.dev/data/manifest.json): 本次建置時間與資料檔清單
+- [dataset.jsonld](https://taiwan-speech-ledger.miblue119.workers.dev/dataset.jsonld): schema.org Dataset 描述與下載點
+
+## 方法與原始碼
+
+- [GitHub 儲存庫](https://github.com/MIBlue119/taiwan-speech-corpus-ledger): 資料、研究筆記、網站原始碼
+- [欄位定義 SCHEMA.md](https://github.com/MIBlue119/taiwan-speech-corpus-ledger/blob/main/data/SCHEMA.md): 每個資料檔的欄位與口徑
+- [研究紀錄 research/](https://github.com/MIBlue119/taiwan-speech-corpus-ledger/tree/main/research): 決策紀錄與資料缺口清單
+- [來源存檔 trace/snapshots/](https://github.com/MIBlue119/taiwan-speech-corpus-ledger/tree/main/trace/snapshots): 每個引用頁面的存檔
+- [回報錯誤](https://github.com/MIBlue119/taiwan-speech-corpus-ledger/issues): 更正會記在資料檔的變更紀錄

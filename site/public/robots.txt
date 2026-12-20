@@ -1,0 +1,41 @@
+# 台灣語音語料帳本 robots.txt
+# 資料與文字採 CC BY 4.0 授權（https://creativecommons.org/licenses/by/4.0/）。
+# 歡迎搜尋引擎與 AI 助理讀取；引用請註明「台灣語音語料帳本」並附網址。
+# 給 AI 代理的入口：/llms.txt（索引）、/index.md（全文 Markdown）、/data/（JSON 與 CSV）
+#
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+# (a) If a content-signal = yes, you may collect content for the corresponding use.
+# (b) If a content-signal = no, you may not collect content for the corresponding use.
+# (c) If the website operator does not include a content signal for a corresponding
+#     use, the website operator neither grants nor restricts permission via content
+#     signal with respect to the corresponding use.
+# The content signals and their meanings are:
+# search:   building a search index and providing search results (e.g., returning
+#           hyperlinks and short excerpts from your website's contents). Search does
+#           not include providing AI-generated search summaries.
+# ai-input: inputting content into one or more AI models (e.g., retrieval augmented
+#           generation, grounding, or other real-time taking of content for
+#           generative AI search answers).
+# ai-train: training or fine-tuning AI models.
+# Policy text: https://contentsignals.org/
+#
+# ai-train=yes 是刻意的選擇：資料本身已採 CC BY 4.0，允許訓練與授權一致。
+# 若改為 no，把下一段的 ai-train=yes 改成 ai-train=no 即可。
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# 不遵守 robots.txt 或流量異常高、對本站沒有回饋的爬蟲。
+# robots.txt 只約束守規矩的爬蟲；真正的阻擋要靠自有網域上的 Cloudflare 規則，
+# 見 docs/CLOUDFLARE-FREE-TIER.md。
+User-agent: Bytespider
+User-agent: img2dataset
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+Disallow: /
+
+Sitemap: https://taiwan-speech-ledger.miblue119.workers.dev/sitemap.xml

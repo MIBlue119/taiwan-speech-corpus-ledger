@@ -6,7 +6,7 @@ import Missing from './Missing.astro';
 const rows = excludedItems ?? [];
 ---
 {excludedItems === null ? <Missing file="excluded_items" what="另列項目（協議變更、一般語料庫、跨域母案等）" /> : (
-<div class="tbl tbl--cards">
+<div class="tbl tbl--cards tbl--cards-md">
   <table>
     <thead><tr><th>編號</th><th>機關</th><th>招標單位<span class="th-sub">決標機關</span></th><th>年度</th><th>項目</th><th>得標單位<span class="th-sub">得標廠商</span></th><th class="r">金額（元）</th><th>另列原因</th><th>來源</th></tr></thead>
     <tbody>

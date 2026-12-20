@@ -7,8 +7,8 @@
   },
   "scripts": {
     "seed": "node scripts/seed-data.mjs",
-    "prebuild": "node scripts/export-data.mjs && node scripts/list-todo-refs.mjs",
-    "dev": "node scripts/export-data.mjs && astro dev",
+    "prebuild": "node scripts/export-data.mjs && node scripts/export-agent-files.mjs && node scripts/list-todo-refs.mjs",
+    "dev": "node scripts/export-data.mjs && node scripts/export-agent-files.mjs && astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

@@ -31,6 +31,8 @@
 
 /* ---------- reset-ish ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+/* card tables set display:block on rows, which would beat the UA [hidden] rule and keep filtered rows visible */
+[hidden] { display: none !important; }
 /* No scroll-behavior: smooth on html. It turns every programmatic scroll into an
    animation that any later scroll call cancels, and on a 100k-px page that left
    readers stuck. Anchor jumps are instant; scroll-padding keeps h2s clear of the nav. */
@@ -76,7 +78,7 @@ section.story > .prose > h2 { margin: 0.4rem 0 1.4rem; }
 .section-no::after { content: ''; display: block; width: 2.5rem; height: 2px; background: var(--red); margin-top: 0.4rem; }
 .lede { font-size: 1.1rem; color: var(--ink-2); }
 figure { margin: 2rem 0; }
-figcaption, .fig-note { font-size: 0.85rem; color: var(--ink-3); line-height: 1.6; margin-top: 0.6rem; }
+figcaption, .fig-note { font-size: 0.9375rem; color: var(--ink-3); line-height: 1.6; margin-top: 0.6rem; }
 .wide > figure, .wide > .tbl { margin-block: 2rem; }
 .callout { background: var(--paper-2); border-left: 3px solid var(--red); padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 0.95rem; }
 .callout--warn { border-left-color: var(--warn); background: var(--warn-soft); }
@@ -151,17 +153,61 @@ td.r, th.r { text-align: right; }
 td.nowrap { white-space: nowrap; }
 tbody tr:hover { background: var(--paper-2); }
 tfoot td { font-weight: 600; border-top: 2px solid var(--ink); border-bottom: 0; }
+/* Tables that scroll sideways keep their first column (編號／機關／資源／國家) pinned so
+   readers on a phone or iPad always know which row they are on. */
+.tbl tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 4.5em; background: var(--paper); box-shadow: inset -1px 0 0 var(--rule); }
+.tbl thead tr > :first-child { z-index: 2; }
+.tbl tbody tr:hover > :first-child { background: var(--paper-2); }
 .tbl--cards { border: 0; }
 @media (max-width: 40em) {
   .tbl--cards thead { display: none; }
   .tbl--cards table, .tbl--cards tbody, .tbl--cards tr, .tbl--cards td, .tbl--cards tfoot { display: block; }
   .tbl--cards tr { border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem 0.9rem; margin-bottom: 0.75rem; background: var(--paper); }
-  .tbl--cards td { border: 0; padding: 0.25rem 0; text-align: left; display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+  .tbl--cards tr > :first-child { position: relative; left: auto; box-shadow: none; background: transparent; }
+  /* label is absolutely positioned so multi-element cells (title + 案號 + notes) flow as one
+     column; a 2-column grid put every child element in its own cell, some in the label column */
+  .tbl--cards td { border: 0; padding: 0.25rem 0 0.25rem 7rem; text-align: left; display: block; position: relative; min-height: 1.9rem; }
   .tbl--cards td.r { text-align: left; }
-  .tbl--cards td::before { content: attr(data-h); color: var(--ink-3); font-size: 0.75rem; letter-spacing: 0.04em; padding-top: 0.15em; }
-  .tbl--cards td.span { grid-template-columns: 1fr; }
+  .tbl--cards td::before { content: attr(data-h); position: absolute; left: 0; top: 0.4rem; width: 6.5rem; color: var(--ink-3); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.04em; }
+  .tbl--cards td.span { padding-left: 0; }
   .tbl--cards td.span::before { display: none; }
   .tbl--cards tfoot td { border-top: 0; }
+}
+
+/* The widest tables (逐案查帳, 找語料, 國際比較) are 1,000–1,700px as tables, so they stay
+   cards up to iPad landscape; between phone and 1024px the cards sit two per row. */
+@media (max-width: 63.99em) {
+  .tbl--cards-md thead { display: none; }
+  .tbl--cards-md table, .tbl--cards-md tbody, .tbl--cards-md tr, .tbl--cards-md td, .tbl--cards-md tfoot { display: block; }
+  .tbl--cards-md tr { border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem 0.9rem; margin-bottom: 0.75rem; background: var(--paper); }
+  .tbl--cards-md tr > :first-child { position: relative; left: auto; box-shadow: none; background: transparent; }
+  .tbl--cards-md td { border: 0; padding: 0.25rem 0 0.25rem 7rem; text-align: left; display: block; position: relative; min-height: 1.9rem; }
+  .tbl--cards-md td.r { text-align: left; }
+  .tbl--cards-md td::before { content: attr(data-h); position: absolute; left: 0; top: 0.4rem; width: 6.5rem; color: var(--ink-3); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.04em; }
+  .tbl--cards-md td.span { padding-left: 0; }
+  .tbl--cards-md td.span::before { display: none; }
+  .tbl--cards-md tfoot td { border-top: 0; }
+}
+@media (min-width: 40.01em) and (max-width: 63.99em) {
+  .tbl--cards-md tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .tbl--cards-md tbody tr { margin-bottom: 0; }
+}
+/* 找語料 and 國際比較 stay 1,240–1,730px wide as tables, so they are cards through iPad landscape */
+@media (max-width: 74.99em) {
+  .tbl--cards-lg thead { display: none; }
+  .tbl--cards-lg table, .tbl--cards-lg tbody, .tbl--cards-lg tr, .tbl--cards-lg td, .tbl--cards-lg tfoot { display: block; }
+  .tbl--cards-lg tr { border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem 0.9rem; margin-bottom: 0.75rem; background: var(--paper); }
+  .tbl--cards-lg tr > :first-child { position: relative; left: auto; box-shadow: none; background: transparent; }
+  .tbl--cards-lg td { border: 0; padding: 0.25rem 0 0.25rem 7rem; text-align: left; display: block; position: relative; min-height: 1.9rem; }
+  .tbl--cards-lg td.r { text-align: left; }
+  .tbl--cards-lg td::before { content: attr(data-h); position: absolute; left: 0; top: 0.4rem; width: 6.5rem; color: var(--ink-3); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.04em; }
+  .tbl--cards-lg td.span { padding-left: 0; }
+  .tbl--cards-lg td.span::before { display: none; }
+  .tbl--cards-lg tfoot td { border-top: 0; }
+}
+@media (min-width: 40.01em) and (max-width: 74.99em) {
+  .tbl--cards-lg tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .tbl--cards-lg tbody tr { margin-bottom: 0; }
 }
 td details > summary { cursor: pointer; padding-block: 0.6rem; margin-block: -0.6rem; }
 .badge { display: inline-block; font-size: 0.72rem; line-height: 1.4; padding: 0.1em 0.5em; border-radius: 2px; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; vertical-align: middle; }
@@ -283,6 +329,7 @@ details.unknown[open] summary::after { content: ' ▾'; }
 details.unknown > div { margin-top: 0.35rem; max-width: 24rem; }
 tbody tr:target { background: var(--red-soft); }
 tbody tr:target td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+tbody tr:target > :first-child { background: var(--red-soft); }
 .chart svg tspan.label--muted { fill: var(--ink-3); font-size: 11px; }
 tr.sub td { border-bottom-style: dashed; color: var(--ink-2); }
 tr.sub td:first-child { padding-left: 1.25rem; }

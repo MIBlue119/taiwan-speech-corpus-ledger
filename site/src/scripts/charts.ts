@@ -192,5 +192,17 @@ function draw(fig: HTMLElement) {
 }
 const figs = [...document.querySelectorAll<HTMLElement>('figure.chart[data-chart]')];
 figs.forEach(draw);
+// Labels are trimmed by measured text width; if Noto Sans TC was still loading, the first
+// draw measured the fallback font and long labels came out too wide. Redraw once it lands.
+if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => figs.forEach(draw));
 let raf = 0;
-addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => figs.forEach(draw)); });
+// Mobile browsers fire resize when the address bar shows or hides during a scroll.
+// Redrawing then rebuilt every chart mid-gesture and the page height jumped under the
+// finger, so a real resize redraws only when the width changes. Synthetic resize events
+// from the 錢花在哪 chips (isTrusted === false) always redraw.
+let lastW = innerWidth;
+addEventListener('resize', (e) => {
+  if (e.isTrusted && innerWidth === lastW) return;
+  lastW = innerWidth;
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => figs.forEach(draw));
+}, { passive: true });

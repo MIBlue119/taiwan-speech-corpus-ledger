@@ -50,7 +50,7 @@ const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map
       <div class="chart__legend"><span><i style="background:#a3241b"></i>台灣主案合計</span><span><i style="background:#2b5f8c"></i>語料層級</span><span><i style="background:#fff;border:2px solid #2b5f8c"></i>計畫層級（未拆語音）</span><span><i style="background:#fff;border:2px dashed #9a6b00"></i>低信心</span></div>
     </Chart>
     {hourItems.length > 0 && <Chart type="bars-h" data={{ items: hourItems, unit: 'twd-hour', maxLabel: 18 }} caption="推估的每小時語料成本（新臺幣），只列研究者能寫出算式的計畫。橫條表示範圍，單點表示只有一個推估值。淡色加虛線外框為低信心推估。算式見下表「推估方式」欄。" />}
-    <div class="tbl tbl--cards">
+    <div class="tbl tbl--cards tbl--cards-md tbl--cards-lg">
       <table>
         <colgroup><col style="min-width:5rem" /><col style="min-width:14rem" /><col style="min-width:6rem" /><col style="min-width:7rem" /><col style="min-width:7rem" /><col style="min-width:12rem" /><col /><col style="min-width:16rem" /><col /><col style="min-width:12rem" /><col /><col /><col style="min-width:6rem" /></colgroup>
         <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>口徑</th><th>層級</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>

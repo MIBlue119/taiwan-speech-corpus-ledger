@@ -26,6 +26,11 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
       <select data-filter="contractor"><option value="">全部</option>{contractors.map((c) => <option value={c}>{c}</option>)}<option value="__null__">待查證</option></select>
     </label>
     <label>搜尋 <input type="search" data-filter="q" placeholder="案名、案號" /></label>
+    <label>排序
+      <select id="ledger-sort" aria-label="排序（卡片檢視時表頭會隱藏，用這裡排序）">
+        <option value="id:1">編號</option><option value="amount:-1">金額 高→低</option><option value="amount:1">金額 低→高</option><option value="year:-1">年度 新→舊</option><option value="year:1">年度 舊→新</option><option value="agency:1">機關</option><option value="contractor:1">得標單位</option>
+      </select>
+    </label>
     <span class="chips" style="margin:0" role="group" aria-label="主案口徑">
       <button type="button" class="chip" data-scope="all" aria-pressed="true" title={`全部 ${rows.length} 件，${fmtInt(total)} 元`}>全部 {rows.length} 件</button>
       <button type="button" class="chip" data-scope="corpus" aria-pressed="false" title={`排除族語 AI ${rows.filter((c) => c.category === '族語 AI').length} 件後 ${fmtInt(rows.filter((c) => c.category !== '族語 AI').reduce((a, c) => a + c.amount_twd, 0))} 元`}>僅語料與資料庫 {rows.filter((c) => c.category !== '族語 AI').length} 件</button>
@@ -33,7 +38,7 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
     <button class="btn" type="button" id="ledger-csv">匯出 CSV</button>
     <span class="result-count" id="ledger-count" aria-live="polite"></span>
   </div>
-  <div class="tbl tbl--cards">
+  <div class="tbl tbl--cards tbl--cards-md">
     <table id="ledger-table">
       <colgroup><col /><col /><col style="min-width:7rem" /><col /><col style="min-width:16rem" /><col style="min-width:9rem" /><col /><col /><col /><col style="min-width:5rem" /></colgroup>
       <thead>
@@ -137,8 +142,12 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
       return n * sortDir;
     });
     for (const r of sorted) tbody.appendChild(r);
+    if (sortSel) { const v = `${key}:${sortDir}`; if ([...sortSel.options].some((o) => o.value === v)) sortSel.value = v; }
     app.querySelectorAll('th[data-sort]').forEach((th) => { const h = th as HTMLElement; if (h.dataset.sort === key) h.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending'); else h.removeAttribute('aria-sort'); });
   };
+  // Cards hide the table header on phones and tablets, so sorting also lives in a select.
+  const sortSel = document.getElementById('ledger-sort') as HTMLSelectElement | null;
+  sortSel?.addEventListener('change', () => { const [k, d] = sortSel.value.split(':'); sortKey = k; sortDir = Number(d); sort(); });
   filters.forEach((el) => el.addEventListener('input', apply));
   scopeChips.forEach((chip) => chip.addEventListener('click', () => { scope = chip.dataset.scope!; scopeChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip))); apply(); }));
   app.querySelectorAll<HTMLElement>('th[data-sort]').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.sort!; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'amount' ? -1 : 1; } sort(); }));

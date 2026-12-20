@@ -1,0 +1,140 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "台灣語音語料，政府投入多少？：台灣語音語料政府採購帳本 2019–2026",
+  "description": "逐筆核對 2019–2026 年中央部會與原語會的語音語料採購與委辦合約（27 件主案合計約 3.01 億），整理誰承包、開發者能申請什麼，並與其他國家及開源社群的做法比較。 資料包含主案明細、另列項目、得標單位彙總、國家語言整體發展方案經費需求、教育部決算實現數、可申請的語音資源與授權條件、國際比較與開源案例，每一列都附來源。",
+  "url": "https://taiwan-speech-ledger.miblue119.workers.dev/",
+  "sameAs": "https://github.com/MIBlue119/taiwan-speech-corpus-ledger",
+  "identifier": "https://github.com/MIBlue119/taiwan-speech-corpus-ledger",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "inLanguage": "zh-Hant-TW",
+  "keywords": [
+    "語音語料",
+    "語音辨識",
+    "政府採購",
+    "台語",
+    "客語",
+    "原住民族語",
+    "國家語言",
+    "speech corpus",
+    "Taiwan",
+    "public procurement"
+  ],
+  "temporalCoverage": "2019/2026",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "臺灣"
+  },
+  "dateModified": "2026-12-20",
+  "creator": {
+    "@type": "Person",
+    "name": "MIBlue119",
+    "url": "https://github.com/MIBlue119"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "MIBlue119",
+    "url": "https://github.com/MIBlue119"
+  },
+  "variableMeasured": [
+    "決標金額（新臺幣元）",
+    "合約金額（新臺幣元）",
+    "決算實現數（新臺幣元）",
+    "方案經費需求（萬元）",
+    "語料時數"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "contracts.csv",
+      "description": "主表 27 件主案的 CSV（UTF-8 BOM，中文欄名）",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/contracts.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "contracts.json",
+      "description": "主表 27 件主案，含得標廠商、履約期間、驗證狀態與來源 ID",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/contracts.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "excluded_items.json",
+      "description": "另列、不併入總計的 17 項與不併入原因",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/excluded_items.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "contractors.json",
+      "description": "依得標單位彙總的 17 列",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/contractors.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "contractors_summary.json",
+      "description": "得標單位類型分布、跨機關得標與集中度",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/contractors_summary.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "budget_plan.json",
+      "description": "《國家語言整體發展方案》經費需求 20 列（萬元）",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/budget_plan.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "moe_settlement.json",
+      "description": "教育部決算實現數 7 列",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/moe_settlement.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "settlement_other.json",
+      "description": "其他機關科目層級預算／決算 21 列",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/settlement_other.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "resources.json",
+      "description": "可申請或下載的語音資源 24 項與授權條件",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/resources.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "international.json",
+      "description": "其他國家政府語料計畫 40 筆",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/international.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "oss_cases.json",
+      "description": "開源語料計畫 24 筆",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/oss_cases.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "references.json",
+      "description": "全部 381 筆來源（含原文摘錄與存檔路徑）",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/data/references.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "index.md",
+      "description": "報告全文 Markdown 版",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://taiwan-speech-ledger.miblue119.workers.dev/index.md"
+    }
+  ]
+}

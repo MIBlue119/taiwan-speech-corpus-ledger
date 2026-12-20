@@ -14,7 +14,7 @@ const counts = Object.fromEntries(classes.map((c) => [c, rows.filter((r) => r.li
     {classes.map((c) => <button class="chip" type="button" data-lic={c} aria-pressed="false">{LICENCE_LABEL[c]} {counts[c]}</button>)}
     <span class="result-count" id="res-count" aria-live="polite"></span>
   </div>
-  <div class="tbl tbl--cards">
+  <div class="tbl tbl--cards tbl--cards-md tbl--cards-lg">
     <table id="res-table">
       <colgroup><col style="min-width:11rem" /><col style="min-width:6.5rem" /><col style="min-width:18rem" /><col style="min-width:6.5rem" /><col style="min-width:11rem" /><col style="min-width:15rem" /><col style="min-width:9rem" /></colgroup>
       <thead><tr><th>資源</th><th>語言</th><th>內容與時數</th><th>授權</th><th>費用</th><th>限制</th><th>申請／原文</th></tr></thead>

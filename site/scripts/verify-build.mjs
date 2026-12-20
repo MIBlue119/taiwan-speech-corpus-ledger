@@ -66,6 +66,13 @@ async function scrollChecks() {
       await page.waitForTimeout(500);
       const top = await page.evaluate(() => document.getElementById('ledger').getBoundingClientRect().top);
       check(`[${vp.name}] /#ledger deep link lands on the section`, top >= -5 && top < 140, `section top ${Math.round(top)}`);
+      // Card tables set display:block on rows; filtered rows must still disappear (needs the [hidden] rule).
+      await page.goto(base + '/', { waitUntil: 'load' });
+      const visRows = () => page.evaluate(() => [...document.querySelectorAll('#ledger-table tbody tr')].filter((r) => r.getBoundingClientRect().height > 0).length);
+      const all = await visRows();
+      await page.selectOption('#ledger-app select[data-filter="year"]', { index: 1 });
+      const filtered = await visRows();
+      check(`[${vp.name}] ledger year filter hides rows`, filtered > 0 && filtered < all, `${all} -> ${filtered}`);
       check(`[${vp.name}] no page errors`, errors.length === 0, errors.slice(0, 2).join(' | '));
       await page.close();
     }

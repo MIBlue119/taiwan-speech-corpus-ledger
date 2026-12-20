@@ -1,0 +1,44 @@
+# Cloudflare Workers static assets custom headers.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+# Rules that match the same request are merged, and a header set twice is joined
+# with a comma, so each Cache-Control below sits on exactly one non-overlapping path.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby", </dataset.jsonld>; rel="describedby"; type="application/ld+json"
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: ETag, Content-Length, Last-Modified
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://taiwan-speech-ledger.miblue119.workers.dev/>; rel="canonical", </llms.txt>; rel="describedby"
+
+/llms-full.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://taiwan-speech-ledger.miblue119.workers.dev/>; rel="canonical"
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/dataset.jsonld
+  Content-Type: application/ld+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
