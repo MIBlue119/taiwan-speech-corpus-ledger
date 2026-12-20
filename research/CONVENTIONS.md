@@ -46,3 +46,10 @@ for each fork, pivot, dead end or checkpoint. Not every action.
 - If a secondary source (news, blog) quotes a primary source, try to find and cite the primary.
 - If two sources disagree, record both and say which you trust and why.
 - Do not cite a page you did not actually open.
+
+## 7. 標案必填欄位（使用者明確要求，缺一不可）
+每一筆政府標案／委辦案在 `data/contracts.json`、`data/excluded_items.json` 與 notes.md 中都必須附上：
+- **決標機關 / 招標單位 (awarding_unit)**：完整機關名稱，例如「客家委員會」、「國家教育研究院」、「財團法人原住民族語言研究發展基金會」。
+- **得標廠商 / 承包單位 (contractor)**：完整名稱（公司、大學、法人）。查不到時寫 `null` 並在 `contractor_note` 說明查了哪裡、為何查不到。不得猜測。
+- 來源：決標公告頁（政府電子採購網 web.pcc.gov.tw、ezbid、taiwanbuying、twtools 等）要 snapshot 存檔。
+這些欄位會另外被一個 agent 用來統計「誰承包了多少」。
