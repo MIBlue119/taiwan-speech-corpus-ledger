@@ -18,6 +18,9 @@ const CONF_LABEL: Record<string, string> = { high: '高', medium: '中', low: '�
 const nProgramme = rows.filter((r) => level(r) === 'programme' && r.amount_twd_approx).length;
 const nCorpus = rows.filter((r) => level(r) === 'corpus' && r.amount_twd_approx).length;
 const nLow = rows.filter((r) => r.confidence === 'low').length;
+const nCountries = new Set(rows.map((r) => r.country)).size;
+const examples = (lv: 'corpus' | 'programme') => rows.filter((r) => level(r) === lv && r.amount_twd_approx).sort((a, b) => (b.amount_twd_approx ?? 0) - (a.amount_twd_approx ?? 0)).slice(0, 2).map((r) => { const name = r.programme.split(/[（(／/]/)[0].trim(); return `${r.country}的${/^[A-Za-z0-9\u00C0-\u024F\uAC00-\uD7AF]/.test(name) ? ' ' : ''}${name}`; });
+const exCorpus = examples('corpus'), exProgramme = examples('programme');
 // A shared exchange-rate note repeated on every row is shown once under the table instead.
 const fxCounts = new Map<string, number>();
 for (const r of rows) if (r.fx_note) fxCounts.set(r.fx_note, (fxCounts.get(r.fx_note) ?? 0) + 1);
@@ -39,7 +42,7 @@ const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map
 {international === null ? <Missing file="international" what="日本、韓國等地的語料計畫預算與每小時成本" /> : (
 <>
   <div class="prose">
-    <p>這張表裡有兩種金額，不能放在同一個分母上比。一種是<b>語料層級</b>：能對應到多少小時錄音的經費，例如荷蘭的 CGN 或日本的 CSJ，這類數字才能和台灣主案比較，也才能算每小時成本。另一種是<b>計畫層級</b>：整個資料計畫或語言科技計畫的總額，語音只是其中一部分、官方沒有拆分，例如韓國的 AI 學習用資料建置事業或新加坡的多模態大型語言模型計畫。{nProgramme} 筆是計畫層級、{nCorpus} 筆是語料層級<Cite refs={[...new Set(rows.flatMap((r) => r.refs ?? []))].slice(0, 2)} />。計畫層級的數字只能說明該國願意為整個領域投入的規模，不能推論語音語料花了多少。</p>
+    <p>這張表裡有兩種金額，不能放在同一個分母上比。一種是<b>語料層級</b>：能對應到多少小時錄音的經費{exCorpus.length ? `，例如${exCorpus.join('、')}` : ''}，這類數字才能和台灣主案比較，也才能算每小時成本。另一種是<b>計畫層級</b>：整個資料計畫或語言科技計畫的總額，語音只是其中一部分、官方沒有拆分{exProgramme.length ? `，例如${exProgramme.join('、')}` : ''}。表中 {nCountries} 個國家或地區、{rows.length} 筆紀錄裡，有金額的 {nProgramme} 筆是計畫層級、{nCorpus} 筆是語料層級<Cite refs={[...new Set(rows.flatMap((r) => r.refs ?? []))].slice(0, 2)} />。計畫層級的數字只能說明該國願意為整個領域投入的規模，不能推論語音語料花了多少。</p>
     <p>每小時成本只對研究者能寫出算式的計畫計算，表中「推估方式」欄是分子與分母。{nLow > 0 ? `有 ${nLow} 筆標為低信心，圖上以虛線外框標示，表中信心欄為「低」；這些數字來自新聞轉述、單價乘時數的粗估或二手整理，只能當參考。` : ''}</p>
   </div>
   <div class="wide">
