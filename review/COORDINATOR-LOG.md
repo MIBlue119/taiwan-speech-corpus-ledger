@@ -9,7 +9,7 @@
 | 階段 | 內容 | 作者 agent | Codex 輪次（報告） | 最終判定 |
 |---|---|---|---|---|
 | 0 | 原網站存檔、研究規範、工具 | 協調者 | 不適用 | — |
-| 1 | 台灣標案 27 件主案、17 件另列、得標廠商、承包統計 | tw-contracts（Fable） | 第 1 輪 `stage1-taiwan-contracts-codex.md`（不通過，30 項）→ 第 2 輪 `stage1b-...-recheck`（23 項已修、7 項部分）→ 第 3 輪 `stage1c-...-final`（剩 4 個阻擋項）→ 第 4 輪 `stage1d-...-verdict` | 見 `stage1d-taiwan-contracts-verdict-codex.md` |
+| 1 | 台灣標案 27 件主案、17 件另列、得標廠商、承包統計 | tw-contracts（Fable） | 第 1 輪 `stage1-taiwan-contracts-codex.md`（不通過，30 項）→ 第 2 輪 `stage1b-...-recheck`（23 項已修、7 項部分）→ 第 3 輪 `stage1c-...-final`（剩 4 個阻擋項）→ 第 4 輪 `stage1d-...-verdict` | **有條件通過**（`stage1d-...-verdict`：四個阻擋項全部解除；C10、C13 維持 partial 並在網站揭露來源限制；其餘為引文措辭） |
 | 2 | 可下載資源 24 項、國家語言方案兩期經費表、教育部／客委會／原民會／文化部／司法院決算 | tw-resources（Fable） | 第 1 輪 `stage2-...`（不通過，50 項）→ 第 2 輪 `stage2b-...-recheck` → 第 3 輪 `stage2c-...-final`（剩 5 個阻擋項）→ 第 4 輪 `stage2d-...-verdict` | 見 `stage2d-taiwan-resources-verdict-codex.md` |
 | 3 | Astro 網站（10 節、D3 圖表、建置時引用編號、32 項腳本驗證） | site-builder（Fable）＋ ux-opus（Opus，捲動與 RWD） | 未做 Codex 內容查核；網站所有數字由 data/*.json 建置時計算 | 腳本驗證全過 |
 | 4 | 開源語料案例 24 件、成本與人時 | oss-cases（Fable） | 第 1 輪 `stage4-opensource-cost-codex.md`（不通過：預算被當成本等）→ 第 2 輪 `stage4b-...-recheck` | 見 `stage4b-opensource-cost-recheck-codex.md` |
