@@ -30,7 +30,7 @@ export function numberCitations(html) {
   const listRe = /<ol class="ref-list" id="ref-list">([\s\S]*?)<\/ol>/;
   const m = out.match(listRe);
   if (m) {
-    const items = [...m[1].matchAll(/<li id="ref-[^"]+" data-ref="([^"]+)">[\s\S]*?<\/li>(?=\s*(?:<li id="ref-|$))/g)];
+    const items = [...m[1].matchAll(/<li id="ref-[^"]+" data-ref="([^"]+)"[^>]*>[\s\S]*?<\/li>(?=\s*(?:<li id="ref-|$))/g)];
     const sorted = items
       .map((it) => ({ ref: it[1], html: it[0], n: byRef.get(it[1])?.n ?? Number.MAX_SAFE_INTEGER }))
       .filter((it) => byRef.has(it.ref))

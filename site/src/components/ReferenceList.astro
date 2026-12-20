@@ -1,5 +1,5 @@
 ---
-import { ordered, todoList, hasReferencesFile, unknownRefs } from '../lib/cite';
+import { ordered, todoList, hasReferencesFile, unknownRefs, aliasesOf } from '../lib/cite';
 import { REPO_URL, referencesFromFallback } from '../lib/data';
 const list = ordered();
 const todos = todoList();
@@ -15,11 +15,11 @@ const TYPE: Record<string, string> = { tender: '決標公告', official: '官方
 )}
 <ol class="ref-list" id="ref-list">
   {list.map((e) => (
-    <li id={`ref-${e.ref}`} data-ref={e.ref}>
+    <li id={`ref-${e.ref}`} data-ref={e.ref} data-url={e.known?.url ?? ''}>
       {e.known ? (
         <>
           <a href={e.known.url} rel="noopener">{e.known.title}</a>
-          <span class="ref__id">{e.ref}</span>
+          <span class="ref__id">{e.ref}{aliasesOf(e.ref).length > 0 && <span class="ref__alias"> 亦作 {aliasesOf(e.ref).join('、')}</span>}</span>
           <div class="ref__meta">
             {e.known.publisher}{e.known.type ? ` · ${TYPE[e.known.type] ?? e.known.type}` : ''}{e.known.date_published ? ` · 發布 ${e.known.date_published}` : ''} · 讀取 {e.known.accessed}
             {e.known.snapshot ? <> · <a href={`${REPO_URL}/blob/main/${e.known.snapshot}`} rel="noopener">存檔</a></> : e.known.snapshot_note ? <> · 無存檔（{e.known.snapshot_note}）</> : null}

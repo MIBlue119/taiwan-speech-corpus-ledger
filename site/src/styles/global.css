@@ -276,3 +276,4 @@ tr.sub td:first-child { padding-left: 1.25rem; }
 .badge--conf-medium { background: var(--paper-3); color: var(--ink-2); }
 .badge--conf-low { background: var(--warn-soft); color: var(--warn); border: 1px dashed var(--warn); }
 .scope-warn { display: block; margin-top: 0.4rem; padding: 0.35rem 0.6rem; background: var(--warn-soft); border-left: 2px solid var(--warn); font-size: 0.8rem; color: var(--ink-2); }
+.ref-list .ref__alias { color: var(--ink-3); font-family: var(--sans); font-size: 0.75rem; margin-left: 0.3rem; }

@@ -43,6 +43,10 @@ try {
   const listOrder = [...html.matchAll(/<li id="ref-([^"]+)" data-ref=/g)].map((m) => m[1]);
   check('reference list order matches numbering', listOrder.length === expected.length && listOrder.every((r, i) => r === expected[i]), `${listOrder.length} listed`);
   check('no unnumbered [?] cites remain', !html.includes('>[?]<'));
+  const listUrls = [...html.matchAll(/<li id="ref-[^"]+" data-ref="[^"]+" data-url="([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
+  const dupUrls = [...listUrls.reduce((m, u) => m.set(u, (m.get(u) ?? 0) + 1), new Map()).entries()].filter(([, n]) => n > 1).map(([u]) => u);
+  check('reference list has no duplicate URLs (aliases resolved)', dupUrls.length === 0, dupUrls.length ? `${dupUrls.length} duplicated: ${dupUrls.slice(0, 2).join(' , ')}` : `${listUrls.length} unique URLs`);
+  check('no alias ID is used as a list entry', ![...html.matchAll(/<li id="ref-([^"]+)"/g)].some((m) => (JSON.parse(fs.readFileSync(path.join(SITE, 'public/data/references.json'), 'utf8')).find((r) => r.ref === m[1]) || {}).alias_of));
   const backlinks = [...html.matchAll(/<div class="ref__back">((?:<a [^>]*>[^<]*(?:<sup>\d+<\/sup>)?<\/a>)*)<\/div>/g)].length;
   check('every reference has back-links', backlinks === listOrder.length, `${backlinks} back-link groups`);
   check('no raw TODO-REF text leaked into prose', !/TODO-REF/.test(html.replace(/data-todo="[^"]*"/g, '')));
