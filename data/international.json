@@ -14,7 +14,7 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "無法算每小時成本：計畫層級金額，語音份額與語音總小時數皆未公開。",
-  "open_access": "partial",
+  "open_access": "unknown",
   "access_terms": "未逐案核實：AI Hub 下載需會員登入，各資料集授權條款不同；本研究未逐一查核使用地域限制。",
   "confidence": "high",
   "refs": [
@@ -37,10 +37,10 @@
   "id": "I02a",
   "country": "韓國",
   "programme": "AI Hub 한국어 방언 발화 데이터(경상도)（慶尚道方言語音，2020 年度）",
-  "body": "NIA 委託民間聯盟（솔트룩스、NHN다이퀘스트、티맥스소프트 等）",
-  "period": "2020–2021",
+  "body": "솔트룩스（수행기관(주관)，該案主持機構）",
+  "period": "2020 年建置，2021-06-30 首次公開",
   "basis": "推估（以全類型單價帶除以目標小時數）",
-  "amount_original": "個別契約金額未公開。可參照的單價：2023 年公告每種資料集補助 13.5억~17억 원／年（全類型）；2024 年「언어/텍스트 데이터 70종 x 720백만원」；2020 年度跨類別平均 3,315억 ÷ 170 種 ≈ 19.5억 원（推算，非公告上限）",
+  "amount_original": "個別契約金額未公開。跨年度參考值（全類型，非本案）：2023 年新聞轉述公告每種資料集補助 13.5억~17억 원／年 [INTL-06]；2024 年「언어/텍스트 데이터 70종 x 720백만원」[INTL-01]；2020 年度跨類別平均 3,315억 ÷ 170 種 ≈ 19.5억 원（推算）[INTL-01]",
   "currency": "KRW",
   "amount_twd_approx": null,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
@@ -49,7 +49,7 @@
   "cost_per_hour_twd_est": 13585,
   "derivation": "推估：本案契約金額未公開。以全類型單價帶 13.5–17 億韓元／種與 2020 年度跨類別平均 19.5 億韓元／種，除以本案目標 3,000 小時：13.5억/3,000h = 45만 원/h × 0.0247 ≈ 11,115 TWD；19.5억/3,000h = 65만 원/h ≈ 16,055 TWD。欄位值 13,585 為區間中點（取整至元）。此數字只代表「整案金額除以目標小時數」，成本組成（錄音、轉寫、品管各佔多少）無來源。",
   "open_access": "partial",
-  "access_terms": "AI Hub 會員下載；本資料集的使用地域與用途條款未核實。",
+  "access_terms": "AI Hub 會員下載；頁面註明「※ 내국인만 데이터 신청이 가능합니다」（僅限韓國本國人提出資料申請）；資料使用地域與用途條款未核實。 [INTL-09]",
   "confidence": "low",
   "refs": [
    "INTL-01",
@@ -58,85 +58,95 @@
   ],
   "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
   "contractor": "솔트룩스",
-  "joint_members": [
-   "㈜비투엔"
-  ],
-  "contractor_note": "AI Hub 頁面「수행기관(주관) : 솔트룩스」「수행기관(참여) ㈜비투엔」[INTL-09]。得標法人全名與個別契約金額無決標證據。"
+  "joint_members": [],
+  "contractor_note": "AI Hub 頁面「수행기관(주관) : 솔트룩스」為主持機構；「수행기관(참여)」為參與機構 ㈜비투엔、소리자바、경북대학교산학협력단、코아인포메이션 [INTL-09]。參與機構不等於共同投標者，故 joint_members 留空。得標法人全名與個別契約金額無決標文件，未查得。",
+  "participating_orgs": [
+   "㈜비투엔",
+   "소리자바",
+   "경북대학교산학협력단",
+   "코아인포메이션"
+  ]
  },
  {
   "id": "I02b",
   "country": "韓國",
   "programme": "AI Hub 자유대화 음성(일반남여)（自由對話語音，2020 年度）",
-  "body": "NIA 委託民間聯盟（솔트룩스、NHN다이퀘스트、티맥스소프트 等）",
-  "period": "2020–2021",
+  "body": "NHN다이퀘스트（수행기관(주관)，該案主持機構）",
+  "period": "2020 年建置，2021 年首次公開",
   "basis": "無金額",
-  "amount_original": "個別契約金額未公開。可參照的單價：2023 年公告每種資料集補助 13.5억~17억 원／年（全類型）；2024 年「언어/텍스트 데이터 70종 x 720백만원」；2020 年度跨類別平均 3,315억 ÷ 170 種 ≈ 19.5억 원（推算，非公告上限）",
-  "currency": "KRW",
+  "amount_original": "個別契約金額未公開",
+  "currency": null,
   "amount_twd_approx": null,
-  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "10–50 歲一般男女 2,000 名以上語者、約 4,000 小時自由對話語音。",
+  "fx_note": "",
+  "scope": "十多歲至五十多歲（10대～50대）一般男女 2,000 名以上語者、約 4,000 小時自由對話語音。",
   "hours": 4000,
   "cost_per_hour_twd_est": null,
-  "derivation": "契約金額未公開，不另推估每小時成本。",
+  "derivation": "契約金額未公開，不推估每小時成本。跨年度的全類型單價參考值只放在 I02a。",
   "open_access": "partial",
-  "access_terms": "AI Hub 會員下載；本資料集的使用地域與用途條款未核實。",
+  "access_terms": "AI Hub 會員下載；頁面註明「※ 내국인만 데이터 신청이 가능합니다」（僅限韓國本國人提出資料申請）；資料使用地域與用途條款未核實。 [INTL-10]",
   "confidence": "low",
   "refs": [
    "INTL-10"
   ],
   "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
   "contractor": "NHN다이퀘스트",
-  "joint_members": [
+  "joint_members": [],
+  "contractor_note": "AI Hub 頁面「수행기관(주관) : NHN다이퀘스트」為主持機構；「수행기관(참여)」為參與機構 NHN다이퀘스트、크라우드웍스、셀바스AI、아임클라우드 [INTL-10]。參與機構不等於共同投標者，故 joint_members 留空。得標法人全名與個別契約金額無決標文件，未查得。",
+  "participating_orgs": [
+   "NHN다이퀘스트",
    "크라우드웍스",
-   "셀바스AI"
-  ],
-  "contractor_note": "AI Hub 頁面「수행기관(주관) : NHN다이퀘스트」，參與機關 크라우드웍스、셀바스AI [INTL-10]。得標法人全名與契約金額無決標證據。"
+   "셀바스AI",
+   "아임클라우드"
+  ]
  },
  {
   "id": "I02c",
   "country": "韓國",
   "programme": "AI Hub 한국어 강의 음성（韓語講課語音，2020 年度）",
-  "body": "NIA 委託民間聯盟（솔트룩스、NHN다이퀘스트、티맥스소프트 等）",
-  "period": "2020–2021",
+  "body": "티맥스소프트（수행기관(주관)，該案主持機構）",
+  "period": "2020 年建置，2021 年首次公開",
   "basis": "無金額",
-  "amount_original": "個別契約金額未公開。可參照的單價：2023 年公告每種資料集補助 13.5억~17억 원／年（全類型）；2024 年「언어/텍스트 데이터 70종 x 720백만원」；2020 年度跨類別平均 3,315억 ÷ 170 種 ≈ 19.5억 원（推算，非公告上限）",
-  "currency": "KRW",
+  "amount_original": "個別契約金額未公開",
+  "currency": null,
   "amount_twd_approx": null,
-  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
+  "fx_note": "",
   "scope": "4,000 小時 EBS 電視／廣播與線上課程內容（初中高、職業證照、成人）。",
   "hours": 4000,
   "cost_per_hour_twd_est": null,
-  "derivation": "契約金額未公開，不另推估每小時成本。",
+  "derivation": "契約金額未公開，不推估每小時成本。跨年度的全類型單價參考值只放在 I02a。",
   "open_access": "partial",
-  "access_terms": "AI Hub 會員下載；本資料集的使用地域與用途條款未核實。",
+  "access_terms": "AI Hub 會員下載；頁面註明「※ 내국인만 데이터 신청이 가능합니다」（僅限韓國本國人提出資料申請）；資料使用地域與用途條款未核實。 [INTL-17]",
   "confidence": "low",
   "refs": [
    "INTL-17"
   ],
   "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
   "contractor": "티맥스소프트",
-  "joint_members": [
+  "joint_members": [],
+  "contractor_note": "AI Hub 頁面「수행기관(주관) : 티맥스소프트」為主持機構；「수행기관(참여)」為參與機構 ㈜아이스크림에듀、(사)한국에듀테크산업협회、나무기술(주) [INTL-17]。參與機構不等於共同投標者，故 joint_members 留空。得標法人全名與個別契約金額無決標文件，未查得。",
+  "participating_orgs": [
+   "㈜아이스크림에듀",
+   "(사)한국에듀테크산업협회",
    "나무기술(주)"
-  ],
-  "contractor_note": "AI Hub 頁面「수행기관(주관) : 티맥스소프트」，參與機關含 나무기술(주) [INTL-17]。契約金額無決標證據。"
+  ]
  },
  {
   "id": "I02d",
   "country": "韓國",
   "programme": "AI Hub 소음 환경 음성인식 데이터（噪音環境語音辨識，2021 年度）",
-  "body": "NIA 委託民間聯盟（솔트룩스、NHN다이퀘스트、티맥스소프트 等）",
+  "body": "㈜코테크시스템（수행기관(주관)，該案主持機構）",
   "period": "2021",
   "basis": "無金額",
-  "amount_original": "個別契約金額未公開。可參照的單價：2023 年公告每種資料集補助 13.5억~17억 원／年（全類型）；2024 年「언어/텍스트 데이터 70종 x 720백만원」；2020 年度跨類別平均 3,315억 ÷ 170 種 ≈ 19.5억 원（推算，非公告上限）",
-  "currency": "KRW",
+  "amount_original": "個別契約金額未公開",
+  "currency": null,
   "amount_twd_approx": null,
-  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
+  "fx_note": "",
   "scope": "目標 7,500 小時、實績 8,069.76 小時噪音環境語音。",
   "hours": 8069.76,
   "cost_per_hour_twd_est": null,
-  "derivation": "契約金額未公開，不另推估每小時成本。",
+  "derivation": "契約金額未公開，不推估每小時成本。跨年度的全類型單價參考值只放在 I02a。",
   "open_access": "partial",
-  "access_terms": "AI Hub 會員下載；本資料集的使用地域與用途條款未核實。",
+  "access_terms": "AI Hub 會員下載；頁面註明「※ 내국인만 데이터 신청이 가능합니다」（僅限韓國本國人提出資料申請）；資料使用地域與用途條款未核實。 [INTL-11]",
   "confidence": "low",
   "refs": [
    "INTL-11"
@@ -144,7 +154,11 @@
   "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
   "contractor": "㈜코테크시스템",
   "joint_members": [],
-  "contractor_note": "AI Hub 頁面「수행기관(주관) : ㈜코테크시스템」[INTL-11]。契約金額無決標證據。"
+  "contractor_note": "AI Hub 頁面「수행기관(주관) : ㈜코테크시스템」為主持機構；「수행기관(참여)」為參與機構 ㈜단솔플러스、㈜인사이트정보 [INTL-11]。參與機構不等於共同投標者，故 joint_members 留空。得標法人全名與個別契約金額無決標文件，未查得。",
+  "participating_orgs": [
+   "㈜단솔플러스",
+   "㈜인사이트정보"
+  ]
  },
  {
   "id": "I03",
@@ -161,7 +175,7 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "無小時數；口語部分以詞節計。",
-  "open_access": "partial",
+  "open_access": "unknown",
   "access_terms": "未核實：本研究未查核世宗語料目前的申請與授權頁面。",
   "confidence": "high",
   "refs": [
@@ -196,7 +210,7 @@
   "awarding_unit": "국립국어원",
   "contractor": null,
   "joint_members": [],
-  "contractor_note": "2020 年「일상 대화 말뭉치 구축」承包單位未查得：國語院報告清單與文體部標案頁附件（HWP）均無法取得 [INTL-14]。"
+  "contractor_note": "查過國立國語院網站「연구조사 자료」報告清單（無該事業報告可下載）、文化體育觀光部招標頁（金額與廠商只在 HWP 附件，無法取得）；論文註腳只給「2020년 일상 대화 말뭉치 구축」事業報告名稱 [INTL-14]。承包單位未查得。"
  },
  {
   "id": "I05",
@@ -209,12 +223,12 @@
   "currency": null,
   "amount_twd_approx": null,
   "fx_note": "",
-  "scope": "969 小時、622,545 句、約 2,000 名語者，兩人自由對話後人工轉寫（論文 PDF 已存檔 [INTL-13]）；AI Hub 頁面寫 1,000 小時、2018 年建置 [INTL-18]。",
+  "scope": "論文：969 小時、622,545 句、約 2,000 名語者（訓練集 965.2 小時 620,000 句加開發集 3.9 小時 2,545 句；另有評估集 2.6 與 3.8 小時、6,000 句）[INTL-13]；AI Hub 頁面寫 1,000 小時、2018 年建置，與論文口徑差異未說明 [INTL-18]。",
   "hours": 969,
   "cost_per_hour_twd_est": null,
   "derivation": "ETRI 政府出資課題 20ZS1140，金額未公開 [INTL-13]。",
   "open_access": "partial",
-  "access_terms": "AI Hub 下載。",
+  "access_terms": "AI Hub 會員下載；頁面註明「※ 내국인만 데이터 신청이 가능합니다」（僅限韓國本國人提出資料申請）；資料使用地域與用途條款未核實。 [INTL-18]",
   "confidence": "high",
   "refs": [
    "INTL-13",
@@ -280,10 +294,10 @@
    "INTL-34",
    "INTL-82"
   ],
-  "awarding_unit": "大学共同利用機関法人人間文化研究機構国立国語研究所",
+  "awarding_unit": "大学共同利用機関法人人間文化研究機構国立国語研究所（機関拠点型基幹研究プロジェクト）",
   "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所",
   "joint_members": [],
-  "contractor_note": "自建語料（機関拠点型基幹研究プロジェクト，運營費交付金），非對外發包 [INTL-23][INTL-24]。amount_original 的 480 万円只是語者謝禮推算。相關科研費 17H00914 基盤研究(A) 43,420千円 的研究機関為千葉大学（研究代表者 傳康晴），交付機關推定為 独立行政法人日本学術振興会 [INTL-25][INTL-82][INTL-34]，該筆是 CEJC 周邊研究經費，不是語料建置預算，故不另立記錄。語者謝禮付給 40 名個人協力者，依規則不列姓名。"
+  "contractor_note": "自建語料，非對外發包；報告記載為「国立国語研究所機関拠点型基幹研究プロジェクト」[INTL-24]，經費來源文件未取得。amount_original 的 480 万円只是語者謝禮推算。相關科研費 17H00914 基盤研究(A) 43,420千円 的研究機関為千葉大学，交付機關推定為 独立行政法人日本学術振興会 [INTL-25][INTL-82][INTL-34]，該筆是周邊研究經費，不另立記錄。語者謝禮付給 40 名個人協力者，依規則不列姓名。"
  },
  {
   "id": "I08",
@@ -299,7 +313,7 @@
   "scope": "80 小時各地方言談話資料，音源為文化廳 1977–1985 年「各地方言収集緊急調査」錄音，本計畫做轉寫、標準語對譯與公開。",
   "hours": 80,
   "cost_per_hour_twd_est": 103935,
-  "derivation": "上限推估：4,056 万円 ÷ 80 h = 50.7 万円/h × 0.205 = 103,935 TWD/h。科研費同時支應學術研究與人事，實際語料建置成本應低於此數。",
+  "derivation": "科研費配分額除以公開時數：4,056 万円 ÷ 80 h = 50.7 万円/h × 0.205 = 103,935 TWD/h。配分額含研究與人事但無分項，音源為既有調查錄音；此數只是該筆補助攤到每公開小時的平均額，不能據此推論完整建置成本。",
   "open_access": "yes",
   "access_terms": "線上公開檢索。",
   "confidence": "medium",
@@ -319,7 +333,7 @@
   "programme": "グローバルコミュニケーション計画の推進（多語音聲翻譯研發與社會實證）",
   "body": "総務省 / NICT",
   "period": "2015–2019 年度",
-  "basis": "決算／實績（事後評價）",
+  "basis": "事後評價所列總事業費",
   "amount_original": "5,519 百万円（總事業費：1,362 / 1,262 / 1,397 / 699 / 799）",
   "currency": "JPY",
   "amount_twd_approx": 1131395000,
@@ -338,7 +352,7 @@
   "awarding_unit": "総務省",
   "contractor": null,
   "joint_members": [],
-  "contractor_note": "事後評価書只寫「実施主体 民間企業、国立研究開発法人」與「受託機関である民間企業」，未具名 [INTL-27]。國立研究開發法人為 NICT [INTL-29]。"
+  "contractor_note": "事後評價書寫「実施主体 民間企業、国立研究開発法人」及「受託機関である民間企業」，未具名 [INTL-27]；國立研究開發法人為 NICT [INTL-29]。本研究只查了兩份總務省事後評價書，未查總務省委託契約公告，故只到計畫層級。"
  },
  {
   "id": "I10",
@@ -346,7 +360,7 @@
   "programme": "多言語翻訳技術の高度化に関する研究開発",
   "body": "総務省 / NICT",
   "period": "2020–2024 年度",
-  "basis": "決算／實績（事後評價）",
+  "basis": "事後評價所列總事業費",
   "amount_original": "8,553 百万円（總事業費：1,317 / 1,371 / 1,255 / 2,743 / 1,867）",
   "currency": "JPY",
   "amount_twd_approx": 1753365000,
@@ -364,23 +378,23 @@
   "awarding_unit": "総務省",
   "contractor": null,
   "joint_members": [],
-  "contractor_note": "同 I09，評価書未具名受託民間企業 [INTL-28]。"
+  "contractor_note": "事後評價書寫「実施主体 民間企業、国立研究開発法人」，委託先以公募（企画競争）選定，未具名 [INTL-28]。本研究未查總務省委託契約公告，只到計畫層級。"
  },
  {
-  "id": "I11",
+  "id": "I11a",
   "country": "日本",
-  "programme": "文化庁 国語施策：危機的な状況にある言語・方言の活性化・調査研究事業／現代日本語コーパス デジタル基盤整備",
+  "programme": "文化庁 国語施策：危機的な状況にある言語・方言の活性化・調査研究事業",
   "body": "文部科学省・文化庁 → 国立国語研究所",
   "period": "2026 年度（令和 8 年度）預算額",
   "basis": "預算額（2026 年度）",
-  "amount_original": "危機言語・方言活性化・調査研究事業 84 百万円（前一年度 2025 年度 23 百万円）；現代日本語コーパス デジタル基盤整備事業 54 百万円（前一年度 121 百万円，另 2025 年度補正 193 百万円）",
+  "amount_original": "84 百万円（2026 年度預算額；前一年度 2025 年度 23 百万円）",
   "currency": "JPY",
   "amount_twd_approx": 17220000,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "危機語言／方言的記錄與活化（含錄音檔案）；語料庫擴充項目是書面語 BCCWJ 1 億語增至 2 億語，不是語音。",
+  "scope": "危機語言／方言的記錄、活化與調查研究（含錄音檔案），公募補助。",
   "hours": null,
   "cost_per_hour_twd_est": null,
-  "derivation": "amount_twd_approx 17,220,000 只換算危機語言事業 84 百万円；語料庫整備 54 百万円為書面語，不計入。",
+  "derivation": "預算額，無小時數。",
   "open_access": "partial",
   "access_terms": "BCCWJ 線上檢索；方言檔案部分公開。",
   "confidence": "high",
@@ -388,9 +402,35 @@
    "INTL-30"
   ],
   "awarding_unit": "文部科学省・文化庁",
-  "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所（デジタル基盤整備事業 交付先）",
+  "contractor": null,
   "joint_members": [],
-  "contractor_note": "預算說明書寫交付先為國立國語研究所；危機語言事業為公募補助，受補助者未列 [INTL-30]。"
+  "contractor_note": "公募補助事業，受補助者不在預算說明書內 [INTL-30]。"
+ },
+ {
+  "id": "I11b",
+  "country": "日本",
+  "programme": "信頼できる言語資源としての現代日本語の保存・活用のためのデジタル基盤整備事業（BCCWJ 擴充，書面語）",
+  "body": "文部科学省・文化庁 → 国立国語研究所",
+  "period": "2026 年度（令和 8 年度）預算額",
+  "basis": "預算額（2026 年度）",
+  "amount_original": "54 百万円（2026 年度預算額；前一年度 121 百万円，另 2025 年度補正 193 百万円）",
+  "currency": "JPY",
+  "amount_twd_approx": 11070000,
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
+  "scope": "書面語 BCCWJ 從 1 億語擴至 2 億語，不是語音；列入只為對照日本對國家級語料庫的年度投入。",
+  "hours": null,
+  "cost_per_hour_twd_est": null,
+  "derivation": "預算額，書面語，不計入語音。",
+  "open_access": "partial",
+  "access_terms": "BCCWJ 線上檢索；方言檔案部分公開。",
+  "confidence": "high",
+  "refs": [
+   "INTL-30"
+  ],
+  "awarding_unit": "文部科学省・文化庁",
+  "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所（交付先）",
+  "joint_members": [],
+  "contractor_note": "預算說明書「交付先 国立国語研究所」[INTL-30]。"
  },
  {
   "id": "I12",
@@ -430,7 +470,7 @@
   "currency": null,
   "amount_twd_approx": null,
   "fx_note": "",
-  "scope": "六部分合計約 10,600 小時新加坡英語（朗讀 6,000、對話 900、語碼轉換華／馬來／淡米爾 900、主題對話 1,500、模擬電話 1,300）；第一版 2,000 小時已正寫轉寫。",
+  "scope": "2019 年論文：第一版 2,000 小時以上正寫轉寫朗讀語音，並預告第二版將增列 1,000 小時對話 [INTL-35]；A*STAR 2025 年報告列六部分合計約 10,600 小時（朗讀 6,000、對話 900、語碼轉換 900、主題對話 1,500、模擬電話 1,300）[INTL-36]。",
   "hours": 10600,
   "cost_per_hour_twd_est": null,
   "derivation": "本次未查得預算。小時數來自 A*STAR 技術報告 v3（2025-01-16）[INTL-36] 與 2019 年論文 [INTL-35]。",
@@ -479,7 +519,7 @@
   "country": "印度",
   "programme": "National Language Translation Mission / Digital India Bhashini",
   "body": "Ministry of Electronics and IT (MeitY)",
-  "period": "2020 提案；2022 啟動",
+  "period": "2020 提案；2024-12 平台簡報",
   "basis": "提案值",
   "amount_original": "₹450 crore（45 億盧比，2020 年提案值）；核定金額本次未查得",
   "currency": "INR",
@@ -488,7 +528,7 @@
   "scope": "翻譯、ASR、TTS 全平台；平台匯集 ASR 標註 12,974.18 小時、未標註 13,171.34 小時、TTS 475.08 小時（2024-12）。",
   "hours": 12974,
   "cost_per_hour_twd_est": null,
-  "derivation": "計畫層級金額，且平台小時數含多個來源（AI4Bharat、Vaani 等），不宜相除。",
+  "derivation": "計畫層級金額；平台小時數是各類資料總量，簡報無逐來源分配表，不宜相除。",
   "open_access": "partial",
   "access_terms": "Bhashini 平台 API；資料集依來源授權。",
   "confidence": "medium",
@@ -506,7 +546,7 @@
   "country": "印度",
   "programme": "IndicVoices (AI4Bharat, IIT Madras)",
   "body": "MeitY Bhashini 等（出資單位依新聞「Bhashini initiative and other non-profits」）",
-  "period": "2022–2024",
+  "period": "論文 2024-03；新聞 2024-03",
   "basis": "新聞轉述",
   "amount_original": "US$5–6 million（新聞「據報導」Bhashini 對 AI4Bharat 資料蒐集經費，未限定 IndicVoices）",
   "currency": "USD",
@@ -516,7 +556,7 @@
   "hours": 7348,
   "cost_per_hour_twd_est": null,
   "derivation": "不列為已知建置成本。假設試算：若 US$5–6M 全部屬 IndicVoices 7,348 小時，則 5e6×33.1/7,348 ≈ 22,523、6e6×33.1/7,348 ≈ 27,028 TWD/h；若只算已轉寫 1,639 小時約 101,000–121,000 TWD/h。金額是新聞轉述且未限定本資料集，費用組成無來源。",
-  "open_access": "yes",
+  "open_access": "unknown",
   "access_terms": "未核實：資料集授權頁未存檔（論文頁的授權連結是文章授權）。",
   "confidence": "low",
   "refs": [
@@ -565,11 +605,11 @@
   "currency": "NZD",
   "amount_twd_approx": 230100000,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "毛利語 NLP 平台（含 ASR），平台層級，非僅語料。出資基金名稱不在快照內，不列。",
+  "scope": "Papa Reo：多語 NLP 平台投資（平台層級）。新聞稿另提 Te Hiku Media 先前在 Kōrero Māori 計畫（Ka Hao 基金）開發第一個毛利語 ASR；本次 1,300 萬紐幣是平台投資，技術範圍以新聞稿描述為準。出資基金名稱不在快照內，不列。",
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級。",
-  "open_access": "no",
+  "open_access": "unknown",
   "access_terms": "未核實：新聞稿提及 data stewardship through kaitiakitanga，正式授權頁未存檔。",
   "confidence": "high",
   "refs": [
@@ -593,11 +633,11 @@
   "currency": "AUD",
   "amount_twd_approx": 13910000,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "設計 1,000 名語者各 3 小時影音（約 3,000 小時）澳洲英語；多所大學實物投入未計。",
+  "scope": "設計 1,000 名語者各 3 小時影音（約 3,000 小時）澳洲英語；其他投入及分項成本未查得。",
   "hours": 3000,
   "cost_per_hour_twd_est": 4637,
   "derivation": "補助額除以設計錄音量：A$650,000 × 21.4 ÷ 3,000 h ≈ 4,637 TWD/h。沒有經費明細與實際交付量，不能說是下限或實際成本。",
-  "open_access": "partial",
+  "open_access": "unknown",
   "access_terms": "未核實。",
   "confidence": "medium",
   "refs": [
@@ -607,7 +647,7 @@
   "awarding_unit": "Australian Research Council（LIEF 補助 LE100100211）",
   "contractor": null,
   "joint_members": [],
-  "contractor_note": "ARC 補助給大學聯盟（Chief Investigators 含 Catherine T. Best 等），主辦大學名稱不在 Research Data Australia 頁面文字中 [INTL-47]，依規則不猜。"
+  "contractor_note": "查過 Research Data Australia 補助頁（只列 ARC、計畫名與研究主持人）[INTL-47]、ARC 資料入口與 grants.gov.au（頁面為 JavaScript 或 403，無法開啟）、LREC 論文作者單位 [INTL-48]；均無主辦大學名稱，不以研究主持人或作者單位代替受款法人。"
  },
  {
   "id": "I20",
@@ -624,7 +664,7 @@
   "hours": 190.65,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級，語音只是其中一支。",
-  "open_access": "partial",
+  "open_access": "unknown",
   "access_terms": "未核實：論文稱工具開源、語料由社群持有，正式授權頁未存檔。",
   "confidence": "high",
   "refs": [
@@ -677,8 +717,8 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "所查來源未列金額。",
-  "open_access": "no",
-  "access_terms": "未公開下載。",
+  "open_access": "unknown",
+  "access_terms": "未核實：來源為成果統計報導，無取得或授權文件。",
   "confidence": "medium",
   "refs": [
    "INTL-52"
@@ -702,9 +742,9 @@
   "scope": "2,742 小時電話對話，11 個月蒐集；快速轉寫 6 倍實時（精細轉寫 20 倍）。",
   "hours": 2742,
   "cost_per_hour_twd_est": 4965,
-  "derivation": "無總額可填：Fisher 的 DARPA EARS 計畫金額未公開 [INTL-53]。cost_per_hour_twd_est 4,965 = US$150/h × 33.1，只含轉寫單價 [INTL-80]，不含電話錄音蒐集費。",
-  "open_access": "partial",
-  "access_terms": "LDC 會員制，非會員付費授權。",
+  "derivation": "無總額可填：DARPA EARS 計畫金額未公開 [INTL-53]。cost_per_hour_twd_est 4,965 = US$150/h × 33.1；150 美元是文獻記載的 2004 年 Fisher 轉寫平均價格 [INTL-80]，不是單一承包者的合約單價，不含電話錄音蒐集費。",
+  "open_access": "unknown",
+  "access_terms": "未核實：論文只說將經 LDC 發布 [INTL-53]。",
   "confidence": "high",
   "refs": [
    "INTL-53",
@@ -712,9 +752,9 @@
    "INTL-81"
   ],
   "awarding_unit": "Defense Advanced Research Projects Agency (DARPA)，EARS 計畫",
-  "contractor": "Linguistic Data Consortium, University of Pennsylvania",
+  "contractor": "Linguistic Data Consortium, University of Pennsylvania（蒐集與 200 小時快速轉寫）；BBN／WordWave（1,735 小時快速轉寫）",
   "joint_members": [],
-  "contractor_note": "論文作者單位與內文 [INTL-53]。"
+  "contractor_note": "論文：EARS 出資的快速轉寫由 LDC 做 200 小時、BBN/WordWave 做 1,735 小時 [INTL-53]；BBN、WordWave 法人全名未列。"
  },
  {
   "id": "I24",
@@ -731,8 +771,8 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "新臺幣「逾 7,080 萬元」；無小時數。",
-  "open_access": "partial",
-  "access_terms": "服務公開使用，語料未公開。",
+  "open_access": "unknown",
+  "access_terms": "未核實：新聞稿介紹服務，無授權文件。",
   "confidence": "high",
   "refs": [
    "INTL-55"
@@ -749,11 +789,11 @@
   "body": "Welsh Government（Cymraeg 2050）",
   "period": "2013–2021",
   "basis": "核撥補助",
-  "amount_original": "語音科技類三筆：GBP 77,703（GALLU）+ 239,997（Macsen）+ 20,000（Lleisiwr）= 337,700（加總）；另 GBP 347,950（Technology and the Welsh Language）列於「Machine Translation Grants」標題下，不計入",
+  "amount_original": "「Speech and Language Technology Grants」標題下四筆中，威爾斯政府單獨出資三筆：GBP 77,703（GALLU）+ 239,997（Macsen）+ 20,000（Lleisiwr）= 337,700（加總）；同標題另一筆 Technology and Digital Media GBP 49,779 為威爾斯政府與 S4C 共同出資，未拆分故不計入（四筆合計 387,479）；Technology and the Welsh Language GBP 347,950 列於「Machine Translation Grants」標題下，另計",
   "currency": "GBP",
   "amount_twd_approx": 14284710,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "威爾斯語 ASR／語音助理軟體開發，附帶群眾錄音：2020 年 8 月 85 小時、1,285 人；Common Voice 威爾斯語 2024 年 156 小時。",
+  "scope": "威爾斯語 ASR／語音助理軟體開發，附帶群眾錄音：2020 年 8 月 85 小時、超過 1,285 人；Common Voice 威爾斯語 2024 年 156 小時。",
   "hours": 156,
   "cost_per_hour_twd_est": null,
   "derivation": "補助主要給軟體開發，不宜除以小時。",
@@ -784,7 +824,7 @@
   "scope": "3,600 小時（修剪後 3,270）、2 萬多名語者；1,600 小時外包轉寫。",
   "hours": 3600,
   "cost_per_hour_twd_est": null,
-  "derivation": "建置預算未公開。授權價 €5,000 ÷ 1,600 h ≈ €3.1/h（約 110 TWD）、€1,000 ÷ 131 h ≈ €7.6/h（約 270 TWD），另加 25.5% VAT；是授權價，不是成本。",
+  "derivation": "本次未查得建置預算；論文致謝的 Academy of Finland 資助（337073、329267）是研究經費，與語料建置經費分列。授權價 €5,000 ÷ 1,600 h ≈ €3.1/h（約 110 TWD）、€1,000 ÷ 131 h ≈ €7.6/h（約 270 TWD），另加 25.5% VAT；是授權價，不是成本。",
   "open_access": "partial",
   "access_terms": "商業授權 €1,000–10,000 未稅 [INTL-61]；研究用途條款未核實。",
   "confidence": "high",
@@ -843,8 +883,8 @@
   "scope": "近 900 萬詞、800 小時荷語口語（原訂 1,000 小時），全部正寫轉寫，加詞性、詞元、部分句法與音素標註。",
   "hours": 800,
   "cost_per_hour_twd_est": 216825,
-  "derivation": "計畫總預算除以成品時數：€4,900,000 × 35.4 ÷ 800 h = 216,825 TWD/h（以 4.7M 計為 207,975）。分子是 1998–2004 年計畫總預算（名目歐元，未調物價），分母是公開成品 800 小時；人力配置與實際支出明細無來源。",
-  "open_access": "partial",
+  "derivation": "計畫總預算除以成品時數：€4,900,000 × 35.4 ÷ 800 h = 216,825 TWD/h。分子是 1998–2004 年計畫總預算（名目歐元，未調物價），分母是公開成品 800 小時；人力配置與實際支出明細無來源。期中評估的「4.7 million」原幣符號在 PDF 中無法辨識，不另換算。",
+  "open_access": "unknown",
   "access_terms": "專案頁面：允許研究用途，權利屬 Nederlandse Taalunie；是否免費未載明。",
   "confidence": "high",
   "refs": [
@@ -871,16 +911,16 @@
   "hours": 2400,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級，語音份額未拆分。",
-  "open_access": "yes",
+  "open_access": "unknown",
   "access_terms": "未核實：Common Voice 授權頁與模型授權頁未存檔。",
   "confidence": "medium",
   "refs": [
    "INTL-66"
   ],
   "awarding_unit": "Generalitat de Catalunya（Departament de Polítiques Digitals）",
-  "contractor": "Barcelona Supercomputing Center (BSC)",
+  "contractor": "Barcelona Supercomputing Center (BSC)（執行／技術協作；收款法人未核實）",
   "joint_members": [],
-  "contractor_note": "新聞原文 [INTL-66]。"
+  "contractor_note": "兩篇報導對主導單位說法不同：VilaWeb 稱計畫「encapçalada pel Barcelona Supercomputing Center」[INTL-66]；3Cat 稱由 Generalitat 的 Departament de Polítiques Digitals 主導，BSC 提供「col·laboració tècnica i logística」[INTL-67]。無補助核定書或撥款文件，不能認定 BSC 為收款者。"
  },
  {
   "id": "I29b",
@@ -897,16 +937,16 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級，語音份額未拆分。",
-  "open_access": "yes",
+  "open_access": "unknown",
   "access_terms": "未核實：Common Voice 授權頁與模型授權頁未存檔。",
   "confidence": "medium",
   "refs": [
    "INTL-67"
   ],
   "awarding_unit": "Gobierno de España（PERTE Nueva Economía de la Lengua）",
-  "contractor": "Barcelona Supercomputing Center (BSC)",
+  "contractor": null,
   "joint_members": [],
-  "contractor_note": "公廣報導 [INTL-67]。是否與加泰政府 1,200 萬屬不同資金來源，報導未明示，故分列不加總。"
+  "contractor_note": "報導的補助對象寫的是 AINA 計畫本身；計畫由 Generalitat 數位政策部門主導、BSC 技術協作 [INTL-67]。無核定書或撥款文件，收款法人未查得。"
  },
  {
   "id": "I30",
@@ -919,7 +959,7 @@
   "currency": "CHF",
   "amount_twd_approx": null,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "STT4SG-350 343 小時（7 個方言區，朗讀標準德語句）；SDS-200 200 小時、4,000 名語者（群眾競賽）。",
+  "scope": "STT4SG-350 343 小時（7 個方言區）：語者閱讀標準德語提示句，口譯成瑞士德語方言後錄音，報酬涵蓋方言轉譯；SDS-200 200 小時、4,000 名語者（群眾競賽）。",
   "hours": 343,
   "cost_per_hour_twd_est": 2794,
   "derivation": "只含語者報酬，分階段：第一階段 70/0.5 = CHF 140/h × 38.1 ≈ 5,334 TWD；第二階段一般 110/1.5 = CHF 73.33/h ≈ 2,794 TWD（欄位值）；最後三週 200/1.5 = CHF 133.33/h ≈ 5,080 TWD。朗讀式蒐集不需轉寫；不含平台、驗證與研究人力。",
@@ -950,7 +990,7 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級。",
-  "open_access": "yes",
+  "open_access": "unknown",
   "access_terms": "未核實（預算文件不載授權）。",
   "confidence": "medium",
   "refs": [
@@ -972,11 +1012,11 @@
   "currency": "ISK",
   "amount_twd_approx": 584045000,
   "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
-  "scope": "整體語言科技（ASR、TTS、MT、拼寫檢查、資源）；語音部分含 Samrómur 群眾錄音、Málrómur 152 小時、國會 550 小時。",
+  "scope": "整體語言科技（ASR、TTS、MT、拼寫檢查、資源）；語音部分含 Samrómur 群眾錄音、Málrómur（原始錄音 152 小時／127,000 個語音樣本，驗證後 136 小時）、國會約 550 小時。",
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級。",
-  "open_access": "yes",
+  "open_access": "unknown",
   "access_terms": "未核實：CLARIN-IS 授權頁未存檔。",
   "confidence": "high",
   "refs": [
@@ -1006,24 +1046,24 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "計畫層級。",
-  "open_access": "partial",
-  "access_terms": "平台開放註冊。",
-  "confidence": "high",
+  "open_access": "unknown",
+  "access_terms": "未核實：簡報只介紹平台與治理，無正式使用條款 [INTL-76]。",
+  "confidence": "medium",
   "refs": [
    "INTL-76"
   ],
   "awarding_unit": "European Commission, DG CONNECT（DIGITAL Work Programme 2021-2022 採購）",
-  "contractor": "DFKI、ELDA、TILDE、Athena Institute",
+  "contractor": "DFKI、ELDA、TILDE、Athena Institute（部分查證：簡報所列聯盟簡稱）",
   "joint_members": [],
-  "contractor_note": "簡報只列聯盟簡稱「Consortium: DFKI, ELDA, TILDE, Athena Institute」[INTL-76]；法人全名、採購公告與案號未取得。"
+  "contractor_note": "只有 DG CONNECT 簡報「6 Mio € Procurement Contract」與「Consortium: DFKI, ELDA, TILDE, Athena Institute」[INTL-76]；無採購公告、案號與法人全名，採購關係為部分查證。"
  },
  {
   "id": "I33b",
   "country": "歐盟",
-  "programme": "European Language Equality（ELE）第二期試點計畫補助徵件",
+  "programme": "European Language Equality（ELE）第二期試點計畫補助徵件（grant call PPPA-LANGEQ-2021）",
   "body": "European Commission DG CONNECT",
   "period": "2021 徵件（12 個月）",
-  "basis": "徵件預算（規劃）",
+  "basis": "補助徵件預算（規劃）",
   "amount_original": "€1 million 徵件總預算（補助，非採購）",
   "currency": "EUR",
   "amount_twd_approx": 35400000,
@@ -1038,10 +1078,10 @@
   "refs": [
    "INTL-75"
   ],
-  "awarding_unit": "European Commission, DG CONNECT（DIGITAL Work Programme 2021-2022 採購）",
+  "awarding_unit": "European Commission（依 2021-05-04 Commission decision 辦理「Communications Networks, Content and Technology」領域試點計畫補助徵件）",
   "contractor": null,
   "joint_members": [],
-  "contractor_note": "招標文件只載徵件預算，得標者不在文件內 [INTL-75]。"
+  "contractor_note": "補助徵件（grant agreement，共同出資上限 90%），不是採購；受補助者（beneficiaries）不在徵件文件內 [INTL-75]。"
  },
  {
   "id": "I34",
@@ -1058,7 +1098,7 @@
   "hours": null,
   "cost_per_hour_twd_est": null,
   "derivation": "£18/h 只是錄音徵集費（761 TWD/h），不含轉寫。",
-  "open_access": "partial",
+  "open_access": "unknown",
   "access_terms": "未核實。",
   "confidence": "medium",
   "refs": [

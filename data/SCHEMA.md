@@ -35,7 +35,7 @@ category 另可用 "語音辨識應用"（終端使用者的辨識／輸入應�
 { "id":"I01", "country":"韓國", "programme":"AI Hub 음성 데이터 (데이터댐)", "body":"NIA / 과기정통부",
   "period":"2020-2023", "amount_original":"...", "currency":"KRW", "amount_twd_approx":0, "fx_note":"",
   "scope":"幾小時、哪些語言/方言、是否含標註", "hours":null, "cost_per_hour_twd_est":null, "derivation":"算式",
-  "open_access":"yes|partial|no", "access_terms":"...", "confidence":"high|medium|low", "refs":[...] }
+  "open_access":"yes|partial|no|unknown", "access_terms":"...", "confidence":"high|medium|low", "refs":[...] }
 
 ## oss_cases.json
 { "id":"O01", "name":"Mozilla Common Voice", "org":"Mozilla Foundation", "languages":"...", "hours":0,
