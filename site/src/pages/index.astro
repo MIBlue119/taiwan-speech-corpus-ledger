@@ -1,16 +1,242 @@
 ---
----
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Cite from '../components/Cite.astro';
+import Chart from '../components/Chart.astro';
+import LedgerTable from '../components/LedgerTable.astro';
+import ExcludedTable from '../components/ExcludedTable.astro';
+import BudgetTable from '../components/BudgetTable.astro';
+import ResourceMatrix from '../components/ResourceMatrix.astro';
+import ContractorSection from '../components/ContractorSection.astro';
+import IntlSection from '../components/IntlSection.astro';
+import OssSection from '../components/OssSection.astro';
+import ReferenceList from '../components/ReferenceList.astro';
+import Footer from '../components/Footer.astro';
+import { reset } from '../lib/cite';
+import { spansYears, contracts, excludedItems, budgetPlan, moeSettlement, international, ossCases, resources, mainTotal, sumBy, AGENCY_ORDER, AGENCY_FULL, CHECK_DATE, REPO_URL, missingFiles } from '../lib/data';
+import { fmtTwd, fmtInt, pct } from '../lib/format';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+reset();
+
+const title = '台灣語音語料，政府投入多少？';
+const description = `逐筆核對 2019–2026 年中央部會與原語會的語音語料採購與委辦合約（主案合計約 ${fmtTwd(mainTotal)}），整理誰承包、開發者能申請什麼，並與日本、韓國及開源社群的做法比較。`;
+
+const sections = [
+  { id: 'overview', label: '總覽' }, { id: 'where', label: '錢花在哪' }, { id: 'who', label: '誰承包' }, { id: 'ledger', label: '逐案查帳' },
+  { id: 'budget', label: '預算→決算' }, { id: 'find', label: '找語料' }, { id: 'international', label: '國際比較' }, { id: 'oss', label: '開源怎麼做' },
+  { id: 'method', label: '方法與缺口' }, { id: 'references', label: '參考資料' },
+];
+
+// ---- derived numbers for prose (all from data; refs come with them)
+const refsOf = (rows: typeof contracts) => [...new Set(rows.flatMap((c) => c.refs ?? []))];
+const byAgency = sumBy(contracts, (c) => c.agency_short, (c) => c.amount_twd).sort((a, b) => AGENCY_ORDER.indexOf(a.key) - AGENCY_ORDER.indexOf(b.key));
+const byAgencyDesc = [...byAgency].sort((a, b) => b.total - a.total);
+const top = byAgencyDesc[0];
+const years = [...new Set(contracts.map((c) => c.year))].sort();
+const yearSeries = byAgency.map((g) => ({ key: g.key, values: Object.fromEntries(years.map((y) => [String(y), g.rows.filter((c) => c.year === y).reduce((a, c) => a + c.amount_twd, 0)])) }));
+const byYear = sumBy(contracts, (c) => String(c.year), (c) => c.amount_twd);
+const peakYear = byYear[0];
+const corpus = contracts.filter((c) => c.category !== '族語 AI');
+const ai = contracts.filter((c) => c.category === '族語 AI');
+const sum = (xs: { amount_twd: number }[]) => xs.reduce((a, c) => a + c.amount_twd, 0);
+const multiYear = contracts.filter(spansYears);
+const verifiedN = contracts.filter((c) => c.verified === 'verified').length;
+const partialN = contracts.filter((c) => c.verified === 'partial').length;
+const unverifiedN = contracts.length - verifiedN - partialN;
+const nullContractor = contracts.filter((c) => !c.contractor).length;
+
+const plannedWan = (budgetPlan ?? []).reduce((a, r) => a + (r.total || 0), 0);
+const plannedRefs = [...new Set((budgetPlan ?? []).flatMap((r) => r.refs ?? []))];
+const moeSpent = (moeSettlement ?? []).reduce((a, r) => a + r.amount_twd, 0);
+const moeRefs = [...new Set((moeSettlement ?? []).flatMap((r) => r.refs ?? []))];
+const moeProgs = new Set((moeSettlement ?? []).map((r) => r.programme)).size;
+const excludedTotal = sum(excludedItems ?? []);
+
+const agencyBars = byAgencyDesc.map((g) => ({ label: g.key, value: g.total, sub: `${g.count} 件 · ${AGENCY_FULL[g.key] ?? ''}` }));
+const resCount = resources?.length ?? 0;
+const commercialN = (resources ?? []).filter((r) => r.licence_class === 'commercial').length;
+const openW = (resources ?? []).filter((r) => r.licence_class === 'open-weights').length;
+const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
+---
+<Base title={title} description={description}>
+  <Nav sections={sections} />
+  <main id="main">
+    <Hero />
+
+    <!-- 1 總覽 -->
+    <Section id="overview" no="01" title="為什麼要查這筆錢">
+      <Fragment slot="intro">
+        <p>語音辨識模型要聽得懂台灣人說話，需要台灣人錄的聲音。華語有台灣腔，台語、客語、原住民族語與馬祖語更沒有現成的大型語料可買。這類語料商業上回收慢，政府是少數會出錢錄音、轉寫、標註的單位。錢花得值不值得，要看錄出來的東西誰能用、怎麼用。</p>
+        <p>這份調查從政府電子採購網的決標公告、各機關的決算書與立法院的報告出發，把 {contracts.length} 件與語音語料直接相關的主案逐筆列出，合計 {fmtInt(mainTotal)} 元<Cite refs={refsOf(contracts).slice(0, 4)} />。其中 {corpus.length} 件是語料採集、典藏與資料庫，{ai.length} 件是以族語語音資料為基礎的 AI 應用<Cite refs={refsOf(ai)} />。{multiYear.length > 0 ? `有 ${multiYear.length} 件為跨年度合約，金額是整個履約期間的總價，不是單一年度的支出。` : ''}</p>
+        <p>同一筆錢會以三種面貌出現在公文裡。它們回答不同問題，不能相加，也不能互相替代。</p>
+      </Fragment>
+      <div class="wide">
+        <div class="flow" role="list">
+          <div class="flow__box" role="listitem">
+            <div class="flow__step">預算編列</div>
+            <h3>方案說要花多少</h3>
+            <div class="flow__num tnum">{budgetPlan ? <>{fmtTwd(plannedWan * 1e4)}</> : '整理中'}</div>
+            <p>《國家語言整體發展方案》2022–2026 年列出的經費需求<Cite refs={plannedRefs.length ? plannedRefs : ['TODO-REF:國家語言整體發展方案經費需求表']} />。這是規劃值，涵蓋語音也涵蓋書面語料、手語與平台，之後逐年由立法院審議。</p>
+          </div>
+          <div class="flow__box flow__box--hi" role="listitem">
+            <div class="flow__step">決標／合約</div>
+            <h3>實際簽了多少</h3>
+            <div class="flow__num tnum">{fmtTwd(mainTotal)}</div>
+            <p>本頁主表的口徑。{contracts.length} 件主案的決標金額或合約總價<Cite refs={refsOf(contracts).slice(0, 2)} />，能逐筆對到公告或決算書。廠商實際領到多少，要看履約與結算。</p>
+          </div>
+          <div class="flow__box" role="listitem">
+            <div class="flow__step">決算實現數</div>
+            <h3>真的付了多少</h3>
+            <div class="flow__num tnum">{moeSettlement ? fmtTwd(moeSpent) : '整理中'}</div>
+            <p>{moeSettlement ? <>目前能在決算附冊裡逐期對到實現數的，是教育部的 {moeProgs} 個計畫<Cite refs={moeRefs} />。</> : '目前只有教育部的決算附冊能逐期對到實現數。'}其他機關的決算多半把語音與其他語言工作合在同一科目，只能列出科目金額，拆不出錄音花了多少。</p>
+          </div>
+        </div>
+      </div>
+      <div class="prose">
+        <p class="fig-note">三個數字的涵蓋範圍不同：方案經費是五年規劃且含非語音項目；主案合計只算與語音直接相關、且查得到公告的案件；決算實現數只有少數計畫能逐期核對。本頁後續各節分別處理這三層。</p>
+      </div>
+    </Section>
+
+    <!-- 2 錢花在哪 -->
+    <Section id="where" no="02" title="錢花在哪">
+      <Fragment slot="intro">
+        <p>依決標機關分組，{top.key}承接的主案金額最高，{top.count} 件合計 {fmtInt(top.total)} 元，占全部主案的 {pct(top.total / mainTotal)}<Cite refs={refsOf(top.rows).slice(0, 3)} />。{byAgencyDesc.slice(1).map((g) => `${g.key} ${g.count} 件 ${fmtTwd(g.total)}`).join('、')}<Cite refs={byAgencyDesc.slice(1).flatMap((g) => refsOf(g.rows).slice(0, 1))} />。</p>
+        <p>按決標年看，{peakYear.key} 年的決標金額最高，達 {fmtTwd(peakYear.total)}<Cite refs={refsOf(byYear[0].rows as typeof contracts).slice(0, 3)} />。年度起伏主要來自多年期合約在同一年決標，例如客委會的三年期語音資料庫建置暨維運案，所以不能把某一年的高峰讀成當年支出暴增。</p>
+      </Fragment>
+      <div class="wide">
+        <Chart type="bars-h" data={{ items: agencyBars, unit: 'twd', maxLabel: 6 }} caption="各決標機關的主案金額合計（新臺幣）。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。" />
+        <Chart type="stacked-year" data={{ years, series: yearSeries }} caption="各年度決標或簽約金額，依機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
+        <div class="tbl tbl--cards" style="max-width:48rem">
+          <table>
+            <thead><tr><th>機關</th><th>全銜</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
+            <tbody>
+              {byAgencyDesc.map((g) => (
+                <tr>
+                  <td data-h="機關"><b>{g.key}</b></td>
+                  <td data-h="全銜" class="small">{AGENCY_FULL[g.key] ?? '—'}</td>
+                  <td data-h="件數" class="r tnum">{g.count}</td>
+                  <td data-h="金額" class="r tnum">{fmtInt(g.total)}</td>
+                  <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
+                  <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </Section>
+
+    <!-- 3 誰承包 -->
+    <Section id="who" no="03" title="誰承包">
+      <Fragment slot="intro">
+        <p>決標公告會寫得標廠商，但多數彙整網站只列機關與金額。我們把每一件主案的得標單位補回來，分成大學、公司、法人與研究機構，看這筆錢最後流向哪裡。{nullContractor > 0 ? `截至 ${CHECK_DATE}，還有 ${nullContractor} 件查不到或尚未核對得標廠商，列為待查證。` : '所有主案的得標廠商都已核對到決標公告。'}</p>
+        <p>得標單位的性質會影響語料的去向。大學承接的案子，成果通常先進學術語料庫，再透過學會或計畫辦公室對外授權；公司承接的案子，資料多半只交付給機關，外界能不能申請要看機關自己的規定。</p>
+      </Fragment>
+      <ContractorSection />
+    </Section>
+
+    <!-- 4 逐案查帳 -->
+    <Section id="ledger" no="04" title="逐案查帳">
+      <Fragment slot="intro">
+        <p>{contracts.length} 件主案逐筆列出。每一列都有決標機關與得標廠商兩欄，金額一律是新臺幣元。口徑欄寫「決標」表示取自決標公告，「合約」表示取自決算書的合約金額欄。驗證欄表示我們核對到哪一層：已核對是開過原始公告並存檔；部分核對是只對到民間彙整或二手來源；待查證是前版網站留下、尚未重新核對的資料。</p>
+        <p>可以依機關、年度、類別與得標廠商篩選，點欄位名稱排序，匯出目前顯示的列為 CSV。來源欄的編號會跳到頁尾參考資料，每一項都附 GitHub 上的存檔。</p>
+      </Fragment>
+      <div class="wide">
+        <LedgerTable />
+      </div>
+      <div class="prose" style="margin-top:3rem">
+        <h3 id="excluded">另列、不併入主表的項目</h3>
+        <p>有些金額跟語音語料有關，但不能直接加進主表：協議變更只是原案的增減價，一般語料庫以文字為主，數位產業署的跨域母案把語音模型包在三億多的系統建置裡，司法院的數字是推廣系統的決算而非語料採購。{excludedItems ? <>下表 {excludedItems.length} 項合計 {fmtInt(excludedTotal)} 元<Cite refs={refsOf(excludedItems).slice(0, 3)} />，列出來是為了讓讀者知道我們看過、也知道為什麼不算。</> : null}</p>
+      </div>
+      <div class="wide">
+        <ExcludedTable />
+      </div>
+    </Section>
+
+    <!-- 5 預算→決算 -->
+    <Section id="budget" no="05" title="從預算到決算">
+      <Fragment slot="intro">
+        <p>《國家語言整體發展方案》是行政院核定的跨部會計畫，裡面有一張 2022 到 2026 年的經費需求表<Cite refs={plannedRefs.length ? plannedRefs.slice(0, 1) : ['TODO-REF:國家語言整體發展方案核定本']} />。這張表的數字是各部會向行政院提出的規劃，之後每年還要編進法定預算、送立法院審查、年底結算成決算。同一個項目，方案寫一個數、決標公告寫一個數、決算又是另一個數，三者差距本身就是資訊。</p>
+        <p>這三組數字不能相加，有三個原因。第一，方案經費以萬元為單位、按年度攤列，決標金額則是整個合約的總價，年度切法不同。第二，方案項目的範圍比語音大，例如文化部的項目同時包含馬祖語、臺灣手語與整合平台。第三，決算的科目層級更粗，客委會的「客語建設及系統應用」把語音資料庫、書面語料、辭庫與輸入法放在同一科目，從決算看不出錄音花了多少。</p>
+        <p>所以本頁的做法是：主表只用決標與合約金額，這一節把方案經費與可核對的決算另外列出，讓讀者自己對照。能對上的，我們標出頁碼；對不上的，我們說明為什麼。</p>
+      </Fragment>
+      <div class="wide">
+        <BudgetTable />
+      </div>
+      <div class="prose" style="margin-top:2rem">
+        <p class="fig-note">核對方式：決算 PDF 的頁碼依檔案頁序。跨年合約只在主表算一次，決算實現數按年度逐期列出。尚未核實的差額不能推論成節省或超支。</p>
+      </div>
+    </Section>
+
+    <!-- 6 找語料 -->
+    <Section id="find" no="06" title="找語料：開發者指南">
+      <Fragment slot="intro">
+        <p>花了錢，外界拿得到什麼？這一節把目前查到可以申請或下載的語音資源列成一張表，依授權分成四類：可商用、開放權重、非商用、待確認。費用欄是申請人要付的工本費或授權費，和前面的政府投入是兩回事。{resources ? <>目前 {resCount} 項資源中，{commercialN} 項可申請商業使用，{openW} 項提供可下載的模型權重<Cite refs={[...new Set((resources ?? []).flatMap((r) => r.refs ?? []))].slice(0, 3)} />。</> : null}</p>
+        <p>申請前先分清三件事：拿語料訓練模型後提供商業推論服務、把訓練好的權重公開、把原始錄音轉發給別人。多數授權允許第一件，對第二件沒有明說，禁止第三件。要公開權重的團隊，建議在申請表上直接寫明用途、資料保管方式與是否會和其他語言混合訓練，並取得書面確認<Cite refs={['TODO-REF:客委會HAT問答審核期程與混用規定']} />。</p>
+        <p>各資源的時數以各單位公告為準，同一批錄音可能以不同版本、不同時數出現在不同文件，交付時應核對版本。多軌同步錄音只計一次。</p>
+      </Fragment>
+      <div class="wide">
+        <ResourceMatrix />
+      </div>
+    </Section>
+
+    <!-- 7 國際比較 -->
+    <Section id="international" no="07" title="國際比較">
+      <Fragment slot="intro">
+        <p>其他國家怎麼做？我們整理了{intlCountries.length ? intlCountries.join('、') : '日本、韓國等地'}由政府出資的語音語料計畫，換算成新臺幣放在同一張圖上。{international ? <>每一筆都附原幣金額、匯率與計算方式<Cite refs={[...new Set((international ?? []).flatMap((r) => r.refs ?? []))].slice(0, 3)} />。</> : null}</p>
+        <p>先說什麼不能比。各國計畫的年期不同，有的是單一年度預算，有的是五年總額；涵蓋範圍不同，韓國的資料計畫同時產出語音、影像與文字，日本的計畫可能只算錄音不算標註；開放程度不同，有的免費下載，有的只開放給國內企業。把總額除以時數得到的「每小時成本」，分子分母都可能不是同一回事，所以我們一律標為推估，並保留範圍。</p>
+        <p>能比的是數量級與制度選擇：政府把錢花在集中建置還是補助民間，產出是直接開放下載還是透過申請授權，以及是否要求受補助者回饋資料。這些差異比金額本身更能解釋為什麼有些國家的在地語音模型做得起來。</p>
+      </Fragment>
+      <IntlSection />
+    </Section>
+
+    <!-- 8 開源怎麼做 -->
+    <Section id="oss" no="08" title="開源社群怎麼做">
+      <Fragment slot="intro">
+        <p>不靠政府採購，社群自己建語料要花多少？我們挑了幾個公開帳目的開源語料計畫，看它們的時數、經費、人力與採集方法。{ossCases ? <>這些案例的經費與時數都來自計畫自己發布的報告或論文<Cite refs={[...new Set((ossCases ?? []).flatMap((r) => r.refs ?? []))].slice(0, 3)} />。</> : null}</p>
+        <p>方法決定成本結構。群眾錄音把錄音成本轉嫁給志工，平台與審核才是支出，每小時帳面成本低，但語者分布與音質難控制；付費錄音每小時成本高，但能指定腳本、腔調與錄音環境；整理既有素材（廣播、議會錄影、有聲書）成本介於兩者之間，瓶頸在授權與對齊。政府案多半是付費錄音加人工轉寫，拿開源案例的每小時數字直接比，會低估政府案的品質要求，也會高估開源案的可用時數。</p>
+      </Fragment>
+      <OssSection />
+    </Section>
+
+    <!-- 9 方法與缺口 -->
+    <Section id="method" no="09" title="資料缺口與方法">
+      <Fragment slot="intro">
+        <h3>範圍</h3>
+        <p>主表收錄 2019 至 2026 年由中央機關及原住民族語言研究發展基金會決標或簽約、與語音語料直接相關的案件：語音採集、語料庫建置與維運、語音資料轉換，以及以語音資料為核心的族語 AI 計畫。不含地方政府、語言教學、一般學研補助與業者自籌。國科會、中研院、教育電臺等未查到可比金額的成果，只列在找語料一節。</p>
+        <h3>怎麼核對</h3>
+        <p>每一筆金額都要開到原始來源：政府電子採購網或機關網站的決標公告、決算書的頁面、立法院公報。開過的頁面以 <code>tools/snap.sh</code> 存檔到 GitHub 的 <a href={`${REPO_URL}/tree/main/trace/snapshots`} rel="noopener">trace/snapshots</a>，抓取紀錄在 <a href={`${REPO_URL}/blob/main/trace/fetch-log.jsonl`} rel="noopener">trace/fetch-log.jsonl</a>。民間彙整網站（ezbid、taiwanbuying、twtools）只當索引，不當最終來源；只對到彙整站的案件標為部分核對。截至本次建置，{verifiedN} 件已核對、{partialN} 件部分核對、{unverifiedN} 件待查證。</p>
+        <h3>查不到的</h3>
+        <ul>
+          <li>全政府實際支付給語音語料的總額。只有教育部的決算附冊能逐期對到實現數，其他機關的科目太粗。</li>
+          <li>各案金額中用於錄音、轉寫、人工校對的比例。決標公告只有總價，沒有分項。</li>
+          <li>教育部台語語料庫累計蒐集的時數與可申請時數之間的關係：兩者口徑不同，不能相減<Cite refs={['TODO-REF:教育部業務報告台語累計時數']} />。</li>
+          <li>數位產業署四語模型的訓練資料清單、時數與授權，以及公帑分攤的金額<Cite refs={['TODO-REF:數產署跨域軟體基盤招標問答']} />。</li>
+          {nullContractor > 0 && <li>{nullContractor} 件主案的得標廠商。查過的地方記在各列的 contractor_note 欄。</li>}
+        </ul>
+        <h3>怎麼再查一次</h3>
+        <p>資料檔在 <a href={`${REPO_URL}/tree/main/data`} rel="noopener">data/</a>，每一列都有 refs 欄對到 references.json 的來源。研究過程的筆記、每個轉折的決策紀錄與資料缺口清單在 <a href={`${REPO_URL}/tree/main/research`} rel="noopener">research/</a>。要複核一筆金額，用年度、機關與案名到<a href="https://web.pcc.gov.tw/" rel="noopener">政府電子採購網</a>查決標公告，或比對 trace/snapshots 裡的存檔。發現錯誤請開 issue，更正會記在資料檔的變更紀錄。</p>
+        {missingFiles.length > 0 && (
+          <div class="callout callout--warn"><h4>本次建置缺少的資料檔</h4><p class="small">{missingFiles.map((f) => <code>{f}.json</code>).reduce((acc: any[], el, i) => (i ? [...acc, '、', el] : [el]), [])}。對應章節顯示「資料整理中」，研究完成並重新建置後會補上。</p></div>
+        )}
+      </Fragment>
+    </Section>
+
+    <!-- 10 參考資料 -->
+    <Section id="references" no="10" title="參考資料">
+      <Fragment slot="intro">
+        <p class="small muted">依本頁首次引用的順序編號。每一項列出標題、出版單位、讀取日期、原始連結與 GitHub 存檔；↩ 回到引用它的段落。</p>
+      </Fragment>
+      <div class="prose">
+        <ReferenceList />
+      </div>
+    </Section>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/charts';
+  </script>
+</Base>

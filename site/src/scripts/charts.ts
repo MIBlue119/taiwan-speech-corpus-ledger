@@ -1,0 +1,128 @@
+// Client-side D3 charts. Each <figure class="chart" data-chart="type"> carries
+// its data in a <script type="application/json"> child. Charts redraw on resize.
+import { select } from 'd3-selection';
+import { scaleLinear, scaleBand, scaleLog, scaleOrdinal } from 'd3-scale';
+import { axisBottom, axisLeft } from 'd3-axis';
+import { max, min } from 'd3-array';
+import { fmtTwd, fmtInt } from '../lib/format';
+
+interface BarItem { label: string; value: number; low?: number | null; high?: number | null; sub?: string; cls?: string; href?: string; id?: string }
+interface BarsData { items: BarItem[]; unit?: 'twd' | 'int' | 'twd-hour'; maxLabel?: number }
+interface StackedData { years: number[]; series: { key: string; values: Record<string, number>; cls?: string }[] }
+interface DotsData { items: { label: string; value: number; sub?: string; cls?: string }[]; unit?: 'twd' }
+
+const COLORS = ['#a3241b', '#2b5f8c', '#7a7670', '#c9a227', '#4f8a5b', '#b8b3aa'];
+const fmt = (v: number, unit?: string) => (unit === 'int' ? fmtInt(v) : unit === 'twd-hour' ? `${fmtTwd(v)}／小時` : fmtTwd(v));
+const fmtFull = (v: number, unit?: string) => (unit === 'int' ? fmtInt(v) : `${fmtInt(v)} 元`);
+
+function tip(fig: HTMLElement) {
+  let el = fig.querySelector<HTMLDivElement>('.tip');
+  if (!el) { el = document.createElement('div'); el.className = 'tip'; el.setAttribute('role', 'tooltip'); fig.appendChild(el); }
+  const show = (html: string, x: number, y: number) => { el!.innerHTML = html; el!.style.left = `${x}px`; el!.style.top = `${y}px`; el!.classList.add('on'); };
+  const hide = () => el!.classList.remove('on');
+  return { show, hide };
+}
+const rel = (fig: HTMLElement, e: MouseEvent) => { const r = fig.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
+  const items = data.items;
+  const width = host.clientWidth || 600;
+  const narrow = width < 480;
+  const labelW = narrow ? 0 : Math.min(220, Math.max(90, (data.maxLabel ?? 14) * 11));
+  const rowH = narrow ? 44 : 30;
+  const m = { top: 6, right: narrow ? 70 : 96, bottom: 24, left: labelW };
+  const h = m.top + m.bottom + items.length * rowH;
+  const svg = select(host).html('').append('svg').attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img');
+  const vals = items.flatMap((d) => [d.value, d.high ?? d.value]);
+  const x = scaleLinear().domain([0, (max(vals) ?? 1) * 1.02]).range([m.left, width - m.right]);
+  const y = scaleBand<string>().domain(items.map((d) => d.label)).range([m.top, h - m.bottom]).paddingInner(narrow ? 0.55 : 0.3);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(4)).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.top).attr('y2', h - m.bottom);
+  const t = tip(fig);
+  const g = svg.append('g').selectAll('g').data(items).join('g').attr('transform', (d) => `translate(0,${y(d.label)})`);
+  const barH = narrow ? Math.min(14, y.bandwidth()) : y.bandwidth();
+  const barY = narrow ? y.bandwidth() - barH : 0;
+  g.filter((d) => d.low != null && d.high != null && d.high !== d.low)
+    .append('rect').attr('class', (d) => `bar ${d.cls ?? ''}`).attr('x', (d) => x(d.low!)).attr('y', barY + barH * 0.2).attr('height', barH * 0.6).attr('width', (d) => Math.max(2, x(d.high!) - x(d.low!))).attr('opacity', 0.9);
+  g.filter((d) => !(d.low != null && d.high != null && d.high !== d.low))
+    .append('rect').attr('class', (d) => `bar ${d.cls ?? ''}`).attr('x', x(0)).attr('y', barY).attr('height', barH).attr('width', (d) => Math.max(1.5, x(d.value) - x(0)));
+  g.append('text').attr('class', 'label').attr('x', (d) => x(d.high ?? d.value) + 6).attr('y', barY + barH / 2).attr('dy', '0.35em')
+    .text((d) => (d.low != null && d.high != null && d.high !== d.low ? `${fmtTwd(d.low)}–${fmtTwd(d.high)}` : fmt(d.value, data.unit)));
+  if (narrow) g.append('text').attr('class', 'label').attr('x', 0).attr('y', barY - 6).text((d) => d.label);
+  else g.append('text').attr('class', 'label').attr('x', m.left - 8).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 16 ? d.label.slice(0, 15) + '…' : d.label));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).ticks(4).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));
+  g.append('rect').attr('x', 0).attr('y', -2).attr('width', width).attr('height', y.bandwidth() + 4).attr('fill', 'transparent')
+    .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.label}</b><br>${d.low != null && d.high != null ? `${fmtInt(d.low)}–${fmtInt(d.high)} 元` : fmtFull(d.value, data.unit)}${d.sub ? `<br>${d.sub}` : ''}`, px, py); })
+    .on('mouseleave', t.hide);
+  svg.attr('aria-label', `長條圖：${items.map((d) => `${d.label} ${fmt(d.value, data.unit)}`).join('，')}`);
+}
+
+function stackedYear(fig: HTMLElement, host: HTMLElement, data: StackedData) {
+  const width = host.clientWidth || 600;
+  const h = Math.min(320, Math.max(220, width * 0.42));
+  const m = { top: 10, right: 12, bottom: 28, left: 56 };
+  const svg = select(host).html('').append('svg').attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img');
+  const years = data.years.map(String);
+  const totals = years.map((y) => data.series.reduce((a, s) => a + (s.values[y] ?? 0), 0));
+  const x = scaleBand<string>().domain(years).range([m.left, width - m.right]).paddingInner(0.3);
+  const y = scaleLinear().domain([0, (max(totals) ?? 1) * 1.08]).range([h - m.bottom, m.top]);
+  const color = scaleOrdinal<string, string>().domain(data.series.map((s) => s.key)).range(COLORS);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+  const t = tip(fig);
+  years.forEach((yr, i) => {
+    let acc = 0;
+    for (const s of data.series) {
+      const v = s.values[yr] ?? 0; if (!v) continue;
+      svg.append('rect').attr('x', x(yr)!).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).attr('fill', color(s.key)).attr('stroke', '#fff').attr('stroke-width', 1)
+        .on('mousemove', (e: MouseEvent) => { const [px, py] = rel(fig, e); t.show(`<b>${yr} · ${s.key}</b><br>${fmtInt(v)} 元<br>該年合計 ${fmtTwd(totals[i])}`, px, py); }).on('mouseleave', t.hide);
+      acc += v;
+    }
+    svg.append('text').attr('class', 'label').attr('x', x(yr)! + x.bandwidth() / 2).attr('y', y(totals[i]) - 5).attr('text-anchor', 'middle').text(fmtTwd(totals[i]));
+  });
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).tickSizeOuter(0));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.left},0)`).call(axisLeft(y).ticks(4).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));
+  svg.attr('aria-label', `堆疊長條圖，各年度決標金額：${years.map((yr, i) => `${yr} 年 ${fmtTwd(totals[i])}`).join('，')}`);
+  let legend = fig.querySelector<HTMLElement>('.chart__legend');
+  if (!legend) { legend = document.createElement('div'); legend.className = 'chart__legend'; host.after(legend); }
+  legend.innerHTML = data.series.map((s) => `<span><i style="background:${color(s.key)}"></i>${s.key}</span>`).join('');
+}
+
+function dotsLog(fig: HTMLElement, host: HTMLElement, data: DotsData) {
+  const items = data.items.filter((d) => d.value > 0).sort((a, b) => b.value - a.value);
+  const width = host.clientWidth || 600;
+  const narrow = width < 480;
+  const rowH = narrow ? 46 : 32;
+  const m = { top: 8, right: 80, bottom: 30, left: narrow ? 8 : 230 };
+  const h = m.top + m.bottom + items.length * rowH;
+  const svg = select(host).html('').append('svg').attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img');
+  const lo = (min(items, (d) => d.value) ?? 1) / 2, hi = (max(items, (d) => d.value) ?? 10) * 2;
+  const x = scaleLog().domain([lo, hi]).range([m.left, width - m.right]);
+  const y = scaleBand<string>().domain(items.map((d) => d.label)).range([m.top, h - m.bottom]).paddingInner(0.4);
+  const ticks = [1e6, 1e7, 1e8, 1e9, 1e10, 1e11].filter((v) => v >= lo && v <= hi);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.top).attr('y2', h - m.bottom);
+  const t = tip(fig);
+  const g = svg.append('g').selectAll('g').data(items).join('g').attr('transform', (d) => `translate(0,${y(d.label)! + (narrow ? y.bandwidth() - 10 : y.bandwidth() / 2)})`);
+  g.append('line').attr('x1', m.left).attr('x2', (d) => x(d.value)).attr('stroke', '#e4e0d9');
+  g.append('circle').attr('cx', (d) => x(d.value)).attr('r', 6).attr('fill', (d) => (d.cls === 'tw' ? '#a3241b' : '#2b5f8c'));
+  g.append('text').attr('class', 'label').attr('x', (d) => x(d.value) + 10).attr('dy', '0.35em').text((d) => fmtTwd(d.value));
+  if (narrow) g.append('text').attr('class', 'label').attr('x', m.left).attr('y', -16).text((d) => d.label);
+  else g.append('text').attr('class', 'label').attr('x', m.left - 10).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 20 ? d.label.slice(0, 19) + '…' : d.label));
+  g.append('rect').attr('x', 0).attr('y', -rowH / 2).attr('width', width).attr('height', rowH).attr('fill', 'transparent')
+    .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.label}</b><br>約 ${fmtInt(d.value)} 元${d.sub ? `<br>${d.sub}` : ''}`, px, py); }).on('mouseleave', t.hide);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).tickValues(ticks).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));
+  svg.attr('aria-label', `對數尺度點圖：${items.map((d) => `${d.label} 約 ${fmtTwd(d.value)}`).join('，')}`);
+}
+
+const RENDER: Record<string, (fig: HTMLElement, host: HTMLElement, data: any) => void> = { 'bars-h': barsH, 'stacked-year': stackedYear, 'dots-log': dotsLog };
+
+function draw(fig: HTMLElement) {
+  const type = fig.dataset.chart!;
+  const host = fig.querySelector<HTMLElement>('.chart__svg');
+  const script = fig.querySelector<HTMLScriptElement>('script[type="application/json"]');
+  if (!host || !script || !RENDER[type]) return;
+  try { RENDER[type](fig, host, JSON.parse(script.textContent || '{}')); fig.querySelector('.chart-fallback')?.remove(); }
+  catch (err) { console.error('chart failed', type, err); }
+}
+const figs = [...document.querySelectorAll<HTMLElement>('figure.chart[data-chart]')];
+figs.forEach(draw);
+let raf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => figs.forEach(draw)); });

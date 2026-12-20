@@ -1,0 +1,63 @@
+---
+import { contracts, contractorStats, mainTotal, sumBy } from '../lib/data';
+import { fmtTwd, fmtInt, pct } from '../lib/format';
+import Chart from './Chart.astro';
+import Cite from './Cite.astro';
+const { rows, derived, unknownCount, unknownTotal } = contractorStats();
+const byType = sumBy(rows, (r) => r.contractor_type ?? '未分類', (r) => r.total_twd);
+const crossAgency = rows.filter((r) => r.agencies.length > 1);
+const chartItems = rows.slice(0, 12).map((r) => ({ label: r.contractor, value: r.total_twd, sub: `${r.contracts.length} 件 · ${r.agencies.join('、')}`, cls: '' }));
+if (unknownCount) chartItems.push({ label: '得標廠商待查證', value: unknownTotal, sub: `${unknownCount} 件`, cls: 'bar--muted' });
+const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
+---
+<div class="prose">
+  {unknownCount > 0 && rows.length > 0 && (
+    <div class="callout callout--warn" role="note">
+      <h4>有 {unknownCount} 件主案的得標廠商還在查證</h4>
+      <p>合計 {fmtInt(unknownTotal)} 元（占主案 {pct(unknownTotal / mainTotal)}）。下方的廠商統計只涵蓋已查到得標廠商的案件，比例分母仍是全部主案金額。
+      {derived ? '統計由 contracts.json 逐筆彙整；contractors.json 產出後會改用研究整理的版本。' : ''}</p>
+    </div>
+  )}
+  {rows.length > 0 && (
+    <div class="stat-row">
+      <div class="stat"><b class="tnum">{rows.length}</b><span>個得標單位</span></div>
+      {byType.slice(0, 3).map((t) => <div class="stat"><b class="tnum">{fmtTwd(t.total)}</b><span>{t.key} · {t.count} 個單位</span></div>)}
+    </div>
+  )}
+</div>
+<div class="wide">
+  {rows.length > 0 ? (
+    <Chart type="bars-h" data={{ items: chartItems, unit: 'twd', maxLabel: 16 }} caption={`各得標單位承接的主案金額合計，依金額排序。灰色為尚未查到得標廠商的案件。${refs.length ? '' : ''}`} />
+  ) : (
+    <div class="missing"><b>目前 {unknownCount} 件主案都還沒有查到得標廠商</b>（合計 {fmtInt(unknownTotal)} 元）。研究完成後，這裡會顯示各廠商、大學與法人承接的金額與比例，以及同一廠商跨機關承接的情形。</div>
+  )}
+  {rows.length > 0 && (
+    <div class="tbl tbl--cards">
+      <table>
+        <thead><tr><th>得標單位</th><th>類型</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>決標機關</th><th>案件</th><th>來源</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td data-h="得標單位"><b>{r.contractor}</b>{r.note && <div class="muted small">{r.note}</div>}</td>
+              <td data-h="類型">{r.contractor_type ?? '—'}</td>
+              <td data-h="件數" class="r tnum">{r.contracts.length}</td>
+              <td data-h="金額" class="r tnum">{fmtInt(r.total_twd)}</td>
+              <td data-h="占比" class="r tnum">{pct(r.share_of_main_total, 1)}</td>
+              <td data-h="決標機關">{r.agencies.join('、')}</td>
+              <td data-h="案件" class="small">{r.contracts.join('、')}</td>
+              <td data-h="來源"><Cite refs={r.refs} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</div>
+<div class="prose">
+  {crossAgency.length > 0 ? (
+    <p style="margin-top:1.5rem"><b>同一廠商跨機關。</b>{crossAgency.map((r) => `${r.contractor}同時承接${r.agencies.join('與')}的案件（${r.contracts.join('、')}）`).join('；')}。
+      跨機關承接本身不是問題，但代表同一批人力與技術在不同語言上重複投入，語料格式與授權條件卻由各機關分別訂定。</p>
+  ) : rows.length > 0 ? (
+    <p style="margin-top:1.5rem">目前查到的得標單位沒有跨機關承接的情形。</p>
+  ) : null}
+</div>

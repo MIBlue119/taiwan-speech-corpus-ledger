@@ -1,0 +1,52 @@
+---
+import { resources } from '../lib/data';
+import { LICENCE_LABEL } from '../lib/format';
+import Cite from './Cite.astro';
+import Missing from './Missing.astro';
+const rows = resources ?? [];
+const classes = ['commercial', 'open-weights', 'noncommercial', 'unclear'] as const;
+const counts = Object.fromEntries(classes.map((c) => [c, rows.filter((r) => r.licence_class === c).length]));
+---
+{resources === null ? <Missing file="resources" what="可申請的語料與模型清單" /> : (
+<div id="res-app">
+  <div class="chips" role="group" aria-label="依授權類型篩選">
+    <button class="chip" type="button" data-lic="" aria-pressed="true">全部 {rows.length}</button>
+    {classes.map((c) => <button class="chip" type="button" data-lic={c} aria-pressed="false">{LICENCE_LABEL[c]} {counts[c]}</button>)}
+    <span class="result-count" id="res-count" aria-live="polite"></span>
+  </div>
+  <div class="tbl tbl--cards">
+    <table id="res-table">
+      <colgroup><col style="min-width:11rem" /><col style="min-width:6.5rem" /><col style="min-width:18rem" /><col style="min-width:6.5rem" /><col style="min-width:11rem" /><col style="min-width:15rem" /><col style="min-width:9rem" /></colgroup>
+      <thead><tr><th>資源</th><th>語言</th><th>內容與時數</th><th>授權</th><th>費用</th><th>限制</th><th>申請／原文</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-lic={r.licence_class}>
+            <td data-h="資源"><b>{r.name}</b><div class="muted small">{r.holder}</div></td>
+            <td data-h="語言">{r.language}</td>
+            <td data-h="內容">{r.content}{r.hours ? <div class="muted small tnum">約 {r.hours.toLocaleString('en-US')} 小時</div> : null}<Cite refs={r.refs} /></td>
+            <td data-h="授權"><span class={`badge badge--${r.licence_class}`}>{LICENCE_LABEL[r.licence_class] ?? r.licence_class}</span>{r.licence_label && r.licence_label !== LICENCE_LABEL[r.licence_class] ? <div class="muted small">{r.licence_label}</div> : null}</td>
+            <td data-h="費用">{r.fee ?? '—'}</td>
+            <td data-h="限制">{r.restrictions}</td>
+            <td data-h="申請">{r.links.map((l, i) => <><a href={l.url} rel="noopener">{l.label}</a>{i < r.links.length - 1 ? <br /> : null}</>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const app = document.getElementById('res-app');
+  if (app) {
+    const chips = [...app.querySelectorAll<HTMLButtonElement>('.chip')];
+    const rows = [...app.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const count = document.getElementById('res-count')!;
+    const set = (lic: string) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.lic === lic)));
+      let n = 0; rows.forEach((r) => { const ok = !lic || r.dataset.lic === lic; r.hidden = !ok; if (ok) n++; });
+      count.textContent = `${n} 項`;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => set(c.dataset.lic ?? '')));
+    set('');
+  }
+</script>
+)}

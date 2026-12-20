@@ -1,0 +1,42 @@
+---
+import { ossCases, sumBy } from '../lib/data';
+import { fmtTwd, fmtInt } from '../lib/format';
+import Chart from './Chart.astro';
+import Cite from './Cite.astro';
+import Missing from './Missing.astro';
+const rows = ossCases ?? [];
+const range = (r: { cost_per_hour_twd_est: any; cost_per_hour_twd_low?: number | null; cost_per_hour_twd_high?: number | null }) => {
+  if (Array.isArray(r.cost_per_hour_twd_est)) return { low: r.cost_per_hour_twd_est[0], high: r.cost_per_hour_twd_est[1], mid: (r.cost_per_hour_twd_est[0] + r.cost_per_hour_twd_est[1]) / 2 };
+  if (r.cost_per_hour_twd_low != null && r.cost_per_hour_twd_high != null) return { low: r.cost_per_hour_twd_low, high: r.cost_per_hour_twd_high, mid: (r.cost_per_hour_twd_low + r.cost_per_hour_twd_high) / 2 };
+  if (typeof r.cost_per_hour_twd_est === 'number') return { low: r.cost_per_hour_twd_est, high: r.cost_per_hour_twd_est, mid: r.cost_per_hour_twd_est };
+  return null;
+};
+const METHOD: Record<string, string> = { crowdsourced: '群眾錄音', 'paid recording': '付費錄音', 'found data': '既有素材整理', mixed: '混合' };
+const withCost = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg);
+const items = withCost.sort((a, b) => a.rg!.mid - b.rg!.mid).map(({ r, rg }) => ({ label: `${r.name}（${METHOD[r.method] ?? r.method}）`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: r.method === 'crowdsourced' ? 'bar--blue' : '' }));
+---
+{ossCases === null ? <Missing file="oss_cases" what="開源語料計畫的時數、經費與每小時成本" /> : (
+<>
+  <div class="wide">
+    <div class="cards cards--3">
+      {rows.map((r) => { const rg = range(r); return (
+        <article class="card">
+          <h3>{r.name}</h3>
+          <div class="meta">{r.org} · {r.languages}</div>
+          <dl>
+            <dt>時數</dt><dd class="tnum">{r.hours ? `${fmtInt(r.hours)} 小時` : '—'}</dd>
+            <dt>經費</dt><dd class="tnum">{r.funding_amount_original || '—'}{r.funding_twd_approx ? <span class="muted small">（約 {fmtTwd(r.funding_twd_approx)}）</span> : null}</dd>
+            <dt>出資</dt><dd>{r.funders || '—'}</dd>
+            <dt>人力</dt><dd>{r.effort || '—'}</dd>
+            <dt>方法</dt><dd>{METHOD[r.method] ?? r.method}</dd>
+            <dt>授權</dt><dd>{r.licence}</dd>
+            <dt>每小時</dt><dd class="tnum">{rg ? (rg.low === rg.high ? `約 ${fmtInt(rg.low)} 元` : `約 ${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : '無法推估'}{r.derivation && <div class="muted small">{r.derivation}</div>}</dd>
+          </dl>
+          <p class="muted small" style="margin-top:0.6rem">信心：{r.confidence} <Cite refs={r.refs} /></p>
+        </article>
+      ); })}
+    </div>
+    {items.length > 0 && <Chart type="bars-h" data={{ items, unit: 'twd-hour', maxLabel: 20 }} caption="依方法比較每小時成本（新臺幣）。藍色為群眾錄音，紅色為其他方法。群眾錄音的數字只算平台與營運經費，志工時間未計價。" />}
+  </div>
+</>
+)}

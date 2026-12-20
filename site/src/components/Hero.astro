@@ -1,0 +1,42 @@
+---
+import { contracts, mainTotal, CHECK_DATE, REPO_URL } from '../lib/data';
+import { heroParts, fmtInt, fmtTwd } from '../lib/format';
+import Cite from './Cite.astro';
+const [big, unit] = heroParts(mainTotal);
+const years = contracts.map((c) => c.year).filter(Boolean);
+const yMin = Math.min(...years), yMax = Math.max(...years);
+const corpus = contracts.filter((c) => c.category !== '族語 AI');
+const ai = contracts.filter((c) => c.category === '族語 AI');
+const sum = (xs: typeof contracts) => xs.reduce((a, c) => a + c.amount_twd, 0);
+const heroRefs = [...new Set(contracts.flatMap((c) => c.refs ?? []))];
+const verifiedCount = contracts.filter((c) => c.verified === 'verified').length;
+---
+<header class="hero" id="top">
+  <div class="hero__grid">
+    <div>
+      <div class="kicker">公共語料調查 {yMin}–{yMax}</div>
+      <h1>台灣語音語料，<br />政府投入多少？</h1>
+      <p class="dek">
+        我們逐筆核對中央部會與原住民族語言研究發展基金會的採購決標與委辦合約，追問三件事：
+        這些錢花在哪、誰承包了、開發者今天能拿到什麼。也把日本、韓國等地的做法，以及開源社群自己建語料的成本放在一起比。
+      </p>
+      <div class="hero__meta">
+        <span>資料核對日 <b class="tnum">{CHECK_DATE.replace(/-/g, '.')}</b></span>
+        <a href="#method">資料與方法</a>
+        <a href={REPO_URL} rel="noopener">GitHub 原始資料</a>
+      </div>
+    </div>
+    <div class="bignum" aria-label="主案合計">
+      <div class="bignum__label">{contracts.length} 件主案的決標與合約金額合計</div>
+      <div class="bignum__value tnum">{big}<small>{unit}</small></div>
+      <div class="bignum__sub tnum">新臺幣 {fmtInt(mainTotal)} 元 <Cite refs={heroRefs.slice(0, 3)} /></div>
+      <div class="bignum__split">
+        <div><span class="muted">語料、典藏與資料庫 {corpus.length} 件</span><b class="tnum">{fmtTwd(sum(corpus))}</b></div>
+        <div><span class="muted">族語 AI {ai.length} 件</span><b class="tnum">{fmtTwd(sum(ai))}</b></div>
+      </div>
+      <p class="bignum__sub" style="margin-top:0.75rem">
+        {verifiedCount > 0 ? `${verifiedCount} 件已核對到原始公告，其餘為部分核對或待查證。` : '各案的驗證狀態見逐案查帳一節。'}含多年期合約的總價，不是單一年度支出。
+      </p>
+    </div>
+  </div>
+</header>

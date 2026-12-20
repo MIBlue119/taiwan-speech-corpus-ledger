@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# generated at build (prebuild copies ../data into public/data)
+public/data/
+# wrangler
+.wrangler/

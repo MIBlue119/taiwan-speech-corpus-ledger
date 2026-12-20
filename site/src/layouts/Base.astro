@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { CHECK_DATE, REPO_URL } from '../lib/data';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#a3241b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Dataset', name: title, description, url: canonical,
+      license: 'https://creativecommons.org/licenses/by/4.0/', dateModified: CHECK_DATE, isBasedOn: REPO_URL,
+      distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: '/data/contracts.csv' }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: '/data/contracts.json' }],
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <slot />
+  </body>
+</html>

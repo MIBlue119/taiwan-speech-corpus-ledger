@@ -1,0 +1,45 @@
+---
+import { ordered, todoList, hasReferencesFile, unknownRefs } from '../lib/cite';
+import { REPO_URL, referencesFromFallback } from '../lib/data';
+const list = ordered();
+const todos = todoList();
+const unknown = unknownRefs();
+const TYPE: Record<string, string> = { tender: '決標公告', official: '官方文件', news: '新聞', paper: '論文', dataset: '資料集', 'budget-doc': '預算／決算書', blog: '部落格', law: '法規' };
+---
+{list.length === 0 && todos.length === 0 ? <p class="muted">本頁尚未引用任何參考資料。</p> : null}
+{referencesFromFallback && (
+  <div class="callout callout--blue"><p class="small">本次建置時 <code>data/references.json</code> 尚未合併，以下條目直接讀自 <code>research/*/sources.jsonl</code>。正式合併後編號與內容可能微調。</p></div>
+)}
+{!hasReferencesFile() && list.length > 0 && (
+  <div class="callout callout--warn"><h4>references.json 尚未產出</h4><p>下列編號目前只顯示來源 ID。研究彙整完成後，每一項會補上標題、出版單位、讀取日期、連結與存檔。</p></div>
+)}
+<ol class="ref-list" id="ref-list">
+  {list.map((e) => (
+    <li id={`ref-${e.ref}`} data-ref={e.ref}>
+      {e.known ? (
+        <>
+          <a href={e.known.url} rel="noopener">{e.known.title}</a>
+          <span class="ref__id">{e.ref}</span>
+          <div class="ref__meta">
+            {e.known.publisher}{e.known.type ? ` · ${TYPE[e.known.type] ?? e.known.type}` : ''}{e.known.date_published ? ` · 發布 ${e.known.date_published}` : ''} · 讀取 {e.known.accessed}
+            {e.known.snapshot ? <> · <a href={`${REPO_URL}/blob/main/${e.known.snapshot}`} rel="noopener">存檔</a></> : e.known.snapshot_note ? <> · 無存檔（{e.known.snapshot_note}）</> : null}
+          </div>
+          {e.known.quote && <blockquote>{e.known.quote}</blockquote>}
+        </>
+      ) : (
+        <><span class="ref__id" style="margin-left:0">{e.ref}</span> <span class="muted">（references.json 尚未收錄此來源）</span></>
+      )}
+      <div class="ref__back" data-back></div>
+    </li>
+  ))}
+</ol>
+{todos.length > 0 && (
+  <div id="references-todo" class="callout callout--warn" style="margin-top:2rem">
+    <h4>來源待補（{todos.length} 處）</h4>
+    <p class="small">這些句子陳述了事實，但還沒有對應到 references.json 的來源 ID。清單同步寫在 <a href={`${REPO_URL}/blob/main/site/TODO-CITATIONS.md`} rel="noopener">site/TODO-CITATIONS.md</a>。</p>
+    <ul class="small">{todos.map((t) => <li><a href={`#${t.id}`}>↩</a> {t.hint || '（未註明）'}</li>)}</ul>
+  </div>
+)}
+{unknown.length > 0 && hasReferencesFile() && (
+  <p class="muted small" style="margin-top:1rem">以下 ID 在資料檔中被引用，但 references.json 尚未收錄：{unknown.join('、')}。</p>
+)}

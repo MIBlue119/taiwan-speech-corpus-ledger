@@ -1,0 +1,30 @@
+---
+import { REPO_URL, BUILD_DATE, CHECK_DATE, missingFiles, EXPECTED_FILES } from '../lib/data';
+const files = EXPECTED_FILES.filter((f) => !missingFiles.includes(f));
+---
+<footer class="footer">
+  <div class="wide">
+    <div>
+      <h4>本頁為獨立資料整理，非機關公告</h4>
+      <p>金額、用途與授權條件以各機關公告、決算書與申請時有效文件為準。分享時請保留資料核對日（{CHECK_DATE}）、統計範圍與各項來源。發現錯誤請到 GitHub 開 issue，我們會把更正記錄在資料檔的變更紀錄裡。</p>
+      <p class="muted small">資料與文字採 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">CC BY 4.0</a> 授權。本次建置 {BUILD_DATE}。</p>
+    </div>
+    <div>
+      <h4>下載資料</h4>
+      <ul>
+        <li><a href="/data/contracts.csv" download>contracts.csv（主案逐筆）</a></li>
+        {files.map((f) => <li><a href={`/data/${f}.json`}>{f}.json</a></li>)}
+        <li><a href="/data/manifest.json">manifest.json（建置時有哪些檔）</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>原始紀錄</h4>
+      <ul>
+        <li><a href={REPO_URL} rel="noopener">GitHub 儲存庫</a></li>
+        <li><a href={`${REPO_URL}/tree/main/trace`} rel="noopener">trace/：來源快照與抓取紀錄</a></li>
+        <li><a href={`${REPO_URL}/tree/main/research`} rel="noopener">research/：研究筆記與決策紀錄</a></li>
+        <li><a href={`${REPO_URL}/tree/main/data`} rel="noopener">data/：網站讀取的資料檔</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

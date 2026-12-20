@@ -1,0 +1,10 @@
+---
+import { REPO_URL } from '../lib/data';
+interface Props { file: string; what: string; }
+const { file, what } = Astro.props;
+---
+<div class="missing" role="note">
+  <b>資料整理中。</b>這一節要呈現的{what}來自 <code>data/{file}.json</code>，本次建置時檔案尚未產出，
+  所以暫時只有文字說明。研究結果會直接寫進
+  <a href={`${REPO_URL}/tree/main/data`}>GitHub 的 data/ 目錄</a>，重新建置後此處自動補上圖表與表格。
+</div>

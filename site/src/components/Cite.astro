@@ -1,0 +1,23 @@
+---
+/**
+ * <Cite refs={["TW-01","TW-02"]} /> renders <sup class="cite">[n]…</sup>.
+ * At render time we only register the ref and emit "[?]"; the cite-numbering
+ * integration assigns numbers by first appearance in the final HTML
+ * (Astro renders components out of document order). In `astro dev` you will
+ * therefore see "[?]"; the built site shows real numbers.
+ * Refs that start with TODO-REF render a visible 「來源待補」 marker.
+ * Refs missing from references.json render as a dashed marker.
+ */
+import { cite } from '../lib/cite';
+interface Props { refs: string[] | string | null | undefined; }
+const raw = Astro.props.refs;
+const list = (Array.isArray(raw) ? raw : raw ? [raw] : []).filter(Boolean);
+const items = cite(list);
+---
+{items.length > 0 && (
+  <sup class="cite">{items.map((c) =>
+    c.todo
+      ? <a class="cite--todo" href={c.href} id={c.id} data-todo={c.hint} title={`來源待補${c.hint ? '：' + c.hint : ''}`}>來源待補</a>
+      : <a class={`cite__a${c.known ? '' : ' cite--unknown'}`} data-ref={c.ref} href={c.href}>[?]</a>
+  )}</sup>
+)}

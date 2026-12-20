@@ -1,0 +1,49 @@
+---
+import { international, mainTotal } from '../lib/data';
+import { fmtTwd, fmtInt, OPEN_LABEL } from '../lib/format';
+import Chart from './Chart.astro';
+import Cite from './Cite.astro';
+import Missing from './Missing.astro';
+const rows = international ?? [];
+const range = (r: { cost_per_hour_twd_est: any; cost_per_hour_twd_low?: number | null; cost_per_hour_twd_high?: number | null }) => {
+  if (Array.isArray(r.cost_per_hour_twd_est)) return { low: r.cost_per_hour_twd_est[0], high: r.cost_per_hour_twd_est[1], mid: (r.cost_per_hour_twd_est[0] + r.cost_per_hour_twd_est[1]) / 2 };
+  if (r.cost_per_hour_twd_low != null && r.cost_per_hour_twd_high != null) return { low: r.cost_per_hour_twd_low, high: r.cost_per_hour_twd_high, mid: (r.cost_per_hour_twd_low + r.cost_per_hour_twd_high) / 2 };
+  if (typeof r.cost_per_hour_twd_est === 'number') return { low: r.cost_per_hour_twd_est, high: r.cost_per_hour_twd_est, mid: r.cost_per_hour_twd_est };
+  return null;
+};
+const budgetItems = [
+  ...rows.filter((r) => r.amount_twd_approx && r.amount_twd_approx > 0).map((r) => ({ label: `${r.country} · ${r.programme}`, value: r.amount_twd_approx as number, sub: `${r.period} · ${r.amount_original}`, cls: '' })),
+  { label: '台灣 · 本頁 24 件主案合計', value: mainTotal, sub: '2021–2026 決標與合約金額', cls: 'tw' },
+];
+const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map(({ r, rg }) => ({ label: `${r.country} · ${r.programme}`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: '' }));
+---
+{international === null ? <Missing file="international" what="日本、韓國等地的語料計畫預算與每小時成本" /> : (
+<>
+  <div class="wide">
+    <Chart type="dots-log" data={{ items: budgetItems }} caption="各國語音語料計畫的經費換算成新臺幣，對數尺度。紅點是本頁台灣主案合計。這些計畫的年期、語言數與是否含標註都不同，點的位置只能看數量級。" />
+    {hourItems.length > 0 && <Chart type="bars-h" data={{ items: hourItems, unit: 'twd-hour', maxLabel: 18 }} caption="推估的每小時語料成本（新臺幣）。橫條表示範圍，單點表示只有一個推估值。算式見下表「推估方式」欄。" />}
+    <div class="tbl tbl--cards">
+      <table>
+        <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>
+        <tbody>
+          {rows.map((r) => { const rg = range(r); return (
+            <tr>
+              <td data-h="國家">{r.country}</td>
+              <td data-h="計畫"><b>{r.programme}</b><div class="muted small">{r.body}</div></td>
+              <td data-h="期間" class="tnum">{r.period}</td>
+              <td data-h="原幣" class="tnum">{r.amount_original}{r.fx_note && <div class="muted small">{r.fx_note}</div>}</td>
+              <td data-h="新臺幣" class="r tnum">{r.amount_twd_approx ? fmtTwd(r.amount_twd_approx) : '—'}</td>
+              <td data-h="範圍" class="small">{r.scope}{r.access_terms && <div class="muted">{r.access_terms}</div>}</td>
+              <td data-h="時數" class="r tnum">{r.hours ? fmtInt(r.hours) : '—'}</td>
+              <td data-h="每小時" class="tnum">{rg ? (rg.low === rg.high ? `${fmtInt(rg.low)} 元` : `${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : '—'}{r.derivation && <div class="muted small">推估方式：{r.derivation}</div>}</td>
+              <td data-h="開放">{OPEN_LABEL[r.open_access] ?? r.open_access}</td>
+              <td data-h="信心">{r.confidence}</td>
+              <td data-h="來源"><Cite refs={r.refs} /></td>
+            </tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</>
+)}

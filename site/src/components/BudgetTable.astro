@@ -1,0 +1,83 @@
+---
+import { budgetPlan, moeSettlement, settlementOther } from '../lib/data';
+import { fmtWan, fmtInt } from '../lib/format';
+import Cite from './Cite.astro';
+import Missing from './Missing.astro';
+const bp = budgetPlan ?? [];
+const years = ['y2022', 'y2023', 'y2024', 'y2025', 'y2026'] as const;
+const colTotals = years.map((y) => bp.reduce((a, r) => a + (r[y] || 0), 0));
+const grand = bp.reduce((a, r) => a + (r.total || 0), 0);
+const moe = moeSettlement ?? [];
+const other = settlementOther ?? [];
+const moeByProg = [...new Set(moe.map((r) => r.programme))].map((p) => ({ programme: p, total: moe.filter((r) => r.programme === p).reduce((a, r) => a + r.amount_twd, 0) }));
+---
+<h3 id="budget-plan">方案經費需求（單位：萬元）</h3>
+{budgetPlan === null ? <Missing file="budget_plan" what="《國家語言整體發展方案》經費需求表" /> : (
+<div class="tbl">
+  <table>
+    <thead><tr><th>機關</th><th>方案項目</th>{years.map((y) => <th class="r">{y.slice(1)}</th>)}<th class="r">五年合計</th><th>來源</th></tr></thead>
+    <tbody>
+      {bp.map((r) => (
+        <tr>
+          <td>{r.agency}</td>
+          <td>{r.item}{r.note && <div class="muted small">{r.note}</div>}</td>
+          {years.map((y) => <td class="r tnum">{fmtWan(r[y])}</td>)}
+          <td class="r tnum"><b>{fmtWan(r.total)}</b></td>
+          <td><Cite refs={r.refs} /></td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="2">表列合計（僅供對照，項目口徑不一）</td>{colTotals.map((t) => <td class="r tnum">{fmtWan(t)}</td>)}<td class="r tnum">{fmtWan(grand)}</td><td></td></tr>
+    </tfoot>
+  </table>
+</div>
+)}
+
+<h3 id="budget-settlement" style="margin-top:2.5rem">教育部決算可逐期核對的實現數（單位：元）</h3>
+{moeSettlement === null ? <Missing file="moe_settlement" what="教育部決算附冊中的實現數" /> : (
+<div class="tbl tbl--cards">
+  <table>
+    <thead><tr><th>計畫</th><th>年度</th><th>本期欄位</th><th class="r">實現數（元）</th><th>決算頁次</th><th>來源</th></tr></thead>
+    <tbody>
+      {moe.map((r) => (
+        <tr>
+          <td data-h="計畫">{r.programme}</td>
+          <td data-h="年度" class="tnum">{r.year}</td>
+          <td data-h="本期欄位">{r.field}</td>
+          <td data-h="實現數" class="r tnum">{fmtInt(r.amount_twd)}</td>
+          <td data-h="決算頁次">{r.doc_url ? <a href={r.doc_url} rel="noopener">{r.doc}</a> : r.doc}</td>
+          <td data-h="來源"><Cite refs={r.refs} /></td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      {moeByProg.map((p) => <tr><td colspan="3" data-h="計畫" class="span">{p.programme} 可核對合計</td><td class="r tnum" data-h="合計">{fmtInt(p.total)}</td><td colspan="2"></td></tr>)}
+    </tfoot>
+  </table>
+</div>
+)}
+
+{other.length > 0 && (
+  <>
+    <h3 id="budget-other" style="margin-top:2.5rem">其他機關的審定決算（單位：元）</h3>
+    <div class="tbl tbl--cards">
+      <table>
+        <thead><tr><th>機關</th><th>科目／計畫</th><th>年度</th><th>欄位</th><th class="r">金額（元）</th><th>出處</th><th>來源</th></tr></thead>
+        <tbody>
+          {other.map((r) => (
+            <tr>
+              <td data-h="機關">{r.agency}</td>
+              <td data-h="科目">{r.programme}{r.note && <div class="muted small">{r.note}</div>}</td>
+              <td data-h="年度" class="tnum">{r.year}</td>
+              <td data-h="欄位">{r.field}</td>
+              <td data-h="金額" class="r tnum">{fmtInt(r.amount_twd)}</td>
+              <td data-h="出處">{r.doc_url ? <a href={r.doc_url} rel="noopener">{r.doc}</a> : r.doc}</td>
+              <td data-h="來源"><Cite refs={r.refs} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </>
+)}

@@ -1,0 +1,133 @@
+---
+import { contracts, type Contract } from '../lib/data';
+import { fmtInt, VERIFIED_LABEL } from '../lib/format';
+import Cite from './Cite.astro';
+const rows = [...contracts].sort((a, b) => a.id.localeCompare(b.id));
+const uniq = (f: (c: Contract) => string | null) => [...new Set(rows.map(f).filter(Boolean) as string[])];
+const agencies = uniq((c) => c.agency_short);
+const years = uniq((c) => String(c.year)).sort();
+const categories = uniq((c) => c.category);
+const contractors = uniq((c) => c.contractor).sort();
+const total = rows.reduce((a, c) => a + c.amount_twd, 0);
+const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_unit: c.awarding_unit, year: c.year, title: c.title, tender_no: c.tender_no, contractor: c.contractor, amount_twd: c.amount_twd, basis: c.basis, category: c.category, verified: c.verified, refs: (c.refs ?? []).join(' '), notes: c.notes }));
+---
+<div class="ledger" id="ledger-app">
+  <div class="controls" role="group" aria-label="篩選主案">
+    <label>機關
+      <select data-filter="agency"><option value="">全部</option>{agencies.map((a) => <option value={a}>{a}</option>)}</select>
+    </label>
+    <label>年度
+      <select data-filter="year"><option value="">全部</option>{years.map((y) => <option value={y}>{y}</option>)}</select>
+    </label>
+    <label>類別
+      <select data-filter="category"><option value="">全部</option>{categories.map((c) => <option value={c}>{c}</option>)}</select>
+    </label>
+    <label>得標廠商
+      <select data-filter="contractor"><option value="">全部</option>{contractors.map((c) => <option value={c}>{c}</option>)}<option value="__null__">待查證</option></select>
+    </label>
+    <label>搜尋 <input type="search" data-filter="q" placeholder="案名、案號" /></label>
+    <button class="btn" type="button" id="ledger-csv">匯出 CSV</button>
+    <span class="result-count" id="ledger-count" aria-live="polite"></span>
+  </div>
+  <div class="tbl tbl--cards">
+    <table id="ledger-table">
+      <colgroup><col /><col /><col style="min-width:7rem" /><col /><col style="min-width:16rem" /><col style="min-width:9rem" /><col /><col /><col /><col style="min-width:5rem" /></colgroup>
+      <thead>
+        <tr>
+          <th data-sort="id">編號</th>
+          <th data-sort="agency">機關</th>
+          <th>決標機關</th>
+          <th data-sort="year">年度</th>
+          <th data-sort="title">案名</th>
+          <th data-sort="contractor">得標廠商</th>
+          <th class="r" data-sort="amount">金額（元）</th>
+          <th>口徑</th>
+          <th data-sort="verified">驗證</th>
+          <th>來源</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((c) => (
+          <tr data-id={c.id} data-agency={c.agency_short} data-year={c.year} data-category={c.category} data-contractor={c.contractor ?? '__null__'} data-amount={c.amount_twd} data-title={c.title} data-verified={c.verified} data-q={`${c.title} ${c.tender_no ?? ''} ${c.contractor ?? ''} ${c.awarding_unit}`.toLowerCase()}>
+            <td data-h="編號" class="tnum nowrap">{c.id}</td>
+            <td data-h="機關" class="nowrap">{c.agency_short}</td>
+            <td data-h="決標機關">{c.awarding_unit}</td>
+            <td data-h="年度" class="tnum">{c.year}</td>
+            <td data-h="案名">
+              {c.title}
+              {c.tender_no && <span class="muted small"> 案號 {c.tender_no}</span>}
+              {c.category === '族語 AI' ? <span class="badge badge--ai">族語 AI</span> : null}
+              {c.notes && <div class="muted small">{c.notes}</div>}
+            </td>
+            <td data-h="得標廠商">
+              {c.contractor ? <>{c.contractor}{c.contractor_type && <span class="muted small">（{c.contractor_type}）</span>}</> : <span class="pending" title={c.contractor_note ?? ''}>{c.contractor_note ? '' : '—'}</span>}
+            </td>
+            <td data-h="金額" class="r tnum">{fmtInt(c.amount_twd)}</td>
+            <td data-h="口徑" class="nowrap">{c.basis}</td>
+            <td data-h="驗證"><span class={`badge badge--${c.verified}`}>{VERIFIED_LABEL[c.verified] ?? c.verified}</span></td>
+            <td data-h="來源" class="nowrap">
+              {(c.refs?.length ?? 0) > 0 ? <Cite refs={c.refs} /> : null}
+              {(c.refs?.length ?? 0) === 0 && (c.seed_sources?.length ?? 0) > 0
+                ? c.seed_sources!.map((u, i) => <a href={u} rel="noopener" class="small" title="前版網站引用的來源，尚未重新核對">{i === 0 ? '查證' : `補充 ${i}`}</a>).reduce((acc: any[], el, i) => (i ? [...acc, ' ', el] : [el]), [])
+                : null}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6" data-h="合計" class="span">顯示列合計（全部 {rows.length} 件 {fmtInt(total)} 元）</td>
+          <td class="r tnum" id="ledger-sum" data-h="合計金額">{fmtInt(total)}</td>
+          <td colspan="3"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <script type="application/json" id="ledger-data" set:html={JSON.stringify(csvRows)} />
+</div>
+<script>
+  import { fmtInt } from '../lib/format';
+  const app = document.getElementById('ledger-app')!;
+  const tbody = app.querySelector('tbody')!;
+  const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+  const filters = [...app.querySelectorAll<HTMLSelectElement | HTMLInputElement>('[data-filter]')];
+  const count = document.getElementById('ledger-count')!;
+  const sumEl = document.getElementById('ledger-sum')!;
+  let sortKey = 'id', sortDir = 1;
+
+  const apply = () => {
+    const f: Record<string, string> = {};
+    for (const el of filters) f[el.dataset.filter!] = el.value.trim();
+    let shown = 0, sum = 0;
+    for (const r of rows) {
+      const ok = (!f.agency || r.dataset.agency === f.agency) && (!f.year || r.dataset.year === f.year) && (!f.category || r.dataset.category === f.category)
+        && (!f.contractor || r.dataset.contractor === f.contractor) && (!f.q || r.dataset.q!.includes(f.q.toLowerCase()));
+      r.hidden = !ok;
+      if (ok) { shown++; sum += Number(r.dataset.amount); }
+    }
+    count.textContent = `${shown} 件，合計 ${fmtInt(sum)} 元`;
+    sumEl.textContent = fmtInt(sum);
+  };
+  const sort = () => {
+    const key = sortKey;
+    const sorted = [...rows].sort((a, b) => {
+      const av = a.dataset[key] ?? '', bv = b.dataset[key] ?? '';
+      const n = key === 'amount' || key === 'year' ? Number(av) - Number(bv) : av.localeCompare(bv, 'zh-Hant');
+      return n * sortDir;
+    });
+    for (const r of sorted) tbody.appendChild(r);
+    app.querySelectorAll('th[data-sort]').forEach((th) => { const h = th as HTMLElement; if (h.dataset.sort === key) h.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending'); else h.removeAttribute('aria-sort'); });
+  };
+  filters.forEach((el) => el.addEventListener('input', apply));
+  app.querySelectorAll<HTMLElement>('th[data-sort]').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.sort!; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'amount' ? -1 : 1; } sort(); }));
+  document.getElementById('ledger-csv')!.addEventListener('click', () => {
+    const data = JSON.parse(document.getElementById('ledger-data')!.textContent || '[]') as Record<string, unknown>[];
+    const visible = new Set(rows.filter((r) => !r.hidden).map((r) => r.dataset.id));
+    const cols = ['id', 'agency', 'awarding_unit', 'year', 'title', 'tender_no', 'contractor', 'amount_twd', 'basis', 'category', 'verified', 'refs', 'notes'];
+    const head = ['編號', '機關', '決標機關', '年度', '案名', '案號', '得標廠商', '金額（元）', '口徑', '類別', '驗證', '參考資料', '備註'];
+    const esc = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const csv = '﻿' + [head.join(','), ...data.filter((d) => visible.has(d.id as string)).map((d) => cols.map((c) => esc(d[c])).join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = '台灣語音語料_主案逐筆.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  apply();
+</script>
