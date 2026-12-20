@@ -19,7 +19,7 @@
 | 內文 | 17/18px |
 | dek、lede | 1.15rem／1.1rem |
 | 表格 | 0.9rem；表頭 0.78rem |
-| 圖說、註 | 0.85rem |
+| 圖說、註 | 0.9375rem（15px） |
 | kicker、章節編號 | 0.8rem，字距 0.18em |
 
 ## 色彩（CSS 變數）
@@ -52,6 +52,10 @@
 
 - `Section.astro`：`id`、`no`（兩位數編號）、`title`、`lede`，`slot="intro"` 放 42rem 正文，預設 slot 放寬版內容。
 - `.wide` 72rem、`.prose` 42rem。表格外層 `.tbl`（可橫向捲動）或 `.tbl--cards`（手機卡片化，需要每個 `td` 有 `data-h`）。
+- 表格斷點：`.tbl--cards` 在 <640px 變卡片；`.tbl--cards-md`（逐案查帳、另列）到 <1024px 都是卡片；`.tbl--cards-lg`（找語料、國際比較，表格寬 1,240–1,730px）到 <1200px 都是卡片。640px 以上的卡片一列兩張。卡片欄位標籤用絕對定位的 `::before`，內容照常排版，一格裡可以放多個元素。
+- 仍是表格且需要橫向捲動時，第一欄固定（`position: sticky; left: 0`，最小 4.5em）。
+- 卡片模式會隱藏表頭，所以逐案查帳另有「排序」下拉選單；篩選靠 `hidden` 屬性，全站有 `[hidden] { display: none !important; }`，因為卡片列的 `display: block` 會蓋掉瀏覽器預設的 hidden。
+- 圖說與註（`figcaption`、`.fig-note`）15px；正文 17／18px。
 - 參考資料清單預設收合在 `<details class="refs">`，每筆原文摘錄收在 `<details class="ref__quote">`；點內文 [n] 會自動展開。
 - 互動元素（導覽連結、chip、按鈕、下拉選單、搜尋框）最小高度 2.5rem（40px），下拉與搜尋框字級 1rem，避免 iOS 聚焦時放大。
 - `.callout`（預設紅邊）、`.callout--warn`（黃）、`.callout--blue`。

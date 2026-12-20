@@ -273,14 +273,14 @@
 | I06 | 日本 | 日本語話し言葉コーパス CSJ | 国立国語研究所・通信総合研究所（今 NICT）・東京工業大学 | 1999–2003 年度 | 金額未公開（経費大部分來自文部科學省 科学技術振興調整費 開放的融合研究「話し言葉工学」） | — | 660 | — | 部分開放 | 高 | [133][134][135] |
 | I07 | 日本 | 日本語日常会話コーパス CEJC | 国立国語研究所（機関拠点型基幹研究プロジェクト） | 2016–2021 年度 | 僅知語者謝禮：12 万円 × 40 名 = 480 万円（推算）；相關科研費 17H00914 4,342 万円 | 984,000 | 200 | 5,319 | 部分開放 | 中 | [136][137][138] |
 | I08 | 日本 | 日本語諸方言コーパス COJADS | 国立国語研究所（木部暢子，科研費 16H01933） | 2016–2020 年度（2016-04-01 – 2021-03-31） | 40,560 千円（科研費配分額，含方言研究，非純語料建置） | 8,314,800 | 80 | 103,935 | 開放 | 中 | [139][140][141] |
-| I09 | 日本 | グローバルコミュニケーション計画の推進（多語音聲翻譯研發與社會實證） | 総務省 / NICT | 2015–2019 年度 | 5,519 百万円（總事業費：1,362 / 1,262 / 1,397 / 699 / 799） | 1,131,395,000 | — | — | 不開放 | 高 | [142][143] |
-| I10 | 日本 | 多言語翻訳技術の高度化に関する研究開発 | 総務省 / NICT | 2020–2024 年度 | 8,553 百万円（總事業費：1,317 / 1,371 / 1,255 / 2,743 / 1,867） | 1,753,365,000 | — | — | 不開放 | 高 | [144] |
-| I11a | 日本 | 文化庁 国語施策：危機的な状況にある言語・方言の活性化・調査研究事業 | 文部科学省・文化庁 → 国立国語研究所 | 2026 年度（令和 8 年度）預算額 | 84 百万円（2026 年度預算額；前一年度 2025 年度 23 百万円） | 17,220,000 | — | — | 部分開放 | 高 | [145] |
-| I11b | 日本 | 信頼できる言語資源としての現代日本語の保存・活用のためのデジタル基盤整備事業（BCCWJ 擴充，書面語） | 文部科学省・文化庁 → 国立国語研究所 | 2026 年度（令和 8 年度）預算額 | 54 百万円（2026 年度預算額；前一年度 121 百万円，另 2025 年度補正 193 百万円） | 11,070,000 | — | — | 部分開放 | 高 | [145] |
-| I12 | 日本 | 產總研日本語音聲基盤模型「いざなみ」「くしなだ」（6 萬小時電視廣播語音） | 国立研究開発法人産業技術総合研究所 | 2025 | — | — | 60,000 | — | 部分開放 | 中 | [146][147] |
+| I09 | 日本 | グローバルコミュニケーション計画の推進（多語音聲翻譯研發與社會實證） | 総務省 / NICT | 2015–2019 年度 | 5,519 百万円（總事業費：1,362 / 1,262 / 1,397 / 699 / 799） | 1,131,395,000 | — | — | unknown | 高 | [142][143] |
+| I10 | 日本 | 多言語翻訳技術の高度化に関する研究開発 | 総務省 / NICT | 2020–2024 年度 | 8,553 百万円（總事業費：1,317 / 1,371 / 1,255 / 2,743 / 1,867） | 1,753,365,000 | — | — | unknown | 高 | [144] |
+| I11a | 日本 | 文化庁 国語施策：危機的な状況にある言語・方言の活性化・調査研究事業 | 文部科学省・文化庁（直接実施） | 2026 年度（令和 8 年度）預算額 | 84 百万円（2026 年度預算額；前一年度 2025 年度 23 百万円） | 17,220,000 | — | — | unknown | 高 | [145] |
+| I11b | 日本 | 信頼できる言語資源としての現代日本語の保存・活用のためのデジタル基盤整備事業（BCCWJ 擴充，書面語） | 文部科学省・文化庁 → 国立国語研究所（交付先） | 2026 年度（令和 8 年度）預算額 | 54 百万円（2026 年度預算額；前一年度 121 百万円，另 2025 年度補正 193 百万円） | 11,070,000 | — | — | unknown | 高 | [145] |
+| I12 | 日本 | 產總研日本語音聲基盤模型「いざなみ」「くしなだ」（6 萬小時電視廣播語音） | 国立研究開発法人産業技術総合研究所 | 2025 | — | — | 60,000 | — | unknown | 中 | [146][147] |
 | I13 | 新加坡 | National Speech Corpus (NSC) | Infocomm Media Development Authority (IMDA) | 至 2024（起始年未查得） | 本次未查得預算文件 | — | 10,600 | — | 開放 | 高 | [148][149][150] |
 | I14 | 新加坡 | National Multimodal LLM Programme (NMLP) | National Research Foundation / IMDA / A*STAR | 2023– | S$70 million | 1,778,000,000 | — | — | 部分開放 | 高 | [151][149] |
-| I15 | 印度 | National Language Translation Mission / Digital India Bhashini | Ministry of Electronics and IT (MeitY) | 2020 提案；2024-12 平台簡報 | ₹450 crore（45 億盧比，2020 年提案值）；核定金額本次未查得 | 1,606,500,000 | 12,974 | — | 部分開放 | 中 | [152][153] |
+| I15 | 印度 | National Language Translation Mission / Digital India Bhashini | Ministry of Electronics and IT (MeitY) | 2020 提案；2024-12 平台簡報 | ₹450 crore（45 億盧比，2020 年提案值）；核定金額本次未查得 | 1,606,500,000 | 12,974 | — | unknown | 中 | [152][153] |
 | I16 | 印度 | IndicVoices (AI4Bharat, IIT Madras) | MeitY Bhashini 等（出資單位依新聞「Bhashini initiative and other non-profits」） | 論文 2024-03；新聞 2024-03 | US$5–6 million（新聞「據報導」Bhashini 對 AI4Bharat 資料蒐集經費，未限定 IndicVoices） | — | 7,348 | — | unknown | 低 | [154][155] |
 | I17 | 印度 | Project Vaani (IISc / ARTPARK) | Google 出資 | 2022– | 金額未公開 | — | 31,278 | — | 開放 | 高 | [156] |
 | I18 | 紐西蘭 | Papa Reo（Te Hiku Media 毛利語語言平台） | Ministry of Business, Innovation and Employment (MBIE) | 2019– | NZ$13 million | 230,100,000 | — | — | unknown | 高 | [157] |
@@ -290,11 +290,11 @@
 | I22 | 中國 | 中国语言资源保护工程（一期） | 教育部、国家语委（国家财政专项资金） | 2015–2019 | 金額未公開 | — | — | — | unknown | 中 | [163] |
 | I23 | 美國 | Fisher English（DARPA EARS） | DARPA 出資，LDC 執行 | 2003–2004 | 計畫總金額未公開；文獻記載轉寫單價 US$150／小時（2004） | — | 2,742 | 4,965 | unknown | 高 | [164][165][166] |
 | I24 | 愛爾蘭 | ABAIR（愛爾蘭語語音合成／辨識） | Department of Rural and Community Development and the Gaeltacht → Trinity College Dublin | 2025-12 宣布，五年期（起迄年未載明） | 逾 €2 million（5 年期） | 70,800,000 | — | — | unknown | 高 | [167] |
-| I25 | 威爾斯 | Bangor University 語音科技補助（GALLU、Macsen、Lleisiwr、Technology and the Welsh Language） | Welsh Government（Cymraeg 2050） | 2013–2021 | 「Speech and Language Technology Grants」標題下四筆中，威爾斯政府單獨出資三筆：GBP 77,703（GALLU）+ 239,997（Macsen）+ 20,000（Lleisiwr）= 337,700（加總）；同標題另一筆 Technology and Digital Media GBP 49,779 為威爾斯政府與 S4C 共同出資，未拆分故不計入（四筆合計 387,479）；Technology and the Welsh Language GBP 347,950 列於「Machine Translation Grants」標題下，另計 | 14,284,710 | 156 | — | 開放 | 高 | [168][169][170] |
-| I26 | 芬蘭 | Lahjoita puhetta / Donate Speech | University of Helsinki（Kielipankki）、Yle，合作 Vake Oy（合作單位，金流未載明） | 2020–2024 | 建置預算未公開；商業授權價（未稅）€5,000／約 1,600 轉寫小時、€1,000／約 131 小時 | 177,000 | 3,600 | — | 部分開放 | 高 | [171][172][173] |
+| I25 | 威爾斯 | Bangor University 語音科技補助（GALLU、Macsen、Lleisiwr） | Welsh Government（Cymraeg 2050） | 2013–2020 | 「Speech and Language Technology Grants」標題下四筆中，威爾斯政府單獨出資三筆：GBP 77,703（GALLU）+ 239,997（Macsen）+ 20,000（Lleisiwr）= 337,700（加總）；同標題另一筆 Technology and Digital Media GBP 49,779 為威爾斯政府與 S4C 共同出資，未拆分故不計入（四筆合計 387,479）；Technology and the Welsh Language GBP 347,950 列於「Machine Translation Grants」標題下，另計 | 14,284,710 | 156 | — | 開放 | 高 | [168][169][170] |
+| I26 | 芬蘭 | Lahjoita puhetta / Donate Speech | University of Helsinki（Kielipankki）、Yle，合作 Vake Oy（合作單位，金流未載明） | 2020–2024 | 建置預算本次未查得；商業授權價（未稅）€5,000／約 1,600 轉寫小時、€1,000／約 131 小時 | 177,000 | 3,600 | — | 部分開放 | 高 | [171][172][173] |
 | I27 | 挪威 | Nasjonalbiblioteket Språkbanken（NPSC 等）／語言模型撥款 | Kultur- og likestillingsdepartementet | 2025–2026 | 20 mill. kroner／年（語言模型）；另 45 mill. 報紙授權 | 66,200,000 | 140 | — | 開放 | 中 | [174][175] |
 | I28 | 荷蘭／法蘭德斯 | Corpus Gesproken Nederlands (CGN) | 荷蘭與法蘭德斯政府、NWO | 1998–2004 | 約 €4.9 million（期中評估時為 4.7 million） | 173,460,000 | 800 | 216,825 | unknown | 高 | [176][177] |
-| I29a | 西班牙／加泰隆尼亞 | Projecte AINA（加泰政府多年預算） | Generalitat de Catalunya（Departament de Polítiques Digitals），BSC 執行 | 2023–2026 | €12 million（每年 3 million） | 424,800,000 | 2,400 | — | unknown | 中 | [178] |
+| I29a | 西班牙／加泰隆尼亞 | Projecte AINA（加泰政府多年預算） | Generalitat de Catalunya（Departament de Polítiques Digitals），BSC 執行 | 2023–2026 | €12 million（每年 3 million） | 424,800,000 | 2,400 | — | unknown | 中 | [178][179] |
 | I29b | 西班牙／加泰隆尼亞 | Projecte AINA（西班牙中央政府 PERTE 補助） | 西班牙政府 PERTE Nueva Economía de la Lengua | 2022 宣布 | €3 million | 106,200,000 | — | — | unknown | 中 | [179] |
 | I30 | 瑞士 | STT4SG-350 / SDS-200（瑞士德語方言） | FHNW、ZHAW；Swiss National Science Foundation | 2021–2023 | 計畫金額未列；語者報酬：第一階段 CHF 70／0.5 小時錄音、第二階段 CHF 110／1.5 小時、第二階段最後三週 CHF 200／1.5 小時 | — | 343 | 2,794 | 部分開放 | 高 | [180][181] |
 | I31 | 愛沙尼亞 | Keeletaristu ja keeletehnoloogia arendamine（語言基礎設施與語言科技） | Haridus- ja Teadusministeerium（RES 2026–2029） | 2026 | 語言計畫（Keeleprogramm, HTM）2026 年總預算 €10 million，其中「語言基礎設施與語言科技發展」€5 million | 177,000,000 | — | — | unknown | 中 | [182] |
