@@ -1,0 +1,371 @@
+
+AusTalk: an audio-visual corpus of Australian English - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Scientific indexing
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+A
+us
+T
+alk: an audio-visual corpus of 
+A
+ustralian 
+E
+nglish
+Dominique Estival
+,
+Steve Cassidy
+,
+Felicity Cox
+,
+Denis Burnham
+Correct Metadata for 
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important
+: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See 
+our corrections
+guidelines
+ if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for 
+bold
+, <i>...</i> for 
+italic
+, <u>...</u> for 
+underline
+, <sc>...</sc> for 
+small-caps
+, <tt>...<tt> for 
+typewriter text
+, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Code and data
+Links to code or data released with this
+paper, one per line. Each must be a GitHub repository (https://github.com/…), a Zenodo record
+(https://zenodo.org/…), or a Zenodo DOI (https://doi.org/10.5281/zenodo.…).
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult 
+the PDF
+.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.
+Create GitHub issue for staff review
+Abstract
+This paper describes the AusTalk corpus, which was designed and created through the Big ASC, a collaborative project with the two main goals of providing a standardised infrastructure for audio-visual recordings in Australia and of producing a large audio-visual corpus of Australian English, with 3 hours of AV recordings for 1000 speakers. We first present the overall project, then describe the corpus itself and its components, the strict data collection protocol with high levels of standardisation and automation, and the processes put in place for quality control. We also discuss the annotation phase of the project, along with its goals and challenges; a major contribution of the project has been to explore procedures for automating annotations and we present our solutions. We conclude with the current status of the corpus and with some examples of research already conducted with this new resource. AusTalk is one of the corpora included in the HCS vLab, which is briefly sketched in the conclusion.
+Anthology ID:
+L14-1432
+Volume:
+Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14)
+Month:
+May
+Year:
+2014
+Address:
+Reykjavik, Iceland
+Editors:
+Nicoletta Calzolari
+,
+Khalid Choukri
+,
+Thierry Declerck
+,
+Hrafn Loftsson
+,
+Bente Maegaard
+,
+Joseph Mariani
+,
+Asuncion Moreno
+,
+Jan Odijk
+,
+Stelios Piperidis
+Venue:
+LREC
+SIG:
+Publisher:
+European Language Resources Association (ELRA)
+Note:
+Pages:
+3105–3109
+Language:
+URL:
+https://aclanthology.org/L14-1432/
+DOI:
+Bibkey:
+estival-etal-2014-austalk
+Cite (ACL):
+Dominique Estival, Steve Cassidy, Felicity Cox, and Denis Burnham. 2014. 
+AusTalk: an audio-visual corpus of Australian English
+. In 
+Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14)
+, pages 3105–3109, Reykjavik, Iceland. European Language Resources Association (ELRA).
+Cite (Informal):
+AusTalk: an audio-visual corpus of Australian English
+ (Estival et al., LREC 2014)
+Copy Citation:
+BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…
+PDF:
+https://aclanthology.org/L14-1432.pdf
+External:
+ http://www.lrec-conf.org/proceedings/lrec2014/pdf/520_Paper.pdf
+PDF
+External
+Cite
+Search
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{estival-etal-2014-austalk,
+    title = "{A}us{T}alk: an audio-visual corpus of {A}ustralian {E}nglish",
+    author = "Estival, Dominique  and
+      Cassidy, Steve  and
+      Cox, Felicity  and
+      Burnham, Denis",
+    editor = "Calzolari, Nicoletta  and
+      Choukri, Khalid  and
+      Declerck, Thierry  and
+      Loftsson, Hrafn  and
+      Maegaard, Bente  and
+      Mariani, Joseph  and
+      Moreno, Asuncion  and
+      Odijk, Jan  and
+      Piperidis, Stelios",
+    booktitle = "Proceedings of the Ninth International Conference on Language Resources and Evaluation ({LREC}'14)",
+    month = may,
+    year = "2014",
+    address = "Reykjavik, Iceland",
+    publisher = "European Language Resources Association (ELRA)",
+    url = "https://aclanthology.org/L14-1432/",
+    pages = "3105--3109",
+    abstract = "This paper describes the AusTalk corpus, which was designed and created through the Big ASC, a collaborative project with the two main goals of providing a standardised infrastructure for audio-visual recordings in Australia and of producing a large audio-visual corpus of Australian English, with 3 hours of AV recordings for 1000 speakers. We first present the overall project, then describe the corpus itself and its components, the strict data collection protocol with high levels of standardisation and automation, and the processes put in place for quality control. We also discuss the annotation phase of the project, along with its goals and challenges; a major contribution of the project has been to explore procedures for automating annotations and we present our solutions. We conclude with the current status of the corpus and with some examples of research already conducted with this new resource. AusTalk is one of the corpora included in the HCS vLab, which is briefly sketched in the conclusion."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="estival-etal-2014-austalk">
+    <titleInfo>
+        <title>AusTalk: an audio-visual corpus of Australian English</title>
+    </titleInfo>
+    <name type="personal">
+        <namePart type="given">Dominique</namePart>
+        <namePart type="family">Estival</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Steve</namePart>
+        <namePart type="family">Cassidy</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Felicity</namePart>
+        <namePart type="family">Cox</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Denis</namePart>
+        <namePart type="family">Burnham</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <originInfo>
+        <dateIssued>2014-05</dateIssued>
+    </originInfo>
+    <typeOfResource>text</typeOfResource>
+    <relatedItem type="host">
+        <titleInfo>
+            <title>Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC’14)</title>
+        </titleInfo>
+        <name type="personal">
+            <namePart type="given">Nicoletta</namePart>
+            <namePart type="family">Calzolari</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Khalid</namePart>
+            <namePart type="family">Choukri</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Thierry</namePart>
+            <namePart type="family">Declerck</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Hrafn</namePart>
+            <namePart type="family">Loftsson</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Bente</namePart>
+            <namePart type="family">Maegaard</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Joseph</namePart>
+            <namePart type="family">Mariani</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Asuncion</namePart>
+            <namePart type="family">Moreno</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Jan</namePart>
+            <namePart type="family">Odijk</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Stelios</namePart>
+            <namePart type="family">Piperidis</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <originInfo>
+            <publisher>European Language Resources Association (ELRA)</publisher>
+            <place>
+                <placeTerm type="text">Reykjavik, Iceland</placeTerm>
+            </place>
+        </originInfo>
+        <genre authority="marcgt">conference publication</genre>
+    </relatedItem>
+    <abstract>This paper describes the AusTalk corpus, which was designed and created through the Big ASC, a collaborative project with the two main goals of providing a standardised infrastructure for audio-visual recordings in Australia and of producing a large audio-visual corpus of Australian English, with 3 hours of AV recordings for 1000 speakers. We first present the overall project, then describe the corpus itself and its components, the strict data collection protocol with high levels of standardisation and automation, and the processes put in place for quality control. We also discuss the annotation phase of the project, along with its goals and challenges; a major contribution of the project has been to explore procedures for automating annotations and we present our solutions. We conclude with the current status of the corpus and with some examples of research already conducted with this new resource. AusTalk is one of the corpora included in the HCS vLab, which is briefly sketched in the conclusion.</abstract>
+    <identifier type="citekey">estival-etal-2014-austalk</identifier>
+    <location>
+        <url>https://aclanthology.org/L14-1432/</url>
+    </location>
+    <part>
+        <date>2014-05</date>
+        <extent unit="page">
+            <start>3105</start>
+            <end>3109</end>
+        </extent>
+    </part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T AusTalk: an audio-visual corpus of Australian English
+%A Estival, Dominique
+%A Cassidy, Steve
+%A Cox, Felicity
+%A Burnham, Denis
+%Y Calzolari, Nicoletta
+%Y Choukri, Khalid
+%Y Declerck, Thierry
+%Y Loftsson, Hrafn
+%Y Maegaard, Bente
+%Y Mariani, Joseph
+%Y Moreno, Asuncion
+%Y Odijk, Jan
+%Y Piperidis, Stelios
+%S Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC’14)
+%D 2014
+%8 May
+%I European Language Resources Association (ELRA)
+%C Reykjavik, Iceland
+%F estival-etal-2014-austalk
+%X This paper describes the AusTalk corpus, which was designed and created through the Big ASC, a collaborative project with the two main goals of providing a standardised infrastructure for audio-visual recordings in Australia and of producing a large audio-visual corpus of Australian English, with 3 hours of AV recordings for 1000 speakers. We first present the overall project, then describe the corpus itself and its components, the strict data collection protocol with high levels of standardisation and automation, and the processes put in place for quality control. We also discuss the annotation phase of the project, along with its goals and challenges; a major contribution of the project has been to explore procedures for automating annotations and we present our solutions. We conclude with the current status of the corpus and with some examples of research already conducted with this new resource. AusTalk is one of the corpora included in the HCS vLab, which is briefly sketched in the conclusion.
+%U https://aclanthology.org/L14-1432/
+%P 3105-3109
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[AusTalk: an audio-visual corpus of Australian English](https://aclanthology.org/L14-1432/) (Estival et al., LREC 2014)
+AusTalk: an audio-visual corpus of Australian English
+ (Estival et al., LREC 2014)
+ACL
+Dominique Estival, Steve Cassidy, Felicity Cox, and Denis Burnham. 2014. 
+AusTalk: an audio-visual corpus of Australian English
+. In 
+Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14)
+, pages 3105–3109, Reykjavik, Iceland. European Language Resources Association (ELRA).
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the 
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License
+. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a 
+Creative Commons Attribution 4.0 International License
+.
+The ACL Anthology is managed and built by the 
+ACL Anthology team
+ of volunteers.
+Site last built on 19 December 2026 at 21:49 UTC with 
+commit 61a1c09
+.

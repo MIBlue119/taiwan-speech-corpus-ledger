@@ -1,0 +1,473 @@
+  Samrómur Milljón: An ASR Corpus of One Million Verified Read
+                      Prompts in Icelandic
+   Carlos Daniel Hernández Mena, Þorsteinn Daði Gunnarsson, Jón Guðnason
+                           Language and Voice Laboratory, Reykjavík University
+                                 Menntavegur 1, 102 Reykjavík, Iceland
+                                    {carlosm, thorsteinng, jg}@ru.is
+
+                                                    Abstract
+The platform samromur.is, or “Samrómur” for short, is a crowdsourcing web application built on Mozilla’s Common
+Voice, designed to accumulate speech data for the advancement of language technologies in Icelandic. Over
+the years, Samrómur has proven to be remarkably successful in amassing a significant number of high-quality
+audio clips from thousands of users. However, the challenge of manually verifying the entirety of the collected
+data has hindered its effective exploitation, especially in the realm of Automatic Speech Recognition (ASR), its
+original purpose. In this paper, we introduce the “Samrómur Milljón” corpus, an ASR dataset comprising one million
+audio clips from Samrómur. These clips have been automatically verified using state-of-the-art speech recognition
+systems such as NeMo, Wav2Vec2, and Whisper. Additionally, we present the ASR results obtained from creating
+acoustic models based on Samrómur Milljón. These results demonstrate significant promise when compared to
+other acoustic models trained with a similar volume of Icelandic data from different sources.
+
+Keywords: speech recognition, million prompts, asr corpus, icelandic dataset, automatic verification
+
+
+               1. Introduction                             cess requires a post-processing step where the
+                                                           read prompt is verified against the prompt’s text
+Automatic speech recognition (ASR) systems play
+                                                           to ensure that the resulting data set is of sufficient
+a pivotal role in the development of modern com-
+                                                           quality.
+munication tools from applications ranging from
+                                                           The crowd-sourcing platform Samrómur allows
+voice assistants to transcription services. Notwith-
+                                                           participants to verify prompts manually, hence cre-
+standing latest developments in semi-supervised
+                                                           ating the required high-quality dataset. However,
+learning (Conneau et al., 2023; Pratap et al.,
+                                                           the reading effort was so successful that the verifi-
+2023), collecting high-quality parallel text-speech
+                                                           cation process left a large amount of prompts un-
+data is crucial in training ASR. This challenge is
+                                                           verified. This paper describes how we automat-
+amplified when it comes to languages with low
+                                                           ically verified the big proportion of the collected
+number of speakers, such as Icelandic. This paper
+                                                           data using a set of state-of-the-art speech recog-
+describes the prompt-based parallel text-speech
+                                                           nition technologies such as NeMo (Kuchaiev et al.,
+collection effort called Samrómur (Mollberg et al.,
+                                                           2019), Wav2Vec2 (Schneider et al., 2019; Baevski
+2020) and how a large amount of speech data we
+                                                           et al., 2020), Whisper (Radford et al., 2023) and
+call Samrómur Milljón was collected and verified
+                                                           Faster-Whisper1 . Section 2 provides a deeper
+making the development of high-quality ASR sys-
+                                                           overview of the Samrómur platform, while sec-
+tems a real possibility for the language.
+                                                           tion 3 describes Samrómur Milljón in detail. Sec-
+There are normally three ways of obtaining par-
+                                                           tion 4 explains our methodology to perform the
+allel text-speech data for ASR development each
+                                                           verification, while section 5 presents the acoustic
+with their advantages and disadvantages. First,
+                                                           models that we trained using Samrómur Milljón.
+speech recordings can simply be transcribed by
+listening and typing up the recordings. This
+method does not scale very well as it is hard to
+                                                                   2.   The Samrómur Platform
+crowd-source and is therefore expensive, but it            This section provides a brief overview of other data
+can produce good quality data sets. The sec-               collection initiatives, the Samrómur platform, its
+ond approach is to ask speakers to read predeter-          origin, objectives and achievements in collecting
+mined prompts aloud with their recordings are then         varied voice samples of the Icelandic language.
+stored alongside the prompt’s text. Lastly, dataset        Some effort has previously been put into collecting
+maybe curated from recordings where transcripts            ASR data from Icelandic speakers. Hjal (Rögn-
+exist. These transcripts are often not intended to         valdsson, 2003) was collected in 2002 to build
+be used for ASR development so the curation pro-           a speaker-independent isolated word recognition
+cess can get complex. The Samrómur project is
+based on the prompt-based collection that relies              1
+                                                                https://github.com/guillaumekln/
+on crowed sourcing to get participation. The pro-          faster-whisper
+
+                                                     14305
+                                     LREC-COLING 2024, pages 14305–14312
+                   20-25 May, 2024. © 2024 ELRA Language Resource Association: CC BY-NC 4.0
+system. In 2011, Reykjavík University, with the         form is still up running and used to collect data if
+support of Google, started collecting (Guðnason         needed, albeit not in the same volume as before.
+et al., 2012) and verifying (Steingrímsson et al.,      For example, Samrómur recently been used to col-
+2017) data for Málrómur, a database of spoken           lect speech from second language learners of Ice-
+sentences to aid the development of automatic           landic for Computer Aideded Pronunciation Train-
+speech recognition for Icelandic. That project re-      ing (Richter et al., 2022; Richter and Guðnason,
+sulted in Eyra (Petursson et al., 2016; Guðnason        2023). To date, the initiative has collected 4,156
+et al., 2017), a similar data collection platform for   hours of voice samples in Icelandic from 27,928
+distributed speech data collection through a vari-      people of varied ages, genders and nationalities.
+ety of devices.                                         495 hours or about 12% of the samples have been
+The Samrómur data collection started in 2019 as         manually verified.
+part of the Language Technology Programme for
+Icelandic 2019-2023 (Nikulásdóttir et al., 2020)           3. The Samrómur Milljón Corpus
+and remains active until today. Samrómur was            Samrómur Milljón Hernández Mena and Guðna-
+built on top of Mozilla’s Open Voice platform           son (2023) is a monolingual ASR corpus in Ice-
+(Ardila et al., 2020) to collect open speech data       landic with a size of 967 hours, comprised of
+from the community in Iceland. The platform of-         1,002,157 speech recordings of 16,604 unique
+fers two different crowd sourcing tasks. Firstly,       speakers with ages between 4 to 79 years old.
+to donate your voice into the database by read-         It is the result of the automatic verification of
+ing into your microphone a handful of sentences at      a larger corpus known as “Samrómur Unveri-
+a time, and secondly, to verify already submitted       fied 22.07” Hedström et al. (2022) which contains
+voice samples. Speakers use their own devices,          2,159,314 (2,233 hours) unverified speech record-
+with their own microphone, whether it be a desk-        ings.
+top computer, laptop or a mobile phone, resulting
+in a large variety of input quality. The prompts are    3.1. Corpus Characteristics
+drawn from the Icelandic Gigaword Corpus (Stein-
+                                                        Samrómur Milljón has the same structure as
+grímsson et al., 2018), a large corpora of Icelandic
+                                                        the other datasets collected using the Samrómur
+text. Suitable sentences were filtered out of the
+                                                        platform, see for example “Samrómur Icelandic
+large corpora to use in the collection.
+                                                        Speech 1.0” (Mollberg et al., 2020) or “Samrómur
+Throughout the collection, more prominence was          Children” (Mena et al., 2022). It contains speech
+put on collecting additional voice samples rather       files with a size between one to ten seconds long
+than verifying the ones that had been gathered.         in FLAC format, encoded at a sampling rate of 16
+To gather recordings, a lot of effort was put in ad-    kHz with a depth equal to 16 bit of linear PCM in
+vertising the initiative. Alongside sponsored posts     one single channel. The reference transcriptions
+on social media and press releases to increase          and other relevant information associated to each
+awareness of the project, the president of Iceland      individual recording are contained in a metadata
+as well as other politicians supported the project      file in a format known as “Tab Separated Values”,
+and encourage the citizens of Iceland to partici-       or TSV for short.
+pate. All this helped to gather a great number of       Samrómur Milljón differs from previously pub-
+recordings from a varied group of people.               lished datasets in its composition, as it can be
+To further increase the size of the collection,         inferred in Table 1, which presents some basic
+competitions for elementary school students were        statistics of the corpus. This shows that Samró-
+held. Both students, teachers and parents could         mur Milljón has a much larger age range than pre-
+participate and the students that donated the most      vious datasets, the gender balance is different with
+samples got an award and a meeting with the pres-       female contributors predominant and just a mini-
+ident of Iceland. This kind of competition was          mum number of speakers are labeled as unknown
+held three times, in 2020, 2021 and 2022. Each          (UNK), whose gender, age range or both are not
+time the competition greatly increased the number       known. This uncertainty comes about due to con-
+of recordings donated for the period, as well as        tributors not filling out the optional fields in their
+awareness of the project. An additional competi-        submission forms. Either way, the reference tran-
+tion was held in 2021 where workplaces competed         scriptions that are the most valuable asset of the
+to donate as many voice samples as they could.          corpus are guaranteed by our verification method-
+The Samrómur collection platform has pro-               ology that will be explained in a later section.
+duced multiple parallel ASR corpora in Icelandic        As the main classification criteria in Samrómur
+which have been published with open source              Milljón apart from gender, is the age range of the
+licenses. These include “Samrómur Icelandic             speakers, data is classified in three main groups:
+Speech 1.0” (Mollberg et al., 2020) and “Sam-           strictly under 18 years old (yrs<18), from 18 to
+rómur Children” (Mena et al., 2022). The plat-          49 (18>=yrs<=49) and strictly over 49 years old
+
+                                                   14306
+Figure 1: Bottom) Amount of Audio per age range shown in minutes. Top) Number of speakers per age
+range.
+
+
+
+  Gender         Female       Male         UNK          groups.
+  Duration       697h22m      264h28m      5h16m
+  Utterances     714,564      282,499      5,094                        4.    Verification
+  Speakers       10,447       5,948        209
+                                                        The automatic verification of the transcriptions be-
+Table 1: Gender distribution of Samrómur Milljón.       longing to Samrómur Milljón was performed us-
+Recordings with unknown age, unknown gender             ing state-of-the-art speech recognition systems
+or both are stored under the category of “UNK”.         such as NeMo, Wav2Vec2, Whisper and Faster-
+                                                        Whisper. Our first idea was to transcribe the 2 mil-
+                                                        lion recordings of “Samrómur Unverified 22.07” us-
+(yrs>49). It has to be emphasized that in the           ing these systems and keep just the ones that per-
+case of participants under the age of 18, it was re-    fectly matched the corresponding reference tran-
+quired one of their guardians to fill a consent form,   scription with 2 systems or more. However, due to
+in accordance with the provisions of the Euro-          time and hardware limitations, we had to change
+pean Commission through the General Data Pro-           this strategy in order to maximize the number of
+tection Regulation (GDPR) (European Commis-             verifications and at the same time, not to spend
+sion, 2018). Figure 1 shows the data distribution       an excessive amount of time in doing so.
+of the corpus in terms of number of speakers (top)      Regarding to the acoustic models utilized to per-
+and in terms of amount of audio (bottom). What          form the verification, it has to be pointed out that all
+can be learned from this figure is that the relation-   of them are publicly available at Huggingface.co
+ship between amount of audio and the number of          and they were the best ASR models for Icelandic
+speakers is consistent, which means that in gen-        that we could find at the moment of doing the
+eral, most of the speakers contribute with some         verification. It is also relevant to mention that all
+average amount of audio, and there are no speak-        of these models were trained with the following
+ers with an excessive contribution of recordings.       datasets:
+Another relevant aspect of Figure 1 is that the con-
+tribution coming from male speakers over 49 years          • Althingi Corpus (Helgadóttir et al., 2017).
+old is poor when comparing with female speakers              Available at Helgadóttir et al. (2021).
+in same age range. Future collection campaigns
+should focus on the tendencies revealed by Fig-            • Malrómur Corpus (Steingrímsson et al., 2017;
+ure 1, in order to collect more of the data that is          Guðnason et al., 2012). Available at Stein-
+needed to get a balance through all the speech               grímsson et al. (2017).
+
+                                                   14307
+  • Samrómur Corpus (Mollberg et al., 2020).             Wav2Vec2 matches. This may mean that there
+    Available at Mollberg et al. (2020).                 are one million of utterances that are hard to tran-
+                                                         scribe due to several reasons as the Wav2Vec
+  • Samrómur Children Corpus (Mena et al.,
+                                                         model has a decent performance, even compared
+    2022). Available at Hernández Mena et al.
+                                                         to the Whisper one, which is the best of all in terms
+    (2021).
+                                                         of precision.
+The total duration of the sum of these four datasets
+is 875 hours. The verification process was per-          4.3. Verification with Whisper and
+formed using one acoustic model at a time running             Faster-Whisper
+in a GPU Tesla A100.                                     The Whisper model Hernandez Mena (2023b) was
+                                                         created by fine-tuning the checkpoint whisper-
+4.1. Verification with NeMo                              large4 with exactly the same data used for the
+The NeMo model Hernandez Mena (2022a) cho-               Wav2Vec2 model of section 4.2.
+sen for the verification task was created using the      As mentioned before, the original plan was to use
+version 1.10.0 of the NeMo Toolkit2 . According to       this model to transcribe the 2 million recordings,
+the developers, the model was trained just with the      but soon we noticed that this was going to be unre-
+four datasets listed in section 4.                       alistic due to the amount of time required for Whis-
+The process of transcribing the 2 million record-        per and also because, unfortunately, we worked
+ings with this model took around 7 hours. We de-         for some time with a corrupted copy of the model.
+cided not to use a language model because we             According to our calculations, the transcription of
+wanted to be as strict as possible; otherwise, it        the 2 million recordings would require around 36
+could be the case that some mispronunciations            days with our available set up. So, we initiated
+found in the recordings were masked by the lan-          the process starting from data previously validated
+guage model. At the end, we got a total of 348,295       by Wav2Vec2. After two and a half days, we no-
+perfect matches which is too low compared to the         ticed that the model was producing a considerable
+2 million input recordings. Nevertheless, it has to      amount of trash and hallucinations; so we decided
+be pointed out that the NeMo model is one of the         to stop the process in order to investigate what was
+highest in terms of speed but it is the poorest in       occurring. During this process, we transcribed a
+terms of precision.                                      total of 138,992 recordings obtaining just 18,839
+                                                         perfect matches. We contacted the developers
+4.2. Verification with Wav2Vec2                          and other users of that same model and they did
+The Wav2vec2 model Hernandez Mena (2022b)                not report issues. At that point we decided to find
+chosen was created by fine-tuning the check-             an alternative solution as Whisper was proving to
+point wav2vec2-large-xlsr-533 with the Icelandic         be very slow for our needs at that time; that is when
+datasets listed in section 4 plus 126 hours of un-       we discovered Faster-Whisper.
+published material coming from L2 speakers; in           As the Whisper model described was publicly
+other words, a total of 1,000 hours of Icelandic was     available at HuggingFace with a CC-BY-4 license,
+used to create this model. It is important to men-       we simply cloned it and converted it into a Faster-
+tion that although the datasets: Samrómur, Sam-          Whisper model with 2 lines of code5 . We used
+rómur Children and the data from the L2 speakers         this new model to transcribe just the data validated
+come from the Samrómur platform, the fact is that        by Wav2Vec2 obtaining a total of 863,220 perfect
+they don’t share speakers with Samrómur Milljón,         matches. This high number of matches reveals
+so they can be considered as different data. In          that our copy of the model was indeed corrupted
+addition, the contribution of those datasets to the      as it seems not plausible that a wrong model (the
+1,000 hours is less than half (around 366 hours).        original one) is capable of producing a correct one
+The major contributor is the Althingi corpus with        (the Faster-Whisper one).
+514 hours of Parliament speeches.                        At the end, the system that determined the fi-
+This time, the process of transcribing 2 million files   nal number of recordings contained in Samrómur
+took 7 days. We did not use a language model             Milljón was Wav2Vec2.
+for the same reasons explained for the NeMo
+model in section 4.1. The number of matches was          4.4. Verification Results
+1,002,218 which is a better result than the one
+                                                         Inspecting the metadata file included in the Sam-
+obtained with NeMo. A subsequent analysis re-
+                                                         rómur Milljón, which comes in TSV format, one
+vealed that the NeMo matches is a subset of the
+   2
+     https://github.com/NVIDIA/NeMo/releases/               4
+                                                              https://huggingface.co/openai/
+tag/v1.10.0                                              whisper-large
+   3
+     https://huggingface.co/facebook/                       5
+                                                              That model is also available at HuggingFace: Gun-
+wav2vec2-large-xlsr-53                                   narsson and Hernandez Mena (2023)
+
+                                                    14308
+will find a column called “verified_with” that in-        Dataset                      V. M.    S. M.
+forms about which ASR systems matched the ref-            Samrómur (Test)              8.47%    7.76%
+erence transcription of one particular recording.         Samrómur (Dev)               7.29%    7.03%
+The abbreviations found in this column are as fol-        Samrómur Children (Test)     7.74%    7.04%
+lows: N is for NeMo, V is for Wav2Vec2, W is              Samrómur Children (Dev)      4.59%    4.42%
+for Whisper and F is for Faster-Whisper. So, the          Malrómur (Test)              5.11%    11.51%
+value V+N+W associated to a particular recording          Malrómur (Dev)               5.28%    11.00%
+means that such recording found perfect matches           Althingi (Test)              8.25%    16.18%
+with Wav2Vec2, NeMo and Whisper. Table 2                  Althingi (Dev)               7.99%    16.00%
+shows the number of perfect matches performed
+by the distinct ASR systems over the whole Sam-        Table 3: WER comparison between the Whis-
+rómur Milljón.                                         per model trained with Samrómur Milljón (S. M.)
+                                                       versus the Whisper model used for the verification
+         Sys.       Matches      Percent.              (V.M.).
+         V+N+F      325, 713     32.50%
+         V+N+W      4, 449       0.44%                 In addition to this, a Faster-Whisper model Her-
+         V+F        537, 453     53.62%                nandez Mena (2023d) was created using this
+         V+N        18, 072      1.80%                 Whisper model as a base.
+         V+W        14, 390      1.43%
+         V          102, 080     10.18%                5.2. Wav2Vec2 Model Trained with
+                                                            Samrómur Milljón
+Table 2:    Perfect matches performed by the
+distinct ASR systems over the whole Samrómur           The Wav2Vec2 model trained with Samrómur
+Milljón.                                               Milljón Hernandez Mena (2023a) is the result of
+                                                       fine-tuning the checkpoint “facebook/wav2vec2-
+                                                       large-xlsr-53” during 30 epochs. Table 4 shows
+As it can be seen in Table 2, the majority of
+                                                       the WER results obtained with this model over
+the speech recordings belonging to Samrómur
+                                                       known datasets while comparing with the WER re-
+Milljón (53.62%) were verified by 3 different ASR
+                                                       sults of the model used to perform the verification.
+systems, while more than 80% were verified by
+Wav2Vec2 along with Faster-Whisper. It is also            Dataset                      V. M.     S. M.
+worth to mention that 100% of the speech record-          Samrómur (Test)              9.84%     7.69%
+ings were verified by Wav2Vec2 at least. It cor-          Samrómur (Dev)               8.73%     6.78%
+responds to the users the selection of recordings         Samrómur Children (Test)     9.39%     6.46%
+that better fits their particular needs.                  Samrómur Children (Dev)      6.05%     4.23%
+                                                          Malrómur (Test)              5.64%     6.63%
+   5. Acoustic Models Trained with                        Malrómur (Dev)               6.15%     5.83%
+           Samrómur Milljón                               Althingi (Test)              11.43%    17.90%
+                                                          Althingi (Dev)               11.09%    17.93%
+Two derivatives produced with Samrómur Milljón
+are a Whisper acoustic model and a Wav2Vec2            Table 4:         WER comparison between the
+acoustic model. As it will be seen in the next         Wav2Vec2 model trained with Samrómur Milljón
+sections, these models are comparable in perfor-       (S. M.) versus the Wav2Vec2 model used for the
+mance to the models used to make the verifica-         verification (V.M.).
+tion. This fact can be taken as an indirect proof
+that the data in Samrómur Milljón is correct, other-
+wise, the models produced with it would suffer an                     6.    Discussion
+inferior performance.
+                                                       The methodology applied to perform the automatic
+                                                       verification of the recordings that constitute the
+5.1. Whisper Model Trained with                        Samrómur Milljón only detects perfect matches
+     Samrómur Milljón                                  between the reference transcriptions and one or
+The Whisper model trained with Samrómur                more of the ASR systems utilized, but it does not
+Milljón Hernandez Mena (2023c) is the result of        inform about the correctness of other relevant in-
+fine-tuning the checkpoint “openai/whisper-large”      formation included in the dataset such as gender,
+during 62,640 steps. Table 3 shows the Word Er-        range of age or speaker id. From the perspec-
+ror Rate (WER) results obtained with this model        tive of the ASR field and from most of the ASR
+over known datasets while comparing with the           systems that can be trained by users, it is suf-
+WER results of the model used to perform the ver-      ficient to count with pairs of recording/transcrip-
+ification.                                             tion to create accurate acoustic models, even for
+
+                                                  14309
+real world scenarios. However, there are some              voice: A massively-multilingual speech corpus.
+examples of systems that can use more informa-             In Proceedings of the 12th Conference on Lan-
+tion to improve their performance. For instance,           guage Resources and Evaluation (LREC 2020),
+Kaldi (Povey et al., 2011) applies Speaker Adap-           pages 4211–4215.
+tation Training (SAT) which requires knowledge
+                                                        Alexei Baevski, Yuhao Zhou, Abdelrahman
+about the gender of the speakers in the training
+                                                          Mohamed, and Michael Auli. 2020. wav2vec
+corpus. It would be worth to perform further verifi-
+                                                          2.0: A framework for self-supervised learn-
+cations to the data of Samrómur Milljón in order to
+                                                          ing of speech representations.    Advances
+expand its effectiveness to other applications.
+                                                          in neural information processing systems,
+                                                          33:12449–12460.
+  7. Conclusions and Further Work
+In this paper we have presented the Corpus Sam-         Alexis Conneau, Min Ma, Simran Khanuja,
+rómur Milljón, a monolingual ASR corpus in Ice-           Yu Zhang, Vera Axelrod, Siddharth Dalmia, Ja-
+landic comprised of 1,002,157 speech recordings           son Riesa, Clara Rivera, and Ankur Bapna.
+(967 hours) that is the result of the automatic veri-     2023. Fleurs: Few-shot learning evaluation of
+fication of the more than 2 million recordings con-       universal representations of speech. In 2022
+tained in the dataset “Samrómur Unverified 22.07”         IEEE Spoken Language Technology Workshop
+using state-of-the-art ASR systems such as NeMo,          (SLT), pages 798–805. IEEE.
+Wav2Vec2, Whisper and Faster-Whisper. In addi-          European Commission. 2018. General data pro-
+tion to this, we have trained and released acous-         tection regulation (gdpr) – official legal text. web
+tic models in Wav2Vec2, Whisper and Faster-               page: https://gdpr-info.eu/.
+Whisper that are independent of the models used
+to perform the verification.                            Jón Guðnason, Oddur Kjartansson, Jökull
+As a further work, we have identified the neces-          Jóhannsson, Elín Carstensdóttir, Hannes Högni
+sity of deploying more data collection campaigns          Vilhjálmsson, Hrafn Loftsson, Sigrún Hel-
+in order to balance the bars shown in Figure 1. It        gadóttir, Kristín M Jóhannsdóttir, and Eiríkur
+will also worth to perform automatic verifications        Rögnvaldsson. 2012. Almannaromur: An open
+on other information included in Samrómur Milljón         icelandic speech corpus. In Spoken Language
+such as gender, range of age and speaker id, in           Technologies for Under-Resourced Languages.
+order to expand the effectiveness of the corpus to      Jón Guðnason, Matthías Pétursson, Róbert
+other fields. It will also worth to apply our same        Kjaran, Simon Klüpfel, and Anna Björk Nikulás-
+verification methodology to the rest of the data          dóttir. 2017. Building asr corpora using eyra. In
+in “Samrómur Unverified 22.07” that remains un-           INTERSPEECH, pages 2173–2177.
+verified but using bigger acoustic models trained
+with the combination of both the data used to train     Inga Rún Helgadóttir, Róbert Kjaran, Anna Björk
+the models that we used to perform the verifica-          Nikulásdóttir, and Jón Guðnason. 2017. Build-
+tion plus the data coming from Samrómur Milljón           ing an asr corpus using althingi’s parliamentary
+(around 2,000 hours in total).                            speeches. In Interspeech, pages 2163–2167.
+However, despite the pending tasks, we strongly         Oleksii Kuchaiev, Jason Li, Huyen Nguyen, Oleksii
+think that the work presented in this paper is a rel-     Hrinchuk, Ryan Leary, Boris Ginsburg, Samuel
+evant contribution to the speech technologies in          Kriman, Stanislav Beliaev, Vitaly Lavrukhin,
+Icelandic, a language that will not be under repre-       Jack Cook, et al. 2019. Nemo: a toolkit for build-
+sented any more.                                          ing ai applications using neural modules. arXiv
+                                                          preprint arXiv:1909.09577.
+          8. Acknowledgements
+                                                        Carlos Daniel Hernandez Mena, David Erik Moll-
+This project was funded by the Language Technol-         berg, Michal Borskỳ, and Jón Guðnason. 2022.
+ogy Programme for Icelandic 2019-2023. The pro-          Samrómur children: An icelandic speech cor-
+gramme, which is managed and coordinated by Al-          pus. In Proceedings of the Thirteenth Language
+mannarómur, is funded by the Icelandic Ministry of       Resources and Evaluation Conference, pages
+Education, Science and Culture.                          995–1002.
+                                                        David Erik Mollberg, Ólafur Helgi Jónsson, Sun-
+     9. Bibliographical References                       neva Thorsteinsdóttir, Steinþór Steingrímsson,
+                                                         Eydís Huld Magnúsdóttir, and Jón Guðnason.
+                                                         2020. Samrómur: Crowd-sourcing data collec-
+R. Ardila, M. Branson, K. Davis, M. Henretty,            tion for icelandic speech recognition. In Pro-
+  M. Kohler, J. Meyer, R. Morais, L. Saunders,           ceedings of The 12th Language Resources and
+  F. M. Tyers, and G. Weber. 2020. Common                Evaluation Conference, pages 3463–3467.
+
+                                                   14310
+Anna Björk Nikulásdóttir, Jón Guðnason, An-              the 21st Nordic Conference on Computational
+  ton Karl Ingason, Hrafn Loftsson, Eiríkur Rögn-        Linguistics, pages 237–240.
+  valdsson, Einar Freyr Sigurðsson, and Steinþór
+                                                      Steinþór Steingrímsson, Sigrún Helgadóttir,
+  Steingrímsson. 2020. Language technology
+                                                        Eiríkur Rögnvaldsson, Starkaður Barkarson,
+  programme for icelandic 2019-2023.         arXiv
+                                                        and Jón Guðnason. 2018. Risamálheild: A
+  preprint arXiv:2003.09244.
+                                                        very large icelandic text corpus. In Proceedings
+Matthias Petursson, Simon Klüpfel, and Jon Gud-         of the eleventh international conference on
+ nason. 2016. Eyra-speech data acquisition sys-         language resources and evaluation (LREC
+ tem for many languages. Procedia Computer              2018).
+ Science, 81:53–60.
+Daniel Povey, Arnab Ghoshal, Gilles Boulianne,        10. Language Resource References
+ Lukas Burget, Ondrej Glembek, Nagendra
+ Goel, Mirko Hannemann, Petr Motlicek, Yan-
+                                                      Thorsteinn Dadi Gunnarsson and Carlos Daniel
+ min Qian, Petr Schwarz, et al. 2011. The kaldi
+                                                        Hernandez Mena. 2023.           Acoustic model
+ speech recognition toolkit. In IEEE 2011 work-
+                                                        in icelandic: whisper-large-icelandic-30k-steps-
+ shop on automatic speech recognition and un-
+                                                        1000h-ct2. HuggingFace.
+ derstanding, CONF. IEEE Signal Processing
+ Society.                                             Staffan Hedström, Judy Y. Fong, Ragnheiður
+                                                        Þórhallsdóttir, David Erik Mollberg, Smári Freyr
+Vineel Pratap, Andros Tjandra, Bowen Shi, Paden         Guðmundsson, Ólafur Helgi Jónsson, Sunneva
+  Tomasello, Arun Babu, Sayani Kundu, Ali               Þorsteinsdóttir, Eydís Huld Magnúsdóttir, and
+  Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam             Jon Gudnason. 2022. Samromur unverified
+  Fazel-Zarandi, et al. 2023. Scaling speech tech-      22.07. CLARIN-IS.
+  nology to 1,000+ languages. arXiv preprint
+  arXiv:2305.13516.                                   Inga Rún Helgadóttir, Róbert Kjaran, Anna Björk
+                                                        Nikulásdóttir, and Jón Guðnason. 2021. Althingi
+Alec Radford, Jong Wook Kim, Tao Xu, Greg               asr, audio and transcriptions. HuggingFace.
+  Brockman, Christine McLeavey, and Ilya
+  Sutskever. 2023. Robust speech recognition          Carlos      Daniel      Hernandez    Mena.
+  via large-scale weak supervision. In Interna-        2022a.        Acoustic model in icelandic:
+  tional Conference on Machine Learning, pages         stt_is_quartznet15x5_ft_ep56_875h.   Hug-
+  28492–28518. PMLR.                                   gingFace.
+
+Caitlin Richter and Jón Guðnason. 2023. Relative      Carlos Daniel Hernandez Mena. 2022b. Acous-
+ dynamic time warping comparison for pronunci-         tic model in icelandic: wav2vec2-large-xlsr-53-
+ ation errors. In ICASSP 2023-2023 IEEE Inter-         icelandic-ep10-1000h. HuggingFace.
+ national Conference on Acoustics, Speech and         Carlos Daniel Hernandez Mena. 2023a. Acous-
+ Signal Processing (ICASSP), pages 1–5. IEEE.          tic model in icelandic: wav2vec2-large-xlsr-53-
+Catlin Richter, Branislav Bédi, Ragnar Pálsson,        icelandic-ep30-967h. HuggingFace.
+ and Jón Guðnason. 2022. Computer-assisted            Carlos Daniel Hernandez Mena. 2023b. Acoustic
+ pronunciation training in icelandic (captini): de-    model in icelandic: whisper-large-icelandic-30k-
+ veloping a method for quantifying mispronuncia-       steps-1000h. HuggingFace.
+ tion in l2 speech. Intelligent CALL, granular sys-
+ tems and learner data: short papers from EU-         Carlos Daniel Hernandez Mena. 2023c. Acous-
+ ROCALL 2022, page 334.                                tic model in icelandic: whisper-large-icelandic-
+                                                       62640-steps-967h. HuggingFace.
+Eiríkur Rögnvaldsson. 2003. The icelandic speech
+  recognition project hjal. Nordisk Sprogteknologi.   Carlos Daniel Hernandez Mena. 2023d. Acous-
+  Årbog, pages 239–242.                                tic model in icelandic: whisper-large-icelandic-
+                                                       62640-steps-967h-ct2. HuggingFace.
+Steffen Schneider, Alexei Baevski, Ronan Col-
+  lobert, and Michael Auli. 2019. wav2vec: Un-        Carlos Daniel Hernández Mena, Michal Borsky,
+  supervised pre-training for speech recognition.      David Erik Mollberg, Smári Freyr Guðmunds-
+  arXiv preprint arXiv:1904.05862.                     son, Staffan Hedström, Ragnar Pálsson, Óla-
+                                                       fur Helgi Jónsson, Sunneva Þorsteinsdóttir,
+Steinþór Steingrímsson, Jón Guðnason, Sigrún           Jóhanna Vigdís Guðmundsdóttir, Eydís Huld
+  Helgadóttir, and Eiríkur Rögnvaldsson. 2017.         Magnúsdóttir, Ragnheiður Þórhallsdóttir, and
+  Málrómur: A manually verified corpus of              Jón Guðnason. 2021. Samrómur children asr,
+  recorded icelandic speech. In Proceedings of         audio and transcriptions. HuggingFace.
+
+                                                 14311
+Carlos Daniel Hernández Mena and Jón Guðna-
+ son. 2023. Samrómur milljón, audio and tran-
+ scriptions. HuggingFace.
+
+David Erik Mollberg, Ólafur Helgi Jónsson, Sun-
+ neva Þorsteinsdóttir, Steinþór Steingrímsson,
+ Eydís Huld Magnúsdóttir, and Jon Gudnason.
+ 2020. Samrómur asr, audio and transcriptions.
+ HuggingFace.
+
+Steinþór Steingrímsson, Jón Guðnason, Sigrún
+  Helgadóttir, and Eiríkur Rögnvaldsson. 2017.
+  Málrómur asr, audio and transcriptions. Hug-
+  gingFace.
+
+
+
+
+                                             14312
+

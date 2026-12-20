@@ -1,0 +1,56 @@
+
+ISLRN
+About
+FAQ
+                        Basic Metadata
+                        Privacy Policy
+                        Know More
+About
+FAQ
+Basic
+                            Metadata
+                            Legal Information
+                            Contact
+                            Login
+                            Sign-up
+                    Apply to become a certified provider
+×
+                    By becoming a certified provider, you will be able to
+                    directly import your language resource descriptions in
+                    the ISLRN.
+                    Whether your descriptions are in ISRLN, META-SHARE or
+                    OLAC format, you will be able to import them and request
+                    an ISLRN by just clicking a button.
+                    A moderator will handle your request and possibly
+                    contact you, if more information is needed.
+                    Apply
+                TIMIT Acoustic-Phonetic Continuous Speech Corpus
+                Full Official Name: TIMIT Acoustic-Phonetic Continuous Speech Corpus
+                Submission date: Jan. 24, 2014, 4:31 p.m.
+OLAC identifier: oai:www.ldc.upenn.edu:LDC93S1 Release type: General Non-member fee: 250.00 USD Reduced-license fee: 150.00 USD Extra-copy fee: 150.00 USD Online documentation: 
+http://catalog.ldc.upenn.edu/docs/LDC93S1
+ Application: speech recognition Membership year: 1993 Data source: microphone speech 
+                    Creator(s)
+    John S. Garofolo, Lori F. Lamel, William M. Fisher, Jonathan G. Fiscus, David S. Pallett, Nancy L. Dahlgren, and Victor Zue 
+                    Distributor(s)
+    Linguistic Data Consortium 
+                    Right Holder(s)
+                        -
+                    Status :
+                            Accepted
+                    ISLRN :
+                            664-033-662-630-6
+                            Copy ISLRN ID
+                Version
+                    1.0
+                Source
+                        -
+                Resource Type
+                            Primary Text
+                Media Type
+                                Audio
+                Language(s)
+                        English
+                Access Medium
+                                Distribution: Web Download, Distribution: 1 Cd
+    Powered by ELRA / LDC / O-Cocosda / FNLP

@@ -1,0 +1,164 @@
+
+mozilla-foundation/common_voice_17_0 · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+mozilla-foundation
+/
+common_voice_17_0
+Like
+55
+Follow
+Mozilla Foundation
+462
+Tasks:
+Automatic Speech Recognition
+Dataset card
+Files
+Files and versions
+ Xet 
+...\n        **download_kwargs,\n    )\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/load.py\", line 1176, in dataset_module_factory\n    raise e1 from None\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/load.py\", line 1157, in dataset_module_factory\n    ).get_module()\n      ~~~~~~~~~~^^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/load.py\", line 640, in get_module\n    patterns = get_data_patterns(base_path, download_config=self.download_config)\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/data_files.py\", line 497, in get_data_patterns\n    raise EmptyDatasetError(f\"The directory at {base_path} doesn't contain any data files\") from None\n","datasets.data_files.EmptyDatasetError: The directory at hf://datasets/mozilla-foundation/common_voice_17_0@11dc88355e899d1bf2df74f01b904a8544a17b33 doesn't contain any data files\n"],"error_code":"EmptyDatasetError"},"partial":false,"jwt":"eyJhbGciOiJFZERTQSIsImtpZCI6IjVHZDBvd0g5MTM2eDZjc1FvbE1zcktNWUZoRVFoUm5PVVVybEpjOUhaUEEifQ.eyJyZWFkIjp0cnVlLCJwZXJtaXNzaW9ucyI6eyJyZXBvLmNvbnRlbnQucmVhZCI6dHJ1ZX0sInJlcG9JZHMiOlsiNjhmYmJlOGU2OTFlMGMyN2FmNGFlMWQ2Il0sImlhdCI6MTc5NzczNTUzNiwianRpIjoiNjZmMjI3MGUtOGI2NS00OTg3LWEwZWUtOGZiZjVjMTA5NGQ2Iiwic3ViIjoiL2RhdGFzZXRzL21vemlsbGEtZm91bmRhdGlvbi9jb21tb25fdm9pY2VfMTdfMCIsImV4cCI6MTc5NzczOTEzNiwiaXNzIjoiaHR0cHM6Ly9odWdnaW5nZmFjZS5jbyJ9.dAvcsw_tQHc7Pr9Gy5S2cwlr712Spr5oDwcXDk-j5et7PRO6RgCLZkb6OfleMhGQMdyGUf85mlQ8qP6OZB6YAQ"},"dataset":"mozilla-foundation/common_voice_17_0","isGated":false,"isPrivate":false,"hasParquetFormat":false,"isTracesDataset":false,"author":{"_id":"61a8ebef7014f3674321b9a3","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1638460472471-602e6dee60e3dd96631c906e.jpeg","fullname":"Mozilla Foundation","name":"mozilla-foundation","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":462,"isUserFollowing":false},"compact":true,"isLoggedIn":false}">
+The dataset is currently empty. 
+Upload or create new data files
+. Then, you will be able to explore them in the Dataset Viewer.
+Effective October 2025, Mozilla Common Voice datasets are now exclusively available through 
+Mozilla Data Collective
+. You can 
+learn more about this change here
+.
+ Copy to bucket
+More actions
+Downloads last month
+3,120
+Total file size:
+2.88 kB
+ Models trained or fine-tuned on 
+mozilla-foundation/common_voice_17_0
+danish-foundation-models/edda-v0.2-large
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+Oct 9
+•
+ 29.3k
+•
+ 1
+nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0
+Automatic Speech Recognition
+•
+Updated
+Oct 21, 2025
+•
+ 3.48k
+•
+ 45
+alvanlii/whisper-small-cantonese
+Automatic Speech Recognition
+•
+ 0.2B
+•
+Updated
+Nov 20, 2025
+•
+ 3.44k
+•
+ 121
+antony66/whisper-large-v3-russian
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+Jul 2, 2024
+•
+ 2.58k
+•
+ 112
+lgris/portuguese-accent-classifier
+ 94.6M
+•
+Updated
+Sep 1, 2025
+•
+ 2.53k
+•
+ 2
+nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0
+Automatic Speech Recognition
+•
+Updated
+Oct 23, 2025
+•
+ 2.02k
+•
+ 19
+Browse 691 models trained on this dataset
+ Spaces using 
+mozilla-foundation/common_voice_17_0
+19
+🔊
+Steveeeeeeen/SpeechLLM-Playbook
+🥇
+ivrit-ai/hebrew-transcription-leaderboard
+🏆
+navidved/open_persian_asr_leaderboard
+⚡
+Tejasva-Maurya/Hindi_SpeechT5_finetuned
+🔊
+kywpcm/SpeechLLM-Playbook
+🗣️
+freddyaboulton/voice-match
+🔊
+cosrigel/Dia-Vietnamese
+📚
+Atharvaa08/vaani-api
++ 14 Spaces
++ 11 Spaces
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

@@ -1,0 +1,261 @@
+
+Apply Now: $900,000 for African Natural Language Processing Projects
+Home
+About Us
+Contributors
+Sponsored Posts
+Guest Posts
+Generative AI
+Subscribe Now
+Find Funding
+How To Guides
+Our Topics
+Agriculture
+Connectivity
+Data
+Economic Development
+Education
+Finance
+Funding
+Government
+Hardware
+Healthcare
+Management
+Marketing
+Networking
+Power
+Relief
+Formal Reports
+Sales
+Software
+Solutions
+Technology
+Thought Leadership
+Women in Tech
+Menu
+Home
+About Us
+Contributors
+Sponsored Posts
+Guest Posts
+Generative AI
+Subscribe Now
+Find Funding
+How To Guides
+Our Topics
+Agriculture
+Connectivity
+Data
+Economic Development
+Education
+Finance
+Funding
+Government
+Hardware
+Healthcare
+Management
+Marketing
+Networking
+Power
+Relief
+Formal Reports
+Sales
+Software
+Solutions
+Technology
+Thought Leadership
+Women in Tech
+					Follow us: 
+Facebook
+, 
+Twitter
+, 
+RSS Feed
+ICTworks
+Search ICTWorks
+⇓ More from ICTworks
+Apply Now: $900,000 for African Natural Language Processing Projects
+						By 
+Wayan Vota
+ on 
+November 24, 2021
+The ability to communicate and be understood in one’s own language is fundamental to digital and societal inclusion. 
+Natural language processing
+ techniques have enabled critical artificial intelligence applications that facilitate digital inclusion and improvements in numerous fields, including: education, finance, healthcare, agriculture, communication, and disaster response, among others.
+Many advances in both fundamental and applied NLP have stemmed from openly licensed and publicly available datasets. However, such open, publicly available 
+machine learning datasets
+ are scarce to non-existent for many African languages, and this means the benefits of NLP are not accessible to speakers of these languages.
+Sign Up Now
+ for more grant funding opportunities
+Where relevant datasets do exist, they are often based on religious, missionary, or judiciary texts, leading to outmoded language and bias. There is a need for openly accessible text, speech, and other datasets to facilitate breakthroughs based on NLP technologies for African languages.
+African Natural Language Processing Grant Funding
+Lacuna Fund Expressions of Interest
+ seeks qualified organizations to develop open and accessible training and evaluation datasets for ML applications for NLP in sub-Saharan Africa. Especially datasets that would create significant impact regardless of the number of speakers of the included language, as well as the need for multi-lingual datasets.
+EOIs may include, but not limited to:
+Collecting and/or annotating new data;
+Annotating or releasing existing data;
+Augmentation of existing datasets in all areas to decrease bias
+Creating small, higher-quality benchmark data for NLP.
+The datasets should enable better execution of core NLP tasks in African languages, as well as the assessment of systems performance in African languages, including:
+Speech corpora, including for applications that allow illiterate or otherwise underprivileged groups to access technology tools, information, and/or services.
+Labeled text corpora for use as training or benchmark evaluation data, including parallel corpora for machine translation or corpora to support other fundamental or downstream NLP tasks.
+Unlabeled text corpora for language models that support multiple avenues of research or application.
+Datasets related to code-switched text or speech that improve the performance of NLP tasks in such situations.
+Domain-specific creation or augmentation of text and speech datasets, such as digit datasets, place names, or specific word pairs or sentences, that enable applications with significant social impact.
+Multimodal and other innovative datasets, such as video or audio captioning or other image-text interactions.
+The total Lacuna Fund pool available is approximately $900,000 USD with proposed budgets in the range of $10k – 100k for small to medium-sized projects and up to $200k for large, complex projects.
+Apply Now!
+ Deadline is December 1, 2021
+More Grant Funding Opportunities
+Do you want to get advice on 
+how to apply for $4 Billion in USAID funding
+ or 
+get startup investments
+ for technology entrepreneurs?
+Then 
+please sign up now to get our email updates
+. We are constantly publishing 
+new funding opportunities
+ like these:
+Apply Now: $500,000 for Ethical Emerging Technology Research Projects
+Apply Now: $250,000 for Open Source COVID-19 Digital Health Solutions
+Apply Now: $6,000 in Fellowships for African Women Data Journalists
+Share this:
+Email a link to a friend (Opens in new window)
+Email
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Now Read These Related Posts
+Filed Under:
+Funding
+, 
+Solutions
+More About:
+Artificial Intelligence
+, 
+Context Analysis
+, 
+Data Analysis
+, 
+Datasets
+, 
+Free Speech
+, 
+Grant Funding
+, 
+Language Development
+, 
+Machine Learning
+, 
+Natural Language Processing
+, 
+Predictive Text
+Written by 
+Wayan Vota
+Wayan Vota
+ co-founded ICTworks. He also co-founded Technology Salon, Career Pivot, MERL Tech, ICTforAg, ICT4Djobs, ICT4Drinks, JadedAid, Kurante, OLPC News and a few other things.  Opinions expressed here are his own and do not reflect the position of his employer, any of its entities, or any ICTWorks sponsor.
+« 
+Register Now: $200 Million USAID Digital Strategy Proposal Opportunity
+What Are Your Thoughts on Health Data Governance Principles?
+ »
+Stay Current with ICTworks
+Get Regular Updates via Email 
+One Comment to “Apply Now: $900,000 for African Natural Language Processing Projects”
+yahaya
+says:
+November 24, 2021 at 5:18 am
+Yes, very important. Good to you who are to do it
+Get ICTworks 3x a Week!
+Get ICTworks 3x a week!
+Hot Right Now
+0
+Your Digital Inclusion Dashboard Needs to Count Harm
+2
+Giving Thanks to 12 Leading Digital Health Organizations
+4
+The NGO Hunger Games Started. The Prize Is a Finance Ministry Contract
+0
+Can Elon Musk Give a SpaceX Share to Every Child on Earth?
+0
+What Will the First $1 Billion Impact Solo AI NGO Look Like in Your Country?
+Recent Comments
+isah lawal
+ on 
+Ambitious AI in Education Can Beat $11 Per Child Phone Tutoring
+FAZLE
+ on 
+Apply Now: $40,000 to Build Open-Source Generative Solutions
+MD.FAZLE ELAHI
+ on 
+Giving Thanks to 12 Leading Digital Health Organizations
+Ricardo
+ on 
+Offline, Local and Cited: Child-Health Answers for Parents in Africa
+Amanda MacArthur
+ on 
+Giving Thanks to 12 Leading Digital Health Organizations
+Current Themes
+Academic Research
+AgriTech
+Artificial Intelligence
+COVID-19 Digital Response
+Data Analysis
+Digital Development
+Digital Financial Services
+Digital Health
+Digital Principles
+Donor Funding
+Educational Technology
+EduTech
+eGovernment
+Facebook
+Failure
+Funding
+Gender Gap
+Generative AI
+Ghana
+Google
+Grant Funding
+GSMA
+How To Guide
+ICT4Ag
+ICT4D
+ICT4Edu
+ICTforAg
+India
+Internet Access
+Kenya
+Lessons Learned
+Machine Learning
+MERL Tech
+Mobile Phones
+Monitoring and Evaluation
+Nigeria
+Open Source
+Project Funding
+Research Report
+Seed Funding
+SMS
+Tanzania
+Technology Salon
+Uganda
+USAID
+About Us
+ICTworks™ is the premier resource for international development professionals committed to utilizing new and emerging technologies to magnify the intent of communities to accelerate their social and economic development.
+Subscribe to our Newsletter
+Enter your e-mail to get ICTworks 3x a week!:
+Get ICTworks 3x a week!
+Become an ICTworks Writer
+Our team gladly accepts outside contributors for ICTworks articles. If you would like to publish an article on our website, please see our 
+Guest Post Guidelines
+ This work is licensed under a 
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+.

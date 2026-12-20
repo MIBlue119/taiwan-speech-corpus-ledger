@@ -1,0 +1,376 @@
+
+Vaani
+Capturing the language landscape for an inclusive
+digital India
+Project Vaani is one of the largest datasets of Indian dialects ever to exist. Upon completion, it will contain more than 150,000 hours of audio across all districts in India.
+Supported by
+support of 
+IISc
+Artpark
+Supported by
+ Support of
+About Project VAANI
+Total Duration
+31278.37 hr
+Total Speakers
+1,56,208
+Total Languages
+105
+Transcription Duration
+2122.21 hr
+Districts Covered
+165
+States & UT Covered
+31
+Total Images
+288402
+Male Audio
+45.63 %
+Female Audio
+54.32 %
+ Total Files
+2,22,39,521
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Digital India is marching ahead inexorably. Digital interfaces and communications have become critical for access to information, entertainment, economic opportunities and even essential services such as healthcare.
+Project Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s spoken languages to propel language AI technologies and content for an inclusive Digital India.
+We expect to create data corpora of over 150,000 hours of speech, part of which will be transcribed in local scripts, while ensuring linguistic, educational, urban-rural, age, and gender diversity (among other potential diversity characteristics). These diligently collected and curated datasets of natural speech and text from about 1 million people across all 773 districts of India will be open-sourced. The current version of the data is open-sourced here. Going forward, we hope to open source through platforms like Bhashini (under the National Language Translation Mission, MeiTY).
+This will boost the development of technologies such as automatic speech recognition (ASR), speech to speech translation (SST), and natural language understanding (NLU) that reflect the ground realities of how Indians speak.
+Google is funding the Project Vaani.
+Explore India’s Vernacular Vista with Vaani
+Explore the linguistic diversity of India in a click. Our dataset is intended to be a treasure trove of speech data from across India’s districts. It offers a comprehensive overview of speech data from all districts, emphasizing the language variety in each district, providing a unique glimpse into India’s rich cultural tapestry. Discover the richness of India’s linguistic landscape and delve into the statistics that bring our nation’s linguistic diversity to life.
+Want to hear the voices out? Click on the
+states
+ .
+States 
+Record 
+ Duration(hrs)
+Speaker 
+ Count
+Transcription 
+ Duration (Hrs)
+Languages(HRS)
+Language Count
+AndhraPradesh
+1573.17
+7954
+140.22
+Telugu(1384.03), Hindi(152.51), Urdu(19.45), English(8.09), Bengali(3.28), Marathi(2.48), Tamil(2.44), Kannada(0.71), Maithili(0.18)
+9
+ArunachalPradesh
+645.04
+3147
+52.36
+Hindi(476.40), Wancho(119.71), English(30.42), Idu Mishmi(9.26), Nyishi(3.92), Assamese(2.04), Tagin(1.97), Bengali(0.54), Galo(0.50), Nepali(0.27)
+10
+Assam
+786.32
+4217
+63.33
+Assamese(387.19), Bengali(192.83), Karbi(83.71), Hindi(72.31), English(49.22), Sylheti(0.60), Odia(0.22), Nepali(0.13), Sadri(0.10)
+9
+Bihar
+5013.32
+25137
+263.11
+Hindi(3977.38), Maithili(462.98), Bhojpuri(193.87), Magahi(100.66), Angika(99.03), Bajjika(83.59), Urdu(49.02), Surjapuri(24.73), Bengali(8.52), Marathi(5.45), English(4.32), Kurmali(1.13), Thethi(0.72), Santali(0.56), Khortha(0.44), Manipuri(0.28), Chhattisgarhi(0.27), Bhatri(0.25), Konkani(0.08), Marwari(0.02)
+20
+Chandigarh
+205.62
+1002
+20.87
+Hindi(186.97), Punjabi(11.30), English(6.64), Chhattisgarhi(0.71)
+4
+Chhattisgarh
+2281.35
+11111
+115.99
+Hindi(1745.72), Chhattisgarhi(404.87), Halbi(52.92), Sadri(26.35), Surgujia(16.00), Kurukh(10.68), Gondi(8.35), Awadhi(5.46), Bengali(3.58), Odia(1.85), Dorli(1.32), Marathi(1.21), Bhatri(1.19), Maithili(0.60), English(0.60), Duruwa(0.50), Agariya(0.16)
+17
+Delhi
+204.47
+972
+10.38
+Hindi(200.91), Punjabi(2.05), English(0.81), Odia(0.48), Bengali(0.22)
+5
+Goa
+186.34
+912
+13.99
+Hindi(97.17), Konkani(66.29), Marathi(21.87), Bengali(0.59), Kannada(0.32), English(0.11)
+6
+Gujarat
+411.45
+2014
+32.51
+Gujarati(309.10), Hindi(89.28), English(10.19), Marathi(2.48), Bengali(0.25), Rajasthani(0.15)
+6
+Haryana
+593.54
+2787
+45.54
+Hindi(552.17), Haryanvi(37.39), English(3.81), Punjabi(0.17)
+4
+HimachalPradesh
+200.76
+1020
+17.11
+Hindi(195.33), English(3.17), Pahadi(1.25), Punjabi(0.98), Kashmiri(0.02)
+5
+JammuAndKashmir
+108.85
+500
+0.00
+Urdu(45.70), Kashmiri(30.92), Hindi(25.51), English(6.73)
+4
+Jharkhand
+1305.87
+6225
+108.90
+Hindi(1205.98), Bengali(41.72), Khortha(31.24), Magahi(10.19), Bhojpuri(5.47), Santali(5.29), English(3.60), Angika(0.77), Marathi(0.70), Maithili(0.46), Kurmali(0.23), Chhattisgarhi(0.14), Sadri(0.09)
+13
+Karnataka
+2625.04
+13115
+162.87
+Kannada(2233.05), Hindi(123.49), Telugu(104.27), Urdu(42.32), Tulu(38.14), Marathi(36.57), English(15.75), Tamil(14.18), Bearybashe(6.00), Bengali(3.14), Malayalam(2.64), Punjabi(2.63), Odia(1.52), Assamese(0.75), Bhojpuri(0.30), Lambani(0.23), Sumi(0.08)
+17
+Kerala
+349.43
+1637
+40.70
+Malayalam(345.21), English(3.51), Tamil(0.56), Hindi(0.09), Paniya(0.07)
+5
+MadhyaPradesh
+833.65
+4025
+65.44
+Hindi(810.89), Nimadi(15.06), Sindhi(2.72), Bagheli(1.87), Malvi(1.37), English(0.66), Urdu(0.57), Dogri(0.23), Bundeli(0.12), Haryanvi(0.10), Bhili(0.05)
+11
+Maharashtra
+1876.62
+8975
+102.98
+Marathi(1037.26), Hindi(798.45), Malvani(14.89), English(9.91), Khandeshi(4.73), Gujarati(4.35), Bhili(2.07), Powari(1.50), Urdu(1.20), Kannada(0.76), Kashmiri(0.55), Bengali(0.54), Maithili(0.22), Chhattisgarhi(0.19)
+14
+Manipur
+215.33
+965
+3.38
+Manipuri(205.12), Hindi(3.35), English(2.05), Nepali(1.58), Tangkhul(1.38), Rongmei(1.15), Bengali(0.53), Liangmai(0.17)
+8
+Meghalaya
+474.65
+2663
+47.55
+Garo(467.74), Hindi(4.05), Bengali(0.79), Nagamese(0.77), English(0.63), Hajong(0.40), Assamese(0.17), Chakhesang(0.10)
+8
+Mizoram
+218.17
+1027
+23.87
+Mizo(199.81), Nagamese(6.95), English(5.50), Hindi(4.15), Bengali(0.49), Thadou(0.45), Telugu(0.39), Vaiphei(0.25), Manipuri(0.14), Mara(0.05)
+10
+Nagaland
+467.22
+2643
+34.84
+Nagamese(296.26), English(104.14), Lotha(21.44), Sumi(11.59), Angami(9.00), Hindi(5.87), Chakhesang(4.93), Ao(4.41), Rengma(3.51), Rongmei(1.87), Sangtam(1.48), Yimchunger(1.27), Zeme(0.59), Liangmai(0.45), Phom(0.25), Assamese(0.10), Kuki(0.06)
+17
+Odisha
+735.55
+3614
+67.43
+Odia(587.06), Hindi(84.20), Sambalpuri(34.42), Bengali(13.97), Desia(6.46), English(5.96), Koya(1.91), Telugu(0.78), Bhatri(0.25), Sirmauri(0.18), Bagri(0.13), Awadhi(0.09), Baghati(0.08), Bagheli(0.04)
+14
+Punjab
+619.20
+2841
+66.35
+Hindi(387.46), Punjabi(216.59), English(14.46), Sindhi(0.32), Telugu(0.22), Dogri(0.14)
+6
+Rajasthan
+945.39
+4638
+69.20
+Hindi(591.34), Rajasthani(187.49), Marwari(158.25), English(2.30), Jaipuri(1.35), Shekhawati(1.08), Bengali(0.85), Bagri(0.63), Wagdi(0.53), Mewati(0.35), Harauti(0.34), Mewari(0.30), Gujarati(0.26), Punjabi(0.19), Marathi(0.13)
+15
+Sikkim
+213.55
+932
+18.11
+Nepali(181.54), English(17.76), Lepcha(6.54), Hindi(5.95), Sikkimese(1.48), Limbu(0.22), Bengali(0.06)
+7
+TamilNadu
+831.61
+4568
+23.62
+Tamil(830.56), English(1.06)
+2
+Telangana
+874.18
+4196
+60.55
+Telugu(836.79), Hindi(20.88), English(12.04), Urdu(2.64), Bengali(0.76), Tamil(0.47), Lambani(0.43), Malayalam(0.17)
+8
+Tripura
+668.38
+3757
+67.94
+Chakma(479.99), Bengali(133.58), Kokborok(42.95), Hindi(10.35), English(1.52)
+5
+Uttarakhand
+411.15
+2061
+24.90
+Hindi(246.37), Garhwali(135.47), Kumaoni(27.20), Bengali(0.83), Maithili(0.72), Marathi(0.55)
+6
+UttarPradesh
+3078.04
+15604
+205.60
+Hindi(2731.80), Bhojpuri(289.72), Khariboli(19.69), Urdu(11.40), Bundeli(9.42), Marathi(7.48), English(4.50), Awadhi(2.35), Bengali(0.72), Maithili(0.35), Chhattisgarhi(0.27), Kannada(0.25), Gujarati(0.09)
+13
+WestBengal
+2325.10
+11970
+152.58
+Bengali(1961.30), Nepali(235.51), Hindi(117.39), English(7.35), Marathi(2.52), Bhojpuri(0.55), Rajbanshi(0.24), Santali(0.20), Sadri(0.03)
+9
+The colors on the map indicate the recorded duration in hours for each
+state.
+ Click on the map to go deeper
+Discovering the Linguistic Gems
+As we go from district to district, collecting the language of choice by speakers, we have come across some not-so-common languages, some may not even specifically be a part of the latest census of India.
+Tulu
+Tulu is a Dravidian language spoken primarily in the coastal regions of Karnataka and Kerala. It has a rich oral tradition and distinct phonetic features that set it apart from other Dravidian languages, reflecting the unique cultural identity of the Tulu-speaking community.
+Play Audio
+ "ಮಾತಲ ಐನ್ ಉಲಯಿ ಉಪ್ಪುಂಡು ಉಂಡು ಪಂಡ್ ದು ನೆಟ್ಟ್ ತೋಜು ಪೋಪುಂಡು ಮಸ್ತ್ ಜನ ಉಪ್ಪುವೆರ್ ನೆಟ್ಟ್."
+Bearybashe
+Bearybashe (also called Byari or Beary Bashe) is a language spoken by the Beary Muslim community in the coastal districts of Dakshina Kannada and Udupi in Karnataka. It blends Malayalam vocabulary with Tulu phonology and grammar, and carries loanwords from Arabic and Persian reflecting the community's centuries-old trading history. Officially recognized by the Government of Karnataka, it has its own literary academy and is written using the Kannada script.
+Play Audio
+"ಇದೊರ್‌ ತಾಲ್ಲೂಕ್‌ ಆಪಿಸ್‌{office} ಆಯಿಟಿಕ್ಕ್‌ರ್‌ ನಂಗ ಎಂದ್ರೆ ರೇಷನ್‌{ration} ಕಾರ್ಡ್‌{card} ಎಲ್ಲ ಆಧಾರ್‌{Adhar} ಕಾರ್ಡ್‌{card} ಎಲ್ಲ ಆಕನೆಂಗ್ ಇವ್ಡೆಗೇ ಪೋಂಡೆ."
+Beyond Language: Speech Diversity
+Extending Vaani's work to include speech that differs from typical patterns.
+Introducing the Vaani Atypical Speech Corpus — a research dataset focused on speech from individuals with diverse speech patterns, including those shaped by neurological, developmental, and cognitive conditions. This effort builds on Vaani's nationwide data collection capabilities and collaborations with global initiatives such as Project Euphonia, with the aim of enabling more inclusive and robust speech technologies.
+Learn More
+In Collaboration With
+Project Euphonia is a Google Research initiative working to improve speech recognition for people with non-standard speech.
+Learn about Project Euphonia →
+Unleash the Power of our Data!
+Our comprehensive multimodal dataset for Indian languages is 
+now exclusively available on Hugging Face
+! Access and download the dataset directly for seamless integration and ease of use in your AI projects.
+Download Data
+The data from Project Vaani is available under license :
+ CC-BY-4.0
+Our Team
+Dr. Prasanta Kumar Ghosh
+Professor, Dept of Electrical Engineering (EE) at Indian Institute of Science (IISc), Bangalore.
+Prasanta Kumar Ghosh received his Ph.D. in Electrical Engineering from University of Southern California (USC), Los Angeles, USA in 2011. During 2011-2012 he was with IBM India Research Lab (IRL) as a researcher. He was awarded the INSPIRE faculty fellowship from Department of Science and Technology (DST), Govt. of India in 2012. He was awarded Center of Excellence in Teaching’s award for excellence in teaching in the category of EE for the year 2010-11 in USC. His research interests are in human centered signal processing with applications to education and health care.
+Raghu Dharmaraju
+CEO Artpark
+He is a highly experienced innovator with over two decades of experience conceiving and scaling pioneering institutions and innovations. He has launched a portfolio of eight AI innovations, including TRACE-TB, a major national initiative. He has raised $19 million from the Gates Foundation, USAID, and Google.org and has established. Raghu has also launched and scaled award-winning med-tech innovations, including Embrace infant warmers, which have reached approximately 1,000,000 babies via WHO and non-profits, governments, and 300+ private hospitals in 100+ small towns. He has led strategy, product management, and startup operations for a new global business at Corning Environmental Technologies, and has experience in a range of industries including digital health, med-tech, agriculture, financial inclusion, circular economy, and more. Raghu holds a B.Tech. from IIT Madras, an M.S. from the University of Massachusetts, Amherst, and an M.B.A. from Cornell.
+Nihar Desai
+Program Lead
+Nihar comes with a decade of experience spanning strategy, operations & program management. A seasoned management generalist, he has a knack for understanding technology and is passionate for its applications for creating societal impact and to extract efficiencies across value chains. Having been an entrepreneur for half a decade, he has led strategy, product and technology operations at large startups. He is adept at establishing & governing large scale operations. He finished his B.Tech from National Institute of Technology, Surat and has earned his MBA from Indian School of Business (ISB).
+Sujith Pulikodan
+Tech Lead
+Sujith is an AI engineer and researcher with over 12 years of industry experience in audio and speech technologies, computer vision, and natural language processing (NLP). He earned his Bachelor's degree in Electronics and Communication Engineering from the College of Engineering Trivandrum (CET) and his Master's degree in Signal Processing from the Indian Institute of Science (IISc), Bengaluru.
+Our Partners
+Want to Partner with us
+Vaani in the News
+Stay updated with Project Vaani’s media appearances. Read about our mission, our work, and our impact as covered by the press
+Google partners with AI projects to bridge Asian language barriers
+14 Aug 2025
+By 
+RAFI KO TECH
+Project Vaani scales decibels as it maps language landscape of India
+ December 25, 2022 
+By 
+ISHA RAUTELA
+Google woos India's booming AI developer community with new tools
+17 Jul 2024
+By 
+VIKAS SN
+IISc/ARTPARK’s project Vaani featured as one of the few projects actively involved in enabling speech technologies in India languages
+Dec 20, 2023
+By 
+Milin Stanly
+Under Bashini, IISc to open source 16,000 hours of speech data
+11 Jul 2024
+By 
+Suraksha P
+Artpark-IISc, Google to bring innovation to India’s diverse languages
+19 Dec 2022
+By 
+Sohini Bagchi
+Explore more articles
+Frequently asked questions
+If you can’t find what you’re looking for, Email us, We will get back to you.
+Why capturing the language landscape of India is important?
+Capturing India's diverse language landscape is vital for an inclusive Digital India, as only 10% of the population speaks English. Existing language AI models may not meet the linguistic diversity of India, where languages blend continuously. Initiatives like the National Language Translation Mission and Project Vaani aim to collect authentic language data, addressing the limitations of biased language models.
+Why is this data shown per district and not per language? 
+We believe that language in India is more like a fabric, with the color changing gradually as we move over a fabric. Similarly, language changes as we move every few kilometers. With this school of thought, we are collecting dataset that is representative of each district, which may contain multiple languages. Click on State>District to see which languages we have recorded till date
+Who can use this data? 
+This dataset is open source and can be used by any individual or organization. Any startup is welcome to use this dataset. Feedback on the dataset is always welcome Comment end 
+Home
+About
+Data
+Team
+Partners
+Media
+Careers
+Contact Us
+We are always open to new ideas and collaborations. 
+ Feel free to reach out to us.
+vaanicontact@gmail.com
+vaani.connect@artpark.in
+SPIRE LAB, Room No. EE C 326
+Department of Electrical Engineering
+Indian Institute of Science Bangalore-560012
+© 2024 The Project VAANI. All rights reserved.
+Want to Partner with us

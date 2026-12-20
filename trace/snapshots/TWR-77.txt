@@ -1,0 +1,163 @@
+
+formospeech/hat_asr · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+formospeech
+/
+hat_asr
+Like
+0
+Follow
+FormoSpeech
+61
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Size:
+100K - 1M
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+reading_clean</code>","children":[],"isValid":true,"title":"<code>reading_clean</code>"},{"id":"reading_mc","label":"<code>reading_mc</code>","children":[],"isValid":true,"title":"<code>reading_mc</code>"},{"id":"broadcast","label":"<code>broadcast</code>","children":[],"isValid":true,"title":"<code>broadcast</code>"}],"classNames":""}">
+reading_clean</code>">
+reading_clean
+reading_mc</code>">
+reading_mc
+broadcast</code>">
+broadcast
+		Dataset Information
+Corpus
+: 
+hat_asr
+Status
+: 
+Public (Gated)
+Subset Stats
+Subset
+Train (Samples / Hours)
+Eval (Samples / Hours)
+reading_clean
+243,981 / 476.02
+0 / 0.00
+reading_mc
+243,981 / 476.30
+0 / 0.00
+broadcast
+76,560 / 229.36
+0 / 0.00
+Total
+564,522 / 1181.68
+0 / 0.00
+reading_clean
+Language
+Train (Samples / Hours)
+Eval (Samples / Hours)
+hak-x-hailu
+103,489 / 199.80
+0 / 0.00
+hak-x-nansixian
+34,992 / 73.33
+0 / 0.00
+hak-x-sixian
+105,500 / 202.88
+0 / 0.00
+Total
+243,981 / 476.02
+0 / 0.00
+reading_mc
+Language
+Train (Samples / Hours)
+Eval (Samples / Hours)
+hak-x-hailu
+103,489 / 199.89
+0 / 0.00
+hak-x-nansixian
+34,992 / 73.45
+0 / 0.00
+hak-x-sixian
+105,500 / 202.96
+0 / 0.00
+Total
+243,981 / 476.30
+0 / 0.00
+broadcast
+Language
+Train (Samples / Hours)
+Eval (Samples / Hours)
+hak-x-sixian
+76,560 / 229.36
+0 / 0.00
+Total
+76,560 / 229.36
+0 / 0.00
+ Copy to bucket
+More actions
+Downloads last month
+256
+Total file size:
+137 GB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

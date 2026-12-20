@@ -1,0 +1,249 @@
+The Digital Europe Programme
+and the Common European
+Language Data Space
+
+The European Language Data Space (LDS)
+Workshop in Luxembourg
+                                 Philippe GELIN & Dhafer LAHBIB
+                       European Commission – DG CONNECT – G3
+2
+3
+    Landscape
+      LT Crucial for Preserving
+    Identity and Competitiveness
+
+
+         Maintaining languages,
+         cultures, and diversity
+
+
+         Achieving efficiency in
+         a multilingual Europe
+
+
+          Turning diversity into
+             opportunities
+
+
+4
+    Landscape
+      LT Crucial for Preserving    European Commission’s
+    Identity and Competitiveness          Actions
+
+
+         Maintaining languages,
+         cultures, and diversity
+
+
+         Achieving efficiency in
+         a multilingual Europe         AI Talent   Compute
+
+
+          Turning diversity into
+             opportunities
+                                               Data
+5
+    Landscape
+      LT Crucial for Preserving       European Commission’s
+    Identity and Competitiveness             Actions
+
+
+         Maintaining languages,    GenAI4EU                     AI Factories
+         cultures, and diversity
+
+
+         Achieving efficiency in
+         a multilingual Europe            AI Talent   Compute
+
+
+          Turning diversity into
+             opportunities
+                                                  Data
+6
+    Landscape
+      LT Crucial for Preserving      European Commission’s
+    Identity and Competitiveness            Actions
+
+
+          Maintaining languages,
+                                           Data Spaces
+          cultures, and diversity
+
+                                          European Digital
+         Achieving efficiency in a
+                                           Infrastructure
+           multilingual Europe
+                                             Consortia
+
+          Turning diversity into        DIGITAL
+             opportunities             programme
+
+
+
+7
+    Landscape
+      LT Crucial for Preserving      European Commission’s    Language
+    Identity and Competitiveness            Actions
+                                                             Technologies
+          Maintaining languages,
+          cultures, and diversity
+                                           Data Spaces       >
+                                          European Digital
+         Achieving efficiency in a
+           multilingual Europe
+                                           Infrastructure
+                                             Consortia
+                                                             >   ALT-EDIC
+
+
+          Turning diversity into        DIGITAL
+             opportunities             programme             >   DIGITAL calls
+                                                                 2024
+
+
+8
+Landscape
+
+
+
+                >
+ Public                             Private
+                >   ALT-EDIC
+ Sector                             Sector
+                >   DIGITAL calls
+                    2024
+
+
+            9
+Landscape
+
+
+
+                 >
+ Public                              Private
+                 >   ALT-EDIC
+ Sector                              Sector
+                 >   DIGITAL calls
+                     2024
+
+
+            10
+The Common European
+Language Data Space (LDS)
+• Overview
+• Architecture
+     Language Data Space – Overview
+             Platform and marketplace for the collection, creation, sharing and re-use of multilingual and multimodal
+
+     What    language data
+             6 Mio € Procurement Contract from the DIGITAL Work Programme 2021-2022
+
+             Increase availability of clean, high-quality, compliant language data
+
+     Why     Support the development of state-of-the-art European language technologies
+
+             Consortium: DFKI, ELDA, TILDE, Athena Institute
+
+     Who     Governance: Member States representatives and Industry User group
+             Stakeholders: Industry, Public Administration, Research, etc.
+             - Technical Architecture and Infrastructure                     - Openess
+
+     How     - Governance Framework
+             - Promotion
+                                                                             - Respect of EU Rules and Values
+                                                                           - Overcoming Legal Barriers (IPR, GDPR, etc.)
+
+             Started in January 2023 for Three years – until end 2025 (Possible contract renewal for another year).
+
+     When    First version expected in Q4 2024
+12
+ Language Data Space – Architecture
+
+
+
+
+13
+Alliance for Language
+Technology EDIC (ALT-EDIC)
+     ALT-EDIC – Alliance for Language
+     Technologies EDIC
+            DDPP Multi-Country Project in the area of “European Common Data Infrastructure and Services”
+            DDPP Multi-Country Project
+
+
+
+
+     What   Build a European ecosystem around Language Data and Technologies
+
+            Federate data and resources from EU and Member States to boost Data and AI competitiveness
+     Why    Promote technology and service deployment for European leadership and strategic autonomy
+
+            Coordinated by: France (Ministry of Finance and Digitalization & Ministry of Culture)
+
+     Who    Members: BG, CZ, DK, ES, FR, GR, HR, HU, IE, IT, LT, LU, LV, NL, PL, SI                                    –   In process: FI
+            Observers: AT, BE, EE, MT, PT, RO, SK                                         –   Interested: CY, DE, SE
+
+            ~25 Mio € Member States contribution
+     How    ~25 Mio € EU funding (DIGITAL Programme)
+                                         Commission Implementing Decision (EU) 2024/458
+
+
+
+
+            7 February 2024: Set up by Commission Implementing Decision (EU) 2024/458
+     When   Q3 2024: Fully operational
+
+15
+ ALT-EDIC and Luxembourg
+
+     • Luxembourg is an active member in ALT-EDIC
+
+     • Luxembourg’s unique multilingual landscape
+
+     • Relevant Initiatives
+
+        • MeluXina Supercomputer
+
+        • Digital Luxembourg Initiative, the Luxembourgish Open data platform
+
+        • Relevant interdisciplinary projects at LIST and the University of
+          Luxembourg
+16
+Digital Europe Programme
+Work Programme 2024
+ DIGITAL Work Programme 2024 (3 calls - Closed)
+DIGITAL-2024-AI-                    DIGITAL-2024-AI-               DIGITAL-2024-AI-
+06-LANGUAGE-01                      06-LANGUAGE-02                  06-FINETUNE
+
+        Alliance for Language          Alliance for Language          Open-source European
+             Technologies:                  Technologies:               foundation model
+        Data and Finetunig                   Ecosystem
+     € 20 millions (Simple Grant)        € 4 millions (CSA)         € 25 millions (SME Grant)
+
+
+ - Support the Collection of                                             Develop and make
+ Language Data                                                      available one open-source
+                                     Support the Coordination of
+                                                                     large language foundation
+                                       a European Language
+                                                                     model as an infrastructure
+ - Support Fine-tuning of             Technologies Ecosystem.
+                                                                    designed to be largely used
+ Large Language Models                                               by public or private users.
+
+18
+     Thank you
+
+
+© European Union 2023
+
+Unless otherwise noted the reuse of this presentation is authorised under the CC BY 4.0 license. For any use or reproduction of elements that are
+not owned by the EU, permission may need to be sought directly from the respective right holders.
+
+Slide xx: element concerned, source: e.g. Fotolia.com; Slide xx: element concerned, source: e.g. iStock.com
+
+
+
+
+19
+

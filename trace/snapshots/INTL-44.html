@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2290076" /><meta property="og:description" content="The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), Government of India, conducted a Multilingual AI Work" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image001JF56.jpg" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image001JF56.jpg" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="eaa3aeiacolscjqacqlqagyaabvsortb-f-4af06549d-clienttons-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":8,"ak.ipv":6,"ak.proto":"h2","ak.rid":"1b1efdad","ak.r":19442,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":65157,"ak.gh":"203.69.141.63","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797736033","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==CzJU8WJz+NgBP5Xnk3XqSRqML1k7ouwkPCYZLSMfm+6ltMR6TSBMNG4imErP34pj9E/sMSDkBpS4HHpeMcZ5f91HfkQWoiehHA/b2g5RzN2FitPB4ZYOd8raVq4Su7l5uyfUyPOjH5YoaX9OaHgDQ6mOKwlruUs/73wLV9Z30LEfJrxJDniy5d/MI/1AQWY4TPaJDNsuwpY3NDzYG1nnbdcDljQZRTozKFoXSsMwRgOqsPDQpLI6EgRLTgnQGyCKpgKrKv3qWuoe2zNeKMm36ZJuUeBbRyZejb/eGIHsOB28a2HPkfpfT55HXlS4C9HOe8sDb8CAVk/+KPwmwdUgFz4rA3YbjWLEfNDM0L/VRI6Pq+bVTLKnQu2porx5bqPUnO6LUmLm2KS4tXsN+HvpBiRRMGb8XMVmXOTPhFqc0gk=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2290076&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="xVU7KkRracI/iguMZ2r02DrKnJbTZZwZocWWzNLfCoMjPl094Kc82k2dNE3SglWOWMlbJf0rpSTwJB9NMhtaR6yDjMy3kTIkX5Jis9qHDz/fcl/4lYsIb3By+z+fAUe4RjFrsVCklrOuR2eezv3xe3Iz3+T3LusWXa19kUIpB0oEFfiZOjOoCP6qZ+GrMmi0o7ch22sk7tmVKuXIRE1BX+4LQN9v8aqiPFoZanrbKQlNSR7DJ+yIB5Na7TazJ5ttvgGrpnxx6ku5q9SvVQ+zt+wvf9wzwjBLqYa/1L9cno0insYUjsiw+1PZdxpQ3WaHJluyROEd0XrLC29sfi5dcG4DljXiHDu/vLvM1Z/7OueP3BeTJONhcJFOH4yT0i9gdzbkASZ0BHWn8/ATbwD1JGgzK/9QcpacpwvUJ8YfRRale6gEC95S6/hPUY8LBwj9fOR8vFGgXWwEQHS/e+8dLkDXZAmtUo6kqHxGeJVjTFEbGVhQpEkJMWG4pRTsnBzWInFT+OnPGE9t1RgzEEaTQOn6c7wME4gY9g7vAc9iQrIgnX358yyLsZ8LHvnAVYG+BG5ruBR0KCtnbegyH56cVk4BLxWnc8pzJr8e+yrs0lcPhdAQx4MtKFo186AaS6jnYPH9ZIc0x5JxD+MJnGoHuV9MoEPfhkSQgALOQdKCpT3nC2HFUFcNIO+S+OhbaEdxnMpltprUVqL7vGTnE2ybQwVmfwzzoP9S8Z8jxIUeCoLTrXmFBPaWK41AcEPtsedPh6ATf9jYZ8DUb29jfXUSMDx3sI8+5HsFfwHu7P/j/h0UaDkJY7Nojl8Q3M2+J0srC2jHlACk3xnJee+me+drw2+qewABgQb5+YCtkP9CAuiv4H2P317v5XAYhEJwgqreXRCH60xPTz/+vDiaUr/z3UMWd+DZxp1hMs/Z1bF1D3NS9gZPMP/NsfVssd3tcJVjmZWnAde7W+xWzRJxB3I7dxea/ZlqWuF1ubEv9mMCVkZ3kwiSJYSK/+Ff7wXCGtlEjtQQ1Ojn2g54SNALbohCZchclyhb97P3b54wvId0LElhyaOzMPA8IpmNhz6kzxLMebcqRepmh3Bgf+1Pjlo3YTIy4MDlJEKPoc8LxPBvfz5KLAhfV8r7dXpeVDRQfb5zyMjaTSIo4G/2ST+WxkZosodtaH0KX+wFvLuMatjNkEOg0S3vkOyqYb+wbZdetWDhkMf859a6w2QRIcmsNHKL8UDnEmvH9L6snKfEsTVfjhMpKOI4ylc+Jm79KnVLYazR+RJ0vv6R1Ekyl0GlUG09bWPaJ8sobjOdZytv7vq9q+AgOJMhLt83V3hWSede7bBtHpG3mhu08+Xtg2iCjvIQmYyO3nXEDIOvX1/cRxelvzSDz9xjLimfGDqwItq/DOiF2EGbV7c+zI69HsAJGMV071TK/lts86AavX7Ph5/5ztcTr7+S3h/0XLEUn+VAFxoKNOVLmRVfZ+ojdqIXXMZ7Eu2YAug89es5iDzZqJe6qvBCCXlALJ3cgQoK/JAr/FnqdcjAAGM0FnogsTFEjlM6ijjT8Qb0yGFYNatkHHTXDyWE9gmtn0QTOWFbpV/Q7jeIPXE5HkzN0zsMjVg6uY2V3iFx7dIUeIXRT5Lxak3QK1Xx++KFIHwPzQAkRQSnCvvX4q+ctTAaE8BAYlqagOImkaXn4gOIA1dI6DHhpoJ6ekPIQa7rySf1ErIPEJGteM7KTxele7T/MfoMJoM6acZeyVK33f8kobY7XYEv5i55HdwAIslNO7s8bh9eEW2EWuuYXJcp2nqewQ8zbfvs6C5+8aKBS/R+pMuvpq5JgpcHrwjoWXH3PcKz3bOwlKxpyQ2xItrVher3rKgmJ/6rwLkLAT3mBET9ZSWaW79HRivzp344qzDgfICQv/11G2YfvnZXlMKK2txF2qmxF/j/kZuuJGl7eg79yMUYQwf7SVjgKeo+i/PPvMOEyiPecFywAHQ0R8a4TZCs2EJA52D0ueJxG0TLjCBczEQlQsp1/TSh5CkoU2jRXkQaSJVr1yDkUDlXle9/oQbPEvICRbswmRO6NuyG3CtN7inyIbBU9Pw8u4Ye9G4LQw8G4U06TsUnABSrUtt6/lYAKLDVdB/tBiIuBZMtQKmzDAHG3kwAqfB1Aw4KV8nOK9niwWlaD99aZwFkfjrcmyUN2dSnzVTEEDqeIOdupy4m4KsMc7KOvtZZuaUT46wDy+grxLfHTMD9aQqnRaqlsZYaIfBbYofoXtRAKhzcf/Vvu1q5gXp++iJScC7XcHyYoR2AbGiKkKw9/2kQZ2JB0KoSwjnlm4iCPS6FPfQWnKVgIRXn7NXJRXTo2SRGzRcIcX7O7TdY07Yazg7NVXDYaXuhDZAHe2AW0kW1hBUUBCkJX/wog3JjARS/ZmEsunj6JdFLyTv8DkZLrslLQwhKScRxS8qm8s65ABMO/dk5MmtSTK4NLliiC/uJra19xVLPbgT03i+psUd4MZCHW56kPMU/JuyGskmP1qsp6h69MlGPFxhHKURYsupx1PpzTZH9rRV8cvZCdgnTPsf5aeJWDrAZ5EG+01mTinMT9dkGtqQz2MOhTbNcqTLS++BXWGS5X/Mri5di4bJwRALKWj/nFG6DOzhtg19T4Frmf7Z9CJPyCwSr0IWztcPdxfRDSlZxGG9T3Xajc5mfkHhhEHgkb5TYV7M+b2T8xKOQP2dorIVzqLQzVnVPPW6VJDiEhLUk80YgqOWxaDdf9FL4BJ+z+GHXbongwWsOLjKa0zx6Fps68jM6ADHz3lEfM42RO5XNUcF5hnuuBAI1uyVRdogktW3rcolSGaIRXeW45e0aq7n4UCvP1tWFbT/uR4sK1IVea9AXQF1NmkakJpdVF12PC0P2KbIzmFgaaSuLhmdg0XXkFv8KML03Q9z3Il4W3oS/g99f+tmJ7p4BddvIEzUYysF94bGavKgLr75hQ53YacfOXKNEIpQhoXqhqtl6MBl+PhZ2sFZjYGnrSOHTj+2HD8eOnTJvlwJFlquQvBzdSLc/C/nLQDa2LsToDeRMmT22NVP4BY4QYw7A0D78r+biQg6E0bTZCC2ukc/gFHe7jotxJAxed2K7cUaufDBqvfjkHRFrU6s2YucGTX1qEsUPIr0J/TWiNgGlGosaQfcQ8AZ4LNlhPoh/9tHDLfhb31uHLC9VkacFiApYlhaViVPoJ9FVhTSHrwEj7JJTsUFvmEIm0N5CvI1t8rY1hpMhqQ1hX38RaZ8ffQUmeRwC+oawIpB4ThFACpUwQiAis8K3A58Zxom5b5ig1J0+tTnEnYypUovfvMEO/YPn+BGyL+xKUxAnuc07siMbjOdANvqRgGk2PvhjSFVkKAgVSJ2HbQbTZ0qAcn6Na5RezMjUAZI0kn+PF56typWLJuGUqE0vy15GbgXvxz9k3pYT3D9QH5rmJR5cOmiYh5H1YgEP2uUElgH3ajtl0Sb07icrDIbPBw7Yynel+vqXpSF41ddASD3hyMK7I3l66voZ36qPizGY6fMPyuUJmnJqX1JZgRCmQaksk96LepeBALvzwwYmtpC9p4TvZWbJkJC3ZR6zjlwXah53ZLvbrhXL1lnmUrBm9n1f+BWGIX+f0nr+dhTgrcHjJYT6f/yjoAvHd6fQzPy+uWIzs4yuF3RdFIJ4TSWaGvfXAGuVTn1GSvxEh0VDsx0ERAS2o3eza3rN2X7PirBW14dwv7Fz+HHkVs1sCFEVmu9szGKlMnu1+HwmRh3MNS5EgAutkSR38fhpFVpGIeLzM3Bqj2Pf7vqiQjVStSOxcxpdub55K23bOWodmXOrc5SnE694fQBJsCTFlFd4cKi1FKKvko+gjsZ494dJ9mobKPUYyHI4zRWcYJbkR5IUboT/B1PgXb9DRokSxDstNkhqwhAMor43OEiSxGpmaDMZXMdtUOs4H7Wbovwue8r14vxWnwt+Jr0Rr61YxobDEBhYck6LSznZgYz1QyXvW/3j2PXVBHLok9qwtolMzN9VXF3zlckJKanCMPez/rAp399o1LbbkEZo/SceznyGwaEcZf/M68nXZaJuw6364pkY5KtGGqyUaGdKtfa2D/6B83Ec2frlNJdJ70nuesYcuzlzrrzTD8sLZbYdWRQhoiflk1OIchoRnO1JYtY7LoOLlcDIgNV2/+h4AdrJTKUAPHVTPJQozha3s3DtbilkuXm/zA0cfAaoo74PrhWS019aYosBx555n5chHk/aR4KxMuiD31wbOqJiMrYzw1Phgqa0ca1rgyRMq6YidRS0R8J1yswSGpbr1es9f1C/Gv7hxdr4COk4QekB2HdqU0/G+608ubruNXc5MqRXTm8yQomk+JM61ri8+nx3Wy5SiF8kDDedqNo8KrOF1OwRpb9GMeyuov1eXn12XyZZj4wu7ETqHV6aPgEQOTp1WlNrgJS7IHZEK1QuiXmft8qrLM5oi5gjKcLllFdGYZ0K5lwAGb80UAWzGhs+6cdPZkIUvPfDfcXbzN2wl0sdSeuBX88r+CTPQEly23btkScnjKg2jbYyZ8F0CkFkxfpfzOwQkcmM2+GWQzr4vV7sCXyV2Q+r17Bi5SAgOFCvjJd3FgXsiHZKJj8hRlxsWFBTUuXlutEYYxeO+ur6jHuXCZWjCeXVg6cn7LAJw1Y9DYGSMEymp7Qkae7ruDYJzoRUyJGwM7QXwAOhlp+r6CsRDfXnUd16KBep+8yc+lxBL7+HsJi8Nn98qedWCOyhA2c5ZaM31/S1DVp9mOCswKIPUYleq+0cXAWqU1WgDxy36Pwi2YKGF0RK9xYAK9usiEtqlT9AAGanxO3xrik+iFIuhd+q63xgz0oqXhA6C+ZvHohzuKZCrb5licz9M9d1KxPWgpYxcQKF85vzfDD7jvV1XYoop0+TvhZrSphfiJ8W92HZ2JxYXGmIqg6TvBDTdSzvYOmOpbrVRFfbjfRTRdLeUKbn30Jgf0nlKM58or2VggpZ3cPhoMRpldbJcijQNesooPqPqzlTLXrvklJ1gNcHm1+dYbpDSLr37fDZ4zy1T7Nd/YSaz9tBtCjgmQNrwjVuHT9+BbGLaFgN6XrKOUJpt+YJiH/snupBYwZSI9OIvcb8nyvBrM9W4cZeIXkVAfHFLBIpDbGPnj56fDfQAQXm8JUfKz7cXfCHxTdQsvfnkvdvmEMrSCdasd43M8SBd60AuHnui4yyUyc1Tm88eW+n8nHHaubWcWyVQwYK2pPOVSdXQdV6ku433z7YBeMdO7gustSow/jKn/52s7jkb4E+0OjbzG9Dv9ubfpSrG0PXzyPb8dHDAtYGVcjjUo2NSqoVpJsTTwVqN74rMe95A/kLZ7CEJlwTLM403/eyuyPYvum3Ckn2SEsBv0xf+HNPcytrLEu9OZo6m5ZK3PYB0LHtBsiTQqi83I0xsnbbnfkkuMUWymyLInDCBGolEe6a8+nutFGOPSQxdSYlMKsmjGizKWvt9rbS9rj4DLioCxmRzP55yMnntfXDMsttjuchWXxEjmgO6j3+ybC6SZ6lHSWXsgTaxVjQZmGZX17GsmqRRnvCPwGDeYfX/V02qP4GIFHCkam/iOo8xKoxrQx3ByaMF9JAV8eO1DE6psa534THVCPKXf1JfLkw1aoQCsvphzv1p/9hXSRxXtGM2MQ5Iy78figA/+cF4RQ+gdk18uUy5zJdJrLCRcfSlsoImk+h6mvIzxwKusXKJ3Iq1LngUysQcRzYSh/6UVdUzMucyfMMeSJpHZCxELjBPm74bTtB62flt/KEob4BnsIMIrz95deEGjDUjY9/JXAoKgbgbOFtHy3JPYlqmIv00le0twzF/0M3z8WkTiqoIau7Pugg6G8XjqA+cL/iY0gQGWUNxnaLYM9j5329Q24lQPOAdZyBXMZXU6G5z2i0dzh5TrH+6jJ1MIbpq6l9m5CG1xqHUU/gpkUs5bfh4kkw5rLDcUWG/y1Vtly91f6hSyAKAmGSBVM+1QfVxr19XIaliN8mUJUkU9Fxr1fCckAS9eZakyLf9IWc1e/wd6XEgWxmotK9rVqCJkIW3CNIqkDCiyXJwU0kspAErpmmV/TFS8VsyOiJa/NPQSWKNJlQ6wN3TZXyeZpdcsP58grTThokryYZvHu/9hZmBzCqivY/5OFBNBHw5l6jNYAnP7Nz6Kbctu72zC+5VLbkLSvIakgbtYI7VD2XiZEorwTdJ5bhQKq1w9nA+zpGip2KWijpuZG/IBo0IgdY36nenbt33KS3Tqic4nHqcFBxYSrkChPm8vSnkR/llPVUbRgmdwwc2G18AB5NvK4b4gUXpOYlYMed5a1tL8cukLpqCmgRf9og4u7EcjPiSINAk5oC7Vmvuyr8y08l10Uq3O3sVH6WoEwI+INAx/efPn1sotReaC9FI273r3qqUDZOPEMChoCErZxDB3bG8Fd0HkCC961WelE2nMIRk/DgRh+85A1Ja0QebyDmHg8+kUpi1kH4w08n1Qzmb0DECNquwzFDHFpH6RLxC3hYejRFHwW9WpLEyYOcr8XThbAHvDRucOiDu3dHuHvRtOR+rv/YL3k6nE0E7miGKO72qC3h6WtvPPoSnE8pd0vzynA3j1R8cucfWwKMsrlIm2rTLxWexb/9va7JDUDSySnbbC7v6u4hTbiEPiLyAkhh0rJ54dTo3yJil9HPpNSjds1GnfeVeECPpP4O8Pkwm6W37q+E+USqPVpITG3DE3UizblEk8tBUERzdE4TGazYP6C/wXCRfRMW2HE69jCDA7ZJ8Acq0VR36Rdr7CqS1l6dyqaZn+gUplh4bRULR2/R7RFNwDxr2rpgZWl5SLyEDOm7Gcjpth9Urbs7XKs5BuOXNz41QsLG2qqpLSlNW2nTa5e9wCkWkhuSFqCz6W/BmmhkS6LXxzz0vHd3Dijp9bKb9vspvRtxvUKjkQQcLg3EiffrwAgERcSLehXLhjL+eo6tst1Bp1iCG4CSVgwZOmB0Z+j1Zc6RX4C70W4SoJxMnkhkutjqbX+0qxWtMmf1b1Zw78KC0a4blqsLjecD3j8oJ/8dXvL4DhUojYtWZ2Ra0Nc+sBMtTmVSC8+lsWgJbf9Zbkz4zAyZaSkODb6HmUmy/aqi/L9g3q7rXMYyjakUqXdDr4GgePzZmcVp5KkiEcpQtJ/XgEcpSpV+hRB6g9jboh0ygUp3wecPAKRmlWqtluTdGdPMnD/avKY1M7kn4L7uI1/Pg1OZ88wYu2mcOIGkkFoqAB8a77cd5zaweN6QlHA33cH/UIxkZrMYQ78YwWsOg1Lc9LyhGu+lc6SKkFIEe3QCPKc3MAnCTUQ4rUv6G1LTpZTlGPSomSJmPby1XSRotgd9JsjQ8oPvCQ7HUvl6IYARpWl8rx9Yo6Reyj9il4GLKyX8R4ZW0DzOtdpopQzd8ewwnD7ihX63fO6+ZEFGh5N99rrvOmIh+CjRh/qBrTpqw6RMSBCAUti4iixzOa2RYW11b14BIvGISqHr8e7VuFekLnkkES1fpJYCe6Mw7lokGutmZLKJldQbJON9e0X88LhFz0AKnVybu9ElsqmcGqXno6p92DStdkKQA7kDZI9oOOHpVrUTxEQZPtzKEY3LMCh1QxAxpiDkdQLpyx3PbnpGY0XPpvG4SVIRcZtf6sFBcHTePs6n5lGBiNdCZ7Osvzo+HgK0AgebcpTV3bdLwzhYPTdlvhiatuxlnRp+ma/ZlH+XpuOKbs1Renzg+AL1LeWLgVc5tnAYW6j9jAcS3rf6i1Ugb5m/aDrAdf/dIJ7/7nYQUl2vlOFre7F5WuLaZsejYZklwVyRhhmQg+Or564wtNPuR6peFoYEj6GGnmqJ8VzY+q44HZfeIgDodNlgIntn2HAxv9KdICoMbAciKFg5CRQlgT9YFnO50/dFlNN5ioGILVt4imXhF0F8244MbMK0+efmaPc9QuD1lNcU8vr2qP083WDk1nxnw3jrFlILdTs0HbTSpRmJdLFOGPsbcbUZDX0BlOmI/kYSPWSsEehu//g8+6NvU4EncA8koE/WTX/6aDzwkHHUBKp9hkB0+SrJSOaDkmCH7CLZIOysS1VAv/MRseMqu1lSevD8QbKBxf7OX7f6Fbuz6z8JmdtNvcvmKLdSiX3icHwbqBLqVK7CrxTeRS8ZFmqE9i7od1Y15RcdPTI458RO3GOWn/h81m90a0SUcgftYCeoSn7ScxyuoGZSTcn5PFoN+YY3SxE47PTj63Nm2qoqUktA2GFka1pK+CBXh/CPEWK6LUkw0xNh4SgfumPLp1fzLbObgD+ad7HpG7S0zOWegCzCddeoUkrTvTqogPixeDPCCE1ui/TZwFMLe/3AYZgrcWfjuk3+2IKDzvajvQNPPLLaRkUATw5XXMOL7znA8/yUY6U3P3q/eQ6zL0skphRC7tAShgFqUO/PazKoeNwxYmJ0dNBcu/Fs5gQRADwNOnPvYTOHpVUKlT73O4MXOSmHfHFMPLBdAjs13J72xY+lFaXq3J7ttEYDXzu5ByivqYcyD2POosmJ+K/zF4Bu75aJqQOKxSQAQ6yP9z7oREt/MIgIpajkhhnp0Ma+tXsTxrkso2RTfnoItIVWQqhMH/QD1OZYUM0ujiEGLWVMzHfhQGYRKcYR0JttyQJgJXDoxr0lglTmgSLbZ6SKqUAI1MSMWaz+Ra/ETwlevxq3Zb27RhI6x/frLrBreK59f+sNuHk7UJq2tbJ+dWz+sW1/vaFYv8hJIS6hNXk9uApY6yGBjObGhfPK7TJRkrTifUemTJBt35sZ9xCNeR0yLHg+VGEf6Iv00rsI9y6aSJ017Tj7exMta/2ZdinDp1l14hcE9pMs7hYUXOoSwPi5JVbAwPGOA25XapVxDTPa18gUpH+bJ4odVRYAYLmd97Vgoj//4x24Mx9Q1pcZg41L9S5ISy7otXMcM27QyFEywNswetpC3tKsANvvcQ+ej3KZt+sN+nWZEiHHl05gdVXwY0DEcsEoihTObMqirj9Mcr4Rqngh0RvSPJw+d9vy0JYs1wE7LUTflaACo4r61rEl+WLNJsSh6efQL21RwkG0HKhG1EpN1HJECfPfZsgB6GAJcaQEKjzMEkgSPm5Ie+AkTVLTZzNvbkQsLPPjDvNf6X40+0sVYL+eM+sfNahwuSIFsbtiBf7sC8/E0gEM60mFjLEtrOU5mMU4YlCW+557nzniIQ8GgmSp+qG65DnAPjfN30CF84bQYajzqj1p5C65qQCrtwmBRKctO7WKdYkI9KcR5OjEpYv9I4jIKU7Mf6H6nQcOPDsHWU3cRE9JQkO5Sf2YPleCo5BU+rzgjbB4EdUlIMyVu7ByHUSHvCQ2QouRyUrFP6q8yvdIDeEXKKG/mPaIsID//6zLbJ306ll9C2beh6oWduVs6EcLGebuCMF5oeeqqT4cgP0YfU0NobqTiFCoe+Va+Vlno1fAzoNRZ55WNYQUri4K8eY+F5BprCydgmQRRlfBq5A2X54PSpjQCRF9Fhj3hA4aBcxqNYKWD7iHedHskUqHpPMHw90su/nUahWAGsTolKpV02t5LEQE/n9qf9yw/mC3PIFe6mCcULg9m4/zguR5YhyQwQfH0JZKys4JO9SVmow88yF9y7iknkKE3n7CAWDFMBFEKK+d53a3hkF9/PplFB1s0xXAhWBagkoMBUSro+diE0u3yzn1rMC68VFX5x5XaPOuq85LK4RIoTaFHZiAiSGfmf1+TSfHpYhHNHJfof2B0m1zIAtPhZlj9Or4KZcq9c7wgQeTNW/zylm5S5f6STFl1ounvhSFcZp7sqa9oRdQERob6O2qJLmSV2vzSanDYaQUiBLqihN4szfmc1ykLnyIzMD8ThSEaboIOLwyFQNRYCHJD/OEGdqdu5cuhY/wLrG6tb687xZgS7JQpGPCmfOMskTQZGHQkJnTozedChAaV3b10AZyWOV1JNIbbV4UlZ+ZENUNdghKkvH1zhcWNq8IMBr1k7vTnwpGOIQxLxf7ajdw/7AGLVD/Xm06L7fq6ii+6mURqaJlaqZ2N4Iw05yjAiz4SwuanNRG0smoih+Fd6X3yqKy2qKfcJxq1UBKecX9cEsdhIokOUeEBfhmHyNif5SzoARu3Ns8pQFI/o9w0T/mX+BxV3ya96yTEmfD0Yn6GGXS5eERhZjme8smvVY809vaTLFZgGpBH9MnrIWikF2PsJI0v72OoOWk0MBDOMrV3Qafpek841bUWVqwHrZhPpZhmRi3Ff/U05r63Dxvm56K7y63XjdKIBPqYe26tmuzTr5Upkzzpi+H05j1wWiQQbqeeX6UHxGobe3VUXDWBqOCK/H8xtDx/H6lwYc89SBfjFMaZuyfaX8r7v9eOOuCxgFivWEacq9U2h0Zuwn5mOW8wObEnxNYchd75noUnHoZMeIf7tJ+nNxvDFkcpiFjD+Boy2i1s1dYDYWDTFesJ6XpRwqyDRfEW1dVnUzsLbKq8n4YoQUKPYy4BEE4XlZikDElhvLTK4ZhitTa+GO82X1ZrvW7fRMsuHjl2WxHwdNcNZqn5Kyrp5TEuVg1Vkqlk918eX+nD9hy7V9eNWFsdJQVGMwUDT4/K0BU7gttcYXstC7kiKsuFEyCilOc1vfgAh9iPF3XzsDzRlmBtsBVK10lF9PSIvFWZP/JO6RF5nag66k+euI8mTTQiZlEUPWEC1q/gaq0Oy8M00+YBq2L5FSAJXxRuoOdDfERTtX7/AnysWrtInj/bwIjPDQaGESYVuZcYD4LSY75vYnAVLIIeDBBETO6UYw6zRAHpSp7VrrMFxY1tW7xtorB99agTkRn0szoQPEUHJtqBH7dW/UeCdTWjqpaf2Ps30rfqlnwTgvF/QBPyAWFYiqvodXDqlIjy8qvbMZrdHQ4hdcamsRa7hR2qQJp1uATJ4Vlj1iP/h7cQNhdnzDANaO2epww4kyhpbFi9vpXP9L0aZ1U+A3izdLDN8nBdGO6R62aWVC8j5C54+1T4cEFsTCUIo5PytSdYvi+kCrpktpbNe4m2F2wi6NEnJ8sMzm7hQkFELCqJeyjtVnu5qRPO8BFEIVHnEzaW/0rydwVMp/phLmoKOAqWXxv9ivZgO34w8Y9bB1pWRo2uIJDibuVgbfHlFH1+p8KKQVFAT613XgaH1fwnTPkhy5mfX1qjSTqxjaszdu0y7vDxXBOUdnrCZ5kviUG9EEQKh0epNvL/fGGrKoRGWjuEZ73h62HB4otoVPi1SNDhxDboXDnvrxSA+D4OD8aWi7RWT+7jPEZhCwygbXDPIW/vm96IiDaP21X1s82WewFu4W8Y15lIneSMQM/AR7ka3H0AyeVgkIY1YQoaqcoI8JmN1hOGTKEaGrCcHa5cVLs4MTlAHlMW5eRIEVgTszIaCHDovBNqO8e5b3rwVRnDvswrISqT8HJ+HwFqxX26NzpAP9Lc2XShwSjojFpA+RPEQY84uY1uKCAfgBsRoEIvLJUoeQqqxLtLVbIKVK7LzwNDfLEq9007hIYTiRt41j97I5zqzXWnkmyQd+Kh1Cr2VRfQ2iYVww0FSk5zxMiw0NuRHlPGVYn9JHt0EPdy+QYNEEDQUo4JBqOYyVlKqMFopdrV+nz2bDTVCH19K/JjA+UujNJfxyGBCM6kChifZsr5tnSEysg2GXBoJRKG3shywYrUwDK6dYX01/Kf3tyc6VBd5XaVdGQWhPm2oORqaNbJGRkwiyfC8XKlFR2V7HnZJOy243stEsu02mb0vshhxCRPzLICG6vas2dnvx9xVrdkZM+83t80YmW5IpthbCF/w3APX4Y6/3H1lYe0sHO20/fcEknSl1olFbP2L8GGFkqQJQerZzjggj/0uG0Txq4Jx8TZxyuFQRXt3MZa2SjkzOINhkX0coZVpfZdDjbsa/aUYEBgkGaXm8+9hqGE6HBaA1foY9V0huF4rcAxWQtiBhQMY1va+AIDuVn/pGSCdDHeHFWZyqKBrrMnGAZ/p2ISgfrstCctN90jdhf0J2Y+/IfbEn73dQRAE486pcOOtzf5wj0Ej+7fnTzoaHc3VGdRJWh0U0rKcJR18Ty5YNapdVhPXRx8xctclxO8U2st8/VDQ5vY31dxEGcxNBjYTR84RHaUhtHJ+7leFJanVTfvX+Ccl13vMiHd6/T1q+3pMOMJwWbjM8vD0GhXLIaz1KXJAVm6SrM72GsBlnTi136Bps8Sp1BmWIOPegwL1hJFQ/efdB0/1wvXbG6AUJy5hC5nEv+rhrDoLT+3oi5ZiT0wSF14641G3+MP6dGdm9yYfvE6U3zff4fESXUcuJCXpu4MAZlxmLpmqsByhnFofBzTZjo8Jsi6Rs+YJR9bfnqznz/DiZC+xM/d7rEbaMumbqUGrG63mtzlDMHtOPChnFRu0uO3SOwQG1w/ze6c2BDLycuL+WoDh1srN4JnAPtsWBXo8gy6CtTB945RTyus30q2ZzZnl9B2b2wxF6mQRsbq3RrXcl9KmarM9FCYplYvh1x1y+VPSGu9Fl0c6pUdskRCKxfsduGYFDYqNJ0m8WQUoZkGYyQEcPrQOaCbEaqezmf+B7UCs0ChXK5Kyb30DtuxHWBL3bEb5LdmfTVdSNz7F8vdt1uCZGmj2Xg5dekxHJfnG+mM2i5lfINezsChOZVp8ipXc/0jd3XUjyGTOEW+eDcY96Y6zvkSV7YFW2DCNt7Xv1uZ7PcZOuKbi+Tu2THUIGPKcJt9gvNeNpWBdNfD2+7oFyDeg/uM7J7OcF++Q6UpMG8VTFNlWUp2N7kQkYwJC4mX9Aw2DXiHALsgbTWgJiO27FeogtQgy1w/GMOVB+5VnyOQqbAl+Jxy/5LEpZZO/6rnAPdCvXeXJkirzbQ4XaX/lSToEGcqqWabuJmS11ZvJMGaJrXaIios2/VjWuNZgvDbzaCwhHtQV3phUzIkqnsRWfHx/y22YJbf7zJdG3qpUTP3nfCTWHqmujp0HJIk2lN0N7+TDW4M8y0jYiFxJoCpyd3wrY8qamCowqC9qIfD3yl8jfj5gN+Ax2CiYIEFam1W+zOR6mog/4qROPHalv7aIEHJ5L5dNW4+mlyUeqeHD+jLbDt/0guaPJgiFwH6t2pbU6xYzsxv8IHz5rb8AqPZMoaKQPIrayDZvuvEkfxjx1m/9VmyEJglqxHrtOphU7RMNvgvvXZyQuyS+IHjWCO0fIOpzqikhhzcQzG9kE5HRF8MlqqLSp+1J6//cAsctKT4nUBut3PKos7xnidkWMq2WX6z1pzo0jdkEneEXN0RrYlBlz3xsFBPwRGnGBdlWNQVCkiwJZr8SD5ff9Wf91wzd51fmzgb4VRopeoZNSyIHaxPqLKc/3ra7VZWqeZ240N6Eu1X1D7xwlBXzw0U+saOVWdM58Wf+N1IzbsISgH7kTdp6fWoZeVuSHRM21Rd1BG0twcJSiDI6zhHzYih/Tchj0WzpO2aDVEd3TyNOyjFADkgJr3lAhXnI+At3zUWSGakibXV+ggzpXaotrVRoXhwtoLeZgOZPnr5EpWmRSpF2KBXOygJSG3pyEbnSbtAGYhZAn+0M7BAp5Mh4bTmXAd9Src9uBKPJbaLFiOVFThD/r5MHSiDpgynmvuNwYKi06bQwhcVuLvmhVaJSxiLDX90bf6bosuyUHbkKflY+C+9wrP/RltHJw/AsAHYyFOYRSwPChi7XFI44My+gwYphZYuOE1Gw8fak7jeRnfkDT10RvI4L2JAs//ulToJovcsP2ayt0BtXD8q/BWb+rjnf+r5ptX7QL+Mob0G05xGx5PRGXjvtqR6N/K9nNVqYoJ66bcSo6xajp5ioTZNEDEQjYKRyWvPCSWjoDdJ1fJgaQQU8p8y9KiFF6yaswojQlcCYbIGIIzh/nBjIL7rwoV7yqAM/58YehkbTgklBba4nU4stMaOdwvU8sb4AxCdH4NZiB1tdZHGIIwboUBDQ/WoOea83HIXEjL/Gkci2QWGl/rQsIaYS70K80WBdIEDGTWsoziRUCsVKGxaOCuSlcECQKqXehw3aaNSwStqJ9BSv17Rrz+j4Poc6CJ2LIl5deK4eBl1SgGlDsAGf8Vk+ra3c4HCsAgG+0E/TgAcBWzOUD2xIGYenMvrse3xOgx2UZNsNO1MutEk019Ziy56Cv1XDQdSZfcfpJhK28ggncT3AuPk11wUINRbRHfqOCPz7OLht7C1cH4itFg8CL2nBS6OwA1/hVKA5hgurEf7lQYsYY23dOG/lPu4Qw1sFuJgbWNrYbccgFwGiCggJdI5VBojsh5/hswadE8JYKpdzQN84wyAFLdgOedCMvHU8AmiDSm5jmRh7n1SW6Tlk4SMf//S4PxaZaLv5nH0yT9kzn8IOboEIC7XheuW1iKlHuR+jDzWEvZJBwciT7oYjVh3HYq0wOSX9L9m0DMNDHausY8BrYpxKR+3RFCcgJHDOF2zJ+0FxKt5qg0UdlKe9dBC6WlqS8MFLk8C2+G6mvPvnR7oyW0YpZBhpbq3b3lbr2m+P5P5yeFY9t/4Bc5V+nIRCCAeqPyBUtv55cH8sfUTgFwgY+bKyR87KHvYtHUnUhNHCv7KvfkjbQpvB48h8AOTB0weoeuZ3gJ/VEp1cRkzNfGTMJM0whw44UaFldKBzB87r5T02gGwPHrrGWFTJnHOD0ivUSCF0RKPpojtYHJ+LhsIX+L1aXq3Bvfw2dTy5eCAY5VycAKXfbZMspRUOrhoZhh9YXXi0vMwVZKTcYTGTXRbHgNRMSs5ncMrmOrxOjfma7dQZTNZGWoZnPZ+uM0buRvWtJ1+dU5mjEk59icNlvu5GiBFp+Od9N+PQsMlUMevrSaz/gU8cLn7C9ztt2NDdsJcew0B9y2Ab1DMuxKp0j92f7RLuN/TASHfNhoQYskggjKzOFDQ0O9imV1f5Yz/2AzYLZXJ0tXqY7psp9h6UD+UMrco6SjJVuaHihmv+oqNm5PfrDMqBsA5bC6PP6Le3p0Ltn9Y1bEmCn5cmiBbd+WKyzkuqVCz11R3myxPdow5IsofcqXdOadJ8CM2hU8Zc2+1Irc/AS0ZF0UY8ZmgUT2GiAYlStrdFA+KjahvOZDiE8RsRY3fs3+GyrMQ2HKvm7h2WJJF4xkU0F35KgBJsxrcTP9nw0ukvvmYhE4dp1l+9ncrIXarzQFLaYN4dyX/5muD0AgSgRg72DfOVI7+gAfCLtsY1SMzlwWUec5Nbu28HRh8DcHAW0WqUsDJfq44eS5gZSJpjdWrpinGTVb28O24b4BirL+66gGCrP4M3quBVJ1sRNh6MX8oDxPtXqka3ZaDhoBb7tqcC0ZLeO/e21c2ur90rBK1w6ihFKIGPtPtkraoh6VXIGK0NQnBGtkF+51zkp+dSsu0m3MD0YvSHJ/GFLJIydicDut28cmty0B+Lmunb3p3xOOx1SSuBu4n22H+aFc7Sx7s4acQdgU7okZL2PMMQC2BO4nwsdt9IiQmSz8gdogPWdnAOLWeyqbcS1/Tez8GNE3bBtCX6eJt2eQiDPiyw8l5eZc6Kk2xCYyx632b6/igQIz3hUPBr367qm1B2lWT6qDEh1KdApFk+H2Iuj/mWQUaVHCnGBY2/PFe+3xrw0eqmztQhBWvVFuucycYrVCgtiIJwBIKKJVD9SOqeOY/Au8s+j6fd09+rj0zo1ZU3+phAcq5dWPnFPtNFPOHL7CDfXSEkKzUHRuJ/MIpHZMskq+vH9CDcOz8MlVfkVoioP3VdL3t1JHheOWtJjPRlYqd1BmPxqs20ldkB2UtfxolAyQ0rxFeFKG1eQQl0kTpmlTg825B+AUu9NaVJiyt64WZB71iKUGlclvjUxqc6VCI2fJn8LikUU6OE7Tz/X1pGnaoT3ZHFdvUaKll2N7cVV4hTFbNNe9H2TkPIQpn8ZmJryN3RwEcDkYEHEXumSmot3zAU9hGlUQAkGy825571gJYs9irBm7liAEI/CxfOcm7MgWhLBolfXEisVTA9LG0LUwawzIDbmCMkRSEHJoR1lW/wmnGMPrNOEm7Xt/UtDiDbV3asQFK0KGJZjmMcSz1pWXl7QyKAdjVmaGX69EyssmLqWp6Lz6vbWPq3QIijUV8E2RAqLybLTi00I1fErgjoDwdsxQ2yQoF+lcsqF4RZHCXStPe9rDIkaDItGbxmaajBctJJP7I3tOEQDoX7oJYIIO58xvyr4hz9JJdrgubwedFoqj9nXPC02fIHlaknRv1KqI2w5EucS7QdQm5lw2DrhSFKx1/28bk4Dp8UYV6kay4kZinI2Y2MC0NJu77M0EOJeEiOiKBP7JRBrlWpcTzafLB/AaMk3CLXAZZu3xtQMg2Z9GDSavyaTV9XCW3J0zQfNGsLEoLAm4xdozN1k9tBR7WukdmInSMO0Kgl1FHXpgMVJ3mi5yQyrEOESBMuV7hhWu+wQmld5AJEiusaeKjugOsEJM+d/XvSYGjBmA2X9JGF289PZcQcVrQGvnxFbJq1PPGFA/3kHv7A4tMuXCIl3gmNSdpITEVxEgiHzbKhP/CUzzhrNlNl8gbix9X1AfaIMzKVoVto0ZJx+Sly1mBiTAStqQWM4qbn2XapisPDv+6mwG2OdockgP6AzeNEm3dYkftYxJr1bLoicS4t4vqqWe5fZXVRs/G53zT2iOIEBJjMnl5F2IYgLZWMwgrDBRSKEPLSWgNoTHYaBjCEFc+8wNA5MdaZpogUQOjZ8AURdq4ixTXr3gfQjvtgC+ygo+guIAP/ihkK+YxwHMeK42wit/mu++RkfFrPargMmxSWtYW0nt2kmH8Jrb6OHduNRzaRfSop/lKUCwtK+6vhf7BlahMECvvVcSSpGXbTotb2EHcWWrMH0xbk33FhQ6CPZU2L6XIuq8kWlQYCQWytBe/DvkBmW7nbOGYe5MMzz7dtrkFV70WA7u9IkUugoWyoAAzw7moAVtr9vQi8CUEET2ky6ltXIkOlRdPDcZTsnIk8JgC47wi8vbbfLE5mpz9UTt/Xz6PhZuayTYMzvKlgvXzn5aUmdkpkiEt34Tx/0c9iEZXujwVlHyYkwQVhM/h98xvSheV3bsjpqLJePIDcuDBV1SdeMpQLS6Vb9eS66cY81u9A8+gLm90bWvZcWEdhInKfRAqmQk4ox1Kdvr6ighB85Sm2g1I7uJ0m8C9VGnYuubZ5nqPFcnnN/2Mo3/ly01+p7dz6HvsEWH11aRmHqd7O0RD58q+NU3a5eho3Vjy8K9Id6c4HJFIk0KE8pQzMtRjMSp4GIOkwkk3GB5cl3+/yJ+2rL2DARd9SvognRBLZOXflfX4NaQq8/7S19eTHKGG30qp0JFvIJEyqRuTVL1ifVTy7UtHENcOZ3fQxiWPbOeEYZHU2O9y7xCDwkZUE+ep/OxCY9Rg/W6JUaPkDpwb3Y+2aHfQl0nFhhjMan7w+MuQyAqOLIq4sWfjH8vLEN6Ae0BMo4lfASLV9VAxcCjJtnm6n2a4aKzMOh2drslmc1fGOEGX2rpH+lxtBP6AiCIcIYvzwb/fdlYSZpSRUmXzZErNNGSCaIuqFnlnzWFlkgLXQEp0FKOrnoDJpVHuP9EzR9tLZxzx3ca8DTg7cbYQPWdbP/YN15b5g3S1qGn9ST5NV/XwOvoC89fXLTfR/xh6eyVXdOgntrSN0CfM2dhhw+n3EGyDZZXcKT95Fyp/fUNl5ZH2h3F930eyHYlIbTbA5ywOQRpbg4DWmQ7ETAcsfOR6/mRdOGcbA35gp30oeA2g1YkU8KJdTeJxIln6uX7YjahtFqyO+KsUydRYFGu7iXTwQ9tAgyuMR2UC60FOJOlbjfcTjBx+VgGConBh4rh8mo+qPf+jZ/62JmxJ8biCK3hWKYmhTg9NQ67/QJIY1obZrsNIRv54DumGsMEjbj6voLB47M9gFTWkurOu0C9ZufJKclXm4UiokTrne++g2Lun/UUQaRGWm+dyCFlPLzZ7NH0S7PaVxCGz+txedVPGWb+tBkMoo9zjJlYrh8DcD3vTCww0WeUvrLI9WVksqB4CDqYugDxEDL2aSwR3iUzvS+mldvsZQg1TvyWAv8FcKGIK5bl6b3rlr24gF5KpIRy3j2wsrbcFw7E513XO0MzHvEgJCivmwNZT/lUV6F3tR58B0VRUMqf87dBlxpCky8t68CRqr9+JW/W+qMk/EZFxS4oGoD6pd/EQB0883N09KOLXBAcKjqg0H5qNlVxzZT8SmB3phBlQPgXzLLFP9e8n9MLh8o4b2vseQNFqP5M7kBJRxuIFSSPfVPZqx9PYHSSQTwLtAZN0wMTbpAhWiZKTebjtZep1RWx7Ielexny2FQDyU8mPYoGKEvIj3Ig/M6UW668SmI2MgqSEIfFcVUFrjpRGTsZLER6a+ycN6JQW1BKm0kKTutrh8IQOGqj7Lvk1Yqb8vpyb6kVHR/o9QBCvF4/25AyCUd9st0Cl7wov/2XVA16F+GOn6jO5DaLiu9eV4H2NOtEfKI3x60CmovR4OjRmmvckT2mKCYhYj8IS/9Fjl1+pZS9KJIUcluvebYVeDxrNM7y4rS7uJCTya5cTvUyxJ310xt2HvZ7ua8+LaMXQwooKTmanElm/dEi+LeAHZ15CIKX8LP6vMMXssjFyf2JlU3RFA9Zttbj5681ChauVgkQYNxZR/7FaJOgnFW6lSFeIk8dK8UQK2P/FjLYYsKorZtboz7RK1qdbHx3ho8JaE+K92RpoKN5lZs7OCdjKjtWUwCUq3CuBfEZgHSMQT783/l/8LwpFE3/2RaFOxn4dV9EBBpleEhPSfyCoxAQzkbNMM6bQFgolKFHMIJaWZ80b4y1uA1Hzf8Jw2yb5aV68pls8ONVscVtErsUnUEhuq+a+uCGeMfpHSWAf5zL703mZd+KCPXeEV2IaEa6KkVMrXXY+IVuCtXtSyNZ65nqF3emMFpfS1HzGzAg97VkPSMKQum7lAYJqC4qDlfogMNbHfUwZphoT67VABi5vkhmqR96/pr06Ioz5+v5pkJacV4gGpn/49UtomyBRoOXSxOGOvV4rmN4DxAedUG7Vu2yN1SU+eEj3YCBe8p/vlsK+A8pqezGKo9ePb8q6v9aSGRQVlzJStwdsUAfmPZpFOTrCRKYu9EprjASDt32Gqr3MJzDy9Or1P3NrYX0lEuD7Y1JfeVaJjkkFz7sa9ab1uuD08/PIlOspgqqa1gc7E/lKZTHD2lnT2fK51E5Xnjw1599NjE+xAbO3FBSaCcGBH7dnxy9i4VzSLgBG3+ERQ+cnvl/NSYja4aN3ILQFy2tzdaD3CYlwGokpsqivVad+BQ3helw+EXZmXm+1hxQfGngTGGpkC2SgMCHuzdhT2DRw6j99Ckiq8AblBeV+akyONSV0abeR7Fwa+8B7UIDQcXRDYro4eUzet+zOb7HBiUGkhoE44/ur1UBiSst1jrnElMX4uGvCuM7N1SVlf9/RRmZyqIBWs57rrpKvFjM7fsyFYCkXBCmZVmA/fE4ZwHCN3HAmSqIhnklgNRVf1vfnl/8eDCzcIn+gffvN4lrl6RLChf7knMjhiyjMeDE8mVIG4GUOj+mVEq3L6yCCy28iPd+yEPTwxCihHsvIAF/V3NOjOo84YyYp0X/YPUebJnCEz1qF0cHn892SmTpz3XxmSeOOv6YnM/a9sK7+oY17O8uNIp13kBawPI0G22THuNeHwrOyBwfikartrSxzLRNA4vu/srlpFj6xQxWCe+DZgdyFDCS2vbmLZKmpO6qkEXZliLXw3Q946iG3yWw6WPqj8f42g0T8ZmpRBSVXl/v832yvBIT3AbQVw0yzyuyRABxy9OPgsuCyhitu56l8Op8wzyDPrFOSJagWuSYgPVU24TxbSWfQytbwFouLc8Qz7yxB9g4PlMt/MB03XpDfvH2y+B9cYSuNidkt0WGkMRewMpp34/8at3mRct7Hh4P3U9qNFfaTPlLmsypmrBuCCanEpR5czVEIgdkWtb9uWxpaJx68fupROfaT/wKOvpRFFL+JvLX+ouP5t4RpKaN8Jll/HT57kosxzEHGd/NiqN8FZE697ZkJuQv6Ja83sMmbJ0q61caOMMSA5T6gGd6hTzGin0NWLMGhS5JmaI+0PMnUt8xt/BeWxr2AmLj64UNNY2eqSkCOChM5rNwWRla4yk1VDQO2DmA/9oE41CTMisJTFp5B7+lJ8n5M6RZRKeIMA/M2i+4Gu7UexsjUPpnd8eaV3Vbn0F7bW/TsRz5Y+0yoz3Om19ZTYBd8A19rdTT6reuJnrFgLrj2VFjPRZft2uEaJuJ5Ddf3QfoRYg4rIh3Qqc32bhvvUi7jA879he3UlCKrb0DLx60Wjp6F3BBkshh6H9Z7ezxDETAsEjrLBT4fcdDOewgZawF5LScc6/iXEAjtoIsTmXxDeKiRBfPxk7rct1Ts9NdyWcEsgmMYJHPxUdgNTxEruVtqeqxOYIJM035Yp1RMUpQN67Dopk2qLBYK88wwF3RRX7WSoVAuriW5c3Hb30lPItwxg2L4Lu+aeG1r/9vq4kbdyoZPonNcpLOkhv1FDzo/uMcYIEOFRlabAg0XwoJCNnhonhBeNN9v5lUBxRdbvT3QgQ5UFX0EvLoHi5GaqMszNPDx+qepq0E+4u+1KakdJIpIPfLjNe81sV84umfxi4N0nWJmeEUxsf64L64DSKbyShAdJJQYGyxVabJIoGxb1fH18hi+9oS30S40K9gDQKCHxEz4pC6F/zUabhzGpbuJIJ41FhQXP73wFK5en8mpqs7JE1yI5GJvIBP2h1TmMzQWH+ei8knOyot9H6/FtplmAUxrEN63fC71NRwdhqnoOJgkVsDj8gL7rs9jIDcdyysapQh21yUNIvEbxvhC556ABnbOCz4RSPwajL+sAnaxS7O+CBnyBTLeY7A/I4yDiBhX9uiuKlAtzsrq/FGFgsNWL8aSKxl0uDjhPmR7yRuPwRnh+qzGrPcxGzG2CAvQchT6aUbhbt2ARc8wfrcmGaRbUEk7Svi5jvwGM4eNLp6QHJ8djdLm8+2YYtgows5vANeBd5upAMixirT+hJfsWE0VGD6tvZAX5lRXSq3iFaUlKBuOQI5gk3y4+FgmCFFiCdbzy5UXqYW6XKjzjxKfbfyqAz+BaMByQuuzyKYkVkJhedw7newnMfC4TXL5A1L/RRmUbl9oQTu7lc2I9XNG3jR2iaEXLazZP/Oxa1/ryDr957DqAkm0WnfgHlxmTdxUEcC8nO1sJwS1iYtChAlAjElARA3okcAvd8P01KKwIwT3se8nx5MlmNdzAdcQlO2r0ewEAnC66wqrk4XBsD4QdDFd51Gz3O/ibOY4ETE91Rs0SzomsROOwZOuRqEQP1DdNmBYJgqDHwogoOIovn39KrVAmfu2PO5Gj28K7iy4YqGYE6EQCVvuJOy9y/pe3Escwxox/3StVzV3KT8mVWI6HxS0mo6kG3K2M2aE2lyeB3Zg4lZ9VZmQaiDW5knm0NjYGkWCjAdspqILPjLGDEgla7mMg2U8RhmcnEyIzWOJ8HpL9J7XyaW8rRUHdxNe+1Z6LPtD14EB8+Z0sIv9soNBQLsB8Ikg25H6iY+xjlabpJa4o8oHNtbuSDmrZiyM3Kl8metGKQZzntTB3ugD9vNATERuJVyyALfPEHivzCevc+KMjfpMSwtl+/4xjuNXKM56vDypySPAWBWDmwBCkKDbfXSHKaCBHrCEXZZ4Wiu45/DinNb80QbKZqHi+yBajR9Pm5BHlHGZ5RHAuScdNESy2Db4J47/19U/zaldYvAL4/43gJCCPkxhMElkBES7I2ruWgJScaylGXnIC/GsSigx2zn/fgT1McBs9W3uRyGujHTVIYUJePEOgu2eJkTj3oAlBJ6FAOWwmZRW4em3WoKCeiGx4gYauDwJNsmtqP2dch8pr8shkXMpUTJtoylSrK1JsW8x93xUFJW67D6BniZWQbe2mZp1GTzwj+GSTanjvfS+FG5k/F2SpOlMX2ThVFabraVFfEgvXIzuaCmm2Nt+/IgziggLVZisEw9wdBAZ/I9ayb3GmTBsDb/yFinCe5s5LeOhGojy4E15/cV7buwI5ttFNXIE1IEAHV2Vj3qEVP65QZzYCE2qX5wF6OCpO0pA8nwawZOEhkSdM/M7PDx7dLe3L71jrfTS5+UYpkYg0+jp18uJL5isa8Jm9/piSm1bdsDKNGSkiOo9WYnv524nN3UvMRPqIwi64M1nW2nqB5jYgXVjYVKfT+8ta5sd9OC0RxPXOAAPsS1E/yjcWs0e5ABNwaFt0dvRhDoWZNhqTybdZMswiXvt1ov92Sk991E0tpHD7YpnsRq5QZ0Wrylf0s0yAwArYb78i+q1nZrSaH8BaJS5Er2k9c7egAVGEHtoiHmUL72jun1QT/l/X4470Rc75Me9l4aNp3efzVp+BqoP4Nxp7A3vWt1/XlOu1RmOYBUl/ubTxzwgG5OpUIjWpk0wVXVix/dW0Q/FkLjKVjmY2QBWuUFUDaU2LpV/h33UBSrQfSoQy4hxkqRebS9+dzLLsPrBrg+FRyxoxLrlQxQE2cHoF3ziWnx8pOvSU86iGKzDPmNyOpOtveLf+nlQqvW22mvAa8ryHay8zQn80gZqjSRthd04lFVZKFCmcAcw97f3wTPnXZKvjRdx2h9q/zAeXof5etpJSkYWVC86rod7Lk5FpOyC6DbqPAIatrAPVXbxVhOfkJhOZ7bLCtBCTnkIdCy6OJkzPBYvC7kkFpvyIpyQv9RCQ1xnU4kRDTEY1xJ3poe2ABXXIbX5+UxXPdeJbcRkfPKkzE5XLg+dMr5PXxtvRybGxW/Tg0A/s3pEZIbHPf2tUsfjbMddWf3rX316KwM9lNUBk3oz73qc94dqwHG3mYhVgus9FAN5VPVKdDCv1h4W0mhvbjgOh0C1OJ60HPvsINXVjJ073LkEVLAclpV/77KX/BX2GhRmcVL9c5zFMKwOa4BMWv132nBBNPzGL9+aEC/5Ni18v8QIsaSPGi5XnUwnZs6jFdpjXqRCSnMfgc305vgx5PA7SpkwWDfiTwVlx3QcNvOs5WtRaW4/OVWPVHZ5WrG3h3fjifQ/hp5XCun0haFy0KhcNcNyK7iwjiuDM+xryHnPd7OUsk2vJO9t6sBFurfCxTAPVDhe4ZlpnNS7XDgILxpqhWMmzZkQxCOx00VRRjyH7ilS4IWn+gukOJGXDvLjAe9OtAkV1Kd0NxoaQunB1RySfvmTxE3pPkBCou44k7xJQgkuc5Zv+o/H+St/o6kpbCMaiTj04TfQtiB87Ri6N+aS/Of2uGOO4nCFRcjT0xsXGZvqeehWguoGTk8Hzs820VOcrXYS9fGV+c44PObxOLHf2HNThTG0VttviPMOy/+sk7VuOMak5VP7Pe2vvvPGqE3X4/MzCvkspwxX/WqTOPZJ5pCN0jgSjDHw1iKTqM+YqaQCH+01xFUEZaGfOIfEmcLd/GfLYHRcakR5HyOuGdrSDhOGCB56H1bS8ZIwDNfEpzXuaxB4zkXXaWndoj4R50qnRpYpB6AaV65brCNJNOkd+npyKZgQUxGLXLbZotepkXrlA1PebHBFDZTwCXVSOM9ILCyaL+M8Ni6A5REPgIOUpHOhJDT1ZuNFuPHwE2wPq0nHkV6gBXBX61NBa5US2z055xZNIwr1mxTWLXICsG27hm7RJMgaTMf2B0mL4esnKLxPCKOwH2xP1343p9UBI2l5XZ/PzlELdgas9Ku8U82DOBdUzYNI38Nto0dvQmjw9+Aq15swwvw2TbynFizW3AwzRP1rFN66lNBHU3zBPuSIKhXaMU/GDluEOoeB8mHOCw0n7H+KnuFqqpLu65j4LPslNghRx9TsErQynKDBQZgRrpiVZME6d/9VqS6VCvnJYlsuIXQGoqwRPBWYxOaYBCSwKXUzGTnGpzNwEYiZlPIb0S9YrtB1mD4fqaz7+OwzvZRYyD1fEBU27Fo3K2kLwKyIQS6uoBTMb/YObR0qYAlk0/NUK27ERkEdOhuBejpjVETdEGOixvtwR7GezzNCok1gXCP9K9f+gPYZ88Gp0GWuxiFxoBPuxjqUVfjZ6oAV1xAxPTVfKvQpeQEmL3S1kkHCbMCsvMNtkhyibe0peCSvgLVObAVdOIRJPBa8MKcnx1Tj8vr5YSfVLUrYcqxwWLIxq9ail/R45vWW5mkvhSf74VbmodhCH/KLo1ZQHn5ju9hR07Zcm5uwp4WJZc56uCO7sWH+cfqLt4PQln6Q0qgskX3/D8HS0hZHrGyXlMCResumRmY1tGAie3Dli4cTFv7QcNrsayVikQyCOIwj10bPTU0MOi5Y6/Rw19P7+ClOmDobt//GAAQjaVZzGqMMQA8tAg8fe0G5ES87/rj44sgjPjnM8WKOEUGr1Fl/FfEEk8xzNg76czQMU9b7VtgfnKfQB2QuQq+/kGeQjnuo6PacPwOs/55wLFoCl77lCuTWdoIfWVZhfpZgEXdgu6cSuiRwgyaIiYZ6awqFaY+7NcxXrYdh86XA33yWjMgCvLR7qenzdBkZiDXyHiMg30Og1EuVCXC/xYqqT1JKVP8MM9oCcnzgSMK/pGHHrUiRNu8LbM3xyQZ0Yu1OO0hbS53bCO7SdQAQwUKGjNgSajS+7W7cqu+/TlxPAF0tEzPXdfeoSflTm0Z9vLomkujHPTUJ7ecSSlpmyidT8xBjvjtuVkChm0dwlNOOYLGt5aNktiBAxRLdEJD+S0kayp73QTXRpRpsielcfFldPC8P6s7aEGpDkXDMkrinPbM7QzHQONSvSz1SWA+6XWvIix/E/Y/XD4XPPMftQebTfgUfrzt9r6eIQ8ufgPrYN9R1Q2Vy/6hEODPU2I4Kh7vGKtoLMiP/Um0dCe1BlL13Uw9HkwTz6rT/f/mtRbsxaaurV8bfUlv21+89Viapva0oUOf1Ct8/WFTayLzIaveDVderC9k3ugPzuKizGJ/lYEzyVyjPC6FVIcqrbBs2o6zx3wOOYwSJ6dlZ1RYwlFWPpOmbZrdexu4w5foxKH/xszYOVNSy5HNtz2pYqB/8enQSbwleZhQp/2LC/AB07slykrlc7w1eKRq0NgH5bMlpHdvftb2+j3gIfEwntpimuR5t4ytMSudA+1Drcc9nbi5zcdqQvSyQKAmYJCC46yXkJNlGPjLy9JRFo3L+hPrtXz78GSEaFnF5SW3oQCLDtkcglJ7hWv7UvRLiMT10dlVbqiTiXbG5pPRycGWtuMYidEotK7VnvJT9K/LnVj6s/pXHBxJ122uWOsRP1bRB2qmlnS39O3ypeaIBVQX/8usaD6NO3f67WUdmY6Kax3c8Xsb6zGvZJzCCdFQ+x0M+oPpJmoCQwqD2smvcW6uP5/NcQbbaeh6QUN2a9T63IIGPUp9aR6a+sVQOD//UE+nVjcnL4J/oqI53VLXQC/whFK5b4DP7Rl+k+L051rekUbppTnkPWLdS1P7g94K6kS+sX2h52TD34JJVlkFYqkYnjw+T+6HUnscG+uD2FAyHvEH/TlioOHRfmv2hVkXQJ7sbRTh5SX2vt3LlqepSES4e2XSEIc9uAvC5CTL5GY79yTtiUK90r/c/S983uJo9sX4AEqYylh0+IA1OX3hIKENLnTgSpMYeMk/+RVMSjh4JCLI6wx8hRxIzBc1yWYLXewEvguDfpJNejiFBEX0sqAr5z4HKKVtDIqK0LHPNOwS7IPt27zTeTehkELbVJndi6ij3yuMjh/gvgHgV0X0GelQWp71yEYscT8324wBTObMQkwb0SFuSHdVB1rvL0fBFWi1EmkFJ2NVCAMlDGNztwtgSjNRAK50GPgAVzeWqeasyfaSWD+AVw3xODjb3NeefTGCrr/k3Fs3rCrnGGcJyfSgxhm7Zc2sEuZpENAHliAEVufs5zlsl5agypJFouHrS03lWdt/B1/UElugSRKo6hRkvLPthUj6WQm3pmBub+rKStau51LwtvEnfm2cefQGEsD6teLyz3GkJon3PhLW1m1vvfLy0sI7HXqzf8F2LqHZ6Gh4sThYfqrcCx+1zzTgakOt1R+mFQmiehUgCGmmITKRrhZZHOy5SlAP354/3NvXX+d1OMskqtmLuAlobi2deqHbTEKyRKf3vV8miLxM7em7fhgnDAiSLduGmmXeD8UsiPv7GMTxSoBQG7SFCh9gDHLqwkCagApNcdvLVu+25dNyph3Z5fH2ZFPrgmETDq8fwjEXWvgQ3I/O0sF94ym3HcL1FdaeS/rbb8aGvbT+OjiNjJQ6rHhW7mZKWEuXf/SfD//5DzE9eYm0/Iqm4lPX47qaXKX8WJyYnx20mqqeftXpjUl0IdIptiPDDjGHgyTXkwv1rj270CQ+3AqjFmIH4iaDg7+usoaYL+8Vhy6mZqYNIOJAvFRcZuZhw8tYPPz9Us4keM+RTA3DKpVFShuymwxpgrFUAu4FhhfALqSKaTsFutWXlQiMpiPGoJurwS+RwZfzwhJAdhUnCEPnpQ7rLZQ7NECYUoUMBJX/1jByFfL63TcO39iQH7GNTB7awoKwOEt6Phf/kfZt3k8Hald3O2TvtKaczzsYc64sJwFw8WaDgRqAd/COe9JSLvnYEyY2Aa8gs7cvrKaCLxMbGHGpUQJLfVT2E5NBWDv7PRnqnlAYGv8o2eMG1bSjjTDMM+6YbbISP7HMm8ThW7fQtbVXoSI6dyq9KpVsGnfiTTU3t6wnr1cvgZ3IAVF+seg3/Ki9w2uybpHoKMLfyVA1MVrNRqRWWhH1GUgYCKutl6CkVcQqfDog5tLtAFiYGn6Xk93JWAXiIRQsXUvSxe+eHVQoh4cDizCoTWpTr4Vea+wlQ4VVvqhgq+ozV4B4KLq+AyD6yynUgUhx2i0X3yzybZTRKphqORisz1BnhoR+nDZHmaSEp2YBrUvW4dSz2GNHyu7VrzuJ0DRiVNFd9bFLJeyXkEPnWsvUikQs1XumzY3Hej15ASHbDmreOd51hQPe2oLf7TM/cmB160uQ55J2KoGmzd8FvweS3+KrciXU2+Q0TQ2QdM64/O99K+wSb19af9pwPi9BirppmBaG2IU/FoiuZ5ecIdH7+Knpmtuhsfy4LTMdSUfTv27b9d5qkbBrjEAL5J9HXI4aaJ+mct4p9nceDKN1oIDJB7O+Nl5rwH8EfiPuDxCfPj61uTTW7lL1wFS08y1oy3W6s1iKCfENCpkrrmeSP13MnEJcRG8Zr7p2y4ZD3UbnfitPpEQQkS4uQsDYFPgg4OdC2OYMxsOlDoXpZEsVaO0L8jF1Vn0p75z+xBJ4aIJzECu8SYMXsrRm2NoacUEGeDrc/Za02f+n1JTnN99ADzYIUQRYSNBL8Y59DRPU5Uk//48oFUPntL3fmCAPIsUb/72KZYlLp4C0UIMrLsU8PEHXfTdJ1OcJ5kDLsRu9xS/r3ph9jssKfVFiUB1EpFNmVtt32IUgb6OH7oEGZkrFtST+x//Xvgq8DJvli5qZn7EYTzBRfDrL0nYN70kQ+SjtVz/gTx86CYTO9mjg3YICs6H4jTpzoP7rmgsibXRyvdtBXzkuuRDKNlb9RQ6V2Rym60u0AczhJGVqv3w2lySXc4IAN3U1fJ5X5QTGRGgwIJQlaUc57ZnkBZ3Cs6f8bx2fGMMR5ytiK+e1oWxpGKCfRW1JuohHWTz344qzbK3F9gMByrrWZjXAtAnMjFQZMY5AIBg212ytAvDLRwnpA3vwFVqciGGFndGPzy5uokNYYmC9UIAR3bENWuoBQMc4YgHbQ+Htc9AuAULucLNJVKc3Ds+x3oL0e7r51T6bW4JMZZHvLY/JH65ZMmzGOySx/EJ6csroXmgKM4WUyV5COyiky+yYmLKer7laiVYzU1RwcQ8DMmAcwP8SSU1RBBr6l/HOLmUh3gKsYPb9yXL0T9JY3F6kkFGlc1LXsME7yxdxhqSK8dVlzU5enFmCBt7M5Cj7HNKnbR2/VRRT8w/1Ss3ZWrmPDkBUUX5/MspVfZ36uURGQOQZDwaEoICmF2fdInyR330kyue8e9GVWPC/WrU8jQ9n+R0tcpDKaV9QueX4+n5LFZVw9X5csFV72isIEEXl5iKpNa2JoMrAl2VRQJfESPWym9++vseIjDQ/JH4pSX5vBipcEFVGs4nY608rBUdNWj6SeqINnc8WxC0zN+Zj4LbJB5s0dlTcdiNg3/DAdoSTTNH69czqsP/7GxXrnlNmVBj7P7jllaS4LBFigWhYGIfgCgkv74kai1y2hfA9aqubuMmijlOSF6I4snT5R89pHdNyxiErYun0rSeuDr6fUyVrCgCitTc+qmRlwr3l/sIU/XONBzXysCltD4nnO0jSTEm4lHkyT2thTrXdf8fIY9Yu61zYaNUMlb6XSJdQUKml93YFYErsa5bIyPjQpjR/dJza3xe95fvveY5DF2CMcZdevTqruKoED18RSS3sPrAOHRRvkTl8FNvQUJFYA0HKX33+Gboo0BXov9VAKOOa2gRLwRfQGHSN/TaK1ZnezlN2CyJE3T3Vs/a/O+s+yrDD4byglTXLHfHizaaFwkpWDMTKl0GQCrr4Gi4j8Thd8lWDVYXSRPTFAslZkZTWHBaU1GNZUqeeZPbpuYvopAHuMfZ1D+ff9mdj20JEsG2t6NMcpYjUEVUgucCuH56lSpDRUF4TQhecciK8JDejTrT8NNUWHNhC6n0Wvkp10mhYj8Al9JF4nXlZuLXgEeLkSQOeTLXheTJio4aoJzjHRCao2ohhY2ukIctV5Wl9Ind76Gwdl62pCp2r0UouOE+qUV4MxJSN/7Hp9wovUc9Ey0jL63kUN7PcspmK24Wxlech7ZX2S5zy8T73bsw+j5J/bIDUYAyM3bjxyTLW2K4jxCoZ/izlrJKuYyeTvhBKX7FwKdhFOgTpM9W+7b4vCkjbcaJ1alNhAKO8cJ6fLVNrMhdwYcPt+sFZX898PdnBjBuP0J3f2ZVitoxVL24GHZjizrBTnGOIxLmy4vG/Y611yiv4sYvmXZOzqgE+lxqRuNUPM91AvWmTpQPq6QyRkS0y+MgQODqEkhPrdM0TL5MTW6srcD6t+94PGdPcsU/L/jrIqyFI31CN25UWOniAoVyUkXRhqAP9UWU4duml3/gEgthCMVrtnJ3MLoN9u5Ln4V2ElJ6x0giYeBX+OVghq/sV8S98kdh+JLitwsFqG9QuTdIp9Qr9SeT5+84exovNRjEFaKGTTRno3oGi8phUyTu4frHgSzwh9qBwkh1649+UVDfa+BNYhct79lV0ayzo6imeJhDlE0Wi66VFSld2zTbM9/rJ2kK9kbXZ0QdiNgwD6ftTjHrdrxjdwXSdtF/7H9QxBcitH6oBOwlnJxC6LRT1nA7KEP1lYqVK1f7d3AGw2ISU+kQfchqM+VJ6f6fLVafGi7cWPPM/dbvQTD4Lye5Pxki0x+ZqdVzAfoIqn+r3ZsbSNcjqKiyBJZkbk6do1jZtD04GtnF4EaVkD93VUx+ShYCgQcciueaOE4XUJnJEv5BsjLWqYq0f4LXNUaKF2bqQ5mcG+pWElnkWV8eVS8eKHsZWDpegqenuvDrsPJ4cWmczd0cBENwp+lB79XY72oEH5ZcI7LRZmz/rIqyKx9PZPmC9nxQndnQQlWtF08MwlbjtP85bQrrGXl1YOz4qmXSa0SO+x5PhNF/0p14e/GPCRieuECH3pVSZ/Yg9iBmb4EWAfnrPF48pBTtj7xcATnosKbuzDufiTA/WkONJASoaXNK2v8gYW9ixN4f3QD/g6fJPZsxPdEuNZJ0Z3iyqHpOjorz6rWUlQWqCcI1iHGuzg5rVHpAnSS1iZxo+Zo/3sKsx7YHE+2G1TzoADQWMPBj+oA7gaf+99aK8KVFqfTPId2gb1EIlaXj1omCVdBvvOPF0OqBF0epZjYBFSInhbUQi9kYp6rtAbPUi6vkOrt150PToUERDPtnVX3jauuqJ64/rlgyLV/xWxXl3qvGoJ7mkl+E/4XqKlp0wddpb3VL4of8uhVU2uQ303shA1IdCV+9W264RF958ugSWg2AORjuNJvYmCQ9sdgQ8Y1j4PRw+F8OXcFrvhnnI/TaqUaWaP9fqY2kl9+XEls/IuEVke+IuG1MGpm0OptkGh2fjPZqOr1/+WaAMgiBZANWx7JEUrSZEo66bL7L7geUEg5US1cMFIBRSRvPiujzP907zw/MwLXgbLRNLhmtXfUJf958kRnRFx8qmAIpbozRBn7CWL4lhh59r0BNJKnvyBp7zLIdgktjkdfo4q8Fky293M421Oa56ZJvpicDG7O8icS468E23bIqz42/wB/xDWMQqpAMgV9kfzm/fuOzZlJ5RWlnfH51GNw1iGHWsqf1TS4aFYv40/LxFHHA+96USO9QydVK7zJh3sBXz19TRUQxjOcVWGiwOrbLuJP8Qv7tzR4ZLlMhT3MB5666/asTgGZ+s29aJ7e8IVYY3JNbCitjbKEpK88/EDFYRbzz9mJ1bssPmY76A6m7TSwYimKvY7TmGRMPDlyGeLQYfhldrXRK95dZZV5qUVrKsIu5i/tkkiN1kHnQis47kEkJphSHnhzNA0wwBiD8FgegBlaOufZotZER17Gmxa2Ksk+ekgMOrEoEAfcwXnfJp5VscMoo66brvaGGInAjhCOjLsolbngvClSH6+anXzolrSFi/WOpgcQmvnDFi4eWcSY51vRVkJwqHUEK1Amd9KMgUhAYm0nlGup5jkUivZbKs8EQZmGUcIj5ksC3sZxdDKEWZtqFgxuY1ZpG5OIMLoI7K5N1eiBHn+sNnQb/25kqg+0oCMa8tl8uFeosaE8XNOe+bLD1N2bHzuLqugiKwe4n/UpZ6+sgVTXh0uy+FK5JWxAgsMh5krqSYY5l56ot4LrePwZA3NOjhbSdNNn+YbVAiiM9BcIPXv8vBMiuj4od8T8F/KRllDuL/1TFUdmvZqqwFJPw2b3qXMkEvNfKzwWOnuE1shOJMA6/ulhuL0zRHH/8k5INhOVfBjftX9WKZTbL9+xbzm5L6HIkaq732BZO+DqgkZ6hTp1qci+KBngae+oyI7Ke0gO5+I8AB5EgxxN4tV0Dg6riJIHxAwqBQKdkzETZ1ep1KXl8gIuSuS5U5AN9QK/nX9Th7Vr9e0fJ/armj22oEMCFOHrkDRWcrfAnW3T3tgJB7PP2JC+QYHOuahomT2Ufx+DbHTn6Yps+nAEpMYeEZuEBYT0UZ0lHoSqyamQ6xV+QMuW+Zq/cZWsQCUCXhEMagBIVG4vvmDum2PoMRE9W8r06Lmhi71d9H6wFwVBxLX6GXLZc+S2wO6FuN6VRX3tGMYX7b2AJsyPOnVVHflSEaa6EgFp1fAXVNcPOxDsJV8IEQIpSlPrHJCRjFhpgO/B7P51Yt0l/6cQBTmpnXUS2LOQQOgxwrOja+8UuuoypQQMArbvhXleC1CUS9JBwvgJESUnhF1haD51KBD6fp5rQp8WixDr/XGm6R1LEdhEich9HZHHFscXRXz8JJjADg3BgmJaBofKQYqU5MCYjwqa/weQzFBenBJd6jH/bfSwr9fMMMSDwicvf2LUr3UB2ldv0G4EuxdUBhp+ihdis7hBtFRc7PWU9jbCPA5jAutEoHNDtZk2LSDLONO1KCerb/TmBW3Nzg2LgdbVkZYl7L6fjiXuMdW7quEVgxlHLYoXz3byGh5OTzOBkBnHkJdWbYZBw2GDZckIGPLzzP9PJk2hBr0u4CDBoIa3Chwnpjew23UaTCOhLEJ58CqIEO9iZqoztM0OoLMMURKgmkRo8MfkS/22hirTjt19S4Qso6De1z5EIG3XuTkZcXXbXVACcUrFLw4fV0b2j5+dUWkVTid4YymEP7vfr9xQelUPNO7RngOuoDrZi8ND2aP4HghfVnktPyxr5rfz7461IGYtgsbJ0db4+b0P9HSaM7a7t0isCXKVVCkFFIw3IDoIukDPWf7YeU137MN5l6I/iADL2aIYVAZ3wVeU3PfV8g4TySO18HXI9iOk37ZTR2MZUO0yhjougDUr04YZe0m5x8y1J5F5B/B4/Z0K8wF4Z3hOD0SItH5ResQg+qBMgZ2iyRfq0mRgNg4eE+9Xq9ghr6Xp2Wo/byx+UifzQXb0fXG+iJEejVBv/natM4jwTh+1WY1D/yuLB0HrEqt10I2mYN4sl/Xvj8FgWaLS/NhS1cFKSG4VP7fwvBkd7eXqacgjpPkXsGL8FOyHjI2+sk2h86+Yr5WVcPwxsKB66YG1/mi8oOPoy3gLxTFFileZAhkEuKHSuWvzYtkpg8Vb+Y18dL8JOVJaRqsEpyR5JlP8d0VoDtxhR+E6fZFQZDkh1GOoNYK0Cf66J5IB8DREGjcWeovGb67T4HlWU5VrBH5gNhQjTYmESAX1or7Fd6PXPo7mKmZ4dyKx/hfYpGREFBdjos4VH87VgQZrFRsa7+QG1TqDRramXzt+bfc2udI0PhKPP5esQKvA2fUqD/uwrw/JhvwT2/ETlfL9BzEOGKTrW0J7PdKQavezutZ8MgJLj6wCzekQ1eWeXPsi8QIh5pPja25NHk4k2gjjqh/17lN1WLl3JTotQZhnE4+/xg5621S9x9iapCEN710F9BZKlYzMbhRS12PJRBJGc+EqCiLKCWlsepVCVbnBuasoo8GNa6V9P2iB/WGAcSzlHs/YnVpzk8Gn7Xrt1QmAHQW13Xrdgq81bUb5PSht5k6iso3YO6jwrh8mElznPXMCsMmQz4ZoNHG25P1J7dgPkUGe2X7S/tbrSKHhDgMA9JLD+z85zIrdZsQFUrq9yu+b/SJ11tL72k28yyyOroZwsb+1uhK3mWaVhZiR1v4B8QF+7/XozA5QRzxMfZn/3QSbnZicGFM8PT4tw8UjlBMm9czci3RVK607mN/Ws+EX9sSinm7Oh98U/ap+Xd0Y/wN+lZfx8Vj0NfLFKFf+pjNrWoHJQ3u1SHAaDoDcQJv5AD8HAa/Nr1fGQofO8NrobMbS0e+V4Z9xdj7E+M+o8IEAornfi5JAG35BCcwvLfJyyZxDXNdImI8W8NH8sNeS1NoUv8IXlZBbMN6sj9mekaIx/u238QLPX/bv6jFrWW1HBo11MLMpqkKWwWMfDPN0784uMpePnKPY8ga9dcH/i83QdUzz3Js3SQE38KQqK8C5BEgBG2jgArw44mEqjInX7dR2o9EvKy1oxGhzQeaQ6UY3qtCNFgUTk04I3g2AAnVyoHMUgTDIpaDxCDay39fGfQEN0eoBTUdqCX3eiAUkET4K16hNWVrX8eugHfbuBsuyM3JDnHOYX3xVHlneoFScYnDf7zrByFkZkUN7uB" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639319728540000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="jRDvpM84zerkql3JNecDGGe2R8gnILRlKxB8zuNTWRu+TIOmoIev/042M2tHQd6k6t4Lfk4defy47Dtc0WJ2qkrHzDdb5iPkSEimyVRpT/pb4bHEDtRLvLKwh+trsTscVhI7bsJZvAjHtYWzX2vupIxlKdNMI07KQbD3d57rcAW5BP1Flb7CdMO3eWVHzmkBF7pvGK5hHIEldYANMfX2G9O1crn18Zo0JtDzjVAi5ctFVqT8Cex2OAcz6zzo53gbm3hXp9LHMJYoH3/qtArosGTd4/A=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2290076" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Electronics & IT
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>Showcased AI-Powered Language Technologies for Inclusive, Accessible and Citizen-Centric Legislative Governance</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              27 JUL 2026 6:32PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), Government of India, conducted a Multilingual AI Workshop for officials from the Translation, Publication and Information Technology Wings of the Haryana Vidhan Sabha Secretariat. The workshop showcased AI-powered language technologies and explored their role in strengthening language-first legislative governance, enhancing multilingual legislative workflows, and enabling more inclusive, accessible and citizen-centric legislative processes.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image001JF56.jpg" style="height:348px; width:602px" /></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop brought together Members of the Legislative Assembly, Assembly Secretariat officials and other stakeholders to explore how multilingual AI can enhance legislative workflows, improve accessibility to legislative information and enable seamless communication across languages. The session highlighted BHASHINI&#39;s vision of building Language-First Digital Public Infrastructure (DPI), where language is no longer a barrier to governance and public participation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop showcased BHASHINI&#39;s growing ecosystem of multilingual AI solutions, introducing participants to its core language technologies, including Automatic Speech Recognition (ASR), Neural Machine Translation (NMT), Text-to-Speech (TTS), Optical Character Recognition (OCR), Transliteration and multilingual APIs. Participants were shown how these capabilities can be seamlessly integrated into government applications, digital platforms and citizen-facing services, making legislative processes more efficient and accessible.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The BHASHINI team showcased live demonstrations of its AI-powered language solutions, offering participants a first-hand experience of multilingual speech recognition, translation, transcription and document-based technologies. The demonstrations highlighted how multilingual AI can support legislative documentation, language-inclusive communication, knowledge accessibility, digital record management and citizen engagement, enabling elected representatives and Assembly officials to communicate more effectively with diverse linguistic communities.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop also explored opportunities for leveraging language AI to strengthen legislative processes by improving multilingual access to official documents, enabling voice-first interactions and making legislative information more accessible to citizens in their preferred language. Discussions focused on how AI-powered language technologies can support the digital transformation of legislative institutions while promoting transparency, accessibility and greater public participation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Addressing the participants, Shri Amitabh Nag, CEO, Digital India BHASHINI Division, said highlighted BHASHINI&#39;s vision for a language-first Digital Public Infrastructure powered by multilingual AI. He emphasised the growing role of indigenous language technologies in transforming governance by ensuring that every citizen can access digital public services in the language they understand best. He also underscored the importance of collaboration between governments, technology partners and institutions to accelerate the adoption of multilingual AI across governance ecosystems.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop reaffirmed BHASHINI&#39;s commitment to working closely with public institutions to expand the adoption of AI-powered language technologies across governance. It marks another significant step towards enabling language-first legislative ecosystems, strengthening multilingual accessibility and making governance more inclusive, efficient and citizen-centric.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Shri Rajiv Prashad, Secretary, Haryana Vidhan Sabha, said: &quot;As legislative institutions embrace digital transformation, technology must strengthen accuracy, efficiency, and transparency without compromising the integrity of official records. AI-enabled tools can significantly simplify transcription, translation, and documentation, while human expertise and validation remain indispensable in preserving the quality and authenticity of legislative proceedings.&quot;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Hon&#39;ble Speaker, Haryana Vidhan Sabha, Shri Harvinder Kalyan, said: &quot;Artificial Intelligence should empower human intelligence, not replace it. By responsibly adopting voice-first multilingual technologies, legislative institutions can enhance efficiency, strengthen documentation, and improve citizen accessibility, while ensuring that human judgment, discipline, and accountability remain at the core of every official process.&quot;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Shri Ram Narayan Yadav, Advisor to the Hon&#39;ble Speaker, Haryana Vidhan Sabha, said: <em>&quot;The presentation on using BHASHINI AI for transcribing the proceedings of the Legislative Assembly and for the translation of its documents was extremely useful. For the accuracy of transcription, the Publication Wing will have to pay special attention to facts and language, while for translation, special attention must be given to grammar and the selection of appropriate words, so that both tasks can be carried out with complete accuracy.&quot;</em></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><em>Amitabh Nag,CEO, Digital India BHASHINI Division said: &quot;India&#39;s legislatures generate knowledge that shapes governance and democracy. By enabling voice-first, multilingual AI, BHASHINI is helping legislative institutions make their day-to-day operations faster, more inclusive, and more accessible. From real-time transcription and translation to multilingual publication, document management, and citizen engagement, our vision is to empower every Secretariat with AI that works seamlessly across Indian languages. Our collaboration with the Haryana Vidhan Sabha is another step towards building technology that strengthens legislative efficiency while ensuring that language is never a barrier to governance.&quot;</em></span></span></p>
+
+<h3 style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u><span style="color:black">About Digital India BHASHINI Division (DIBD)</span></u></strong></span></span></h3>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), is India&#39;s national platform for AI-powered multilingual digital inclusion. Today, BHASHINI powers over 800 government websites, has enabled more than 8 billion cumulative AI inferences, processes over 20 million AI inferences daily, and supports 36 Indian text languages, 23 Indian voice languages and 35 international languages, making Digital Public Infrastructure more accessible through Language AI.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dr. Nayan Solanki / Kanishk Sharma / Vanshita Jaiswal</span></span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2290076)</span>
+                <span id="lblViews">Visitor Counter : 1003</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2290124' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2290125' target="_blank">
+                            हिन्दी </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2290076"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2290076"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2290076"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2290076"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2290076"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Electronics & IT
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>Showcased AI-Powered Language Technologies for Inclusive, Accessible and Citizen-Centric Legislative Governance
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          27 JUL 2026 6:32PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), Government of India, conducted a Multilingual AI Workshop for officials from the Translation, Publication and Information Technology Wings of the Haryana Vidhan Sabha Secretariat. The workshop showcased AI-powered language technologies and explored their role in strengthening language-first legislative governance, enhancing multilingual legislative workflows, and enabling more inclusive, accessible and citizen-centric legislative processes.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image001JF56.jpg" style="height:348px; width:602px" /></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop brought together Members of the Legislative Assembly, Assembly Secretariat officials and other stakeholders to explore how multilingual AI can enhance legislative workflows, improve accessibility to legislative information and enable seamless communication across languages. The session highlighted BHASHINI&#39;s vision of building Language-First Digital Public Infrastructure (DPI), where language is no longer a barrier to governance and public participation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop showcased BHASHINI&#39;s growing ecosystem of multilingual AI solutions, introducing participants to its core language technologies, including Automatic Speech Recognition (ASR), Neural Machine Translation (NMT), Text-to-Speech (TTS), Optical Character Recognition (OCR), Transliteration and multilingual APIs. Participants were shown how these capabilities can be seamlessly integrated into government applications, digital platforms and citizen-facing services, making legislative processes more efficient and accessible.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The BHASHINI team showcased live demonstrations of its AI-powered language solutions, offering participants a first-hand experience of multilingual speech recognition, translation, transcription and document-based technologies. The demonstrations highlighted how multilingual AI can support legislative documentation, language-inclusive communication, knowledge accessibility, digital record management and citizen engagement, enabling elected representatives and Assembly officials to communicate more effectively with diverse linguistic communities.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop also explored opportunities for leveraging language AI to strengthen legislative processes by improving multilingual access to official documents, enabling voice-first interactions and making legislative information more accessible to citizens in their preferred language. Discussions focused on how AI-powered language technologies can support the digital transformation of legislative institutions while promoting transparency, accessibility and greater public participation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Addressing the participants, Shri Amitabh Nag, CEO, Digital India BHASHINI Division, said highlighted BHASHINI&#39;s vision for a language-first Digital Public Infrastructure powered by multilingual AI. He emphasised the growing role of indigenous language technologies in transforming governance by ensuring that every citizen can access digital public services in the language they understand best. He also underscored the importance of collaboration between governments, technology partners and institutions to accelerate the adoption of multilingual AI across governance ecosystems.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The workshop reaffirmed BHASHINI&#39;s commitment to working closely with public institutions to expand the adoption of AI-powered language technologies across governance. It marks another significant step towards enabling language-first legislative ecosystems, strengthening multilingual accessibility and making governance more inclusive, efficient and citizen-centric.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Shri Rajiv Prashad, Secretary, Haryana Vidhan Sabha, said: &quot;As legislative institutions embrace digital transformation, technology must strengthen accuracy, efficiency, and transparency without compromising the integrity of official records. AI-enabled tools can significantly simplify transcription, translation, and documentation, while human expertise and validation remain indispensable in preserving the quality and authenticity of legislative proceedings.&quot;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Hon&#39;ble Speaker, Haryana Vidhan Sabha, Shri Harvinder Kalyan, said: &quot;Artificial Intelligence should empower human intelligence, not replace it. By responsibly adopting voice-first multilingual technologies, legislative institutions can enhance efficiency, strengthen documentation, and improve citizen accessibility, while ensuring that human judgment, discipline, and accountability remain at the core of every official process.&quot;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Shri Ram Narayan Yadav, Advisor to the Hon&#39;ble Speaker, Haryana Vidhan Sabha, said: <em>&quot;The presentation on using BHASHINI AI for transcribing the proceedings of the Legislative Assembly and for the translation of its documents was extremely useful. For the accuracy of transcription, the Publication Wing will have to pay special attention to facts and language, while for translation, special attention must be given to grammar and the selection of appropriate words, so that both tasks can be carried out with complete accuracy.&quot;</em></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><em>Amitabh Nag,CEO, Digital India BHASHINI Division said: &quot;India&#39;s legislatures generate knowledge that shapes governance and democracy. By enabling voice-first, multilingual AI, BHASHINI is helping legislative institutions make their day-to-day operations faster, more inclusive, and more accessible. From real-time transcription and translation to multilingual publication, document management, and citizen engagement, our vision is to empower every Secretariat with AI that works seamlessly across Indian languages. Our collaboration with the Haryana Vidhan Sabha is another step towards building technology that strengthens legislative efficiency while ensuring that language is never a barrier to governance.&quot;</em></span></span></p>
+
+<h3 style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u><span style="color:black">About Digital India BHASHINI Division (DIBD)</span></u></strong></span></span></h3>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), is India&#39;s national platform for AI-powered multilingual digital inclusion. Today, BHASHINI powers over 800 government websites, has enabled more than 8 billion cumulative AI inferences, processes over 20 million AI inferences daily, and supports 36 Indian text languages, 23 Indian voice languages and 35 international languages, making Digital Public Infrastructure more accessible through Language AI.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Dr. Nayan Solanki / Kanishk Sharma / Vanshita Jaiswal</span></span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2290076)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&text=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&title=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&text=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2290076&title=Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>Showcased AI-Powered Language Technologies for Inclusive, Accessible and Citizen-Centric Legislative Governance" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), Government of India, conducted a Multilingual AI Workshop for officials from the Translation, Publication and Information Technology Wings of the Haryana Vidhan Sabha Secretariat. The workshop showcased AI-powered language technologies and explored their role in strengthening language-first legislative governance, enhancing multilingual legislative workflows, and enabling more inclusive, accessible and citizen-centric legislative processes.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/image001JF56.jpg&quot; style=&quot;height:348px; width:602px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The workshop brought together Members of the Legislative Assembly, Assembly Secretariat officials and other stakeholders to explore how multilingual AI can enhance legislative workflows, improve accessibility to legislative information and enable seamless communication across languages. The session highlighted BHASHINI&amp;#39;s vision of building Language-First Digital Public Infrastructure (DPI), where language is no longer a barrier to governance and public participation.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The workshop showcased BHASHINI&amp;#39;s growing ecosystem of multilingual AI solutions, introducing participants to its core language technologies, including Automatic Speech Recognition (ASR), Neural Machine Translation (NMT), Text-to-Speech (TTS), Optical Character Recognition (OCR), Transliteration and multilingual APIs. Participants were shown how these capabilities can be seamlessly integrated into government applications, digital platforms and citizen-facing services, making legislative processes more efficient and accessible.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The BHASHINI team showcased live demonstrations of its AI-powered language solutions, offering participants a first-hand experience of multilingual speech recognition, translation, transcription and document-based technologies. The demonstrations highlighted how multilingual AI can support legislative documentation, language-inclusive communication, knowledge accessibility, digital record management and citizen engagement, enabling elected representatives and Assembly officials to communicate more effectively with diverse linguistic communities.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The workshop also explored opportunities for leveraging language AI to strengthen legislative processes by improving multilingual access to official documents, enabling voice-first interactions and making legislative information more accessible to citizens in their preferred language. Discussions focused on how AI-powered language technologies can support the digital transformation of legislative institutions while promoting transparency, accessibility and greater public participation.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Addressing the participants, Shri Amitabh Nag, CEO, Digital India BHASHINI Division, said highlighted BHASHINI&amp;#39;s vision for a language-first Digital Public Infrastructure powered by multilingual AI. He emphasised the growing role of indigenous language technologies in transforming governance by ensuring that every citizen can access digital public services in the language they understand best. He also underscored the importance of collaboration between governments, technology partners and institutions to accelerate the adoption of multilingual AI across governance ecosystems.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The workshop reaffirmed BHASHINI&amp;#39;s commitment to working closely with public institutions to expand the adoption of AI-powered language technologies across governance. It marks another significant step towards enabling language-first legislative ecosystems, strengthening multilingual accessibility and making governance more inclusive, efficient and citizen-centric.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Shri Rajiv Prashad, Secretary, Haryana Vidhan Sabha, said: &amp;quot;As legislative institutions embrace digital transformation, technology must strengthen accuracy, efficiency, and transparency without compromising the integrity of official records. AI-enabled tools can significantly simplify transcription, translation, and documentation, while human expertise and validation remain indispensable in preserving the quality and authenticity of legislative proceedings.&amp;quot;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Hon&amp;#39;ble Speaker, Haryana Vidhan Sabha, Shri Harvinder Kalyan, said: &amp;quot;Artificial Intelligence should empower human intelligence, not replace it. By responsibly adopting voice-first multilingual technologies, legislative institutions can enhance efficiency, strengthen documentation, and improve citizen accessibility, while ensuring that human judgment, discipline, and accountability remain at the core of every official process.&amp;quot;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Shri Ram Narayan Yadav, Advisor to the Hon&amp;#39;ble Speaker, Haryana Vidhan Sabha, said: &lt;em>&amp;quot;The presentation on using BHASHINI AI for transcribing the proceedings of the Legislative Assembly and for the translation of its documents was extremely useful. For the accuracy of transcription, the Publication Wing will have to pay special attention to facts and language, while for translation, special attention must be given to grammar and the selection of appropriate words, so that both tasks can be carried out with complete accuracy.&amp;quot;&lt;/em>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;em>Amitabh Nag,CEO, Digital India BHASHINI Division said: &amp;quot;India&amp;#39;s legislatures generate knowledge that shapes governance and democracy. By enabling voice-first, multilingual AI, BHASHINI is helping legislative institutions make their day-to-day operations faster, more inclusive, and more accessible. From real-time transcription and translation to multilingual publication, document management, and citizen engagement, our vision is to empower every Secretariat with AI that works seamlessly across Indian languages. Our collaboration with the Haryana Vidhan Sabha is another step towards building technology that strengthens legislative efficiency while ensuring that language is never a barrier to governance.&amp;quot;&lt;/em>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;h3 style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>&lt;span style=&quot;color:black&quot;>About Digital India BHASHINI Division (DIBD)&lt;/span>&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/h3>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Digital India BHASHINI Division (DIBD), under the Digital India Corporation (DIC), Ministry of Electronics and Information Technology (MeitY), is India&amp;#39;s national platform for AI-powered multilingual digital inclusion. Today, BHASHINI powers over 800 government websites, has enabled more than 8 billion cumulative AI inferences, processes over 20 million AI inferences daily, and supports 36 Indian text languages, 23 Indian voice languages and 35 international languages, making Digital Public Infrastructure more accessible through Language AI.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;strong>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Dr. Nayan Solanki / Kanishk Sharma / Vanshita Jaiswal&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+</form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

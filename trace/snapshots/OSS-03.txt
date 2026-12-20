@@ -1,0 +1,72 @@
+
+Announcing Partnership to Grow Kiswahili Data Set - Common Voice - Mozilla Discourse
+= 40rem)" rel="stylesheet" data-target="chat_desktop"  />
+= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+= 40rem)" rel="stylesheet" data-target="discourse-events_desktop"  />
+= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+Mozilla Discourse
+Announcing Partnership to Grow Kiswahili Data Set
+Common Voice
+swatson
+                    May 25, 2021, 12:31pm
+1
+Hi Everyone,
+Today I’m thrilled to share 
+this announcement
+ of a partnership between the Bill & Melinda Gates Foundation, GIZ, FCDO and Mozilla which will focus on building and growing a Kiswahili data set.
+As a part of this work, we’ve onboarded new colleagues to the Common Voice team including: 
+Chenai Chair
+, Special Advisor on Africa; 
+Kathleen Siminyu
+, Machine Learning Fellow; and two Community Fellows, 
+Rebecca Ryakitimbo Mwimbi
+ and 
+Britone Mwasaru
+.
+Here is an excerpt from the press release:
+“To help ensure that people everywhere benefit from this massive technological shift, the Bill & Melinda Gates Foundation, the Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH (German Development Cooperation), and the UK’s Foreign Commonwealth & Development Office (FCDO) are investing $3.4 million in Mozilla Common Voice. It’s part of an ambitious, open-source initiative to build out voice data sets in Kiswahili, an East African language spoken by an estimated 100 million people in Kenya, Uganda, Tanzania, Rwanda, Burundi, and South Sudan.”
+If you have any questions about the partnership or about our Kiswahili work, please reach out to 
+Chenai Chair
+.
+2 Likes
+    Related topics
+Topic
+Replies
+Views
+Activity
+Common Voice’s Kiswahili Community Event this August 27th
+Kiswahili (sw)
+participation
+0
+926
+              August 26, 2021
+Weekly Update Thread 2023
+Common Voice
+43
+3396
+              November 21, 2023
+Update on Mozilla Common Voice
+Common Voice
+6
+1420
+              April 13, 2021
+Weekly Update: Q1 Round-Up
+Common Voice
+announcements
+0
+1178
+              March 30, 2022
+Update on Common Voice: Mozilla Foundation
+Common Voice
+0
+3782
+              January 27, 2021
+Home 
+Categories 
+Guidelines 
+Terms of Service 
+Privacy Policy 
+Powered by 
+Discourse
+, best viewed with JavaScript enabled

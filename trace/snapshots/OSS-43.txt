@@ -1,0 +1,291 @@
+
+Paper page - Scaling Speech Technology to 1,000+ Languages
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+We've also released an in-depth blog post on how to fine-tune the model: <a href=\"https://huggingface.co/blog/mms_adapters\">https://huggingface.co/blog/mms_adapters</a></p>\n","updatedAt":"2023-06-20T12:45:40.738Z","author":{"_id":"5dfcb1aada6d0311fd3d5448","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1584435275418-5dfcb1aada6d0311fd3d5448.jpeg","fullname":"Patrick von Platen","name":"patrickvonplaten","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":891,"isUserFollowing":false,"primaryOrg":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/634c17653d11eaedd88b314d/9OgyfKstSZtbmsmuG8MbU.png","fullname":"Mistral","name":"mistralai","type":"org","isHf":false,"plan":"team"}}},"numEdits":0,"identifiedLanguage":{"language":"en","probability":0.9070238471031189},"editors":["patrickvonplaten"],"editorAvatarUrls":["https://cdn-avatars.huggingface.co/v1/production/uploads/1584435275418-5dfcb1aada6d0311fd3d5448.jpeg"],"reactions":[{"reaction":"❤️","users":["reach-vb","akhaliq","michaljunczyk","iky1e"],"count":4}],"isReport":false}},{"id":"64930e701bd9fd9018016f66","author":{"_id":"61b85ce86eb1f2c5e6233736","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg","fullname":"Vaibhav Srivastav","name":"reach-vb","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2083,"isUserFollowing":false,"primaryOrg":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png","fullname":"OpenAI","name":"openai","type":"org","isHf":false,"plan":"plus"}},"createdAt":"2023-06-21T14:51:28.000Z","type":"comment","data":{"edited":false,"hidden":false,"latest":{"raw":"Take the Massively Multilingual Speech models out for a spin 🤗:\n1. Gradio Demo: https://huggingface.co/spaces/mms-meta/MMS\n2. Model Docs: https://huggingface.co/docs/transformers/main/en/model_doc/mms#overview\n3. Fine-tune MMS ASR models in your language: https://huggingface.co/blog/mms_adapters","html":"<p>Take the Massively Multilingual Speech models out for a spin 🤗:</p>\n<ol>\n<li>Gradio Demo: <a href=\"https://huggingface.co/spaces/mms-meta/MMS\">https://huggingface.co/spaces/mms-meta/MMS</a></li>\n<li>Model Docs: <a href=\"https://huggingface.co/docs/transformers/main/en/model_doc/mms#overview\">https://huggingface.co/docs/transformers/main/en/model_doc/mms#overview</a></li>\n<li>Fine-tune MMS ASR models in your language: <a href=\"https://huggingface.co/blog/mms_adapters\">https://huggingface.co/blog/mms_adapters</a></li>\n</ol>\n","updatedAt":"2023-06-21T14:51:28.492Z","author":{"_id":"61b85ce86eb1f2c5e6233736","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg","fullname":"Vaibhav Srivastav","name":"reach-vb","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2083,"isUserFollowing":false,"primaryOrg":{"avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png","fullname":"OpenAI","name":"openai","type":"org","isHf":false,"plan":"plus"}}},"numEdits":0,"identifiedLanguage":{"language":"en","probability":0.6262309551239014},"editors":["reach-vb"],"editorAvatarUrls":["https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg"],"reactions":[{"reaction":"❤️","users":["osanseviero","iky1e"],"count":2}],"isReport":false}},{"id":"670c3324e350f1063a6029fe","author":{"_id":"66fa6c5e94df3bc9dd31e79f","avatarUrl":"/avatars/66fa6c5e94df3bc9dd31e79f.svg","fullname":"Marek Dobeš","name":"ajtakto","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2,"isUserFollowing":false},"createdAt":"2024-10-13T20:52:52.000Z","type":"comment","data":{"edited":false,"hidden":false,"latest":{"raw":"The paper mentions Slovak language but there is no model for Slovak on HF. Is there an omission or was the model not developed for Slovak?\n","html":"<p>The paper mentions Slovak language but there is no model for Slovak on HF. Is there an omission or was the model not developed for Slovak?</p>\n","updatedAt":"2024-10-13T20:52:52.234Z","author":{"_id":"66fa6c5e94df3bc9dd31e79f","avatarUrl":"/avatars/66fa6c5e94df3bc9dd31e79f.svg","fullname":"Marek Dobeš","name":"ajtakto","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2,"isUserFollowing":false}},"numEdits":0,"editors":["ajtakto"],"editorAvatarUrls":["/avatars/66fa6c5e94df3bc9dd31e79f.svg"],"reactions":[],"isReport":false}},{"id":"69fdc18ba50d6d41cfeb3a2e","author":{"_id":"66f47e56f5d8bda4e85dc3d3","avatarUrl":"/avatars/66f47e56f5d8bda4e85dc3d3.svg","fullname":"Zahid Azam","name":"zahidazam714","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2,"isUserFollowing":false},"createdAt":"2026-05-08T10:57:15.000Z","type":"comment","data":{"edited":false,"hidden":false,"latest":{"raw":"does this dataset contain khowar voices\n","html":"<p>does this dataset contain khowar voices</p>\n","updatedAt":"2026-05-08T10:57:15.986Z","author":{"_id":"66f47e56f5d8bda4e85dc3d3","avatarUrl":"/avatars/66f47e56f5d8bda4e85dc3d3.svg","fullname":"Zahid Azam","name":"zahidazam714","type":"user","isPro":false,"isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":2,"isUserFollowing":false}},"numEdits":0,"identifiedLanguage":{"language":"en","probability":0.8639278411865234},"editors":["zahidazam714"],"editorAvatarUrls":["/avatars/66f47e56f5d8bda4e85dc3d3.svg"],"reactions":[],"isReport":false}}],"primaryEmailConfirmed":false,"paper":{"id":"2305.13516","authors":[{"_id":"6479c6bca26759caa62e0e42","user":{"_id":"646be8b4628e5b50b2e0b0ba","avatarUrl":"/avatars/646be8b4628e5b50b2e0b0ba.svg","isPro":false,"fullname":"Vineel Pratap","user":"vineelpratap","type":"user","name":"vineelpratap"},"name":"Vineel Pratap","status":"claimed_verified","statusLastChangedAt":"2023-06-05T10:06:09.387Z","hidden":false},{"_id":"6479c6bca26759caa62e0e43","user":{"_id":"647779c6c21496284db45835","avatarUrl":"/avatars/647779c6c21496284db45835.svg","isPro":false,"fullname":"Andros Tjandra","user":"androstj","type":"user","name":"androstj"},"name":"Andros Tjandra","status":"claimed_verified","statusLastChangedAt":"2025-02-13T20:37:06.520Z","hidden":false},{"_id":"6479c6bca26759caa62e0e44","name":"Bowen Shi","hidden":false},{"_id":"6479c6bca26759caa62e0e45","name":"Paden Tomasello","hidden":false},{"_id":"6479c6bca26759caa62e0e46","name":"Arun Babu","hidden":false},{"_id":"6479c6bca26759caa62e0e47","name":"Sayani Kundu","hidden":false},{"_id":"6479c6bca26759caa62e0e48","name":"Ali Elkahky","hidden":false},{"_id":"6479c6bca26759caa62e0e49","name":"Zhaoheng Ni","hidden":false},{"_id":"6479c6bca26759caa62e0e4a","user":{"_id":"638697308b5acae8d251cdec","avatarUrl":"/avatars/638697308b5acae8d251cdec.svg","isPro":false,"fullname":"Apoorv Vyas","user":"apoorv2904","type":"user","name":"apoorv2904"},"name":"Apoorv Vyas","status":"claimed_verified","statusLastChangedAt":"2023-06-05T10:06:21.451Z","hidden":false},{"_id":"6479c6bca26759caa62e0e4b","name":"Maryam Fazel-Zarandi","hidden":false},{"_id":"6479c6bca26759caa62e0e4c","name":"Alexei Baevski","hidden":false},{"_id":"6479c6bca26759caa62e0e4d","user":{"_id":"6481e135578646b5c2386728","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6481e135578646b5c2386728/SPva4iNw0pORiCXD45cx9.jpeg","isPro":false,"fullname":"Yossi Adi","user":"adiyoss","type":"user","name":"adiyoss"},"name":"Yossi Adi","status":"claimed_verified","statusLastChangedAt":"2023-06-08T16:08:30.942Z","hidden":false},{"_id":"6479c6bca26759caa62e0e4e","name":"Xiaohui Zhang","hidden":false},{"_id":"6479c6bca26759caa62e0e4f","name":"Wei-Ning Hsu","hidden":false},{"_id":"6479c6bca26759caa62e0e50","name":"Alexis Conneau","hidden":false},{"_id":"6479c6bca26759caa62e0e51","name":"Michael Auli","hidden":false}],"publishedAt":"2023-05-22T22:09:41.000Z","title":"Scaling Speech Technology to 1,000+ Languages","summary":"Expanding the language coverage of speech technology has the potential to\nimprove access to information for many more people. However, current speech\ntechnology is restricted to about one hundred languages which is a small\nfraction of the over 7,000 languages spoken around the world. The Massively\nMultilingual Speech (MMS) project increases the number of supported languages\nby 10-40x, depending on the task. The main ingredients are a new dataset based\non readings of publicly available religious texts and effectively leveraging\nself-supervised learning. We built pre-trained wav2vec 2.0 models covering\n1,406 languages, a single multilingual automatic speech recognition model for\n1,107 languages, speech synthesis models for the same number of languages, as\nwell as a language identification model for 4,017 languages. Experiments show\nthat our multilingual speech recognition model more than halves the word error\nrate of Whisper on 54 languages of the FLEURS benchmark while being trained on\na small fraction of the labeled data.","upvotes":15,"discussionId":"6479c6bca26759caa62e0e57","ai_summary":"The Massively Multilingual Speech project expanded speech technology to support over 1,400 languages using self-supervised learning and a new dataset, significantly improving speech recognition performance.","ai_keywords":["wav2vec 2.0","multilingual automatic speech recognition","speech synthesis models","language identification model","self-supervised learning"],"ai_summary_model":"Qwen/Qwen2.5-Coder-32B-Instruct"},"canReadDatabase":false,"canManagePapers":false,"canSubmit":false,"hasHfLevelAccess":false,"upvoted":false,"upvoters":[{"_id":"5dfcb1aada6d0311fd3d5448","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1584435275418-5dfcb1aada6d0311fd3d5448.jpeg","isPro":false,"fullname":"Patrick von Platen","user":"patrickvonplaten","type":"user"},{"_id":"61b85ce86eb1f2c5e6233736","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg","isPro":false,"fullname":"Vaibhav Srivastav","user":"reach-vb","type":"user"},{"_id":"62e5b59ca944e2a56cd8ebb3","avatarUrl":"/avatars/62e5b59ca944e2a56cd8ebb3.svg","isPro":false,"fullname":"Mahnaz Rabbani","user":"ThisIsM","type":"user"},{"_id":"62ca6d7a4c7f35284e6d8c85","avatarUrl":"/avatars/62ca6d7a4c7f35284e6d8c85.svg","isPro":false,"fullname":"Sivakumar D","user":"dsivakumar","type":"user"},{"_id":"63d4c8ce13ae45b780792f32","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/63d4c8ce13ae45b780792f32/QasegimoxBqfZwDzorukz.png","isPro":false,"fullname":"Ohenenoo","user":"PeepDaSlan9","type":"user"},{"_id":"60c078d1a48b4183d0c13781","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1623226488546-noauth.jpeg","isPro":false,"fullname":"Juan Pablo Zuluaga","user":"Jzuluaga","type":"user"},{"_id":"63198263475d4fe409ae9020","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/63198263475d4fe409ae9020/UtrTAlMAPdssxZ6g0znq8.jpeg","isPro":false,"fullname":"Egor Lebedev","user":"codemurt","type":"user"},{"_id":"631798b3f957903db9738b36","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/631798b3f957903db9738b36/QOrjtLbl5l4a0LS_vDkw4.jpeg","isPro":false,"fullname":"Christian Troelsen","user":"JackismyShephard","type":"user"},{"_id":"6361231e6bd72c97d0feac51","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6361231e6bd72c97d0feac51/RdxQ7P97IyBJpeR1Oe6vG.jpeg","isPro":true,"fullname":"Michał Junczyk","user":"michaljunczyk","type":"user"},{"_id":"663252b0febe847d074f66c1","avatarUrl":"/avatars/663252b0febe847d074f66c1.svg","isPro":true,"fullname":"Kyle","user":"iky1e","type":"user"},{"_id":"647779c6c21496284db45835","avatarUrl":"/avatars/647779c6c21496284db45835.svg","isPro":false,"fullname":"Andros Tjandra","user":"androstj","type":"user"},{"_id":"697d2ac9b68007c24613cc1a","avatarUrl":"/avatars/697d2ac9b68007c24613cc1a.svg","isPro":false,"fullname":"Shalom Junior NUKUNU","user":"snkn","type":"user"}],"acceptLanguages":["*"],"markdownContentUrl":"https://huggingface.co/buckets/huggingchat/papers-content/resolve/2305/2305.13516.md","query":{}}">
+ Papers
+arxiv:2305.13516 
+Copy markdown
+Scaling Speech Technology to 1,000+ Languages
+Published on May 22, 2023
+ Upvote 
+15
++7
+Authors:
+Vineel Pratap
+,
+Andros Tjandra
+,
+Bowen Shi
+,
+Paden Tomasello
+,
+Arun Babu
+,
+Sayani Kundu
+,
+Ali Elkahky
+,
+Zhaoheng Ni
+,
+Apoorv Vyas
+,
+Maryam Fazel-Zarandi
+,
+Alexei Baevski
+,
+Yossi Adi
+,
+Xiaohui Zhang
+,
+Wei-Ning Hsu
+,
+Alexis Conneau
+,
+Michael Auli
+Abstract
+The Massively Multilingual Speech project expanded speech technology to support over 1,400 languages using self-supervised learning and a new dataset, significantly improving speech recognition performance.
+Generated by 
+Qwen/Qwen2.5-Coder-32B-Instruct
+Expanding the language coverage of speech technology has the potential to
+improve access to information for many more people. However, current speech
+technology is restricted to about one hundred languages which is a small
+fraction of the over 7,000 languages spoken around the world. The Massively
+Multilingual Speech (MMS) project increases the number of supported languages
+by 10-40x, depending on the task. The main ingredients are a new dataset based
+on readings of publicly available religious texts and effectively leveraging
+self-supervised learning
+. We built pre-trained 
+wav2vec 2.0
+ models covering
+1,406 languages, a single 
+multilingual automatic speech recognition
+ model for
+1,107 languages, 
+speech synthesis models
+ for the same number of languages, as
+well as a 
+language identification model
+ for 4,017 languages. Experiments show
+that our multilingual speech recognition model more than halves the word error
+rate of Whisper on 54 languages of the FLEURS benchmark while being trained on
+a small fraction of the labeled data.
+View arXiv page
+View PDF
+ Add to collection
+Community
+patrickvonplaten
+Jun 20, 2023
+Comment actions
+We've also released an in-depth blog post on how to fine-tune the model: 
+https://huggingface.co/blog/mms_adapters
+See translation
+❤️
+4
+4
++
+Reply
+reach-vb
+Jun 21, 2023
+Comment actions
+Take the Massively Multilingual Speech models out for a spin 🤗:
+Gradio Demo: 
+https://huggingface.co/spaces/mms-meta/MMS
+Model Docs: 
+https://huggingface.co/docs/transformers/main/en/model_doc/mms#overview
+Fine-tune MMS ASR models in your language: 
+https://huggingface.co/blog/mms_adapters
+See translation
+❤️
+2
+2
++
+Reply
+ajtakto
+Oct 13, 2024
+Comment actions
+The paper mentions Slovak language but there is no model for Slovak on HF. Is there an omission or was the model not developed for Slovak?
+Reply
+zahidazam714
+May 8
+Comment actions
+does this dataset contain khowar voices
+See translation
+Reply
+Edit
+Preview
+Upload images, audio, and videos by dragging in the text input, pasting, or 
+clicking here
+.
+Tap or paste here to upload images
+ Comment
+·
+Sign up
+ or 
+log in
+ to comment
+ Upvote 
+15
++3
+ Get this paper in your agent:
+hf papers read 2305.13516
+Don't have the latest CLI?
+curl -LsSf https://hf.co/cli/install.sh | bash
+ Models citing this paper 
+1,000+
+facebook/mms-1b-all
+Automatic Speech Recognition
+•
+ 1.0B
+•
+Updated
+Jun 15, 2023
+•
+ 301k
+•
+ 218
+facebook/mms-tts
+Text-to-Speech
+•
+Updated
+Jul 25, 2023
+•
+ 217
+facebook/mms-tts-eng
+Text-to-Speech
+•
+ 36.3M
+•
+Updated
+Sep 6, 2023
+•
+ 54.4k
+•
+ 179
+espnet/xeus
+Automatic Speech Recognition
+•
+Updated
+Jun 17, 2025
+•
+ 82
+•
+ 152
+Browse 1,000+ models citing this paper
+ Datasets citing this paper 
+9
+espnet/mms_ulab_v2
+Viewer
+•
+Updated
+Feb 4, 2025
+•
+22.2k
+•
+ 2.82k
+•
+ 29
+viai957/omnivoxtral-data
+Updated
+Nov 4
+•
+ 1.71k
+anilkeshwani/mls-focalcodec
+Viewer
+•
+Updated
+Oct 29
+•
+21.6M
+•
+ 1.62k
+nineninesix/multilingual-tts-benchmark
+Viewer
+•
+Updated
+17 days ago
+•
+232k
+•
+ 792
+Browse 9 datasets citing this paper
+ Spaces citing this paper 
+1,643
+🌉
+powerbridge-eng/Kaelo_Ai
+🌍
+r3gm/video_dubbing_sonitr_demo
+📝➡️🔊
+SeyedAli/Persian-Speech-synthesis
+🔊
+SeyedAli/Arabic-Speech-Synthesis
+📚
+aboudzeineddin/SeyedAli-Arabic-Speech-synthesis-MMS
+🔥
+Toker2412/Vedio-auto-recap
+🌍
+r3gm/SoniTranslate_translate_audio_of_a_video_content
+⚡
+LeeSangHoon/HierSpeech_TTS
++ 3 Spaces
+Browse 1,643 spaces citing this paper
+ Collections including this paper 
+2
+ASR
+ Collection
+1 item
+•
+Updated 
+Jul 20, 2025
+ASR
+ Collection
+10 items
+•
+Updated 
+Nov 10
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

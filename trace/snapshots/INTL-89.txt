@@ -1,0 +1,351 @@
+
+Speech Collection, Transcription and Annotation Service - Global | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Data Labeling Services
+Software as a Service (SaaS)
+Speech Collection, Transcription and Annotation Service - Global
+AWS Marketplace
+Data Labeling Services
+Software as a Service (SaaS)
+Speech Collection, Transcription and Annotation Service - Global
+Speech Collection, Transcription and Annotation Service - Global
+Info
+Sold by: 
+Zen3 Infosolutions America Inc
+Speech data annotation and labeling services
+(0)
+View purchase options
+These options are for Speech Collection, Transcription and Annotation Service - Global.
+View 1 other option
+Overview
+Features
+Pricing
+Legal
+Usage
+Resources
+Support
+Similar products
+Reviews
+Overview
+Try agent mode
+Create proposal
+Ask question
+Zen3's experienced professionals provide enterprise-grade annotation services, supported by a staff of over 1300 people skilled over a wide range of use cases across eCommerce, manufacturing, legal, healthcare and other industries. Zen3 provides you the right data properly annotated at the scale you require.
+With over 150 million tasks completed for our Fortune 100 clients, Zen3 services are designed to scale. This ensures compliance with industry standards/regulation, safeguards data privacy and provides your company fast, predictable and valuable information.
+Zen3 collection services include collecting speech data in multiple environment such as cars, homes, studios, outdoors, meeting rooms, stadiums, and other public environments. Data collection from various demographics, locales, in multiple languages and for different contexts is also a Zen3 specialty.
+Experienced in working to meet a wide range of speech annotation requirements, Zen3 provides services for Named Entity Recognition, Keyword Spotting, Intent and Sentiment Classification, Utterance Collection, Transcription, Relevance Scoring, Topic Classification, and Segmentation and others.
+Zen3 is experienced with the extensive list of annotated tags including silence, filler words, MTI and more.
+Highlights
+Complex Speech Annotation & Data Labeling
+Managed Crowd Led By Linguists & Language Experts
+Large and Complex Data Sets Delivered with PII Redaction and Privacy Protection Included
+Details
+Sold by
+Zen3 Infosolutions America Inc
+Categories
+Data Labeling Services
+Delivery method
+Software as a Service (SaaS)
+Deployed on AWS
+No
+Features and programs
+Financing for AWS Marketplace purchases
+AWS Marketplace now accepts line of credit payments through the PNC Vendor Finance program. This program is available to select AWS customers in the US, excluding NV, NC, ND, TN, & VT.
+View financing details
+Pricing
+Speech Collection, Transcription and Annotation Service - Global
+Info
+View purchase options
+Pricing is based on actual usage, with charges varying according to how much you consume. Subscriptions have no end date and may be canceled any time.
+Additional AWS infrastructure costs may apply. Use the 
+AWS Pricing Calculator
+ to estimate your infrastructure costs.
+Usage costs
+(3)
+Info
+Dimension
+Cost/unit
+Per Minute of English Language Speech Collected Anywhere in the World
+$3.00
+Per Minute of English Speech Transcribed
+$0.75
+Per Label Annotated
+$0.014
+Vendor refund policy
+Contact Us For Refund Details
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Legal
+Vendor terms and conditions
+Upon subscribing to this product, you must acknowledge and agree to the terms and conditions outlined in the vendor's 
+End User License Agreement (EULA)
+.
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Usage information
+Info
+Delivery details
+Software as a Service (SaaS)
+SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.
+Resources
+Vendor resources
+Links
+Videos
+More Information
+Human In the Loop Video Explainer
+Speech Data Services Video Explainer
+Support
+Vendor support
+24/7 Support, In-House Engagements, Multiple Levels of Support Offered 
+marketing@zen3tech.com
+AWS infrastructure support
+AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.
+Get support
+Similar products
+Speech-to-Text, Text-to-Speech, & Voice Agent API (Built on AWS)
+By 
+Deepgram
+Deepgram is the leading voice AI platform for enterprise use cases, offering speech-to-text (STT), text-to-speech (TTS), and full speech-to-speech (STS) capabilities. 200,000+ developers build with Deepgrams voice-native foundational models due to our unmatched accuracy, low latency, and pricing. Having processed over 50,000 years of audio and transcribed over 1 trillion words, there is no organization in the world that understands voice better than Deepgram.
+View product
+Speech-to-Text, Text-to-Speech, & Voice Agent API (DG Dedicated)
+By 
+Deepgram
+Deepgram is the leading voice AI platform for enterprise use cases, offering speech-to-text (STT), text-to-speech (TTS), and full speech-to-speech (STS) capabilities. 200,000+ developers build with Deepgrams voice-native foundational models due to our unmatched accuracy, low latency, and pricing. Having processed over 50,000 years of audio and transcribed over 1 trillion words, there is no organization in the world that understands voice better than Deepgram.
+View product
+Speech-to-Text, Text-to-Speech, & Voice Agent API (Agentic Payment)
+By 
+Deepgram
+Deepgram is the leading voice AI platform for enterprise use cases, offering speech-to-text (STT), text-to-speech (TTS), and full speech-to-speech (STS) capabilities. 200,000+ developers build with Deepgrams voice-native foundational models due to our unmatched accuracy, low latency, and pricing. Having processed over 50,000 years of audio and transcribed over 1 trillion words, there is no organization in the world that understands voice better than Deepgram.
+View product
+SoftServe Speech Recognition Platform
+By 
+SoftServe
+Combine the power of Gen AI with the best of human voice recognition. SoftServe Speech Recognition Platform, accelerated by NVIDIA AI Blueprints and NVIDIA® Riva, converts speech to text with high precision. Unlike other systems, it grasps the nuances of children's voices, making it easier for teachers and other professionals to help kids improve their speech and treatment outcomes. The solution captures even the subtlest vocal nuances, down to the phoneme level. Giving you the ability to gain consistently accurate transcriptions — even in challenging, noisy environments.
+View product
+Customer reviews
+Leave a review
+Ratings and reviews
+Info
+0 ratings
+5 star
+4 star
+3 star
+2 star
+1 star
+0%
+0%
+0%
+0%
+0%
+0 reviews
+No customer reviews yet
+Be the first to
+review this product
+. We've partnered with PeerSpot to gather customer feedback. You can share your experience by writing or recording a review, or scheduling a call with a PeerSpot analyst.
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Audience Measurement
+Brand Safety
+Contextual Targeting
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our 
+Careers page
+ to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

@@ -1,0 +1,929 @@
+                                           VAANI: Capturing the language landscape for an inclusive digital India
+                                                        Sujith Pulikodan1 Abhayjeet Singh2 Agneedh Basu1
+                                                                     Nihar Desai1 Pavan Kumar J1
+                                               Pranav D Bhat1 Raghu Dharmaraju1 Ritika Gupta2 Sathvik Udupa∗∗
+                                            Saurabh Kumar2 Sumit Sharma2 Vaibhav Vishwakarma∗∗ Visruth Sanka1
+                                                Dinesh Tewari3 Harsh Dhand3 Amrita Kamat3 Sukhwinder Singh3
+                                           Shikhar Vashishth3 Partha Talukdar3 Raj Acharya∗ Prasanta Kumar Ghosh2
+
+                                                            1
+                                                                AI & Robotics Technology Park (ARTPARK), I-Hub @ IISc
+                                                                              2
+                                                                                Indian Institute of Science
+
+
+
+
+arXiv:2603.28714v2 [eess.AS] 31 Mar 2026
+                                                                                  3
+                                                                                    Google DeepMind
+                                                                             ∗
+                                                                                Currently at Quest Alliance
+                                                                    ∗∗
+                                                                       Work done while at Indian Institute of Science
+
+                                                                Abstract                            across speech, image, and multimodal ap-
+                                                                                                    plications.
+                                             Project VAANI is an initiative to create
+                                             an India-representative multi-modal dataset
+                                             that comprehensively maps India’s linguis-        1   Introduction
+                                             tic diversity, starting with 165 districts
+                                             across the country in its first two phases.       India is one of the most linguistically diverse
+                                             Speech data is collected through a care-          countries in the world. This linguistic diversity
+                                             fully structured process that uses image-         arises from a range of factors including historical
+                                             based prompts to encourage spontaneous re-
+                                                                                               and cultural influences, geographical dispersion,
+                                             sponses. Images are captured through a
+                                                                                               ethnic and social diversity, political-administrative
+                                             separate process that encompasses a broad
+                                             range of topics, gathered from both within        needs and religious variations (Kidwai, 2019).
+                                             and across districts. The collected data un-      Nearly 1.4 billion people in India communicate
+                                             dergoes a rigorous multi-stage quality eval-      using a range of languages and dialects, often
+                                             uation, including both automated and man-         shaped by their regional and cultural context. Mul-
+                                             ual checks to ensure highest possible stan-       tilingualism is the norm, with many Indians pro-
+                                             dards in audio quality and transcription ac-
+                                                                                               ficient in more than one language. According
+                                             curacy. Following this thorough valida-
+                                                                                               to the 2011 census (of India, 2011), after de-
+                                             tion, we have open-sourced around 289K
+                                             images, approximately 31,270 hours of au-         tailed linguistic scrutiny and rationalization, 1,369
+                                             dio recordings, and around 2,067 hours of         mother tongues were identified. After linguistic
+                                             transcribed speech, encompassing 109 lan-         scrutiny, edit and rationalization, and those spoken
+                                             guages from 165 districts from 31 States          by over 10,000 individuals were grouped into 121
+                                             and Union territories. Notably, significant       languages. These belong to five language fami-
+                                             of these languages are being represented for      lies: Indo-European (23 languages, 78.05% of the
+                                             the first time in a dataset of this scale, mak-
+                                                                                               population), Dravidian (17 languages, 19.64%),
+                                             ing the VAANI project a groundbreaking ef-
+                                                                                               Austro-Asiatic (14 languages, 1.11%), Tibeto-
+                                             fort in preserving and promoting linguistic
+                                             inclusivity. This data can be instrumental in     Burmese (66 languages, 1.01%), and Semito-
+                                             building inclusive speech models for India,       Hamitic (1 language, <0.01%). Among these,
+                                             and in advancing research and development         22 languages are officially recognized under the
+Eighth Schedule of the Indian Constitution (of In-      ful for creating initial datasets where linguistic
+dia, n.d.).                                             clarity is key. In contrast, spontaneous speech cap-
+   In multilingual contexts, voice-based technolo-      tures natural, unscripted responses from speakers
+gies play a critical role in bridging accessibility     based on stimuli, offering richer linguistic diver-
+gaps, particularly in domains such as education,        sity and more authentic language usage. However,
+governance, and health care (Kumar and Agarwal,         spontaneous speech presents greater challenges, as
+2012)(Brewer et al., 2005). Speech technologies         it requires extensive transcription and annotation,
+enable interaction between diverse social groups        making the process more resource-intensive. This
+who speak different languages. By reducing de-          method is crucial for developing datasets that re-
+pendence on text-based literacy and supporting          flect real-world communication but demands sub-
+communication in native languages, speech inter-        stantial effort to meet specific use case needs.
+faces promote greater inclusion in digital spaces           Thanks to the efforts of research communi-
+(Wu et al., 2025).                                      ties and various organizations, many datasets
+   Recent advancements in Artificial Intelligence       are now available for Indic languages, each
+(AI), particularly in generative AI, have revolu-       with varying degrees of coverage. Some no-
+tionized how we process and generate language.          table datasets include: IndicVoice (Javed et al.,
+Techniques like attention mechanisms(Vaswani            2024), Shrutilipi (Bhogale et al., 2023), Kath-
+et al., 2017) and diffusion models (Ho et al., 2020),   bath (Javed et al., 2023), Spring-inx (Gang-
+coupled with self-supervised pretraining followed       war et al., 2023), FLEURS (Conneau et al.,
+by fine-tuning, have driven significant progress        2023), CommonVoice(Ardila et al., 2019), In-
+(Lee et al., 2023). However, these models rely          dicTTS(Baby et al., 2016), CMU Wilderness Mul-
+heavily on high-quality and representative training     tilingual Speech Dataset (Black, 2019) and MUCS
+data.                                                   Dataset(Diwan et al., 2021a). Although there are
+   Language modeling efforts often treat “lan-          multiple datasets, gaps remain in ensuring their in-
+guage” as a singular, monolithic label (Backus,         clusion in languages and communities. Some key
+1999). In practice, spoken language varies sig-         drawbacks are outlined below.
+nificantly across regions, communities, education          Lack of extensive language coverage: Ef-
+levels, and genders, even within the same official      forts to collect speech data for Indic languages
+language (Shapiro and Schiffman, 2008)(Sailaja,         have predominantly focused on major languages,
+2012). Thus, datasets anchored only on lan-             mainly those recognized in the Indian constitution.
+guage identifiers miss important regional and so-       These efforts often concentrate on the 22 officially
+ciolinguistic variations. To develop inclusive          recognized languages, which limits inclusivity and
+and robust models, we need data that reflects           representation of the country’s vast linguistic di-
+both language-anchored and region-anchored vari-        versity.
+ations in speech patterns.                                 Lack of geographic and other demographic
+                                                        coverage: Language is a continuum — it varies
+2   Related works
+                                                        significantly based on geography. Within a sin-
+Data collection for speech technology typically         gle language, we often observe substantial varia-
+follows two main strategies: read speech and            tion from place to place. Most existing datasets
+spontaneous speech. In read speech, speakers re-        do not adequately account for this diversity and
+cite predetermined text, which simplifies organiza-     have failed to capture the regional and dialectal
+tion and annotation, since the content is controlled    differences present within languages. Given the
+and consistent. This approach is particularly use-      high levels of linguistic and geographical diversity
+  Dataset            Year      Selection Method       Duration    No.       Languages Covered
+                                                      (Hours)     Langs
+  IndicVoice         2024      Mixed                  19550       22        as, bn, bho, gu, hi, kn,
+                                                                            kok, ml, mr, or, pa, raj, ta,
+                                                                            te, ur, etc.
+  Shrutilipi         2023      Read                   6457        12        as, bn, gu, hi, kn, ml, mr,
+                                                                            or, pa, ta, te, ur
+  Kathbath           2023      Read                   1684        12        bn, gu, hi, kn, ml, mr, or,
+                                                                            pa, ta, te, ur, as
+  Spring-inx         2023      Mixed                  2005        10        bn, hi, kn, ml, mr, or, pa,
+                                                                            ta, te, ur
+  FLEURS             2023      Mixed                  163         13        as, bn, gu, hi, kn, ml, mr,
+                                                                            or, pa, sd, ta, te, ur
+  CommonVoice        2023      Read                   373         10        as, bn, gu, hi, kn, ml, mr,
+                                                                            or, ta, te
+  CMU Wilder-        2023      Read                   286         18        as, bn, gu, hi, kn, ml, mr,
+  ness                                                                      or, pa, ta, te, ur, etc.
+  MUCS Dataset       2023      Mixed                  8           8         as, bn, gu, hi, kn, mr, ta,
+                                                                            te
+  IndicTTS           2023      Read                   225         13        as, bn, gu, hi, kn, ml, mni,
+                                                                            mr, or, raj, ta, te
+
+Table 1: Indic Corpus. Language codes: as (Assamese), bn (Bengali), bho (Bhojpuri), gu (Gujarati),
+hi (Hindi), kn (Kannada), kok (Konkani), ml (Malayalam), mr (Marathi), or (Odia), pa (Punjabi), raj
+(Rajasthani), ta (Tamil), te (Telugu), ur (Urdu), sd (Sindhi), mni (Manipuri).
+
+
+across India, such datasets may not truly represent    lutions for language technologies. Its innova-
+the wide range of speech patterns found across the     tive prompting strategy enables the creation of
+country.                                               a multimodal dataset comprising images, speech,
+                                                       and text, which lays the groundwork for building
+   Lack of multimodal data: Furthermore, AI is
+                                                       robust multimodal models tailored to Indic lan-
+increasingly moving toward multimodal systems,
+                                                       guages.
+which require datasets covering different modali-
+ties. However, most publicly available speech fo-
+                                                       3     The Dataset
+cused datasets for Indic languages are limited to
+a two-modality setup, speech and text. Building        VAANI is an India-representative multimodal,
+multimodal datasets will be crucial to enable the      multilingual dataset. It contains audio record-
+development of robust multimodal models tailored       ings collected along with the images shown to
+for Indic languages and contexts.                      the speakers, and where available, the correspond-
+   To address this gap, the VAANI initiative adopts    ing transcriptions. Each speaker was presented
+a geo-centric data collection approach to build a      with an image and asked to describe it in their
+more inclusive and representative dataset. This        own words, enabling the creation of aligned im-
+method is specifically designed to capture the         age–speech–text triplets.
+rich linguistic diversity of India, including low-       Phase 1 and Phase 2 of the dataset include data
+resource and underrepresented languages. By pri-       collected from 165 districts across the country,
+oritizing inclusivity and diversity, VAANI con-        covering 109 languages. It comprises 24,009,427
+tributes to the development of equitable AI so-        audio segments collected from 158,441 speakers
+recorded in response to 289,838 images, with a to-    and Sambalpur. West Bengal includes Alipurduar,
+tal audio duration of approximately 31,270 hours.     Cooch Behar, Darjeeling, Dakshin Dinajpur, Jal-
+From this collection, 2,067 hours of audio have       paiguri, Jhargram, Kolkata, Malda, North 24 Par-
+been manually transcribed, with transcription data    ganas, Paschim Medinipur, and Purulia.
+distributed nearly evenly across the 165 districts,      In the West, Gujarat includes Devbhoomi
+ensuring balanced geographic representation.          Dwarka, Gandhinagar, Navsari, and Valsad. Ra-
+                                                      jasthan includes Barmer, Bikaner, Churu, Jaipur,
+3.1   District represented                            Jaisalmer, and Nagaur. Maharashtra includes Au-
+The data has been collected from 165 districts        rangabad, Chandrapur, Dhule, Gondia, Mumbai
+across 28 states and 3 union territories in India.    Suburban, Nagpur, Sindhudurg, Pune, Solapur,
+   In southern India, Andhra Pradesh includes         and Washim.
+Anantpur, Annamaya, Chittoor, Guntur, Krishna,          In northern India, Haryana includes Charkhi
+Manyam, Srikakulam, Sri Satya Sai, Vishakhap-         Dadri, Jhajjar, and Rohtak, while Himachal
+atnam, and Adilabad. Karnataka contributes Ban-       Pradesh contributes Shimla. Punjab includes
+galore, Belgaum, Bellary, Bijapur, Bidar, Cham-       Fazilka, Kapurthala, and Pathankot. Uttarakhand
+rajnagar, Dakshina Kannada, Dharwad, Gulbarga,        contributes Tehri Garhwal and Uttarkashi. Uttar
+Koppal, Mysore, Raichur, and Shimoga. Kerala          Pradesh includes Budaun, Deoria, Etah, Ghazipur,
+is represented by Kasaragod, Kollam, Kozhikode,       Gorakhpur, Hamirpur, Jalaun, Jyotiba Phule Na-
+Thiruvananthapuram, and Wayanad. Goa is repre-        gar, Lalitpur, Lucknow, Muzaffarnagar, Saharan-
+sented by North Goa and South Goa. Tamil Nadu         pur, Shamli, and Varanasi.
+contributes Chennai, Kanyakumari, Namakkal,             In central India, Madhya Pradesh includes
+and Nilgiris. Telangana includes Hyderabad,           Bhopal, Dhar, Katni, and Umaria. Chhattisgarh
+Karimnagar, Komaram Bheem, Mahabubabad,               includes Balrampur, Bastar, Bilaspur, Jashpur,
+and Nalgonda.                                         Kabirdham, Korba, Koriya, Narayanpur, Raigarh,
+   In the North-East, Arunachal Pradesh con-          Raipur, Rajnandgaon, Sarguja, and Sukma.
+tributes Longding, Lower Dibang Valley, and             Lastly, the districts from the three UTs include
+Papum Pare. Assam includes Hailakandi, Kam-           Chandigarh, New Delhi, Srinagar.
+rup Metropolitan, Karbi Anglong, and Sonitpur.           The districts were selected to ensure maximum
+Meghalaya includes North Garo Hills, South Garo       coverage of the languages reported in the 2011
+Hills, and West Garo Hills. Nagaland contributes      Census of India(of India, 2011). For each district,
+Dimapur and Kohima. Tripura includes Dhalai,          approximately 200 hours of audio data were col-
+South Tripura, Unakoti, and West Tripura. Mi-         lected, with around 5-10% manually transcribed.
+zoram is represented by Aizawl, and Sikkim by         To capture regional linguistic variations, data was
+Gangtok. Manipur includes Imphal West.                gathered from multiple locations within each dis-
+  Eastern India includes Bihar with Araria, Be-       trict.
+gusarai, Bhagalpur, Darbhanga, East Champaran,
+                                                      3.2   Languages captured
+Gaya, Gopalganj, Jahanabad, Jamui, Kaimur,
+Katihar, Kishanganj, Lakhisarai, Madhepura,           The dataset covers 109 languages and dialects spo-
+Muzaffarpur, Patna, Purnia, Saharsa, Samastipur,      ken across India, reflecting its rich linguistic di-
+Saran, Sitamarhi, Supaul, Vaishali, and West          versity. These are Agariya, Angami, Angika, Ao,
+Champaran. Jharkhand is represented by Deoghar,       Assamese, Awadhi, Baghati, Bagheli, Bagri, Ba-
+Garhwa, Jamtara, Palamu, Ranchi, and Sahebganj.       jjika, Bearybashe, Bengali, Bhatri, Bhili, Bho-
+Odisha includes Khordha, Malkangiri, Nuapada,         jpuri, Bihari, Bundeli, Chakhesang, Chakma,
+                                                      us to capture several lesser-known and under-
+                                                      documented languages, some of which may be
+                                                      digitally recorded for the first time at this scale.
+                                                      These languages include Angika, an Eastern Indo-
+                                                      Aryan language from Bihar and Jharkhand with
+                                                      distinct grammar and vocabulary; Kortha, a Ma-
+                                                      gahi dialect spoken in the Santhal Pargana divi-
+                                                      sion in Jharkhand; Malvani, a dialect of Konkani
+                                                      recognized by many speakers as a distinct lan-
+                                                      guage due to its cultural and linguistic uniqueness;
+                                                      Shekhawati, a Rajasthani dialect spoken in Jhun-
+                                                      jhunu, Sikar, and Churu with similarities to Mar-
+                                                      wari; Duruwa, a Central Dravidian language spo-
+                                                      ken in Odisha and Chhattisgarh; Jaipuri, another
+                                                      Rajasthani dialect with unique phonetic features
+                                                      centered in Jaipur; Bearybashe, a language of the
+Figure 1: Districts covered in Phase 1 and Phase 2
+of the Vaani Project                                  Beary community in coastal Karnataka that blends
+                                                      Kannada, Tulu, and Urdu; Kurumuli, a Dravidian
+                                                      language of the Kuruma community in Karnataka
+Chhattisgarhi, Desia, Dogari, Dogri, Dorli, Du-       and Kerala; Kudukh, a Munda language spoken by
+ruwa, English, Galo, Garhwali, Garo, Gondi, Gu-       the Oraon tribe in Jharkhand; Bajjika, a Bhojpuri
+jarati, Hajong, Halbi, Harauti, Haryanvi, Hindi,      dialect with unique phonetics spoken in Vaishali
+Idu Mishmi, Jaipuri, Kannada, Karbi, Kash-            and Muzaffarpur districts of Bihar; Agariya, a
+miri, Khandeshi, Khariboli, Khortha, Kokborok,        Hindi dialect spoken in Madhya Pradesh with
+Konkani, Koya, Kuki, Kumaoni, Kurmali, Ku-            distinct lexical traits; and Halbi, an Indo-Aryan
+rukh, Lambani, Lepcha, Liangmai, Liangmei,            language found in Chhattisgarh and Maharashtra
+Limbu, Lotha, Magadhi, Maithili, Malayalam,           with features separating it from standard Hindi.
+Malvani, Malvi, Manipuri, Mara, Marathi, Mar-         Apart from these, 34 rare languages were col-
+wadi, Meitei, Mewari, Mewati, Mizo, Nagamese,         lected from North-Eastern India alone - Angami,
+Nepali, Nimadi, Nyishi, Oriya, Pahadi, Paniya,        Ao, Chakhesang, Chakma, Galo, Garo, Hajong,
+Phom, Powari, Punjabi, Rajasthani, Rajbanshi,         Idu mishmi, Karbi, Kokborok, Kuki, Liangmei,
+Rengma, Rongmei, Sadri, Sambalpuri, Sangtam,          Lotha, Nagamese, Nyishi, Phom, Rengma, Rong-
+Santali, Shekhawati, Sikkimese, Sindhi, Sirmauri,     mei, Sadri, Sangtam, Sumi, Tagin, Tenyidie, Wan-
+Sumi, Surgujia, Surjapuri, Sylheti, Tagin, Tamil,     cho, Yimchunger, and Zeme. Many of these do
+Tangkhul, Telugu, Thadou, Thethi, Tulu, Urdu,         not even have their own scripts.
+Vaiphei, Wagdi, Wancho, Yimchunger and Zeme             We believe that open-sourcing these record-
+  This comprehensive inclusion of both widely         ings will support inclusive technology develop-
+spoken and underrepresented languages ensures         ment and preserve linguistic diversity.
+the dataset is well-suited for developing inclusive
+and regionally representative speech technologies.    3.3   Metadata
+
+   Our unique data collection approach, where         Each audio segment in the dataset is accompanied
+participants were encouraged to speak their na-       by the following metadata fields: ’State’, ’Dis-
+tive language from diverse geographies, enabled       trict’, ’Gender’, ’Pincode’, ’Asserted Language’,
+and ’Languages Spoken’. These fields provide            each model independently on multiple benchmark
+critical contextual information for organizing and      datasets
+analyzing the data. The ’State’ and ’District’ fields      Experiments demonstrate consistent perfor-
+enable precise geographical localization, while         mance improvements across all languages com-
+’Gender’ supports demographic analysis. The             pared to open-source models, illustrating the util-
+’Pincode’ field adds further regional specificity.      ity of the Vaani dataset for fine-tuning ASR mod-
+The ’Asserted Language’ indicates the language          els.
+the speaker claims to have used, ensuring align-
+ment between transcription and linguistic context.      4.2   ASR Finetuning : Multilingual Setup
+’Languages Spoken’ captures the speaker’s multi-        In this work, we demonstrate the performance im-
+lingual background, offering insight into language      provements achieved through limited fine-tuning
+contact and influence. Together, these metadata         of open-source speech and multimodal models on
+supports effective categorization and enhances the      our dataset, and we evaluate their behavior across
+utility of the dataset for building regionally and      languages to assess the consistency of these gains.
+linguistically inclusive speech technologies.              We conduct experiments using three mod-
+   Following a rigorous curation process, the           els: Gemma-3n-2B (Team, 2025), Whisper-large-
+dataset has been open-sourced via our web portal,       v3-turbo(Radford et al., 2022) , and parakeet-
+with options to download data at either the state       tdt-0.6b-v2(NVIDIA, 2025). All models are
+or district level. It is also available on Hugging      fine-tuned in a multilingual setting using a
+Face to support broader research and development        subset of the transcribed speech data from
+efforts.                                                Hindi (593.93 hours), Kannada (120.20 hours),
+                                                        Telugu (113.04 hours), and Bengali (113.236
+4     Experiments
+                                                        hours), along with two low-resource languages:
+The Vaani dataset is multimodal and covers many         Chakma (31.58 hours) and Bhojpuri (23.69 hours).
+Indian languages. To demonstrate its utility, we        For Gemma-3n-2B, we employ LoRA-based
+conducted a limited set of experiments on a sub-        parameter-efficient fine-tuning, while the other
+set of the data, using transcribed speech, untran-      models are fully fine-tuned.
+scribed speech, and image data.                           The fine-tuned models are evaluated across
+                                                        multiple benchmark datasets, including Vaani,
+4.1    ASR Finetuning : Language Specific
+                                                        to assess improvements in multilingual and
+The Vaani dataset comprises approximately 2,067         low-resource speech recognition performance.
+hours of transcribed speech across multiple lan-        Specifically, Hindi models are evaluated on
+guages. Here we demonstrate the performance im-         GramVaani(Bhanushali et al., 2022), FLEURS,
+provements achievable by fine-tuning open-source        MUCS(Diwan et al., 2021b), CommonVoice,
+models on part of the data separately for 4 lan-        Kathbath, Kathbath-Noisy (Javed et al., 2023),
+guages and evaluate using multiple benchmark            VAANI, and RESPIN(Kumar et al., 2024). Ben-
+datasets to assess the consistency of the perfor-       gali and Telugu models are evaluated on FLEURS,
+mance gains.                                            CommonVoice, Kathbath, Kathbath-Noisy, and
+  We fine-tuned the Whisper-small model (244M           VAANI, while Kannada models are assessed on
+parameters)(Radford et al., 2022) separately for        FLEURS, Kathbath, Kathbath-Noisy, VAANI,
+Hindi (331 hours), Kannada (80.244 hours), Tel-         and RESPIN. In contrast, Chakma and Bhojpuri
+ugu (69.039 hours), and Bengali (101 hours)             models are evaluated solely on VAANI, due to
+on a subset of the Vaani dataset, and evaluated         the lack of other public benchmarks. We normal-
+                  (a) Hindi                                            (b) Kannada
+
+
+
+
+                 (c) Telugu                                            (d) Bengali
+
+Figure 2: Word Error Rate (WER) comparison for Whisper-small models fine-tuned on the Vaani dataset
+across multiple languages. Each subplot shows performance on benchmark datasets for the respective
+language.
+
+
+
+
+       Figure 3: Average WER of models on the benchmark datasets across different languages.
+ized the output of Gemma-3n-2B when comput-            FLEURS(Conneau et al., 2023). As shown in
+ing WER for the non-finetuned model to remove          Table 2, our model achieves consistent perfor-
+repeated words.                                        mance across the three evaluation datasets, with
+  The evaluation results consistently show mea-        overall accuracies of 74.8% (Vaani Test), 76.1%
+surable performance improvements across all            (FLEURS), and 65.8% (Kathbath). As seen in the
+models and languages after fine-tuning.                confusion matrices in Figure 6, the model achieves
+                                                       high accuracy for most languages, though confu-
+4.3   Region Specific finetuning                       sions remain among closely related dialects (e.g.,
+In order to highlight the importance of region-        Hindi–Khariboli–Maithili, Odia-Sambalpuri, and
+specific data, we fine-tuned models for the Hindi      Bajjika–Magahi–Bhojpuri), highlighting the chal-
+dataset at the state level, and the performance        lenge of fine-grained language classification.
+was measured across multiple states. We fine-
+                                                       4.5    Image Retrieval
+tuned the model on Hindi data separately for each
+state—Bihar (130.02 hours), Uttar Pradesh (75.63       We aimed to explore the image modality within
+hours), Chhattisgarh (60.45 hours), Maharash-          the Vaani dataset, which contains over 240K im-
+tra (21.81 hours), Jharkhand (15.63 hours), Ut-        ages collected specifically for this purpose. Since
+tarakhand (10.59 hours), Rajasthan (5.54 hours),       speakers were prompted to speak about images,
+Goa (4.88 hours), and Andhra Pradesh (4.49             the corresponding audio often includes details re-
+hours)—and evaluated performance using test data       lated to the visual content. Multiple speakers may
+from the same states.                                  describe the same image, and parts of these utter-
+   The evaluation results show that a model trained    ances are transcribed. For this experiment, we ag-
+on data from a specific state performs compara-        gregated the transcribed segments for each image
+tively better on nearby states than on distant ones,   and used Large language Model(LLM) to generate
+even within the same language.                         a single consolidated description.
+                                                          For the experiments, we used the SigLIP2
+4.4   Language Identification                          (Tschannen et al., 2025) model and the Hindi por-
+We apply Vaani dataset to the task of spoken lan-      tion of the dataset. The model was fine-tuned
+guage identification (LID). The model architecture     on image–Hindi transcription pairs, using approx-
+builds on the Whisper-medium encoder, followed         imately 45,000 images for training, and evaluated
+by a pooled attention layer for aggregating frame-     on an image retrieval task with around 9,500 test
+level embeddings, and a two-layer artificial neu-      images. The fine-tuned model demonstrated per-
+ral network (ANN) classifier with a hidden size of     formance improvements over the original model.
+512. Training is performed end-to-end on our cu-
+                                                       5     Data Collection
+rated dataset of 42 languages, each balanced with
+10 hours of speech data, using an 8:1:1 split for      We aimed to build a dataset that prioritizes inclu-
+training, validation, and testing.                     sivity for people rather than focusing solely on
+   We optimize the model with AdamW at a learn-        languages. Previous efforts have predominantly
+ing rate of 1e-5, employing linear decay with          adopted a language-specific approach, often re-
+warmup, and fully fine-tune the encoder. Training      stricted to officially recognized languages. This
+is conducted for up to 2,500 steps.                    has excluded many languages spoken across a lin-
+   The model was evaluated on the test split           guistically diverse country like India, where hun-
+this curated dataset and also on two external          dreds of languages thrive. Additionally, we sought
+datasets : Kathbath(Javed et al., 2023) and            to capture more spontaneity in speech, designing
+Figure 4: WER heatmap showing state-wise evaluation results for Hindi models fine-tuned on data from
+individual states. The results highlight that models tend to perform better on geographically proximate
+states compared to distant ones, even within the same language.
+
+
+
+
+        (a) FLEURS:Confusion matrices                          (b) KATHBATH:Confusion matrices
+                         Figure 6: Confusion matrices for LID experiment
+
+
+
+
+Figure 7: Performance of SigLIP2 fine-tuned on the Hindi portion of the Vaani dataset for the image
+retrieval task.
+our collection process to encourage natural, unbi-
+ased expressions, ensuring a more authentic repre-
+sentation of how people communicate.
+
+5.1   Collection Strategy
+
+Our approach to data collection was district-
+centric rather than language-centric, aiming to
+capture speech data from individuals across In-
+dia, representing a wide range of demographics.
+This included considerations of gender, socioeco-
+nomic background, education, and age. To ensure         Figure 8: Sample images that used for capturing
+an efficient and scalable process, data collection      data for a district
+was organized at the district level. In Phase 1 of
+the project, we successfully covered 85 districts
+                                                        Phase 1 and 85 districts in Phase 2, across 25
+across 12 states; and in Phase 2 we are covering 80
+                                                        states in India. From each district, our goal was to
+more districts across 23 states and 3 UTs, ensuring
+                                                        open source around 200 hours of audio data, with
+a broad representation of the country’s linguistic
+                                                        10% of it manually transcribed. Comprehensive
+and social diversity. This approach allows for a
+                                                        metadata was collected for each speaker, including
+more comprehensive understanding of speech pat-
+                                                        age, gender, languages spoken, education, socio-
+terns and language use across different communi-
+                                                        economic background, location, and duration of
+ties.
+                                                        stay in that location. To ensure ethical data use,
+   We aimed to capture spontaneous speech from          each participant provided a signed consent form,
+speakers to reflect the natural linguistic variations   transferring ownership of the data and enabling its
+of their speech. To achieve this, we used care-         open-source distribution without restrictions. .
+fully selected and specifically prepared images
+as stimuli. When presented with an image, the
+                                                        5.3   Collection Process
+speaker was encouraged to describe it, fostering a
+more natural and creative response. This approach       The collection process is operationally challeng-
+minimized bias and reduced potential inhibitions,       ing, resource intensive, and time-consuming. To
+which might arise from more structured prompts,         address this, we enlisted the support of vendors to
+such as text-based stimuli. By using images, we         manage the process effectively. The vendors es-
+provided speakers with greater freedom of expres-       tablished an extensive network of coordinators in
+sion, leading to more authentic and varied speech       each district to facilitate data collection. For au-
+compared to the more constrained responses gen-         dio collection and transcription, we collaborated
+erated by text prompts. Furthermore, compared           with three vendors, Shaip(Shaip, 2025), Meg-
+to conversational data collection, which can be in-     dap(Megdap, 2025), and Karya(Karya, 2025) each
+fluenced by social factors or biases, image-based       tasked with providing high-quality audio data,
+prompts allowed for a more genuine and uninhib-         and transcriptions of 10% of those audios, that
+ited language expression from the speaker.              pass the quality evaluations. We also engaged
+                                                        GTS(GTS.AI, 2025) as the vendor to collect ap-
+5.2   Collection goals                                  proximately 1500 images from each district.
+The districts were selected based on linguistic di-       The overall process consists of image capturing,
+versity, with the goal of covering 80 districts in      speech data collection, and transcription.
+                                   Figure 9: Automated QC-Process flow
+
+
+5.3.1   Image capturing                                  could be meaningfully described, as they were in-
+                                                         tended to prompt spoken responses from partici-
+In our approach, we presented carefully selected
+                                                         pants. Finally, the date of image capture was man-
+images to participants and asked them to describe
+                                                         dated to be no earlier than July 1, 2023, ensuring
+the content. For this, we gathered 1,700 to 2,000
+                                                         the recency and relevance of the content.
+images per district, consisting of both district-
+                                                           To ensure quality, we developed an in-house
+specific and general images. These images were
+                                                         pipeline for assessing the images delivered by ven-
+newly captured for this project with assistance
+                                                         dors. This process included both automated vali-
+from external vendors. The topics for each dis-
+                                                         dation and a human-in-the-loop review. Each im-
+trict were identified based on local context and
+                                                         age underwent a series of automated and manual
+shared with the vendors. They were instructed to
+                                                         checks to verify quality, uniqueness, and compli-
+deliver images in .jpg format, with a resolution of
+                                                         ance with provided guidelines. Only those images
+640x400 pixels and a file size of under 500 KB.
+                                                         that satisfied all the defined criteria were accepted
+   The image collection process adhered to a set         and subsequently used for data collection.
+of strict specifications to ensure quality, relevance,
+and ethical standards. All images were required to       5.3.2   Speech data collection
+be physically captured and not sourced from on-          To facilitate high-quality data collection, we es-
+line or third-party media. Each image needed to          tablished comprehensive audio and transcription
+be clear, well-focused, and free from any blurring       specifications that were shared with the vendors
+or visual distortions. The object relevant to each       involved in the project. These specifications de-
+category had to be prominently visible without any       fined both the technical format of the recordings
+obstructions. Furthermore, images were required          and the style of data collection to ensure consis-
+to be unique for every district and category, with       tency, clarity, and linguistic diversity.
+no duplication permitted across different regions           The audio recordings were required to adhere to
+or categories. To maintain privacy and compli-           the following technical standards: a sampling rate
+ance, images were not allowed to include person-         of 16kHz, 16 bits per sample, and a single audio
+ally identifiable information such as people, rec-       channel. Additionally, the audio must be raw —
+ognizable logos, or privately owned objects. Im-         free from any transcoding or post-processing—to
+portantly, the images needed to depict content that      preserve its authenticity and suitability for model
+training.                                               residents of the pincode recorded in the metadata,
+   Vendors were also given clear instructions re-       verified using identity documents such as PAN or
+garding the style of data collection. The speech        Aadhaar cards. Participants were encouraged to
+had to be spontaneous, with utterances spoken           speak in the language or dialect they typically use
+in response to visual prompts. Participants were        at home with family members. Additionally, for
+shown images selected randomly from a curated           each speaker, information about their residential
+pool, and for each image, they were expected to         history — specifically where they had lived and
+provide 10–20 seconds of effective speech. In-          for how long since birth — was collected and sub-
+structions emphasized the importance of variety in      mitted alongside the recordings.
+the spoken responses to ensure linguistic richness         To collect data from speakers, the vendors uti-
+and diversity.                                          lized their own mobile applications along with a
+   To minimize the impact of background noise           web application for quality control. Coordinators,
+and maintain recording quality, specific environ-       selected and onboarded from each district, trav-
+mental guidelines were also issued. Recordings          eled to assigned locations within their districts.
+had to be conducted in quiet environments, free         They onboarded speakers while ensuring diversity
+from household noises (e.g., television, kitchen        across gender, age groups, education levels, and
+sounds, or water flow) and outdoor disturbances         socio-economic backgrounds. Speakers were reg-
+(e.g., birds or traffic). Indoor recordings were        istered on the platform with the assistance of co-
+to be made in rooms without echo, and speakers          ordinators. Initially, they were shown sample im-
+were instructed not to record while moving. When        ages and asked to speak about them. The sam-
+using smartphones, all notifications and vibration      ple data was then validated by the vendor’s quality
+modes were to be disabled. Furthermore, record-         control teams. If the data met quality standards,
+ings had to be clean and free of distortions such as    the speaker was officially onboarded to the plat-
+clipping, DC drift, signal dropouts, or non-speech      form. After onboarding, speakers were presented
+interference.                                           with a set of images, including district-specific
+   Microphone arrangement was also addressed to         and generic ones, and were asked to record au-
+ensure optimal audio capture. The recording de-         dio. Each speaker contributed up to 15 min-
+vice had to be placed no more than two feet from        utes of audio data. During onboarding, details
+the speaker’s mouth, and the distance and orienta-      such as age, gender, known languages, and socio-
+tion were to remain consistent throughout the ses-      economic background were also collected. Once
+sion. Ideally, the microphone should be positioned      the recordings were completed, the application
+directly in front of the speaker, at a minimum dis-     provided an option to submit the data, which was
+tance of one foot, and kept at a fixed location for     then processed further.
+the duration of recording.                                 The data collected from users undergoes an ini-
+   Speaker selection followed strict criteria to en-    tial quality check by the vendors to ensure its in-
+sure nativity, demographic diversity, and balanced      tegrity. This includes verifying the audio quality,
+representation. Participants were required to be        as well as the completeness and accuracy of the
+between the ages of 20 and 70, with uniform dis-        metadata. To ensure geographical coverage, pin-
+tribution across this age range. Each district had to   code information is captured during user onboard-
+include at least 800 speakers, with gender balance      ing, and the GPS location of the mobile device is
+maintained. No individual speaker was permitted         used for validation. Once the data is collected and
+to contribute more than 15 minutes of effective         validated by the vendors, it is submitted for further
+speech. All speakers were required to be native         processing.
+5.3.3   Transcription Process                           These included evaluating subtle audio issues, en-
+Segments for transcription are selected from the        suring metadata accuracy, and verifying the con-
+audio data based on a pre-defined criteria and sent     text and correctness of transcriptions. Local eval-
+back to the vendors. The criteria ensures that a        uators played a crucial role in maintaining contex-
+fixed percentage of each speaker’s data is tran-        tual and linguistic integrity.
+scribed while maintaining diversity across speaker         The vendors submitted the data in organized
+metadata and language. To maintain linguistic and       batches through repositories hosted on Google
+contextual accuracy, specifications require tran-       Cloud Platform (GCP). This secure and efficient
+scribers to be from the same district where the         delivery system ensured that the data transfer pro-
+audio data was collected. Vendors recruited and         cess was streamlined. Each batch underwent a
+trained transcribers, post which they transcribe the    final review to confirm compliance with quality
+selected audio segments on the basis of guide-          standards before being integrated into the larger
+lines and specifications. Once transcription is         dataset for further analysis and processing The
+completed and undergoes quality control, the tran-      various process involved the the QC process ex-
+scribed data is submitted for further processing.       plained below
+
+                                                        6.1     Automated Quality control
+6   Quality control
+                                                        In the automated pipeline, audio quality and tran-
+The dataset underwent a comprehensive quality
+                                                        scription quality are evaluated separately.
+assurance process to ensure its reliability and ac-
+curacy across all components, including audio           6.1.1    Audio
+recordings, metadata, transcriptions, and data for-     In this process, the quality of the audio, file format,
+matting. The quality evaluation pipeline was            audio format, and metadata are evaluated at mul-
+meticulously designed to identify and resolve any       tiple stages based on the complexity of the work-
+issues that could compromise the dataset’s in-          flow. This approach enables timely feedback to the
+tegrity.                                                vendors, allowing them to take corrective actions
+   The process incorporated both automated and          and resubmit the data as needed.
+manual checks. Automated checks evaluated the              Stage 1 - Pre Initial Check
+quality of audio, metadata, and transcriptions. For     The workflow performs a detailed quality check
+audio, these checks detected issues such as ex-         of the data to ensure its accuracy and consistency
+cessive noise, interruptions, or distortions. Meta-     across multiple aspects. It validates the structure
+data quality was assessed to ensure that all re-        and content of the metadata and audio files, focus-
+quired fields were accurately filled, consistent, and   ing on several key areas:
+adhered to predefined standards. Similarly, tran-          Structural Validation: The workflow checks
+scription quality was evaluated for accuracy and        that metadata files follow a strict format. Each
+alignment with the audio content. Data formatting       required field, such as Speaker ID, Phone Brand,
+was also reviewed to prevent structural errors that     Phone Model, Gender, Age, and more, is evalu-
+could impact downstream applications. Any in-           ated to ensure it is present and correctly format-
+consistencies, such as mismatched labels, missing       ted. For instance, the fields must contain only al-
+data, or errors in transcription, were flagged for      lowed characters and end with a newline. Missing
+correction.                                             or improperly formatted fields are flagged for cor-
+   Manual checks were conducted by trained eval-        rection.
+uators from the corresponding districts to address         File Naming and Path Validation: The sys-
+finer nuances that automated tools might overlook.      tem ensures that file names and paths are consis-
+                                    Figure 10: Manual audio QC process
+
+
+tent and meet predefined standards. Files with           Images or audio files associated with specific dis-
+spaces, an incorrect number of underscores, or           tricts are checked for consistency with the meta-
+mismatched district or state names are identified        data.
+as errors. This step also verifies that filenames cor-      These rigorous checks are designed to catch
+rectly correspond to the associated metadata and         inconsistencies, formatting errors, and missing
+image references.                                        data, enabling vendors to receive timely feedback
+   Data Consistency Checks: The workflow                 for corrections. This ensures the final dataset is
+cross-checks metadata with actual data entries. It       high-quality and ready for downstream processing
+identifies mismatched or missing speaker IDs, re-        and analysis.
+peated speaker IDs or utterance IDs, and ensures
+that references to images or other files match those       Stage 2 - Initial Check
+in the database. Any mismatch between metadata           The workflow conducts a comprehensive series of
+and the submitted files is flagged.                      checks on both audio data and metadata to ensure
+   Audio Quality and Format Validation: The              the dataset’s quality and integrity. These checks
+audio files are checked for proper file format and       validate various aspects of the data and identify
+extension. Files with unsupported formats or in-         inconsistencies or errors that need to be addressed.
+correct extensions are flagged. The workflow also          Checks performed on the audio files:
+validates that the total duration of the audio files        Basic Properties: These checks ensure that
+falls within an acceptable range.                        all audio files meet the required technical speci-
+   Consent and Supporting Documents: The                 fications: a sample rate of 16 kHz, a single au-
+presence of mandatory consent forms and meta-            dio channel (mono), and 16-bit precision. Files
+data files is verified. Missing files, such as speaker   that fail to meet these standards are automatically
+metadata or consent PDFs, are flagged as critical        flagged for review.
+issues.                                                     File Integrity: Audio files are examined for re-
+   Encoding and Formatting Standards: The                dundancy, such as repeated filenames in the cur-
+workflow ensures text files end with a newline, do       rent or previous batches. Symbols in file names
+not contain non-standard Unicode characters, and         are checked to ensure they comply with allowed
+maintain consistent formatting. This prevents po-        naming conventions.
+tential issues during data processing.                      Segment Details: Segmentation within the au-
+  Geographical and Contextual Validation:                dio files is rigorously validated. Issues such
+Metadata fields like district and state are cross-       as overlapping segment durations, negative dura-
+verified to ensure they match the expected values.       tions, or segments shorter than 0.5 seconds are
+flagged. Speakers exceeding the allowed duration       detect speakers with incomplete or inconsistent
+of 15 minutes are also identified.                     data. Speakers with fewer than 10 valid audio files,
+   Silence Analysis: Silence at the beginning, end,    or those whose metadata conflicts with prior sub-
+or within audio segments is systematically ana-        missions, are flagged for exclusion.
+lyzed to ensure clarity and usability of the record-     Comprehensive Cross-Validation:
+ings. Specifically, segments are flagged if they          Alignment Between Metadata and Audio:
+contain silence exceeding 0.3 seconds at the start     The workflow ensures that metadata entries cor-
+or end, as this may indicate delayed speech or im-     rectly correspond to associated audio files. Mis-
+proper trimming. Additionally, mid-segment si-         matches in filenames, segment durations, or de-
+lences longer than 1 second are identified, as they    mographic data are highlighted for correction.
+can disrupt the natural flow of speech and affect         These detailed checks help maintain high stan-
+model training or transcription accuracy.              dards of quality and consistency, facilitating accu-
+   These checks help ensure that the audio quality     rate downstream processing and analysis.
+is suitable for processing.                               Stage 3 - Single Audio Check
+  Consistency: The duration values listed in the       The Signal-to-Noise Ratio (SNR) of the audio seg-
+.tsv files provided by the vendor are compared         ments is calculated to evaluate the clarity and qual-
+against the actual audio durations. Discrepancies      ity of the recordings. SNR is a critical metric that
+— such as metadata durations exceeding actual          measures the level of the desired audio signal rel-
+audio lengths — are flagged.                           ative to the background noise. For each segment,
+   File Presence: Missing or empty .tsv files          the SNR is compared against a predefined thresh-
+corresponding to .wav files are identified. Sim-       old, ensuring that only recordings with an accept-
+ilarly, cases where image references in metadata       able level of clarity are retained. If any segment
+do not match the available audio files are flagged.    fails to meet this threshold, it is flagged for man-
+  Metadata Checks:                                     ual review.
+   Demographic Validation: Specific checks are         6.1.2   Sample Selection for Audio Manual QC
+applied to ensure the validity of demographic in-              process
+formation provided by speakers. The pincode
+                                                       The files flagged during the single audio check are
+must correspond accurately to the specified state,
+                                                       selected for manual review. Additionally, we en-
+ensuring geographical consistency. The speaker’s
+                                                       sure that at least one segment from each speaker
+age must fall within a valid range of 20 to 70
+                                                       is included. These segments are randomly sam-
+years, and the number of years they report staying
+                                                       pled so that 10% of the data that passed both the
+in a location cannot exceed their age, maintaining
+                                                       pre-initial and initial checks also undergoes man-
+logical consistency. Additionally, the language in
+                                                       ual quality control.
+which the recording is made must be among the
+languages the speaker has reported as known, en-       6.1.3   Files selections for transcription
+suring linguistic alignment between the metadata       The pipeline is designed to streamline the selec-
+and the audio content.                                 tion of audio segments for transcription at the
+   Consistency Across Batches: Metadata is             district level, focusing on metadata utilization,
+compared across batches to identify inconsisten-       speaker diversity, and balanced language represen-
+cies — such as differing demographic details for       tation. By incorporating statistical analysis, ran-
+the same speaker or mismatches between speaker         dom sampling, and transcript-based strategies, it
+records and batch information.                         ensures fair and comprehensive audio file selec-
+  Speaker Validation: Metadata is analyzed to          tion.
+   Segment selection follows systematic ap-             tified.
+proaches that prioritize linguistic diversity and          The transcription metadata undergoes a parallel
+equitable speaker representation while avoiding         validation process. Critical fields like Transcriber
+over-representation of dominant demographics.           ID, Gender, Socio economic, Education, Pincode,
+Transcript-based selection and threshold checks         and Experience years are verified for presence and
+further enhance balance across multiple languages       correctness. Errors such as duplicate fields, in-
+and districts. The iterative process dynamically        valid filenames, or missing entries are flagged.
+adjusts to achieve target duration thresholds with-     Metadata validations extend to logical consistency
+out compromising diversity.                             checks, such as ensuring the transcriber’s age and
+   District-level analysis identifies data coverage     experience values are non-negative and that age is
+gaps through calculated selection rates, ensuring       greater than or equal to experience. Invalid sym-
+uniform data collection and avoiding the neglect of     bols in language-related fields and discrepancies
+underrepresented regions. Metadata management           in transcriber information, such as mismatched or
+is a key aspect, with selected files recorded along-    missing demographic details, are also highlighted.
+side attributes such as filename, district, language,   Finally, checks confirm the proper formatting of
+duration, and selection criteria. This structured ap-   metadata files, ensuring no blank lines, incorrect
+proach supports seamless downstream processing          colon usage, or repeated entries within a batch.
+and analysis.                                           These thorough validations maintain the reliabil-
+   The workflow includes robust output and log-         ity of transcription data for downstream use.
+ging systems that save detailed logs, metadata,            Stage 2 - Initial Check
+and summary statistics in specified directories.        The transcription data undergoes advanced quality
+These outputs offer a transparent view of selection     checks to ensure linguistic and structural consis-
+progress and completion, enabling efficient data        tency, leveraging both statistical and logical evalu-
+tracking and ongoing refinement.                        ations. Each segment is analyzed for adherence to
+                                                        defined thresholds, such as Language Model log-
+6.1.4   Automated Transcription Quality                 likelihood, where transcriptions must exhibit lin-
+        control                                         guistic plausibility within acceptable bounds. The
+Stage 1 - Pre Initial Check                             Word Error Rate (WER) is also assessed, with seg-
+The transcription data undergoes rigorous quality       ments exceeding predefined thresholds flagged for
+checks to ensure accuracy and consistency. Each         review. Scripts used in the transcription are veri-
+segment and its associated metadata are scruti-         fied for uniformity, ensuring that characters from
+nized for potential errors. The checks validate that    unintended or mixed scripts are not present. A
+segment names and transcriber IDs are correctly         critical ratio analysis evaluates the relationship be-
+assigned, and the segment duration aligns with          tween the number of words and segment duration,
+the number of words, flagging segments where            flagging segments that are either too verbose or too
+the word count falls below a defined threshold.         sparse relative to their length. Additionally, the
+Transcriptions are evaluated for the presence of in-    presence of repeated words is measured, and seg-
+valid elements such as numbers, incomplete sen-         ments with a high repetition ratio are identified.
+tences, or missing punctuation like open or un-           Language consistency is scrutinized by cross-
+closed brackets. Additionally, checks ensure that       checking the transcription language with the ex-
+non-native characters are not used, and any miss-       pected language for the segment. A mismatch trig-
+ing or mismatched segments between the tran-            gers an error for correction. The geographic rele-
+scription files and the original audio data are iden-   vance of the transcription is also validated, com-
+paring pincode information against the expected         the image or audio files. This process helps main-
+region. A significant difference between the pin-       tain high standards of transcription and ensures the
+code in the transcription metadata and the desig-       quality and relevance of the audio content.
+nated area triggers a warning. These checks col-
+                                                        6.2.2   Transcription
+lectively ensure that the transcriptions are linguis-
+tically accurate, structurally coherent, and con-       To ensure the quality of speech transcription, a
+textually relevant, contributing to a high-quality      thorough manual check is conducted with the help
+dataset for downstream applications.                    of a language expert. This process involves veri-
+                                                        fying that the transcribed text exactly matches the
+6.2     Manual Quality control                          audio, ensuring the script aligns with the language
+To ensure effective quality control, we have            being spoken. The language expert also checks
+assembled and trained a team of validators from         for repetition of words, confirming that the tran-
+across the districts, supervised by experienced         scription remains fluent and without unnecessary
+data annotation professionals from across hailing       redundancy. Additionally, the nature of the speech
+from different native languages. Data validation is     is assessed to confirm whether it is natural, as op-
+carried out at the district level by validators from    posed to unnatural, read, or guided speech, ensur-
+each respective district. A multi-level quality         ing authenticity in transcription. Privacy and con-
+check process is in place to guarantee the highest      fidentiality are also prioritized by ensuring there is
+data quality. The first level of quality checks is      no personally identifiable information (PII) in the
+conducted by the experts, with random samples           image or audio files. These steps, supported by the
+being reviewed by a supervisor. If quality issues       language expert’s insights, contribute to the accu-
+are identified greater than a set threshold (10         racy and reliability of the transcription process.
+percent), the entire dataset is sent for further val-
+                                                        7   Conclusions and Future work
+idation by additional experts to ensure accuracy
+and consistency.                                        We present a multimodal dataset comprising
+                                                        31,270 hours of audio and 2,067 hours of tran-
+6.2.1    Audio                                          scriptions, collected using approximately 289K
+                                                        images. The dataset is accompanied by rich meta-
+In this manual quality check for audio, several im-
+                                                        data and has undergone a thorough curation pro-
+portant aspects are assessed to ensure clarity and
+                                                        cess. Our limited experiments demonstrate the
+relevance. First, it is confirmed that humans are
+                                                        utility of the data across different modalities. We
+speaking in the audio and that only one person is
+                                                        plan to expand data collection to additional dis-
+speaking about the image. The speaker’s gender is
+                                                        tricts and release the dataset to support a more in-
+identified, and the language expert affirms that the
+                                                        clusive Digital India.
+audio is understandable. Additionally, the speaker
+is identified as someone from the district, ensuring
+contextual accuracy. The audio is free from dis-        References
+turbances that could hinder comprehension, and it
+                                                        Rosana Ardila, Megan Branson, Kelly Davis,
+sounds like a complete, coherent sentence. Fur-           Michael Henretty, Michael Kohler, Josh Meyer,
+thermore, it is verified that the audio content is        Reuben Morais, Lindsay Saunders, Francis M
+relevant to the image, and no flags were raised on        Tyers, and Gregor Weber. 2019. Common
+the speaker’s appropriateness. Privacy and con-           voice: A massively-multilingual speech corpus.
+                                                          arXiv preprint arXiv:1912.06670.
+fidentiality are also prioritized by ensuring there
+is no personally identifiable information (PII) in      Arun Baby, Anju Leela Thomas, NL Nishanthi,
+  TTS Consortium, et al. 2016. Resources for In-      Vivek Seshadri, Sunayana Sitaram, Samarth
+  dian languages. In Proceedings of Text, Speech      Bharadwaj, Jai Nanavati, Raoul Nanavati, and
+  and Dialogue.                                       Karthik Sankaranarayanan. 2021a.     MUCS
+                                                      2021: Multilingual and Code-Switching ASR
+Ad Backus. 1999. Mixed native languages: A            Challenges for Low Resource Indian Lan-
+  challenge to the monolithic view of language.       guages. In Interspeech 2021. ISCA.
+  Topics in Language Disorders, 19(4):11–22.
+                                                    Anuj Diwan, Rakesh Vaideeswaran, Sanket Shah,
+Anish Bhanushali, Grant Bridgman, Deekshitha          Ankita Singh, Srinivasa Raghavan, Shreya
+  G, Prasanta Ghosh, Pratik Kumar, Saurabh Ku-        Khare, Vinit Unni, Saurabh Vyas, Akash Ra-
+  mar, Adithya Raj Kolladath, Nithya Ravi, Aa-        jpuria, Chiranjeevi Yarra, Ashish Mittal, Pras-
+  diteshwar Seth, Ashish Seth, Abhayjeet Singh,       anta Kumar Ghosh, Preethi Jyothi, Kalika Bali,
+  Vrunda Sukhadia, Umesh S, Sathvik Udupa,            Vivek Seshadri, Sunayana Sitaram, Samarth
+  and Lodagala V. S. V. Durga Prasad. 2022.           Bharadwaj, Jai Nanavati, Raoul Nanavati, and
+  Gram Vaani ASR Challenge on spontaneous             Karthik Sankaranarayanan. 2021b.       MUCS
+  telephone speech recordings in regional vari-       2021: Multilingual and Code-Switching ASR
+  ations of Hindi. In Interspeech 2022, pages         Challenges for Low Resource Indian Lan-
+  3548–3552.                                          guages. In Interspeech 2021, pages 2446–2450.
+Kaushal Bhogale, Abhigyan Raman, Tahir Javed,       Arjun Gangwar, S Umesh, Rithik Sarab,
+  Sumanth Doddapaneni, Anoop Kunchukuttan,            Akhilesh Kumar Dubey, Govind Divakaran,
+  Pratyush Kumar, and Mitesh M Khapra. 2023.          Suryakanth V Gangashetty, et al. 2023.
+  Effectiveness of mining audio and text pairs        SPRING-INX: A Multilingual Indian Lan-
+  from public data for improving asr systems for      guage Speech Corpus by SPRING Lab, IIT
+  low-resource languages. In ICASSP 2023-2023         Madras. arXiv preprint arXiv:2310.14654.
+  IEEE International Conference on Acoustics,
+  Speech and Signal Processing (ICASSP), pages      GTS.AI. 2025. AI Data Solutions for Machine
+  1–5. IEEE.                                         Learning. https://gts.ai. Accessed:
+                                                     2025-08-03.
+Alan W Black. 2019. CMU wilderness multi-
+  lingual speech dataset. In ICASSP 2019-2019       Jonathan Ho, Ajay Jain, and Pieter Abbeel. 2020.
+  IEEE International Conference on Acoustics,         Denoising Diffusion Probabilistic Models.
+  Speech and Signal Processing (ICASSP), pages      Government of India. 2011. Census of India 2011:
+  5971–5975. IEEE.                                    Languages.      https://censusindia.
+                                                      gov.in. Accessed: 2024-12-07.
+Eric Brewer, Michael Demmer, Bowei Du,
+  Melissa Ho, Matthew Kam, Sergiu Nedevschi,        Government of India. n.d.     The Con-
+  Joyojeet Pal, Rabin Patra, Sonesh Surana, and       stitution of India:   Eighth Schedule.
+  Kevin Fall. 2005. The case for technology in        https://legislative.gov.in/
+  developing regions. Computer, 38(6):25–38.          constitution-of-india.       Accessed:
+                                                      2024-12-07.
+Alexis Conneau, Min Ma, Simran Khanuja,
+  Yu Zhang, Vera Axelrod, Siddharth Dalmia,         Tahir Javed, Kaushal Bhogale, Abhigyan Raman,
+  Jason Riesa, Clara Rivera, and Ankur Bapna.         Pratyush Kumar, Anoop Kunchukuttan, and
+  2023. Fleurs: Few-shot learning evaluation of       Mitesh M Khapra. 2023. Indicsuperb: A speech
+  universal representations of speech. In 2022        processing universal performance benchmark
+  IEEE Spoken Language Technology Workshop            for indian languages. In Proceedings of the
+  (SLT), pages 798–805. IEEE.                         AAAI Conference on Artificial Intelligence, vol-
+                                                      ume 37, pages 12942–12950.
+Anuj Diwan, Rakesh Vaideeswaran, Sanket Shah,
+  Ankita Singh, Srinivasa Raghavan, Shreya          Tahir Javed, Janki Atul Nawale, Eldho It-
+  Khare, Vinit Unni, Saurabh Vyas, Akash Ra-          tan George, Sakshi Joshi, Kaushal Santosh
+  jpuria, Chiranjeevi Yarra, Ashish Mittal, Pras-     Bhogale, Deovrat Mehendale, Ishvinder Viren-
+  anta Kumar Ghosh, Preethi Jyothi, Kalika Bali,      der Sethi, Aparna Ananthanarayanan, Hafsah
+  Faquih, Pratiti Palit, et al. 2024. IndicVoices:    Shaip. 2025. AI Training Data for Machine Learn-
+  Towards building an Inclusive Multilingual            ing Models. https://www.shaip.com.
+  Speech Dataset for Indian Languages. arXiv            Accessed: 2025-08-03.
+  preprint arXiv:2403.01926.
+                                                      Michael C Shapiro and Harold F Schiffman. 2008.
+Karya. 2025. AI Solutions for Language Under-          Language and society in South Asia, volume 1.
+  standing. https://www.karya.in. Ac-                  Motilal Banarsidass Publishe.
+  cessed: 2025-08-03.
+                                                      Gemma Team. 2025. Gemma 3n.
+Ayesha Kidwai. 2019. The people’s linguistic sur-     Michael Tschannen, Alexey Gritsenko, Xiao
+  vey of India volumes: Neither linguistics, nor a     Wang, Muhammad Ferjad Naeem, Ibrahim
+  successor to Grierson’s LSI, but still a point of    Alabdulmohsin, Nikhil Parthasarathy, Talfan
+  reference. Social Change, 49(1):154–159.             Evans, Lucas Beyer, Ye Xia, Basil Mustafa,
+                                                       et al. 2025. Siglip 2: Multilingual vision-
+Arun Kumar and Sheetal K Agarwal. 2012. Spo-           language encoders with improved semantic un-
+  ken web: using voice as an accessibility tool        derstanding, localization, and dense features.
+  for disadvantaged people in developing regions.      arXiv preprint arXiv:2502.14786.
+  ACM SIGACCESS Accessibility and Comput-
+  ing, 104:3–11.                                      Ashish Vaswani, Noam Shazeer, Niki Parmar,
+                                                        Jakob Uszkoreit, Llion Jones, Aidan N Gomez,
+Saurabh Kumar, Abhayjeet Singh, Jesuraj Ban-            Łukasz Kaiser, and Illia Polosukhin. 2017. At-
+  dekar, Savitha Murthy, Sumit Sharma, Sand-            tention is all you need. Advances in neural in-
+  hya Badiger, Sathvik Udupa, Amala Nagireddi,          formation processing systems, 30.
+  Srinivasa Raghavan KM, Rohan Saxena, et al.
+  2024. RESPIN-S1.0: A read speech corpus of          Shaomei Wu, Kimi Wenzel, Jingjin Li, Qisheng
+  10000+ hours in dialects of nine Indian Lan-          Li, Alisha Pradhan, Raja Kushalnagar, Colin
+  guages. In The Thirty-ninth Annual Confer-            Lea, et al. 2025. Speech ai for all: Promoting
+  ence on Neural Information Processing Systems         accessibility, fairness, inclusivity, and equity. In
+  Datasets and Benchmarks Track.                        Proceedings of the Extended Abstracts of the
+                                                        CHI Conference on Human Factors in Comput-
+Alycia Lee, Brando Miranda, and Sanmi Koyejo.           ing Systems, pages 1–6.
+  2023. Beyond Scale: The Diversity Coeffi-
+  cient as a Data Quality Metric Demonstrates         A    Transcription Guidelines
+  LLMs are Pre-trained on Formally Diverse
+                                                      Vaani Audio Transcription Guidelines (Last up-
+  Data. arXiv preprint arXiv:2306.13840.
+                                                      dated: Oct 3, 2022)
+Megdap. 2025. AI Solutions for Language Un-              The following transcription guidelines are
+ derstanding. https://megdap.com. Ac-                 adapted from the Digital India Bhashini Project
+ cessed: 2025-08-03.
+                                                      (Sep 12, 2022 version), which in turn are inspired
+NVIDIA. 2025.      parakeet-tdt-0.6b-v2.              by similar guidelines created by a commercial
+ https://huggingface.co/nvidia/                       transcription agency and by NIST. General Prin-
+ parakeet-tdt-0.6b-v2.        Accessed:               ciples Transcribe a word only if you can hear and
+ 2025-02-18.                                          understand it properly. If the spoken word/text
+Alec Radford, Jong Wook Kim, Tao Xu, Greg             cannot be understood due to the speaker’s man-
+  Brockman, Christine McLeavey, and Ilya              ner of speech then mark it as [unintelligible]. On
+  Sutskever. 2022. Robust Speech Recognition          the other hand, if the spoken text cannot be heard
+  via Large-Scale Weak Supervision.                   due to poor recording, volume or noise then mark
+Pingali Sailaja. 2012. Indian English: Features       it as [inaudible]. An audio segment will be con-
+  and sociolinguistic aspects. Language and Lin-      sidered as invalid if more than 25Do not para-
+  guistics Compass, 6(6):359–370.                     phrase the speech. Do not correct grammatical er-
+rors made by the speakers. In the case of misspo-      names should be transcribed in a case-sensitive
+ken words, transcribe the one with a spelling mis-     manner in applicable languages (e.g., English).
+take followed by the correct spelling within curly     Initials should be in capital letters with no period
+braces. Example: If a speaker pronounces "remu-        following. For example: “M K Stalin would be
+neration" as “renumeration” then it should still be    sworn in as the Chief Minister”. Titles and abbre-
+transcribed as “renumeration remuneration”. Do         viations are transcribed as words. For example:
+not expand spoken short forms (e.g., ain’t, don’t,     Dr. → Doctor except if the abbreviated form is
+can’t, it should be retained as it is) Retain collo-   pronounced as it is. For example, if the speaker
+quial slang as it is (e.g., gotcha, gonna, wanna,      says “Apple Inc” (instead of “Apple Incorporate”),
+etc).                                                  the word ’Inc’ should be transcribed. Punctuation
+   If the spoken words belong to a language that       marks should be used in transcription as appropri-
+the transcriber does not know then it should be        ate. For example: "don’t" Apart from the letters
+tagged as <UNKNOWN_SEGMENT> with the                   (or Aksharas) only the following special charac-
+appropriate timestamps. If transcription of a sen-     ters can be used - COMMA (,), FULLSTOP (.),
+tence contains <UNKNOWN_SEGMENT> for                   QUESTION MARK (?), APOSTROPHE (‘). UN-
+more than 25Every pause more than 0.5sec should        DERSCORE ( ’_’ ) to be used only for acronym
+be transcribed as <PAUSE> Verbatim transcrip-          (see the next bullet). Purna viram (|) may be used
+tion The speech should be transcribed verbatim.        to indicate end of a sentence only.
+   However, the following rules should be used for        Numbers should be transcribed as they are spo-
+transcribing errors made by the speakers. Errors       ken and normalized to word form (no numerals).
+that should be transcribed as it is: Speech errors:    For example: 16 → sixteen, 112 → one hun-
+“I was in my office, no sorry, home” should be         dred and twelve. Times of the day and dates: al-
+transcribed as it is. Slang words: kinda, gonna,       ways capitalize AM and PM (wherever applica-
+wanna, etc should be transcribed as it is. Repeti-     ble). When using o’clock, spell out the numbers:
+tions: “I have I have got the book” should be tran-    eleven o’clock.
+scribed as it is.                                         Incomplete utterances These are utterances
+   Errors that should be transcribed: False starts:    which are incomplete because the speaker forgot
+“I, um, er, I was going to the mall” should be tran-   what he wanted to say or was stopped mid-way
+scribed as it is. Filler sounds: um, uh, er, hmm,      and corrected an error or was interrupted by some-
+etc. should be transcribed as it is. Stutters: “I w-   one. Indicate such utterances by putting a ‘–’ at
+w-went t-t-to the mall” should be transcribed as       the end of the utterance as opposed to a full-stop
+it is. Following the guidelines for the SWITCH-        or question mark.
+BOARD corpus there should be a hyphen between
+the stutters as shown in the above sentence.
+  Non-speech (acoustic) events
+   Foreground sounds made by the speaker should
+be transcribed. These include lip smacks, tongue
+clicks, inhalation and exhalation between words,
+yawning coughing, throat clearing, sneezing,
+laughing, chuckling, etc. The categories speci-
+fied in Table 1 in the guidelines for the SWITCH-
+BOARD corpus , should be used. Names, ti-
+tles, acronyms, punctuations, and numbers Proper
+Table 2: f1-scores (%) of our whisper-medium + pooled attention + ANN model across languages on our
+test set, and two external test sets: FLEURS, and Kathbath.
+
+                     Language             Vaani Test   FLEURS      Kathbath
+                     Angika                 54.4          –           –
+                     Assamese               98.5         90.8         –
+                     Bajjika                71.3          –           –
+                     Bengali                73.6         88.1        88.6
+                     Bhojpuri               44.2          –           –
+                     Chakma                 95.6          –           –
+                     Chhattisgarhi          66.5          –           –
+                     English                93.8          –           –
+                     Garhwali               67.9          –           –
+                     Garo                   99.2          –           –
+                     Gujarati               93.8         80.3        78.0
+                     Halbi                  82.4          –           –
+                     Haryanvi               68.8          –           –
+                     Hindi                  25.9         40.0        39.3
+                     Kannada                84.4         93.9        91.1
+                     Khariboli              25.4          –           –
+                     Khortha                78.5          –           –
+                     Kokborok               94.2          –           –
+                     Konkani                76.0          –           –
+                     Kumaoni                28.2          –           –
+                     Kurukh                 88.3          –           –
+                     Magahi                 46.2          –           –
+                     Maithili               21.0          –           –
+                     Malayalam              95.6         99.2        98.2
+                     Malvani                81.6          –           –
+                     Marathi                65.0         63.2        61.1
+                     Marwari                55.3          –           –
+                     Nagamese               81.2          –           –
+                     Nepali                 96.8         88.7         –
+                     Odia                   76.9         74.3        47.0
+                     Punjabi                77.7         87.7        85.2
+                     Rajasthani             61.0          –           –
+                     Sadri                  51.1          –           –
+                     Sambalpuri             77.4          –           –
+                     Sumi                   81.7          –           –
+                     Surgujia               58.1          –           –
+                     Surjapuri              87.7          –           –
+                     Tamil                  92.1         97.0        96.9
+                     Telugu                 80.8         92.9        95.5
+                     Tulu                   90.3          –           –
+                     Urdu                   34.4         33.2        51.0
+                     Wancho                 96.5          –           –
+                     Overall Accuracy       74.8         76.1        65.8
+

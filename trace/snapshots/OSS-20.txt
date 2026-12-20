@@ -1,0 +1,213 @@
+
+Google India’s Big AI/ML Push: Language Samples From 700+ Districts Will Be Collected, Grants Rs 8 Crore To IISc - Trak.in - Indian Business of Tech, Mobile & Startups
+Skip to main content
+T
+Trak
+.in
+EST. 2007
+Business
+Technology
+Automobile
+Exclusive Interview
+Education
+Telecom
+Indian Railways
+Daily Brief
+INDIA TECH PULSE
+OYO Parent PRISM Closes 13.2% Up on Debut, Announces 2027…
+/
+Bank Unions Oppose 49% FDI Limit in PSU Banks, Threaten…
+/
+Chinese AI Hacking Tool Artex Linked to 81 US Government…
+/
+Mahindra Names Flagship Electric SUV Beacon Ahead of January 11,…
+SUN, DEC 20, 2026
+Advertisement
+Home
+Technology
+Google India’s Big AI/ML Push: Language Samples From…
+Technology
+Google India’s Big AI/ML Push: Language Samples From 700+ Districts Will Be Collected, Grants Rs 8 Crore To IISc
+Google will collaborate with Indian Institute of Science (IISC) for project Vaani, Google for India announced on December 19. Language preservation Under the partnership it aims to build an artificial intelligence/machine learning (AI/ML) model to collect language samples from 773 districts across India. The initiative would gather speech data across India and use it to […]
+Shreya Bose
+Editorial Desk · Trak.in
+Published 
+Dec 26, 2022
+•
+2 MIN READ
+Share
+Copy
+Key Highlights
+60-SECOND BRIEF
+Language preservation
+Center for Responsible AI
+, Zero-CLS Ad, Spotlight Blob & Also-Read Card) -->
+Google will collaborate with Indian Institute of Science (IISC) for project Vaani, Google for India announced on December 19.
+Language preservation
+Under the partnership it aims to build an artificial intelligence/machine learning (AI/ML) model to collect language samples from 773 districts across India.
+Advertisement
+The initiative would gather speech data across India and use it to create an AI-based language model that can understand diverse Indian languages and dialects.
+Manish Gupta, director of Google Research India, said, “We want to make sure that any language which is spoken by 100,000 people is covered.”
+THE BIG NUMBER · KEY INSIGHT
+Manish Gupta, director of Google Research India, said, “We want to make sure that any language which is spoken by 100,000 people is covered.”
+Motive
+It is part of IISc and AI and Robotics Technology Park’s (Artpark) Bhasha AI project that includes SYSPIN (Synthesizing Speech in Indian languages) and RESPIN (Recognizing Speech in Indian languages).
+Prasanta Kumar Ghosh, a professor at IISc who leads these initiatives said, “India’s spoken languages change every few kilometres…machines have no hope. So, research and innovation for inclusive language AI require capturing this diversity in our datasets.” 
+ALSO READ IN Technology
+Chinese AI Hacking Tool Artex Linked to 81 US Government Server Breaches
+Dec 20, 2026 · 4 min read
+Agritech
+Gupta also announced another AI model that will use satellite imagery to offer agriculture-related insights to agritech startups and policymakers.
+This model is an attempt to solve several problems in the sector by applying AI models to satellite imagery.
+It will be used to identify farm boundaries and landscape understanding which will provide more insight into what crop is being grown on each farm and what is the likely yield.
+Google has been working on a pilot for this with the Telangana government.
+Center for Responsible AI
+Another initiative is an AI-based optical character recognition (OCR) tool that has been trained to read 
+handwritten 
+medical prescriptions.
+Google has granted a fund of $1 million to Indian Institute of Technology (IIT) Madras to open a Center for Responsible AI in India.
+This is an effort to bring together researchers from other institutes and other fields like social science and law.
+Gupta explained, “A lot of research on responsible AI has been done in a western context. 
+In India, there are additional dimensions of bias based on region and caste. 
+It is important that we study all these biases in the Indian context and keep them in mind while developing these AI models.” 
+The center aims to research various aspects of bias in AI from an Indian perspective.
+Another grant of a similar amount will be offered to Wadhwani Foundation to support the deployment of AI models.
+Advertisement
+Found this report useful?
+Share it with your team or network.
+Share
+WhatsApp
+X
+LinkedIn
+Copy Link
+UP NEXT IN TECHNOLOGY
+Chinese AI Hacking Tool Artex Linked to 81 US Government Server Breaches
+Built in China for security testing, the AI tool Artex now automates complex breaches across US agencies, South Korean banks, and Japanese…
+Continue Reading →
+Shreya Bose
+609 REPORTS
+Shreya Bose covers India's business of technology, telecom, startups, and digital economy at Trak.in.
+All articles →
+On This Page
+Key Highlights
+Language preservation
+Motive
+Agritech
+Center for Responsible AI
+Trending on Trak.in
+01
+OYO Parent PRISM Closes 13.2% Up on Debut, Announces 2027 Stadium Meet
+Stock Market
+ ·                   
+4 min read
+02
+Bank Unions Oppose 49% FDI Limit in PSU Banks, Threaten Strikes
+Banking
+ ·                   
+4 min read
+03
+Chinese AI Hacking Tool Artex Linked to 81 US Government Server Breaches
+Technology
+ ·                   
+4 min read
+04
+Mahindra Names Flagship Electric SUV Beacon Ahead of January 11, 2027 Debut
+Automobile
+ ·                   
+3 min read
+05
+India Sets 2032 Goal for 200 Chip Design Firms Under Semicon 2.0
+Technology
+ ·                   
+4 min read
+More in Technology
+All →
+India Sets 2032 Goal for 200 Chip Design Firms Under Semicon 2.0
+Dec 20 · 4 min read
+Google DeepMind Researcher Neel Nanda Resigns, Warns of AI Chernobyl
+Dec 19 · 4 min read
+Anthropic Offers $100 Million in Grants to Test Claude Biology Theories
+Dec 18 · 4 min read
+DAILY 7 AM IST
+Get the Trak.in Signal
+Sharp 5-minute briefing on India's tech, telecom & startup economy.
+Email address
+Subscribe Free
+Business
+Technology
+Automobile
+Exclusive Interview
+Education
+Telecom
+Advertisement
+Recommended in Technology
+Explore Technology Hub →
+Technology
+4 min read
+Chinese AI Hacking Tool Artex Linked to 81 US Government Server Breaches
+Built in China for security testing, the AI tool Artex now automates complex breaches across US agencies, South…
+Dec 20, 2026
+Technology
+4 min read
+India Sets 2032 Goal for 200 Chip Design Firms Under Semicon 2.0
+Union Minister Ashwini Vaishnaw unveiled the design roadmap for India's ₹1.28 lakh crore Semicon 2.0, adding VC co-investment,…
+Dec 20, 2026
+Technology
+4 min read
+Google DeepMind Researcher Neel Nanda Resigns, Warns of AI Chernobyl
+After three years leading interpretability work at Google DeepMind, Neel Nanda is joining risk evaluator Metr and urging…
+Dec 19, 2026
+Technology
+4 min read
+Anthropic Offers $100 Million in Grants to Test Claude Biology Theories
+Anthropic published hundreds of AI-generated biology hypotheses in Claude Conjectures and committed up to $100 million in grants…
+Dec 18, 2026
+ZERO POPUPS · DAILY BRIEF
+The Trak.in Morning Signal
+5 minutes of sharp, noise-free Indian tech, telecom, and startup intelligence.
+Email address
+Join Free
+T
+Trak
+.in
+Independent journalism tracking India's business of technology, telecom, startups, and digital economy since 2007.
+        © 2026 Trak.in · All Rights Reserved ·
+llms.txt
+ ·
+RSS Feed
+Core Beats
+Business
+Technology
+Automobile
+Exclusive Interview
+Education
+Trust & Editorial
+About Trak.in
+Full-Text RSS
+AI & LLMs Guide
+Explore Trak.in
+✕
+Front Page
+Business
+Technology
+Automobile
+Exclusive Interview
+Education
+Telecom
+Indian Railways
+Healthcare
+Government
+Smartphones
+Search Trak.in
+✕
+Search
+Reader Preferences
+✕
+Appearance
+System
+Light
+Dark
+Article Text Size
+Standard
+Large
+X-Large

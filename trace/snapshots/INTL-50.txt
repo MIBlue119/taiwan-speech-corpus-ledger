@@ -1,0 +1,837 @@
+                                       Speech Communication 36 (2002) 327–342
+                                                                                                   www.elsevier.com/locate/specom
+
+
+
+
+  Spoken language resources for Cantonese speech processing
+                         Tan Lee a,*, W.K. Lo a, P.C. Ching a, Helen Meng b
+        a
+             Department of Electronic Engineering, The Chinese University of Hong Kong, Shatin, New Territories, Hong Kong
+         b
+             Department of Systems Engineering and Engineering Management, The Chinese University of Hong Kong, Shatin,
+                                                      New Territories, Hong Kong
+                      Received 28 January 2000; received in revised form 17 July 2000; accepted 3 October 2000
+
+
+
+Abstract
+   This paper describes the development of CU Corpora, a series of large-scale speech corpora for Cantonese. Can-
+tonese is the most commonly spoken Chinese dialect in Southern China and Hong Kong. CU Corpora are the ﬁrst of
+their kind and intended to serve as an important infrastructure for the advancement of speech recognition and synthesis
+technologies for this widely used Chinese dialect. They contain a large amount of speech data that cover various lin-
+guistic units of spoken Cantonese, including isolated syllables, polysyllabic words and continuous sentences. While
+some of the corpora are created for speciﬁc applications of common interest, the others are designed with emphasis on
+the coverage and distributions of diﬀerent phonetic units, including the contextual ones. The speech data are annotated
+manually so as to provide suﬃcient orthographic and phonetic information for the development of diﬀerent applica-
+tions. Statistical analysis of the annotated data shows that CU Corpora contain rich and balanced phonetic content. The
+usefulness of the corpora is also demonstrated with a number of speech recognition and speech synthesis applica-
+tions. Ó 2002 Elsevier Science B.V. All rights reserved.
+
+Keywords: Speech databases development; Chinese dialects; Chinese phonology and phonetics; Annotation of speech data;
+Applications of speech technology; Speech recognition; Text-to-speech synthesis
+
+
+
+
+1. Introduction                                                       models require large amount of training data re-
+                                                                      corded from speakers with diﬀerent genders, voice
+   Speech databases are the most important infra-                     characteristics, regional accents, education back-
+structure for the advancement of state-of-the-art                     grounds, etc. Most speech synthesis techniques also
+spoken language technologies. Properly recorded                       require pre-recorded speech segments for acoustic
+and annotated speech data are indispensable for                       analysis and concatenation purposes, as well as
+the analysis and modeling of diﬀerent sources of                      continuous sentences that contain suﬃcient pro-
+variabilities in human speech. Automatic speech                       sodic content. For the development of spoken
+recognition (ASR) algorithms based on statistical                     dialogue systems, real conversational speech is
+                                                                      needed to facilitate the modeling of the multifari-
+                                                                      ous phenomena in human–computer interaction.
+  *
+    Corresponding author. Tel.: +852-2609-8267; fax: +852-
+                                                                         There have been tremendous eﬀorts in creating
+2603-5558.                                                            large spoken language corpora for English and
+   E-mail address: tanlee@ee.cuhk.edu.hk (T. Lee).                    other major Western languages. Many of them
+0167-6393/02/$ - see front matter Ó 2002 Elsevier Science B.V. All rights reserved.
+PII: S 0 1 6 7 - 6 3 9 3 ( 0 0 ) 0 0 1 0 1 - 1
+328                            T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+were made available to general public as common              Cantonese is also commonly used in overseas
+platforms for systems development and evaluation.            Chinese communities in North America and Aus-
+In the United States, the Advanced Research Pro-             tralia. Although Cantonese and Putonghua are
+jects Agency (ARPA) has supported the develop-               both monosyllabic and tonal, there are signiﬁcant
+ment of many corpora, including TIMIT (Lamel                 diﬀerences between them at various linguistic lev-
+et al., 1986; Zue et al., 1990), Resource Manage-            els, for examples, the inventory of syllable seg-
+ment (RM) (Price et al., 1988), Wall Street Journal          ments, tone system, lexical and grammatical
+(WSJ) (Paul and Baker, 1992), Air Travel Infor-              structures (Matthews and Yip, 1994). It is often the
+mation Service (ATIS) (Price, 1990), etc. The Lin-           case that monolingual Cantonese speakers and
+guistic Data Consortium (LDC) was established in             monolingual Putonghua speakers cannot commu-
+1992 to support and coordinate corpora develop-              nicate with their respective dialects. It is therefore
+ment activities and has released more than 140               necessary to develop spoken language technologies
+corpora in more than 20 languages to over 750                tailored for the Cantonese dialect. This paper de-
+organizations worldwide (LDC, 2000). In Europe,              scribes the design and development of a set of large-
+a number of multilingual spoken language corpora             scale spoken language resources for Cantonese.
+have been developed with joint eﬀorts from mem-              The speech databases, CU Corpora, which are the
+ber countries in the European Union (EU). For                ﬁrst of their kind, are intended to support research
+instance, EUROM1, which covers 11 major lan-                 and development of speech and language technol-
+guages, was designed for speech input/output as-             ogies including Cantonese speech recognition and
+sessment (Winski and Fourcin, 1994). SpeechDat               synthesis (Ching et al., 1994; Lee et al., 1995, 1999;
+has been created to support voice-activated appli-           Lee and Ching, 1999; Wong et al., 1999).
+cations over telephone networks with 20 regional                In the next section, the phonological and pho-
+variants of 14 major European languages (H€     oge          netic properties of the Cantonese dialect will be
+et al., 1997; ELRA, 2000). Currently, the European           brieﬂy described. The major diﬀerences between
+Language Resources Association (ELRA) plays                  Cantonese and Putonghua will be addressed. The
+the role of a central repository for the creation,           design considerations for various corpora will be
+veriﬁcation, and distribution of language resources          explained in Section 3. The annotation process will
+in Europe (Choukri, 1999). Among the Asian                   be elaborated in Section 4, together with a statis-
+countries, Japan has had the most organized work             tical description of the phonetic content of the
+in speech database development (Kurematsu et al.,            databases. In Section 5, each database will be
+1990; Kuwabara et al., 1989; Ohtsuki et al., 1999).          evaluated in its targeted applications and some
+   Chinese is one of the major languages in the              preliminary experimental results will be given.
+world. Spoken language technology for Chinese
+has become an area of hot pursuit in recent years
+and we have seen increasing eﬀorts being devoted             2. Cantonese phonology and phonetics
+to enhance the research infrastructure in this area.
+Chinese is known to have many diﬀerent dialects              2.1. Syllables
+(Yuan, 1983). Among them, Putonghua (or Man-
+darin) is regarded as the oﬃcial spoken language                Like many other Chinese dialects, spoken
+in both Mainland China and Taiwan. Existing                  Cantonese can be considered as a string of mono-
+Putonghua speech corpora include USTC95 (Wang                syllable sounds. Basically, each Chinese character
+et al., 1996), HKU96 (Zu et al., 1996; Chan, 1998),          is pronounced as a monosyllable. However, a
+HKU99 (Huo and Ma, 1999), MAT (Tseng,                        character may have multiple syllable pronuncia-
+1995; Wang, 1999), CMSC (Wu, 1998) and others                tions, for example, the character    may be pro-
+(Zhang, 1998).                                               nounced as [ha¢], [hX¢] or [h ¢, 1 among which
+                                                                                                    c
+   Another prominent Chinese dialect is Canton-
+ese. It is the mother tongue of the 60 million pop-
+ulation in Southern China and Hong Kong.                       1
+                                                                   These syllables are labeled with IPA symbols.
+                                     T. Lee et al. / Speech Communication 36 (2002) 327–342                                     329
+
+[hX¢] can be in two diﬀerent tones. A syllable may                  in the actual recordings. This calls for an attentive
+also correspond to multiple characters. For exam-                   annotation process as described later in Section 4.
+ple, the characters
+all share the same pronunciation [si].
+                                                                    2.2. Phonological units
+   Table 1 gives the statistics on Cantonese sylla-
+bles, in comparison with that of Putonghua. While
+                                                                       Like in Putonghua and many other Chinese
+the term ‘‘base syllable’’ refers to the tone-inde-
+                                                                    dialects, each Cantonese syllable is seen as the
+pendent monosyllable units, ‘‘tonal syllable’’ refers
+                                                                    concatenation of two types of phonological units:
+to the syllable sounds that are acoustically and
+                                                                    Initial and Final, as shown in Fig. 1 (Hashimoto,
+tonally distinct. Cantonese appears to have a
+                                                                    1972). There exist 19 Initials and 53 Finals in
+richer inventory of syllable sounds than Putonghua.
+                                                                    Cantonese, in contrast to 23 Initials and 37 Finals
+There are approximately 50% more base syllables
+                                                                    in Putonghua. The onset and the coda are optional
+in Cantonese than in Putonghua. In Table 1, two
+                                                                    segments in a Cantonese syllable.
+diﬀerent information sources are provided to de-
+scribe the Cantonese syllable inventory. The work
+described in this paper is mainly based on the                      2.2.1. Initials
+publication from the Linguistic Society of Hong                        Table 2 lists the 19 Cantonese Initials. They are
+Kong (LSHK, 1997).                                                  labeled using Jyut-Ping, a phonemic transcription
+   Cantonese is a spoken dialect. It does not have                  scheme proposed by the Linguistic Society of
+a standard written form on a par with standard                      Hong Kong (LSHK, 1997). In Cantonese, all
+written Chinese (Matthews and Yip, 1994). Writ-                     consonants can be present as Initials while not all
+ten Cantonese is neither taught in schools nor used                 Initials are consonants. Some of the Initials are
+for oﬃcial communication. When reciting Chinese                     semi-vowels or nasals. Non-nasal Initials include
+text (e.g. newspaper), native Cantonese speakers
+seldom follow the original text content but usually
+substitute some of the words with typical collo-
+quial expressions. In this work, we design the
+speech corpora based on formal written Chinese.
+However, colloquial sounds are frequently found                     Fig. 1. Structure of a Cantonese syllable. [ ] means optional.
+
+
+Table 1
+Syllable statistics for Cantonese and Putonghua
+                                                   Cantonese                            Putonghua
+                                                   LSHK (LSHK,        S.L. Wong         CCDICT v3.0             HKU96a (Zu
+                                                   1997)              (Wong, 1941)      (CCDICT, 2000)          et al., 1996)
+  Total number of base syllables                    625                605               420                     411
+  Total number of tonal syllables                  1761               1622              1471                    1370
+  Average number of tones per base syllable           2.8                2.7               3.5                     3.3
+  Average number of base syllable pronunciations      1.1                1.1               1.6                  –
+  per character
+  Average number of tonal syllable pronuncia-          1.2                1.1               2.0                 –
+  tions per character
+  Average number of homophonous characters           17                  13                31                   –
+  per base syllable
+  Average number of homophonous characters             6                  5                 8                   –
+  per tonal syllable
+  a
+    HKU96 is a Putonghua speech database. It was designed to cover all tonal syllables of Putonghua (Zu et al., 1996). The numbers
+given in the table were counted from the pinyin transcriptions being provided. The counts of character-syllable mapping for HKU96
+are not considered as useful information because HKU96 is not dictionary by its nature.
+330                                    T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+Table 2
+The 19 Cantonese Initials (labeled with the Jyut–Ping scheme)
+  LSHK symbols                           Manner of articulation                                   Place of articulation
+  [b]                                    Plosive, unaspirated                                     Labial
+  [d]                                    Plosive, unaspirated                                     Alveolar
+  [g]                                    Plosive, unaspirated                                     Velar
+  [p]                                    Plosive, aspirated                                       Labial
+  [t]                                    Plosive, aspirated                                       Alveolar
+  [k]                                    Plosive, aspirated                                       Velar
+  [gw]                                   Plosive, unaspirated, lip-rounded                        Velar, labial
+  [kw]                                   Plosive, aspirated, lip-rounded                          Velar, labial
+  [z]                                    Aﬀricate, unaspirated                                    Alveolar
+  [c]                                    Aﬀricate, aspirated                                      Alveolar
+  [s]                                    Fricative                                                Alveolar
+  [f]                                    Fricative                                                Dental-labial
+  [h]                                    Fricative                                                Vocal
+  [j]                                    Glide                                                    Alveolar
+  [w]                                    Glide                                                    Labial
+  [l]                                    Liquid                                                   Lateral
+  [m]                                    Nasal                                                    Labial
+  [n]                                    Nasal                                                    Alveolar
+  [ng]                                   Nasal                                                    Velar
+
+
+liquids, glides, fricatives, aﬀricates, as well as plo-                  and 10 diphthongs. Based on the place of articu-
+sives. In Putonghua, there are totally 23 Initials,                      lation, the vowels can be grouped into three broad
+many of which have similar counterparts in Can-                          classes: alveolar ([aa], [a], [e], [i], [oe], [y]), labial
+tonese. Putonghua has more variants in Initials,                         ([u]) and velar ([o]). The number of Finals in Pu-
+with the introduction of retroﬂexed fricatives and                       tonghua is much less than in Cantonese. This is
+aﬀricates.                                                               because Cantonese has six diﬀerent consonant
+                                                                         codas ([m], [n], [ng], [p], [t], [k]) but Putonghua has
+2.2.2. Finals                                                            only two ([n], [ng]).
+   Table 3 lists the 53 Cantonese Finals that can be
+divided into ﬁve categories: vowel (long), diph-                         2.3. Lexical tones
+thong, vowel with nasal coda, vowel with stop
+coda and syllabic nasal. Except for the syllabic                            Cantonese is a tonal language. Each syllable is
+nasal, each Final contains at least one vowel ele-                       associated with a speciﬁc lexical tone. Syllables
+ment. Cantonese has 7 long vowels, 4 short vowels                        with the same phonetic composition but diﬀerent
+
+Table 3
+The 53 Cantonese Finals (labeled with the Jyut–Ping scheme)
+                                Coda
+                                Nil          [i]      [u]         [p]           [t]       [k]        [m]          [n]     [ng]
+  Nucleus            [aa]       [aa]         [aai]    [aau]       [aap]         [aat]     [aak]      [aam]        [aan]   [aang]
+                     [a]                     [ai]     [au]        [ap]          [at]      [ak]       [am]         [an]    [ang]
+                     [e]        [e]          [ei]                                         [ek]                            [eng]
+                     [i]        [i]                   [iu]        [ip]          [it]      [ik]       [im]         [in]    [ing]
+                     [o]        [o]          [oi]     [ou]                      [ot]      [ok]                    [on]    [ong]
+                     [u]        [u]          [ui]                               [ut]      [uk]                    [un]    [ung]
+                     [yu]       [yu]                                            [yut]                             [yun]
+                     [oe]       [oe]         [eoi]                              [eot]     [oek]                   [eon]   [oeng]
+                                                                                                     [m]                  [ng]
+                                 T. Lee et al. / Speech Communication 36 (2002) 327–342                          331
+
+                                                               and popular in recent years (Matthews and Yip,
+                                                               1994). The majority of subjects recruited for our
+                                                               data collection were students at secondary or ter-
+                                                               tiary level. They grew up in Hong Kong and speak
+                                                               native Cantonese. Their age ranges from 14 to 30.
+              Fig. 2. Tones in Cantonese.
+                                                               3.1. Recording conditions
+
+tones correspond to diﬀerent written characters                   All recordings were carried out in a reasonably
+and convey diﬀerent meanings. In Chinese lan-                  quiet room. The speech data are expected to be
+guages, tone is basically a feature of pitch or F0             clean and of good quality. Basically, the speakers
+movement across the entire voiced portion of a                 did the recordings themselves without any super-
+syllable. Traditionally, Cantonese is said to have             vision, although they had been given a few sim-
+nine diﬀerent tones. This is more complicated than             ple guidelines at the beginning. The recording
+Putonghua, in which ﬁve tones (including a neutral             hardware included a high-quality microphone, a
+tone) are used. As shown in Fig. 2, the so-called              pre-ampliﬁcation mixer and a DAT recorder con-
+entering tones have much shorter duration than                 nected to a host computer via DATLink, which is
+the non-entering ones. However, each entering                  a digital interface (Lo et al., 1998). The analog
+tone coincides with a non-entering counterpart in              signal was ﬁrst sampled at 48 kHz at the DAT
+terms of F0 pattern. Thus in many transcription                and then passed immediately to DATLink where
+schemes including the LSHK one, only six dis-                  the data were down-sampled to 16 kHz. The dig-
+tinctive tones are labeled (Fig. 2). This would not            ital data were then transferred to the computer
+cause any phonological ambiguities because the                 and stored as binary data ﬁles. One advantage
+entering tones are associated exclusively with stop            of collecting data in this way is that we can keep
+codas [p], [t] and [k].                                        the high-quality speech data as computer ﬁles.
+                                                               Whenever channel or environmental artifacts are
+3. Corpora design and data collection                          to be considered, the clean speech could be used
+                                                               to simulate the desired output speech by passing
+   Our objective is to develop a wide spectrum                 through appropriate modules emulating those ef-
+of speech corpora to support the development of                fects. Since the CU Corpora are meant to be the
+diﬀerent applications. The corpora are divided into            ﬁrst large-scale and general-purpose resources for
+two types, namely application-speciﬁc and lin-                 Cantonese speech technology, they are designed to
+guistics-oriented. The application-speciﬁc corpora             be as versatile as possible, so as to beneﬁt many
+are created to facilitate the development of some              parties with diverse demands.
+small-scale applications of common interest. The
+linguistics-oriented corpora contain a large amount            3.2. Application-speciﬁc corpora: CUDIGIT and
+of speech data at various linguistic levels: isolated          CUCMD
+syllables, polysyllabic words and continuous sen-
+tences. They are rich in phonetic content and                      Automatic recognition of spoken digits or short
+suitable for the development of general-purpose                commands has found a number of important
+applications like speaker-independent large-voca-              practical applications, for examples, recognition of
+bulary continuous speech recognition (LVCSR)                   stock codes or credit card numbers and voice-
+or text-to-speech (TTS) conversion.                            controlled systems. It requires a large amount of
+   There exist varieties of Cantonese in diﬀerent              speech data that contains digit strings of various
+geographical regions. In this work, we focus on                lengths and specially selected command words, like
+‘‘Hong Kong Cantonese’’ or ‘‘Cantonese as spoken               ‘‘start’’, ‘‘stop’’ and ‘‘yes’’. Examples of such da-
+in Hong Kong’’. Indeed, the ‘‘Hong Kong Can-                   tabases in other languages include TI46-Word
+tonese’’ is considered to be increasingly inﬂuential           (English alphabets and commands), TIDIGITS
+332                                 T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+(English digits), SPINA (German control com-                      syllables or 67 diﬀerent base syllables. Each
+mands), SPK (Italian digits) and many others                      speaker was asked to read through all of the 107
+(LDC, 2000; ELRA, 2000). Hence in our work, two                   commands once. For both CUDIGIT and CU-
+application-speciﬁc speech databases have been                    CMD, a total of 50 speakers participated in the
+created for Cantonese connected-digits and navi-                  recording.
+gation/control commands, respectively.
+   CUDIGIT is a read speech database of Can-
+                                                                  3.3. Linguistics-oriented corpora
+tonese connected-digit strings. The base corpus
+was obtained by permuting the ten monosyllabic
+                                                                     While CUDIGIT and CUCMD are created for
+digits (‘‘0’’ to ‘‘9’’) in all combinations of from a
+                                                                  speciﬁc applications, the set of corpora described
+single digit to four digits in sequence (Lo et al.,
+                                                                  below are designed with a rather general scope.
+1998). Each speaker was asked to utter a selected
+                                                                  These corpora provide a wide coverage of Can-
+portion of the base corpus, plus a certain number
+                                                                  tonese speech units (e.g., syllables and context-
+of randomly generated long strings (Table 4).
+                                                                  dependent phones). They are intended to facilitate
+CUCMD is a task-speciﬁc word corpus for com-
+                                                                  the use of state-of-the-art speech recognition and
+mand/control tasks. The number of occurrences
+                                                                  speech synthesis technologies.
+for each command word is large enough to facili-
+tate word-level acoustic modeling. A selection of
+CUCMD material is shown in Fig. 3. The entire                     3.3.1. CUSYL
+corpus contains 107 commonly used commands                           CUSYL is a syllable corpus with an extended
+that were selected manually (Lo et al., 1998). A few              coverage of 1801 tonal syllables. While about 1760
+colloquial alternative wordings are also included.                of them are found in standard dictionaries (Wong,
+The command words cover 72 diﬀerent tonal                         1941; LSHK, 1997), the remaining are mostly
+                                                                  common alternative pronunciations or colloquial
+                                                                  sounds (Lo et al., 1998). CUSYL is intended for
+                                                                  syllable-based TTS synthesis (Chu and Ching,
+Table 4
+Corpus materials in CUDIGIT (for each speaker)
+                                                                  1998; Lee et al., 1999). With the extended cover-
+                                                                  age, the corpus can be used to generate Cantonese
+  Section no.        Content               Count
+                                                                  speech in almost unrestricted domains.
+  0                  Calibration            10                       Two female and two male speakers were asked
+  I                  Single digit           10
+                                                                  to read the entire corpus once. The syllables were
+  II                 Double digit          100
+  III                Triple digit          200                    recorded with meaningful carrier words so as to
+  IV                 4-digit               200                    reduce pronunciation ambiguities and avoid un-
+  V                  7-digit (random)       20                    desirable pre-pausal lengthening. Whenever pos-
+  VI                 8-digit (random)       20                    sible, the target syllables were embedded in the
+  VII                14-digit (random)      10
+                                                                  middle of utterances. Each recorded utterance was
+  No. of utterances per speaker            570                    edited manually to extract the target syllable. Fig.
+                                                                  4 gives several examples of carrier words and the
+                                                                  embedded target syllables in CUSYL.
+
+
+                                                                  3.3.2. CUWORD
+                                                                     CUWORD is a read speech corpus of polysyl-
+                                                                  labic words. It is intended for the training and
+                                                                  performance evaluation of syllable and sub-sylla-
+                                                                  ble based speech recognition algorithms (Chow
+                                                                  et al., 1998). A base corpus of 4055 words was
+        Fig. 3. Selected portion of the CUCMD corpus.             ﬁrst created to cover most of the Cantonese base
+                                    T. Lee et al. / Speech Communication 36 (2002) 327–342                                        333
+
+
+
+
+                                         Fig. 4. Example section in the CUSYL corpus.
+
+
+
+
+                                      Fig. 5. Examples of words in the CUWORD corpus.
+
+
+
+syllables. Despite the substantial coverage, the                  male) participated in the recording of CUWORD.
+distributions of diﬀerent syllables in the base cor-              Each of them uttered the entire corpus once.
+pus were fairly disproportionate. To reﬁne the
+content, a human-assisted selection process was                   3.3.3. CUSENT
+applied to keep the syllables with low frequency of                  CUSENT is a read speech corpus of continuous
+occurrences and to discard the extremely frequent                 Cantonese sentences. It is designed to be phoneti-
+ones. As a result, a total of 2527 words were kept                cally rich. All Cantonese Initials, Finals and tones
+and a partial list of them is shown in Fig. 5 (Lo                 are included and the syllable inventory is covered
+et al., 1998). On average each word consists of                   as much as possible. Moreover, much attention
+2.8 syllables.                                                    has been paid to the coverage of diﬀerent intra-
+   The 2527 words cover 1388 tonal syllables                      syllable (onset–nucleus) and inter-syllable (coda–
+(78.8% of the LSHK inventory) and 559 base syl-                   onset) contexts. 2 This ensures an adequate range
+lables (89.4%). The frequency of occurrences for                  of linguistic data for context-dependent acoustic
+each base syllable ranges from 1 to 39, as shown in               modeling using statistical techniques (Wong et al.,
+Fig. 6. A total of 28 speakers (13 male and 15 fe-                1999).
+                                                                     The creation of the sentence corpus was a semi-
+                                                                  automatic process (Lo et al., 1998). First of all, a
+                                                                  large inventory of Chinese sentences (containing
+                                                                  over 98 million characters) was obtained from 5
+                                                                  local newspapers of Hong Kong over the period of
+                                                                  March 1997–February 1998. The selection process
+                                                                  started with a small number of manually selected
+                                                                  sentences. As shown in Fig. 7, the corpus was
+
+
+                                                                     2
+                                                                       Here ‘‘onset’’ refers to the phonetic unit that begins a
+                                                                  syllable and ‘‘coda’’ refers to the one that ends a syllable. In
+                                                                  many cases they correspond to the initial and ﬁnal consonants
+                                                                  in the syllable, respectively. In the case where the syllable begins
+                                                                  or ends with a vowel segment, e.g. [aam1] or [hai6], the ‘‘onset’’
+Fig. 6. Distributions of base syllables in the CUWORD corpus.     or the ‘‘coda’’ refers to that vowel segment.
+334                                  T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+                                                                   ties being considered, as shown in Table 5. Intra-
+                                                                   syllable properties are subject to phonological
+                                                                   constraints while inter-syllable ones are assumed
+                                                                   unrestricted. Properties with extremely frequent
+                                                                   occurrences in the current corpus were identiﬁed as
+                                                                   ‘‘peaks’’ while those that rarely occurred were
+                                                                   identiﬁed as ‘‘holes’’. A new sentence was said to
+                                                                   improve the phonetic distribution and hereby
+                                                                   marked as ‘‘candidate’’ if it ﬁlled in any ‘‘holes’’ but
+                                                                   did not hit any ‘‘peaks’’. The marked candidates
+                                                                   were manually veriﬁed for legibility and tran-
+                                                                   scription correctness and those accepted were then
+                                                                   added to the base corpus. Finally, the phonetic
+                                                                   properties of the modiﬁed base corpus were re-
+                                                                   calculated and a set of new ‘‘peaks’’ and ‘‘holes’’
+                                                                   were identiﬁed. This process was repeated until the
+                                                                   corpus material comprised a pre-deﬁned number of
+                                                                   sentences. The overall process is outlined in Fig. 7.
+                                                                      It was observed that, at a later stage of selec-
+                                                                   tion, a number of survivable sentences might
+                                                                   contain rarely used words. However, rarely used
+                                                                   words or proper names were unnecessarily diﬃcult
+                                                                   to read. We relied much on subjective human
+                                                                   judgement to discard ‘‘inappropriate’’ sentences,
+                                                                   and eventually we could obtain a set of sentences
+                                                                   with acceptable phonetic distribution.
+                                                                      As a result of this process, a base corpus of 5100
+      Fig. 7. The sentence selection process for CUSENT.           training sentences was created. Using the same
+                                                                   approach, another 600 test sentences were selected
+                                                                   separately for evaluation purposes. The training
+expanded by adding new sentences that led to                       sentences were evenly divided into 17 groups, each
+improvement in the distributions of phonetic                       containing 300 unique sentences. Each group of
+properties. There are about 2600 phonetic proper-                  sentences were read by 4 speakers (2 male and
+
+Table 5
+Phonetic properties being considered in the design of CUSENT
+                                                     Phonetic properties                             Number
+  Syllabic components                                Initials                                          20
+                                                     Finals                                            53
+                                                     Tones                                              6
+  Intra-syllable                                     Initial–Final combinations                       625
+                                                     Initial–Nucleus combinations                     168
+                                                     Final–Tone combinations                          303
+  Inter-syllable                                     Final–Initial combinations                      1060
+                                                     Coda–Onset combinations                          345
+                                                     Tone–Tone combinations                            36
+                                                     Total:                                          2631
+                              T. Lee et al. / Speech Communication 36 (2002) 327–342                                     335
+
+2 female). Thus, a total of 20,400 (¼ 300  4              marks (in seconds) are stored orderly in a separate
+17) training utterances were obtained from 68               text ﬁle.
+(¼ 17  4) speakers. The 600 test sentences were
+recorded from 6 male and 6 female speakers. Each
+                                                            4.2. CUWORD and CUSENT
+speaker read 100 test sentences while each test
+sentence was read by 1 male and 1 female speaker.
+                                                               CUWORD and CUSENT are created to pro-
+The total number of test utterances is therefore
+                                                            vide training and evaluation data for statistical
+600  2 ¼ 1200. The populations of test speakers
+                                                            acoustic modeling. The goal of annotation was to
+and training speakers are completely exclusive.
+                                                            provide phonemic transcriptions of the actual re-
+                                                            cordings. This was carried out in two stages (Lo
+                                                            et al., 1998). In stage one, each recorded utterance
+4. Post-processing and analysis of speech data
+                                                            was played-back to the human annotator. The
+                                                            annotator was instructed to indicate the incorrect,
+   Post-processing of recorded speech is an im-
+                                                            problematic or missing recordings as well as un-
+portant step in the compilation of a useful speech
+                                                            clear or uncertain recordings, with respect to the
+corpus. It involves either fully manual or semi-
+                                                            original Chinese scripts. Commonly encountered
+automatic veriﬁcation and annotation for each
+                                                            errors include deleted or inserted characters, and
+utterance. The required level of annotation may
+                                                            alternative or colloquial pronunciations. In stage
+diﬀer greatly from one application to another. In
+                                                            two, experts in Cantonese phonetics were asked to
+this work, our goal is to support the most com-
+                                                            examine the problem utterances. They tried to re-
+monly used techniques in start-of-the-art speech
+                                                            solve the problems by editing the respective scripts
+technology and to minimize the additional eﬀorts
+                                                            and/or the phonemic transcriptions according
+in applications development. For speech recogni-
+                                                            to what the speaker actually uttered. For a collo-
+tion purposes, the phonemic transcriptions of all
+                                                            quial syllable that does not have a standard writ-
+utterances in the corpora were manually veriﬁed,
+                                                            ten counterpart, a Chinese character with the
+whilst for the CUSYL corpus, pitch cycles were
+                                                            closest pronunciation was used in the orthographic
+marked to facilitate pitch-synchronous modiﬁca-
+                                                            transcription. In other words, the orthographic
+tion of waveforms. In the following, we will brieﬂy
+                                                            transcription is considered to be less accurate than
+describe the annotation process for diﬀerent cor-
+                                                            the phonemic one. For CUWORD and CUSENT,
+pora and then a statistical analysis that was per-
+                                                            respectively, about 11% and 26% of the utterances
+formed on the annotated data.
+                                                            required manual editing of transcriptions.
+                                                               If it was deemed impossible to transcribe the
+4.1. CUSYL
+                                                            real recording or if a recording artifact was ob-
+                                                            served, the utterance would be discarded. For
+   Veriﬁcation of CUSYL was done to check if the
+                                                            CUWORD and CUSENT, the percentage of dis-
+speakers had uttered the syllables correctly and
+                                                            carded utterances were 0.7% and 0.1%, respec-
+accurately. By ‘‘accurately’’ we mean that the Ini-
+                                                            tively.
+tial, the Final and the lexical tone were all pro-
+                                                               As a result, each legitimate utterance is ac-
+nounced exactly as designated (Lo et al., 1998).
+                                                            companied by a Chinese orthographic transcrip-
+Alternative pronunciations were not accepted in
+                                                            tion (in BIG5 3 code) and a veriﬁed phonemic
+this case although they are quite common in daily
+                                                            transcription (in the LSHK scheme).
+conversation. Target syllables were excised manu-
+                                                               Table 6 summarizes the content and phonetic
+ally from recorded waveforms. As a result, a total
+                                                            coverage of the annotated CUWORD corpus. It
+of 7204 monosyllabic utterances have been ob-
+tained from the 4 speakers.
+   Manual marking of pitch cycles was performed                3
+                                                                 BIG5 is an encoding system for traditional Chinese char-
+for the syllables from one male and one female              acters. In this system, each character is represented as a 2-byte
+speaker. For each utterance, the positions of pitch         data. BIG5 is most commonly used in Taiwan and Hong Kong.
+336                                  T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+Table 6
+A summary of the content and syllable coverage of CUWORD
+  No. of utterances                          70,277
+  No. of syllable occurrences               193,759
+  No. of tonal syllables being covered         1666
+  No. of base syllables being covered           620
+
+
+can be seen that CUWORD has a rather extensive
+coverage of syllables. Although the basic corpus
+(2527 words) contains 559 base syllables, the an-
+                                                                      Fig. 8. Distribution of base syllables in the annotated CU-
+notated real recordings give a larger coverage of                     WORD.
+620. This is due to the presence of some alternative
+pronunciations in the actual recordings. From
+speech recognition points of view, we are inter-                      evaluate how well diﬀerent phonetic units and
+ested in not only how many units have non-zero                        contexts are being covered and distributed in the
+frequency of occurrence but also how many of                          training and test data. The training data consist of
+them have enough occurrences to facilitate statis-                    over 20,000 utterances with average length of 11
+tical modeling. Thus, for a particular type of                        syllables. The phonetic coverage of the annotated
+speech units, we deﬁne                                                CUSENT corpus is summarized in Table 7. For
+                                                                      the intra-syllable context, most (over 95% on
+N þ ðFÞ ¼ No: of units that occur more than                           average) of all legitimate Initial–Final, Initial–
+          F times in the corpus:                                      Nucleus and Final–Tone combinations are being
+                                                                      covered in the training data. The training data also
+                           þ
+Fig. 8 gives the plot of NBS ðFÞ to illustrate the                    covers 97%, 94% and 100% of the inter-syllable
+distribution of base syllables in CUWORD.                             Final–Initial, Coda–Onset and Tone–Tone combi-
+Nearly 400 base syllables (64% of LSHK inven-                         nations, respectively. The coverage of test data is
+tory) occur more than 200 times in CUWORD,                            not as good as that of the training data simply
+and over 100 of them have a minimum frequency                         because the number of utterances is much smaller.
+of about 600. Syllable-based acoustic modeling is                        In Fig. 9, the distributions of context-indepen-
+therefore possible for many small and medium                          dent Initials and Finals are illustrated by the plots
+vocabulary applications.                                              of NIþ ðFÞ and NFþ ðFÞ, respectively, and the exact
+   CUSENT was intended for context-dependent                          frequency count for each of the six tones is given.
+acoustic modeling at sub-syllable level. Thus we                      The average frequencies of occurrence in the
+
+Table 7
+The content and phonetic coverage of CUSENT
+                                                                                             Training data      Test data
+  No. of utterances                                                                          20,378             1198
+  No. of syllable occurrences                                                                215,560            11,663
+  No. of tonal syllables being covered                                                       1584               972
+  No. of covered Intra-syllable contextual units      Initial–Final combinations             631a               487
+                                                      Initial–Nucleus combinations           166 (99%)          153 (91%)
+                                                      Final–Tone combinations                261 (86%)          234 (77%)
+  No. of covered Inter-syllable contextual units      Final–Initial combinations             1033 (97%)         826 (78%)
+                                                      Coda–Onset combinations                323 (94%)          262 (76%)
+                                                      Tone–Tone combinations                 36 (100%)          36 (100%)
+  a
+    The manually transcribed CUSENT contains a few base syllables that were not covered in (LSHK, 1997). Most of them are due to
+pronunciation variation.
+                                  T. Lee et al. / Speech Communication 36 (2002) 327–342                           337
+
+
+
+
+                  Fig. 9. Distribution of context-independent sub-syllable units in the annotated CUSENT.
+
+
+training data are 10,000, 4000 and 36,000 for Ini-              training data. They mostly involve several rarely
+tials, Finals and tones, respectively. Figs. 10 and 11          used Finals or Initials, namely [oe], [ot] and [kw].
+depict the distributions of various contextual units            The total frequency counts (context-independent)
+in the training and test data. For the intra-syllable           of these three units are 92, 60 and 729, respectively,
+Initial–Final, Initial–Nucleus and Final–Tone                   which are well below the average.
+combinations, the average frequencies of occur-
+rence in the training data are 321, 1268 and 807,
+respectively. For the inter-syllable contexts, the              4.3. CUDIGIT and CUCMD
+average frequencies of occurrence for Final–Initial,
+Coda–Onset and Tone–Tone combinations in                           The veriﬁcation process of CUDIGIT also
+training data are 184, 565 and 5421, respectively.              consisted of two steps. In the ﬁrst stage, a trained
+Although the test data contains much less utter-                annotator corrected obvious errors and indicated
+ances than the training data, the distributions of              the remaining problematic data. Then in stage
+phonetic units are very similar.                                two, another (more experienced) annotator de-
+   The frequencies of occurrence of individual                  cided whether the problematic data should be kept
+units are far from even in both CUWORD and                      or abandoned. If necessary, this annotator would
+CUSENT. This is not beyond our expectation,                     also edit the waveform and cut out any undesir-
+considering that the composition of a Cantonese                 able noise segments. In this way, we maintained a
+sentence is subject to a number of linguistic con-              high accuracy in annotation. Each utterance in
+straints and properties. For example, there are 101             CUDIGIT is also accompanied by a Chinese or-
+(out of 1060) inter-syllable Final–Initial combina-             thographic transcription and a phonemic tran-
+tions that occur less than 10 times in the CUSENT               scription.
+338               T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+
+
+
+      Fig. 10. Distribution of intra-syllable contextual units in the annotated CUSENT.
+
+
+
+
+      Fig. 11. Distribution of inter-syllable contextual units in the annotated CUSENT.
+                                 T. Lee et al. / Speech Communication 36 (2002) 327–342                          339
+
+Table 8                                                        5.1. CUSYL: TTS synthesis using TD-PSOLA
+Corpus code for the CU Corpora
+  Corpus         Corpus code     No. of CD-ROMs                   Time-domain pitch synchronous overlap add
+  CUSYL          CS              1                             (TD-PSOLA) has been widely applied in TTS
+  CUWORD         CW              5                             synthesis for many languages (Moulines et al.,
+  CUDIGIT        CD              2                             1990; Bigorgne et al., 1993). It generates synthetic
+  CUCMD          CC              1                             speech by concatenating pre-recorded sound seg-
+  CUSENT         CN              3
+                                                               ments. The original waveforms are modiﬁed in the
+                                                               time domain to match the prescribed duration and
+   The content of CUDIGIT is rich enough for                   F0 targets. For Chinese languages like Putonghua
+acoustic modeling for the vocabulary of digits. For            and Cantonese, waveform modiﬁcation is often
+each of the ten digits, the number of context-                 applied at the syllable level (Chu and Lu, 1996;
+independent occurrences is around 10,000, which                Chou et al., 1997). The CUSYL corpus is partic-
+is suitable for acoustic modeling with statistical             ularly suitable for TD-PSOLA based Cantonese
+approaches.                                                    TTS for the following reasons
+   Since CUCMD contains mostly short com-                      1. It has an extensive coverage. The inclusion of
+mands, the veriﬁcation process was rather simple.                 colloquial and alternative pronunciations
+The annotator listened to each utterance and                      makes it possible to generate Cantonese as spo-
+thereby decided whether to keep or discard it.                    ken in real life.
+                                                               2. The tonal variations of a Cantonese base sylla-
+                                                                  ble, which exhibit distinct F0 patterns, are trea-
+4.4. Data organization and storage                                ted as diﬀerent items in CUSYL. To match a
+                                                                  particular F0 target, we can always ﬁnd a tem-
+   As shown in Table 8, a speciﬁc corpus code is                  plate that requires the minimal degree of F0
+assigned to each of the ﬁve corpora described                     modiﬁcation.
+above. The corpora are stored separately and                   A Cantonese TTS system has been successfully
+written onto CD-ROMs for distribution. Within                  developed using the CUSYL corpus (Chu and
+each corpus, data from the same speaker are                    Ching, 1998; Lee et al., 1999). Together with a
+placed under the same directory. The directory name            linguistic analysis front-end, the system can auto-
+is composed of the corpus code, speaker code                   matically convert Chinese text into either male or
+(00–FF) and gender (F or M). For example, the                  female speech with fairly good quality. How-
+directory ‘‘CN3FF’’ holds the acoustic and anno-               ever, as CUSYL contains only monosyllables, it
+tation data for female speaker ‘‘3F’’ of CUSENT.               does not facilitate the modeling of across-syllable
+Acoustic data and annotation data are in the                   juncture.
+sub-directories ‘‘DATA’’ and ‘‘ANNOTATE’’,
+respectively.
+                                                               5.2. CUDIGIT: connected-digit recognition
+
+5. Preliminary evaluation                                         A connected-digit recognizer has been trained
+                                                               with the CUDIGIT data. For each of the ten
+   In this section, a series of preliminary experi-            digits, a context-independent HMM with 6 emit-
+ments are described to show how the Cantonese                  ting states was trained. About 80% of the utter-
+speech corpora can be eﬀectively used to develop               ances in CUDIGIT were used for training and the
+various applications. The experimental results be-             remaining 20% were used for performance evalu-
+ing reported can be taken as a reference for                   ation. As shown in Table 9, the digit recognition
+forthcoming research and development that are                  accuracy is 91% with 4 Gaussian mixtures per state
+based on the CU Corpora. Some limitations of the               and the string accuracy is about 75%. One of
+corpora are also discussed.                                    the major sources of errors was due to frequent
+340                                 T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+Table 9                                                              Provided that suﬃcient training tokens are
+Performance of the connected-digit recognizer trained with        available for each syllable, syllable-level acoustic
+CUDIGIT
+                                                                  modeling is desirable for Chinese languages, sim-
+  Number of Gaussian            Digit          String             ply because the intra-syllable contextual eﬀect
+  mixtures per state            accuracy       accuracy
+                                                                  is modeled explicitly. Although CUWORD was
+  1                             86.0%          64.1%              intended for syllable-level modeling, it seems
+  2                             89.5%          70.6%
+                                                                  not to be suitable for large-vocabulary applica-
+  4                             91.0%          74.8%
+                                                                  tions. As shown in Fig. 8, for many base syllables,
+                                                                  the number of training tokens is less than 100.
+insertions of the digit ‘‘5’’. This digit is pro-                 Thus poor modeling of these syllables is antici-
+nounced as a syllabic nasal [ng], which may be                    pated.
+confused with and treated as part of the nasal coda
+in the digits ‘‘0’’ ([ling]) or ‘‘3’’ ([saam]). Special
+acoustic modeling techniques need to be developed                 5.4. CUSENT: continuous speech recognition
+to deal with this problem and improve the overall
+performance. Putonghua connected-digit recogni-                      CUSENT is useful for large vocabulary con-
+tion does not suﬀer from such a problematic digit                 tinuous speech recognition (LVCSR) of read-style
+and higher level of recognition performance has                   Cantonese speech. As shown in Tables 5 and 7,
+been attained (Chen and Soong, 1994; Zhang                        the design of CUSENT considered mainly the bi-
+et al., 1999).                                                    phone type of contexts of Initials and Finals.
+                                                                  Thus, in contrast to the syllable-level modeling
+                                                                  using CUWORD, right-context-dependent Initial
+5.3. CUWORD: connected-syllable recognition                       and Final (RCD-IF) models were trained with
+                                                                  CUSENT. Each HMM had either 3 or 5 emitting
+   The CUWORD corpus has been evaluated in                        states, depending on the phonetic composition of
+the task of connected-syllable recognition. Out of                the unit. From the distribution plots in Figs. 10
+the 620 base syllables being covered, we selected                 and 11, it can be seen that a certain percentage of
+573 that occur at least 30 times and a context-                   the contextual units do not have suﬃcient training
+independent HMM was trained for each of them.                     data and a couple of them are even totally unseen
+The number of states in the HMMs ranged from 3                    in CUSENT. Thus, decision-tree based state clus-
+to 8, depending on the phonetic composition of the                tering was applied to facilitate eﬀective parameter
+syllables. The training data contained 54,842                     sharing among diﬀerent units (Young and Wood-
+polysyllabic utterances from 22 speakers (10 male                 land, 1993). As a result, the 3025 RCD-IF models
+and 12 female) while 14,896 utterances from the                   were built using about 1300 distinct states. The
+remaining 6 speakers (3 male and 3 female) were                   attained accuracy for base syllable recognition is
+used for testing. As shown in Table 10, with 4                    shown in Table 11.
+Gaussian mixtures for each emitting state, the base                  The design of CUSENT did not emphasize on
+syllable accuracy was 69.0% (Chow et al., 1998).                  the coverage of triphone contexts. The database is
+                                                                  not a good choice for tri-IF modeling, i.e., mod-
+
+Table 10
+Performance of the connected-syllable recognizer trained with     Table 11
+CUWORD                                                            Performance of the continuous speech recognizer trained with
+                                                                  CUSENT
+  Number of Gaussian            Syllable accuracy
+  mixtures per state                                                Number of Gaussian            Syllable accuracy
+                                                                    mixtures per state
+  1                             57.0%
+  2                             65.8%                               4                             71.7%
+  4                             69.0%                               8                             73.1%
+                               T. Lee et al. / Speech Communication 36 (2002) 327–342                                  341
+
+eling of Initials and Finals with both left and right        gestions that help improving the quality of this
+contexts being considered (Gao et al., 2000).                paper.
+
+
+6. Summary and conclusions                                   References
+   In this paper, the entire development process             Bigorgne, D., Boeﬀard, O., Cherbonnel, B., Emerard, F.,
+for a series of large-scale Cantonese spoken lan-               Larreur, D., Le Saint-Milon, J.L., Metayer, I., Sorin, C.,
+guage databases for speech processing has been                  White, S., 1993. Multi-lingual PSOLA text-to-speech system.
+described. These speech corpora are intended to                 In: Proceedings of 1993 International Conference Acoustics
+                                                                Speech and Signal Processing, Vol. 2, pp. 187–190.
+support both application-speciﬁc as well as appli-           CCDICT: Dictionary of Chinese Characters, Version 3.0,
+cation-independent speech technologies, including               http://www.chinalanguage.com/CCDICT/, March 2000.
+recognition and synthesis. The application-speciﬁc           Chan, C., 1998. Design considerations of a Putonghua data-
+corpora include commands (CUCMD) and digits                     base for speech recognition. In: Proceedings of the Con-
+(CUDIGIT). The general-purpose corpora, which                   ference on Phonetics of the Language in China, pp. 13–16.
+                                                             Chen, J.-K., Soong, F.K., 1994. An N-best candidates discrim-
+are characterized by their rich phonetic contents,              inative training for speech recognition applications. IEEE
+include syllables (CUSYL), words (CUWORD)                       Transactions on Speech and Audio Processing 2 (1(II)),
+and sentences (CUSENT). All recordings were                     206–216.
+made in a controlled environment, and underwent              Ching, P.C., Lee, T., Zee, E., 1994. From phonology and
+an elaborate annotation and veriﬁcation process.                acoustic properties to automatic recognition of Cantonese.
+                                                                In: Proceedings of 1994 International Symposium on
+This paper provides detailed statistics of the re-              Speech, Image Processing and Neural Networks, Vol. 1,
+corded data, which is important information for                 pp. 127–132.
+the design of a speech recognition/synthesis sys-            Chou, F.-C., Tseng, C.-Y., Chen, K.-J., Lee, L.-S., 1997. A
+tem. We have also reported the use of the corpora               Chinese text-to-speech system based on part-of-speech
+in the development of a TD-PSOLA TTS synthesis                  analysis, prosodic modeling and non-uniform units. In:
+                                                                Proceedings of 1997 International Conference on Acoustics,
+system using CUSYL, a connected syllable recog-                 Speech and Signal Processing, Vol. 2, pp. 923–926.
+nizer using CUDIGIT, a connected-syllable rec-               Choukri, K., 1999. European Language Resources Associa-
+ognizer using CUWORD, and a large vocabulary                    tion – history and recent developments. In: Proceedings of
+continuous speech recognizer using CUSENT.                      1999 Oriental COCOSDA Workshop (invited paper).
+It is expected that the CU Corpora will make                 Chow, K.F., Lee, T., Ching, P.C., 1998. Sub-syllable acoustic
+                                                                modelling for Cantonese speech recognition. In: Proceed-
+a signiﬁcant infra-structural contribution to the               ings of 1998 International Symposium on Chinese Spoken
+advancement of multi-lingual spoken language                    Language Processing, pp. 75–79.
+technologies.                                                Chu, M., Ching, P.C., 1998. A hybrid approach to synthesize
+   CU Corpora are available for both research and               high quality Cantonese speech. In: Proceedings of 1998
+commercial use. Detailed documentation and li-                  International Conference Acoustics, Speech and Signal
+                                                                Processing, Vol. 1, pp. 277–280.
+censing procedures can be found at http://dsp.ee.            Chu, M., Lu, S., 1996. A text-to-speech system with high
+cuhk.edu.hk/speech.                                             intelligibility and high naturalness for Chinese. Chinese
+                                                                Journal of Acoustics 15 (1), 81–90.
+                                                             European Language Resources Association (ELRA), 2000.
+Acknowledgements                                                http://www.icp.grenet.fr/ELRA/.
+                                                             Gao, S., Lee, T., Wong, Y.W., Xu, B., Ching, P.C., Huang, T.,
+                                                                2000. Acoustic modeling for Chinese speech recognition: a
+   This Cantonese database project is partially                 comparative study of Mandarin and Cantonese. In: Pro-
+supported by the Industrial Support Fund awar-                  ceedings of the 2000 International Conference on Acoustics,
+ded by the Industry Department, Hong Kong                       Speech and Signal Processing, Istanbul, Turkey, May 2000,
+                                                                Vol. 3, pp. 1261–1264.
+SAR Government, and also by a research grant
+                                                             Hashimoto, O.-K.Y., 1972. Studies in Yue Dialects 1: Phonol-
+from the Hong Kong Research Grants Council.                     ogy of Cantonese. Cambridge University Press, Cambridge.
+The authors wish to thank the anonymous re-                  Huo, Q., Ma, B., 1999. Training material considerations for
+viewers for their attentive reading and useful sug-             task-independent subword modeling: design and other
+342                                    T. Lee et al. / Speech Communication 36 (2002) 327–342
+
+   possibilities. In: Proceedings of 1999 Oriental COCOSDA           Price, P., 1990. Evaluation of spoken language systems: The
+   Workshop, pp. 85–88.                                                  ATIS domain. In: Proceedings of the Third DARPA Speech
+H€oge, H., Tropf, H.S., Winski, R., van den Heuvel, H., Haeb-            and Natural Language Workshop, Morgan Kaufmann.
+   Umbach, R., Choukri, K., 1997. European speech databases          Price, P., Fisher, W.M., Bernstein, J., Pallett, D.S., 1988. The
+   for telephone applications. In: Proceedings of 1997 Inter-            DARPA 1000-word resource management database for
+   national Conference on Acoustics, Speech and Signal                   continuous speech recognition. In: Proceedings of 1988
+   Processing, Vol. 3, pp. 1771–1774.                                    International Conference on Acoustics, Speech and Signal
+Kurematsu, A., Takeda, K., Sagisaka, Y., Katagiri, S., Kuwa-             Processing, pp. 651–654.
+   bara, H., Shikano, K., 1990. ATR Japanese speech database         Tseng, C.-Y., 1995. A phonetically oriented speech database for
+   as a tool of speech recognition and synthesis. Speech                 Mandarin Chinese. In: Proceedings of 1995 International
+   Communication 9, 357–363.                                             Congress of Phonetic Sciences, Vol. 3, pp. 326–329.
+Kuwabara, H., Takeda, K., Sagisaka, Y., Katagiri S., Morik-          Wang, H.-C., 1999. Speech research infra-structure in Taiwan –
+   awa, S., Watanabe, T., 1989. Construction of a large-scale            from database design to performance assessment. In:
+   Japanese speech database and its management system. In:               Proceedings of 1999 Oriental COCOSDA Workshop, pp.
+   Proceedings of 1989 International Conference on Acoustics             53–56.
+   Speech and Signal Processing, Vol. 1, pp. 560–563.                Wang, R., Xia, D., Ni, J., Liu, B., 1996. USTC95 – a
+Lamel, L., Kassel, R., Seneﬀ, S., 1986. Speech database                  Putonghua Corpus. In: Proceedings of 1996 International
+   development: design and analysis of the acoustic-phonetic             Conference on Spoken Language Processing, Vol. 3, pp.
+   corpus. In: Proceedings of DARPA Speech Recognition                   1894–1897.
+   Workshop, pp. 100–109.                                            Winski, R., Fourcin, A., 1994. A common European approach
+Lee, T., Ching, P.C., 1999. Cantonese syllable recognition using         to assessment, corpora and standards. In: Varghese, K.,
+   neural networks. IEEE Transactions on Speech and Audio                Pﬂeger, S., Lefvre, J.-P. (Eds.), Advanced Speech Applica-
+   Processing 7 (4), 466–472.                                            tions: European Research on Speech Technology. Springer,
+Lee, T., Ching, P.C., Chan, L.W., Mak, B., Cheng, Y.H., 1995.            Berlin, pp. 25–79.
+   Tone recognition of isolated Cantonese syllables. IEEE            Wong, S.L., 1941. A Chinese Syllabary Pronounced According
+   Transactions on Speech and Audio Processing 3 (3), 204–               to the Dialect of Canton. Chung Hwa Book Co, Hong
+   209.                                                                  Kong (see electronic version at http://www.arts.cuhk.
+Lee, T., Meng, H.M., Lau, W., Lo, W.K., Ching, P.C., 1999.               edu.hk/Lexis/Canton).
+   Micro-prosodic control in Cantonese text-to-speech synthe-        Wong, Y.W., Chow, K.F., Lau, W., Lo, W.K., Lee, T., Ching,
+   sis. In: Proceedings of the Sixth European Conference on              P.C., 1999. Acoustic modeling and language modeling for
+   Speech Communication and Technology, Vol. 4, pp. 1855–                Cantonese LVCSR. In: Proceedings of the Sixth European
+   1858.                                                                 Conference on Speech Communication and Technology,
+Lo, W.K., Lee, T., Ching, P.C., 1998. Development of                     Vol. 3, pp. 1091–1094.
+   Cantonese spoken language corpora for speech applica-             Wu, Y., 1998. Chili Mandarin speech corpus. In: Newsletter of
+   tions. In: Proceedings of 1998 International Symposium on             ISCSLP’98 Special Interest Group: Linguistic Database and
+   Chinese Spoken Language Processing, pp. 102–107.                      Tools, pp. 1–3.
+Linguistic Data Consortium (LDC), 2000. Various resources on         Young, S.J., Woodland, P.C., 1993. The use of state tying in
+   http://www.ldc.upenn.edu.                                             continuous speech recognition. In: Proceedings of the Third
+Linguistic Society of Hong Kong (LSHK), 1997. Hong Kong                  European Conference on Speech Communication and
+   Jyut Ping Characters Table, (                     ) Linguistic        Technology, Vol. 3, pp. 2203–2206.
+   Society of Hong Kong Press (                          ).          Yuan, J., 1983. Hanyu Fangyan Gaiyao (A Precise of the
+Matthews, S., Yip, V., 1994. Cantonese: A Comprehensive                  Chinese Dialects). Wenzhi Gaige Chubanshe, Beijing (in
+   Grammar, Routledge Grammars.                                          Chinese).
+Moulines, E., Emerard, F., Larreur, D., Le Saint Milon, J.L.,        Zhang, B., Liu, J.P.G., Wang, W.S.-Y., 1999. A higher perfor-
+   Le Faucheur, L., Marty, F., Charpentier, F., Sorin, C.,               mance Mandarin digit recognizer. In: Proceedings of the
+   1990. A real-time French text-to-speech system generating             Fifth International Symposium on Signal Processing and Its
+   high-quality synthetic speech. In: Proceedings of 1990                Applications, Brisbane, Australia, August, pp. 629–632.
+   International Conference on Acoustics, Speech and Signal          Zhang, J., 1998. Notes on speech corpora of standard
+   Processing, Vol. 1, pp. 309–312.                                      Chinese in China. In: Newsletter of ISCSLP’98
+Ohtsuki, K., Matsuoka, T., Mori, T., Yoshida, K., Taguchi, Y.,           Special Interest Group: Linguistic Database and Tools,
+   Furui, S., Shirai, K., 1999. Japanese large-vocabulary                pp. 4–5.
+   continuous speech recognition using a newspaper corpus and        Zu, Y.Q., Li, W.X., Ho, M.C., Chan, C., 1996. HKU96 – a
+   broadcast news. Speech Communication 28, 155–166.                     Putonghua corpus (CD-ROM version). Department of
+Paul, D., Baker, J., 1992. The design of the Wall Street Journal-        Computer Science, University of Hong Kong.
+   based CSR corpus. In: Proceedings of the Fifth DARPA              Zue, V., Seneﬀ, S., Glass, J., 1990. Speech database develop-
+   Speech and Natural Language Workshop, Morgan Kauf-                    ment at MIT: TIMIT and beyond. Speech Communication
+   mann.                                                                 9, 351–356.
+

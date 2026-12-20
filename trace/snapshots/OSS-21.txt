@@ -1,0 +1,344 @@
+
+Language-based AI leaves Finland behind--can a new initiative change that? | Yle
+Skip to content
+Skip to content
+Etusivu
+Venäjän hyökkäys
+Lähi-idän konflikti
+Yle Kääre
+Sanapyramidi
+Missä päin?
+Ampumahiihtotietäjä
+Säätietäjä
+Search
+Menu
+Haemme säätietoja...
+Search from Yle content
+Pinnalla nyt
+Venäjän hyökkäys
+Lähi-idän konflikti
+Yle Kääre
+Pelit
+Sanapyramidi
+Missä päin?
+Ampumahiihtotietäjä
+Säätietäjä
+Topics
+Etusivu
+Uutisia lyhyesti
+Tuoreimmat
+Lyhyet videot
+Urheilu
+Kulttuuri
+Paikallisuutiset
+Kotimaa
+Ulkomaat
+Politiikka
+Talous
+MOT
+Tiede
+Luonto
+Sää
+Kolumnit
+Oppiminen
+Abitreenit
+Elävä arkisto
+Selkouutiset
+Yle Areena.
+Series. Podcasts. Live broadcast.
+Teksti-TV
+Uutiskirjeet
+TV-opas
+Radio-opas
+RSS-syötteet
+Languages
+Svenska
+Sápmi
+News
+Новости
+Новини
+Uudizet karjalakse
+Yle Somaliga
+اولي عربي
+Uutiset viittomakielellä
+Lähetä uutiskuva tai ‑video
+Asiakas­palvelu
+Contact us
+Cookie preferences
+Close menu
+News
+Share
+News
+Top stories
+Latest
+About us
+More
+All Points North
+Radio
+Newsletter
+Presidential election
+Sport
+Weather
+Finland / Domestic
+Business
+Economy
+Society
+Working life
+Education
+Crime
+Technology
+Foreign policy
+History
+Politics
+Immigration
+Culture
+Nature
+Science
+Health
+Food
+Entertainment
+Travel
+Transport
+Climate
+Media
+The article is more than 6 years old
+Language-based AI leaves Finland behind--can a new initiative change that?
+Finland launches a project to collect speech samples from all Finnish speakers to develop voice-recognition technology.
+Open image viewer
+To improve Finnsh voice-recognition services, "Donate Your Speech" wants to collect Finnish from speakers in and outside of the country, from those speaking it as a second language as well as from people with speech impediments.
+Image: Tiina Jutila / Yle
+Yle News
+12.9.2020 8:00
+•
+Updated
+17.9.2020 21:14
+Using voice-activated commands to make phone calls, dictate shopping lists or dim the lights is becoming increasingly common in many countries, but Finland has fallen behind on anything related to voice-activated technology. The country doesn’t have a smart speaker market, for example, and this is partly because of the limited selection of Finnish speech available for artificial intelligence (AI) to work with.
+It's a common issue for languages with fewer speakers. The EU Commission has expressed concern that natural language technology built primarily for English speakers is leaving other European languages under-represented.
+If English speakers can casually ask their map service to direct them to a certain location, speakers of less common languages should be able to do something similar--but the market is so small that big tech firms are not investing in providing those services.
+Now Finland is trying to do something about it.
+To help establish a foundation for voice-activated services in Finnish, broadcaster Yle, Helsinki University and state development company VAKE launched "Donate Your Speech" (
+Lahjoita puhetta
+ in Finnish), a publicly funded venture.
+The project aims to draw speech samples from a large and diverse pool of Finnish speakers, including those learning it as a foreign language.
+Finnish from foreigners
+"As more and more people speak Finnish as a foreign language, it’s important for speech recognition AI to learn to detect non-native accents," 
+Katja
+Solla
+, a journalist working with the project at Yle,explained.
+With some six million speakers worldwide, Finnish ranks 160th among the world’s 7,000 spoken languages. While not an endangered language, according to 
+Lotta Jalava
+, a Finno-Ugric specialist at the Institute for the Languages of Finland, the role of English in academic circles in Finland is growing.
+The city of Helsinki predicts that foreign-language-speaking people in the capital area will climb from the current level of 14 percent to around 25 percent by 2035. This means any future voice recognition services in Finnish will need to be able to deal with a wide range of accents.
+"Getting non-native Finnish speakers to share their speech is really crucial--especially when you consider how well voice recognition systems understand heavily accented English," said 
+Pia Erkinheimo
+ of VAKE.
+Volunteers are asked to speak naturally and not read anything out loud.
+"People pause, stumble and mumble a lot more than they think," Erkinheimo added. "And it's important AI learns to recognise that."
+A common interest
+The idea is that the more speech people donate, the more material companies and linguists have for developing Finnish-language voice recognition services.
+"Our goal is to record 10,000 hours of human speech, and so far we’ve got about 2,000 hours," Solla explained. "This is a project in the common interest--no one else is doing this."
+The Language Bank of Finland, an entity within Helsinki University, will manage the accumulated speech. For a nominal fee, the material will be available to anyone, provided they can prove compliance with EU GDPR privacy rules.
+Major tech companies welcomed the initiative, according to Erkinheimo, who said she doesn’t see an ethical dilemma in foreign companies accessing volunteers' speech.
+"We don’t think of this as large Chinese or US companies benefiting from the project. The point is that we are all in this same ecosystem--including many small Finnish companies--so everyone’s benefiting from it," 
+Erkinheimo
+ said.
+"We’re open about it"
+Not everyone is so relaxed about the privacy issues around voice recognition.
+American tech giants Apple and Google have faced criticism for eavesdropping on customers to develop their own speech recognition technologies. This includes storing audio command files of users talking to their virtual assistants.
+In contrast, "Donate Your Speech" is a voluntary and transparent initiative for AI speech collection, according to 
+Sami Köykkä
+, a consultant with tech firm Solita which developed the app for the project.
+"We are doing this in a way that’s not scary. We are telling people what we’re doing and they’re giving us this information voluntarily," he said.
+Köykkäsaid applications for voice-enabled services in Finnish could range from automatic subtitling of TV shows to medical transcription.
+Privacy concerns
+"I don’t see any problems with this from a security standpoint," said 
+Leena Romppainen
+, who chairs data privacy hawk Electronic Frontier Finland (Effi).
+But ethical implications regarding this type of data can surface further down the road, according to 
+Dave Sayers
+, a lecturer at Jyväskylä University who researches how emerging technologies are shaping language.
+"There’s a lot of ways in which innocently released data can be misused--a risk that this kind of information can fall into the wrong hands and be manipulated to create deep fakes," Sayers said, referring to the possibility of fraudsters fabricating audio samples to yield speech appearing to be authentic.
+"In the foreseeable future, AI could create recordings used to call up the bank or phone a relative asking for money," he said of the possibility of AI mimicking someone's voice, a field known as automated voice mimicry. "It’s not difficult for computers to match up anonymous audio samples with real people if their voices are available on the internet."
+While AI scams are still far from an everyday occurrence, last year thieves used voice-mimicking software to impersonate a chief executive’s voice to make a fraudulent transfer of 220,000 euros.
+AI companies have also shown how small snippets of audio can not only mimic the speech of a real person but also display shifts in emotional cadence, such as in 
+these clips
+ of US presidents Obama and Trump.
+Open image viewer
+Speech recognition technology is becoming increasingly embedded in our everyday lives.
+Image: Tuomo Björksten / Yle
+"It isn’t until someone misuses data that people wake up and ask, 'isn’t anybody watching over this information,'" said 
+Jyrki Kasvi
+, who became known as a digital-savvy politician and now works with digital advocacy non-profit TIEKE, the Finnish Information Society Development Center.
+Kasvi called on Finland to establish a new agency to oversee matters related to AI as this is an area beyond the scope of Finland’s Data Protection Ombudsman. He said the current rush among states to develop AI capabilities was akin to countries competing to build factories during the industrial revolution. "No one stopped to consider byproducts like pollution."
+Aleksi Rossi
+, who’s been heading up "Donate Your Speech" for Yle, agreed that the potential for abuse exists as new technology emerges in the realms of face and voice recognition.
+"If someone really wanted to manipulate your voice for criminal purposes they could already do so without your sample," Rossi explained. "Bringing the threat of misuse into the world actually makes things safer because it prompts the development of new safeguards."
+Open image viewer
+Finnish has some six million speakers globally, including diasporas in Sweden and North America.
+Image: Ville Tiirikainen / Yle
+Rossi said the "Donate Your Speech" data will be treated with utmost caution and interested parties wanting to access the material will face multiple levels of scrutiny.
+Every five years the programme will re-evaluate whether to discard or maintain the collected data. Volunteers can also request their voices get deleted from the system.
+"As a language, we stand to gain so immensely from this project that its importance outweighs the risks which we are very conscious of and working against," Rossi said.
+Yle and Helsinki University’s language bank have provided their time and resources to the project, with the brunt of the 100,000-euro budget used to pay technology partner Solita. Launched in June, "Donate Your Speech" will continue through the end of the year, with possible add-ons for Swedish and Sami included at a later stage.
+For more information and to participate, head to lahjoitapuhetta.fi (in Finnish).
+More on the subject: The package contains 5 links
+More on the subject
+Finnish schools teach languages earlier than ever, but struggle to move beyond English
+English
+Published
+2020
+2020
+Finland offers EU citizens free AI course to mark end of presidency
+Published
+2019
+2019
+Finnish online AI course draws more than 140,000 students 
+Artificial Intelligence
+Published
+2019
+2019
+AI set to assist health centres patients in Finland
+Artificial Intelligence
+Published
+2019
+2019
+English increasingly dominant at Finnish schools
+Education
+Published
+2019
+2019
+Sources: 
+Yle News/Zena Iovino
+Latest: paketissa on 10 artikkelia
+Latest
+News
+This week in Finland, 18 December 2026
+Discussion about Finnish-as-a-second language classes (S2) and the challenges faced by immigrant entrepreneurs were among the stories we reported this week.
+Domestic news
+18.12.
+News
+Economy to grow faster in coming years, but debt ratio could top 100%, Bank of Finland says
+Finland's public finances are still far from balanced, the Bank of Finland  says.
+Domestic news
+18.12.
+News
+Gun-toting MP can face expulsion, Constitutional Committee unanimously decides
+Former Finns Party MP Timo Vornanen (ind.) was convicted of several crimes related to a shooting incident at a karaoke bar in Helsinki in April 2024.
+Politics
+18.12.
+News
+The Stubbs get a double helping of Christmas trees
+Domestic news
+18.12.
+News
+Finland purchasing Israeli coastal artillery system, despite PM's opinion
+Foreign policy
+18.12.
+News
+Finland foggy and cloudy heading into weekend
+Weather
+18.12.
+News
+Danish intelligence warns of rising Baltic tensions with Russia
+Foreign policy
+17.12.
+News
+Yle announces death of editor-in-chief Riikka Räisänen
+Media
+17.12.
+News
+Will Finland get a white Christmas this year?
+Weather
+17.12.
+News
+Reindeer on the beat: Konsta joins Lapland police
+Domestic news
+17.12.
+Show more
+Show more
+Most popular
+1
+Foreign policy
+Finland purchasing Israeli coastal artillery system, despite PM's opinion
+2
+Domestic news
+Economy to grow faster in coming years, but debt ratio could top 100%, Bank of Finland says
+3
+Domestic news
+This week in Finland, 18 December 2026
+4
+Domestic news
+Lost in Wilma: Foreign parents turn to AI for help
+5
+Politics
+Entrepreneurs favour Riikka Purra as Finland's next PM, business survey finds
+Latest
+18.12.
+Domestic news
+This week in Finland, 18 December 2026
+18.12.
+Domestic news
+Economy to grow faster in coming years, but debt ratio could top 100%, Bank of Finland says
+18.12.
+Politics
+Gun-toting MP can face expulsion, Constitutional Committee unanimously decides
+18.12.
+Domestic news
+The Stubbs get a double helping of Christmas trees
+18.12.
+Foreign policy
+Finland purchasing Israeli coastal artillery system, despite PM's opinion
+18.12.
+Weather
+Finland foggy and cloudy heading into weekend
+17.12.
+Foreign policy
+Danish intelligence warns of rising Baltic tensions with Russia
+17.12.
+Media
+Yle announces death of editor-in-chief Riikka Räisänen
+17.12.
+Weather
+Will Finland get a white Christmas this year?
+17.12.
+Domestic news
+Reindeer on the beat: Konsta joins Lapland police
+17.12.
+Politics
+Entrepreneurs favour Riikka Purra as Finland's next PM, business survey finds
+17.12.
+Foreign policy
+Finland awards €9m to landmine clearing NGOs, with focus on Ukraine
+17.12.
+Domestic news
+Lost in Wilma: Foreign parents turn to AI for help
+16.12.
+Crime
+Oulu police detain man on suspicion of serial stabbing attacks on foreigners
+16.12.
+Society
+It's a man's world? Finland decides against legally protecting gender-neutral job titles
+16.12.
+Education
+Finland's education minister: S2 should be a transitional option, not permanent
+16.12.
+Working life
+Are immigrant entrepreneurs the key to solving Finland's jobs crisis?
+16.12.
+Weather
+Be careful on the roads and footpaths, Yle meteorologist warns
+15.12.
+Working life
+HS: Wolt couriers moving to payroll taxation from next year
+15.12.
+Society
+Parliament paves way for expanded intelligence powers
+Back to top
+Back to top
+About Yle
+Privacy statement
+Accessibility
+Cookie policy
+Careers
+Contact us
+  

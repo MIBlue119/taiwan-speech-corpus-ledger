@@ -1,0 +1,336 @@
+     Acoust. Sci. & Tech. 26, 1 (2005)
+
+TECHNICAL REPORT
+
+          The present status, progress, and usage of speech databases in Japan
+
+                Hisao Kuwabara1;  Shuich Itahashi2 , Mikio Yamamoto2 , Satoshi Nakamura3 ,
+                Toshiyuki Takezawa3 and Kazuya Takeda4
+                1
+                  Teikyo University of Science and Technology,
+                Uenohara, Kitatsuru-gun, Yamanashi, 409–0193 Japan
+                2
+                  University of Tsukuba,
+                Tennodai, Tsukuba, Ibaraki, 305–8573 Japan
+                3
+                  ATR Spoken Language Translation Research Laboratories,
+                Hikaridai, Soraku-gun, Kyoto, 619–0288 Japan
+                4
+                  Center for Integrated Acoustic Information Research, Nagoya University,
+                Furomachi, Chigusa-ku, Nagoya, 464–8603 Japan
+                ( Received 26 February 2004, Accepted for publication 22 June 2004 )
+
+                Abstract: The present status, progress and usage of Japanese speech database has been described.
+                The database project in Japan started in the early 1980s. The ﬁrst was by the Japan Electronic Industry
+                Development Association (JEIDA), which aimed at creating a speech database to evaluate
+                performance of the existing speech input/output machines and systems. Several database projects
+                have been undertaken since then, including the one initiated by the Advanced Telecommunication
+                Research Institute (ATR), and now we have reached a point where an enormous amount of
+                spontaneous speech data is available. A survey was conducted recently on usage of the presently
+                existing speech databases among industry and university institutions in Japan where speech research is
+                now actively going on. It was revealed that the ATR’s continuous speech database is the most
+                frequently used, followed by the equivalent version from the Acoustical Society of Japan.
+
+                Keywords: Speech database, Continuous speech corpus, Spontaneous speech, Speech synthesis,
+                          Speech recognition
+
+                PACS number: 43.10.Ln        [DOI: 10.1250/ast.26.62]
+
+
+
+                                                                     delivering speech I/O machines to the market claiming the
+                    1.   INTRODUCTION                                best performance by themselves. There was a need to
+    As speech processing technologies, such as speech                standardize the evaluation of these I/O machines using a
+recognition and synthesis, develop together with the digital         common speech database. Soon after ﬁnishing this initial
+computer’s progress in speed, memory and handiness, a                project in 1985, ATR (The Advanced Telecommunication
+growing demand for large-scale speech databases has                  Research Institute, International) began database construc-
+became evident since 1980s. Especially in the late 1980s             tion from the very beginning of its foundation [2]. The
+and early 1990s, the database projects have been stimulated          work was chieﬂy aiming at creating a large-scale corpus for
+to grow by a series of database workshops in many                    use in continuous speech recognition research. The mid-
+industrially advanced countries, and by the foundation of            1980s was a time when researchers in the ﬁeld of speech
+societies and consortia related to speech and language               technology started seriously to develop continuous speech
+databases such as LDC, ELRA, and GSK. In speech                      recognition algorithm since they saw limitations to the
+research, especially in the ﬁeld of speech processing                future of isolated word recognition. In 1990, the JEIDA
+technologies, research progress is largely dependent on              project was reformed as an ASJ (Acoustic Society of
+commonly used large speech databases. The speech data-               Japan) database projects adding more members in the
+base project in Japan started in the early 1980s initiated by        committee and creating such public domain speech corpora
+JEIDA (Japan Electronic Industry Development Associa-                as continuous speech, and Japanese newspaper article read
+tion) [1]. It was a time when several high-tech ﬁrms began           speech (JNAS) [3]. Recently, various speech corpora
+                                                                     including spontaneous speech, and free conversational
+
+    e-mail: kuwabara@ntu.ac.jp                                       speech, rather than traditional read speech, are being
+
+
+
+     62
+  H. KUWABARA et al.: SPEECH DATABASE
+
+created [4–6] reﬂecting the development of speech under-                    Table 2 Contents of the ASJ speech database.
+standing systems. Also, speech corpora of elderly people,                          Corpus                             Speaker
+reﬂecting the rapidly aging society, and those collected in a
+                                                                    1. Continuous speech for research
+real noisy environment, in accordance with the wide use of             — ATR’s phonetically balanced
+cellar phones, are being built today [7].                                                                    30 males, 34 females
+                                                                         sentences (503)
+    Recently, researchers in speech are beginning to                   — Guidance task sentences (1,027)     18 males, 18 females
+disclose the database they have used. It is still not well             — Simulated dialog (37)               29 males, 8 females
+known, however, what kinds of speech corpora are used               2. Japanese newspaper article sentences
+and for what purposes. The ASJ Speech Database Com-                    — Mainichi Shinbun articles
+                                                                                                            153 males, 153 females
+                                                                          (15,500)
+mittee has recently conducted a survey on speech database              — Subset of ATR’s phonetially
+use to monitor the present status of database use and                                                       153 males, 153 females
+                                                                          balanced sentences (50)
+provide guidance for future database activities. Question-
+naire sheets were sent to many industry/university insti-
+tutions where speech research is being actively conducted.
+                                                                           Table 3 The contents of ATR speech database.
+This paper reports on analysis of the survey after looking
+brieﬂy at the speech databases that have already been built                             Corpus                              Speakers
+and exist today, and database-related research projects that        1. Isolated word database: Set A                            20
+have now been underway [8].                                            — Important words (5,240)
+                                                                       — Phonetically balanced words (216)
+          2.   THE PRESENT STATUS OF                                   — Numerals, alphabets (110)
+                SPEECH DATABASE                                        — Simulated dialog (115)
+                                                                    2. Continuous speech database: Set B                        10
+    Japanese speech database project started in 1982,
+                                                                       — Phonetically balanced sentences (503)
+through the formation of JEIDA, by building an isolated-
+                                                                    3. Database for large number of speakers: Set C             250
+word speech database. Then the committee was re-formed
+                                                                       — Important words (750, subset from Set A)
+as a new organization attached to ASJ and it began to                  — Phonetically balanced sentences
+collect a large amount of speech data. At the same time, the             (150, subset from Set B))
+Advanced Telecommunications Research Laboratories
+International (ATR) was founded and started to build a
+large-scale speech database, originally for exclusive ATR          progress in speech understanding research, some guidance
+use, but later to be commonly used among speech                    task sentences and a few simulated dialogues were also
+researchers.                                                       added to this database. Table 3 depicts the contents of the
+                                                                   ATR speech database. The isolated word database (Set A)
+2.1. Existing Speech Databases                                     consists of 5,240 most common words selected from
+    Table 1 shows a list of databases. Data collection has         Sanseido’s Shinmeikai Japanese Dictionary, 216 phoneti-
+already ﬁnished in these corpora. The Ministry of Educa-           cally balanced words, 110 numerals and alphabets, and 115
+tion’s ‘‘Japanese Speech’’ database is somewhat diﬀerent           simulated dialogues. The continuous speech database
+from the rest of the corpora listed in the table since it is the   (Set B) consists of 503 ‘phonetically balanced’ sentences
+only one that collected across Japan as its purpose have to        selected from newspapers and magazines. The contents of
+serve as a tool for linguistic (dialect) research and language     Set C are 750 important words, a subset of Set A, and 150
+education. The most frequently used corpora at present are         phonetically balanced sentences which are also part of
+those of ATR and the ASJ.                                          Set B. Speakers for the Set A and Set B databases are all
+    Table 2 describes the contents of the ASJ database. The        professional announcers.
+ﬁrst corpus built in this database project was the continuous          The speech data in the above mentioned databases are
+speech database. The ATR’s 503 phonetically balanced               all collected in a quiet studio and the data are laboratory-
+sentences were included in this database. To cope with the         regulated. Recently, as will be mentioned later, there are
+                                                                   now databases that have been collected in a real living
+                                                                   environment from the beginning, but most databases that
+            Table 1 Existing main speech databases.
+                                                                   have already been built add some kinds of artiﬁcial noise to
+                  Speech database                       Year       simulate real environments. The JEIDA and RWCP data-
+ JEIDA speech database                                1982–1985    bases fall in this category. In the RWCP project, four kinds
+ ATR speech database                                  1986–        of speech corpora were created in order to simulate real
+ Ministry of Education ‘‘Japanese Speech’’ database   1986–1991    living environments; 1) sound scene database of real
+ ASJ speech database                                  1990–1997
+                                                                   acoustic environments, 2) dialogue speech dataset, 3)
+
+
+
+                                                                                                                                63
+                                                                                      Acoust. Sci. & Tech. 26, 1 (2005)
+
+            Table 4 RWCP sound-scene database.                utterance boundary labels, 3) ﬁllers, dis-ﬂuency informa-
+              Sound category                  #samples        tion and noise. In the ‘‘Integrated Acoustic Information
+                                                              Research’’ project, not only speech technology research but
+         1. Collision sounds
+            — Wood                             1,187          also integrated aspect of human-sound relationship was
+            — Metal                            1,000          considered. They are collecting data for 1) spatial sound
+            — Plastic                            550          localization by humans, 2) analysis and synthesis of
+            — Ceramics                           800          sounds, 3) recognition of sounds including speech, 4)
+         2. Action sounds                                     machine understanding of spoken language, and 5) human
+            — Dropping articles                  200          perception of sounds. This project plans to create large
+            — Jetting gas                        200
+            — Rubbing things                     500
+                                                              scale speech corpus and acoustic sound databases to be
+            — Breaking things                    200          used both in the project and in the speech research
+            — Clapping                           829          community. So far, it has created a corpus spoken by
+         3. Characteristic sounds                             elderly people.
+            — Small metal articles             1,072              The third project, Advanced Spoken Language Proc-
+            — Paper rubbing                      400          essing, the full name is ‘‘Realization of Advanced Spoken
+            — Musical instruments              1,079
+                                                              Language Processing from Prosodic Features,’’ aims at
+            — Electronic sounds                  705
+            — Machine noise                    1,000          building a Japanese version of ERLA’s MULTEXT
+                                                              prosodic corpus. The text was translated from ﬁve Euro-
+                                                              pean languages and modiﬁed into Japanese. It comprises 40
+                                                              diﬀerent passages with 6,523 morae including 1,085 accent
+           Table 5 Recent speech research projects.           kernels. For each speaker, recordings have been made in
+                                                              two ways; 1) read the text naturally, and 2) read it with an
+                    Speech research project
+                                                              instructed emotional and paralinguistic attitude and they
+         1. Spontaneous Speech Engineering
+                                                              are trying to give the data a prosody tag. Signals from EGG
+         2. Integrated Acoustic Information Research
+         3. Advanced Spoken Language Processing               electrodes have also been recorded simultaneously. A total
+         4. The Expressive Speech Processing Project          of 3 hours and 37 minutes speech have been recorded.
+                                                                  The fourth project, the Expressive Speech Processing
+                                                              project, is creating a very large spontaneous speech
+broadcast news speech dataset, and 4) round table-meeting     database, including emotional speech from a small number
+speech dataset. Table 4 describes the contents of the sound   of speakers. They are recording spontaneous conversational
+scene database.                                               speech and daily spoken interactions with naturally-occur-
+                                                              ring emotions and attitude without recourse to acting. They
+2.2. Database-Related Speech Research Projects                avoid laboratory regulated speech samples. The project,
+    In this section, we explain recent database-related       funded by the Agency of Science and Technology, is now
+speech research projects. Table 5 presents a list of four     running jointly with 6 groups, 1) NAIST (Nara Institute of
+projects. A speciﬁc database construction plan underlies      Science and Technology), 2) Kobe University, 3) Keio
+each project. The ﬁrst three projects just ﬁnished their      University, 4) Chiba University, 5) ICP Grenoble, and 6)
+project-span in the end of ﬁscal 2004 year. In the            ATR. They have collected 1,000 hours of natural daily
+‘‘Spontaneous Speech Engineering’’ project, a large speech    conversational speech data.
+corpus of monologue speech was built. The corpus is called
+CSJ, which refers to a ‘‘Corpus of Spontaneous Japanese.’’
+                                                                3.   UTLIZATION OF SPEECH DATABASE
+The project, started in 1999, had three main goals; 1)            As mentioned above, there is a growing number of
+building a large-scale spontaneous speech corpus, 2)          researchers who disclose details of the speech databases
+developing acoustic and linguistic models for spontaneous     they have used in their research when they present results
+speech recognition, understanding and summarization, and      at a scientiﬁc meeting. In order to accumulate precise
+3) constructing a prototype system for spontaneous speech     statistics of the corpora, a survey about the use of speech
+summarization. It has focused on monologue speech data        database has been conducted.
+rather than dialogue and has collected about 670 hours’
+data as of January 2000. It explains two ways to collect      3.1. Questionnaire Survey
+monologue data, 1) academic presentation speech and 2)            We mailed questionnaire sheets to approximately 200
+simulated public speech. The goal of this corpus project is   industry/university laboratories and have collected 61
+to collect some 7 million words by the end of this project.   responses so far. At ﬁrst, considered questioning through
+They are annotating 1) orthographic and phonetic labels, 2)   e-mail but we thought that, under the recent ﬂood of e-mail,
+
+
+
+   64
+  H. KUWABARA et al.: SPEECH DATABASE
+
+it would be ignored and that people would not respond. The                Table 7 Currently used speech database.
+returned response mails were 61 (approximately 30% of the                       Database                           Number
+total) as of the end of April, 2004. It was regrettable that
+                                                                      ATR speech database                               31
+the number of returns largely underscored our expectation.            ASJ speech database                               26
+We tried to increase the return-number by using e-mail                JEIDA word speech database                        14
+letters at the same time during our collection of responses           Other speech database                             14
+but it had little eﬀect.                                              Self-made speech database                         13
+                                                                      Corpus of spontaneous Japanese                     9
+The questions include:                                                RWCP                                               8
+   1) As for the use of speech database.                              TIMIT+TIDIGIT                                      6
+      (1) Which databases have you used over the past 5
+           years and for what purposes?
+      (2) Which databases are you now using and for what
+           purposes?                                                  Table 8 Currently used speech database (detail).
+      (3) Which databases will you use in the near future                 Database               Univ.    Ind.      Gov.           Unkn.
+           and for what purposes?
+                                                                ATR speech database               14          8         3           5
+      (4) Which databases do you have at present but not        ASJ speech database               16          1         1           4
+           yet used?                                            JEIDA word speech database         8          3         0           1
+   2) As for present data collection or planning.               Other speech database             11          0         1           2
+                                                                Self-made speech database          6          4         0           2
+      (5) Please give us information about the databases
+                                                                Corpus of spontaneous Japanese     6          2         0           0
+           you are now building or planning to build in the     RWCP                               5          0         1           1
+           near future, if any.                                 TIMIT+TIDIGIT                      2          2         0           2
+   3) As for the databases needed for future speech
+      research.
+      (6) What kind of database will be necessary for
+                                                                      Table 9 The purpose of presently used database.
+           future speech research and technology develop-
+           ment?                                                          Database               (a)     (b)      (c)        (d)     (e)
+     The results for question (1) were almost the same for      ATR speech database              23       8        2         0          0
+question (2). The respondents were allowed to answer the        ASJ speech database              20       2        1         1          0
+questions anonymously so that, especially for some people       JEIDA speech database            12       0        1         0          0
+                                                                Other speech database            10       1        2         0          1
+in industry, they would be able to respond more freely. The
+                                                                Self-made speech database         5       2        4         2          0
+response data were analyzed with industry, government           Corpus of spontaneous Japanese    6       0        1         1          0
+institution, university, and unknown (anonymous) groups         RWCP                              5       0        0         2          0
+separately.                                                     TIMIT+TIDIGIT                     5       0        0         0          1
+                                                                            Total                86      13       11         6          2
+3.2. The Survey Results
+    Table 6 shows the number of return-responses. The
+return mails were approximately 30% of the total which         represents those that are not listed here. The number of
+was far less than anticipated. Table 7 shows the results for   self-made speech databases is unexpectedly large. Many
+question (2). The table depicts eight most frequently used     institutions still use their own database especially for
+databases in order of frequency. As can be seen from the       people in the ﬁeld of physiology and linguistics. Some
+table, the most frequently used database is that of ATR        institutions started to use the CSJ database before its
+followed by the ASJ database. These databases both consist     distribution. Table 8 shows where the databases are used.
+of read data in a quiet studio or laboratory environment and   In this table, ‘‘Univ.’’ stands for university, ‘‘Ind.’’ for
+include many identical sentences. ‘‘Other speech database’’    industry’s research institutions, ‘‘Gov.’’ for government
+                                                               research institutions and ‘‘Unkn.’’ for the unknown (anon-
+                                                               ymous) group. Table 9 represents the purpose of presently
+            Table 6 Response to the questionnaire.             used databases. The database use is summarized into the
+        Number of mail delivered     200                       following ﬁve categories from (a) to (e):
+       Total response return:                        61
+                                                                (a) Speech recognition: recognition algorithms, evalua-
+         — University                                33              tion, sentence comprehension, sentence summariza-
+         — Industry                                  16              tion, speaker recognition
+         — Government/public res. institute           3         (b) Speech synthesis: synthesis method, prosody analysis
+         — Unknown                                    9
+                                                                (c) Acoustic analysis: acoustic/phonetic feature analysis,
+
+
+
+                                                                                                                                   65
+                                                                                                 Acoust. Sci. & Tech. 26, 1 (2005)
+
+      speech coding                                                  database projects in Japan started in early 1980s. Several
+ (d) Language analysis: syntactic/semantic analysis,                 database projects have been undertaken since then includ-
+      grammatical analysis, morphological analysis                   ing the one initiated by the Advanced Telecommunication
+ (e) Speech/language education: Japanese language edu-               Research Institute (ATR) and now it has come to the point
+      cation                                                         where an enormous amount of spontaneous speech data is
+    It is quite clear from this table that the majority of           available. A survey has been conducted recently about the
+people use their databases for speech recognition and/or             usage of the presently existing speech databases among
+related research. This is quite natural if we consider the           industry and university institutions in Japan where speech
+purpose of major database construction in Japan. However,            research is now actively going on. It has been revealed that
+the usage for speech synthesis is unexpectedly small,                the ATR’s continuous speech database is the most
+though it is second largest. Last, we examined the                   frequently used followed by the equivalent version of the
+responses for the speech databases that they consider to             Acoustical Society of Japan, and that a list of speech
+be needed in the future speech research. Table 10 shows              corpora they anticipated for future speech research.
+the top ten responses. The database they think most
+                                                                                              REFERENCES
+important for the future research is dialogue/continuous
+speech corpus recorded in a real living environment not in           [1] S. Itahashi, ‘‘Speech database of discrete words,’’ J. Acoust. Soc.
+                                                                         Jpn. (J), 41, 723–726 (1985).
+the laboratory situation, followed by para-linguistic, emo-          [2] K. Takeda, Y. Sagisaka, S. Katagiri and H. Kuwabara, ‘‘A
+tional speech corpus.                                                    Japanese speech database for various kinds of research
+                                                                         purposes,’’ J. Acoust. Soc. Jpn. (J), 44, 747–754 (1988).
+                    4.   CONCLUSIONS                                 [3] T. Kobayashi, S. Itahashi, S. Hayamizu and T. Takezawa, ‘‘ASJ
+                                                                         conti-nuous speech corpus for research,’’ J. Acoust. Soc. Jpn.
+   The results of a survey about the present status of                   (J), 48, 888–893 (1992).
+Japanese speech database use have been described. The                [4] S. Furui, K. Maekawa and H. Isahara, ‘‘Intermediate results and
+                                                                         perspectives of the project Spontaneous Speech: Corpus and
+                                                                         Processing Technology,’’ Proc. 2nd Spontaneous Speech Sci-
+      Table 10 Speech database needed for future research.               ence and Technology Workshop, pp. 1–6 (2002).
+                                                                     [5] K. Meakawa, H. Koiso, S. Furui and H. Isahara, ‘‘Spontaneous
+  1     Dialogue, continuous speech corpus recorded in real
+                                                                         speech corpus of Japan,’’ Proc. LREC 2000, pp. 947–952
+        living environments
+                                                                         (2000).
+  2     Para-linguistic, emotional speech corpus
+                                                                     [6] P. Mokhatari and N. Campbell, ‘‘Automatic detection of
+  3     Corpus for diﬀerent speaking style
+                                                                         acoustic centers of reliabilities for tagging paralinguistic
+  4     Bi-modal, multi-modal speech corpus
+                                                                         information in expressive speech,’’ Proc. LREC 2002,
+  5     Read speech corpus with prosody tag
+                                                                         pp. 2015–2018 (2002).
+  6     Corpus for broadcasting news speech
+                                                                     [7] N. Kawaguchi, S. Matsubara, K. Takeda and F. Itakura, ‘‘Multi-
+  7     Corpus for speaker recognition including data for the same
+                                                                         dimensional data acquisition for integrated acoustic information
+        speakers recorded in diﬀerent times and ages
+                                                                         research,’’ Proc. LREC 2002, pp. 2043–2046 (2002).
+  8     English speech corpus pronounced by native Japanese
+                                                                     [8] H. Kuwabara, S. Itahashi, M. Yamamoto, T. Takezawa, S.
+  9     Mobile phone speech data with a large number of speakers
+                                                                         Nakamura and K. Takeda, ‘‘The present status of speech
+ 10     Speech corpus having various kinds of information about
+                                                                         database in Japan: Development, management, and application
+        production including movie pictures
+                                                                         to speech research,’’ Proc. LREC 2002, pp. 10–15 (2002).
+
+
+
+
+   66
+

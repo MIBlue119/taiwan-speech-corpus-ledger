@@ -1,0 +1,170 @@
+
+National Multimodal Large Language Model Programme - OECD.AI
+ Going Digital 
+ DPP 
+ Blog
+Live data
+ Policies and initiatives 
+ Priority issues 
+Tools
+Resources
+About
+Search
+AI Risk & Accountability
+ AI has risks and all actors must be accountable. 
+AI, Data & Privacy
+ Data and privacy are primary policy issues for AI. 
+Generative AI
+ Managing the risks and benefits of generative AI. 
+Future of Work
+ How AI can and will affect workers and working environments 
+AI Incidents
+ To manage risks, governments must track and understand AI incidents and hazards. 
+AI in Government
+ Governments are not only AI regulators and investors, but also developers and users. 
+Data Governance
+ Expertise on data governance to promote its safe and faire use in AI 
+Responsible AI
+ The responsible development, use and governance of human-centred AI systems 
+Innovation & Commercialisation
+ How to drive cooperation on AI and transfer research results into products 
+AI Compute
+ AI computing capacities and their environmental impact. 
+AI & Health
+ AI can help health systems overcome their most urgent challenges. 
+AI Futures
+AI’s potential futures.
+WIPS
+ Programme on Work, Innovation, Productivity and Skills in AI. 
+AI Policy Toolkit
+ Map your AI policy landscape, identify priorities and explore policy examples 
+Catalogue Tools & Metrics
+ Explore tools & metrics to build and deploy AI systems that are trustworthy. 
+AIM: AI Incidents and Hazards Monitor
+ Gain valuable insights on global AI incidents and hazards. 
+The Hiroshima AI Reporting Framework
+ Organisations developing advanced AI systems can participate by submitting a report. By sharing information, they will facilitate transparency and comparability of risk mitigation measures. 
+OECD.AI Index
+ The OECD.AI Index assesses countries' progress in implementing the OECD Recommendation on AI 
+OECD AI Principles
+ The first IGO standard to promote innovative and trustworthy AI 
+Policy areas
+ Browse OECD work related to AI across policy areas. 
+Papers & Publications
+ OECD and GPAI publications on AI, including the OECD AI Papers Series. 
+Videos
+ Watch videos about AI policy the issues that matter most. 
+Context
+ AI is already a crucial part of most people’s daily routines. 
+About OECD.AI
+ OECD.AI is an online interactive platform dedicated to promoting trustworthy, human-centric AI. 
+About GPAI
+ The GPAI initiative and OECD member countries’ work on AI joined forces under the GPAI brand to create an integrated partnership. 
+Community of Experts
+ Experts from around the world advise GPAI and contribute to its work. 
+Partners
+ OECD.AI works closely with many partners. 
+Home
+Policies and initiatives
+All initiatives
+National Multimodal Large Language Model Programme...
+ The OECD.AI Policy Navigator 
+ Our policy navigator is a living repository from more than 80 jurisdictions and organisations. Use the filters to browse initiatives and find what you are looking for. 
+Overview 
+National 
+International 
+All initiatives 
+ National Multimodal Large Language Model Programme 
+https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2023/sg-to-develop-southeast-asias-first-llm-ecosystem
+ Added by: 
+ National contact point 
+ Added on: 
+ 09 Jul 2025
+ Updated by: 
+ National contact point 
+ Updated on: 
+ 25 Dec 2025 
+Funded by the National Research Foundation, Singapore (NRF), the new S$70 million Initiative will develop Singapore's research and engineering capabilities in multi-modal Large Language Models.
+Name in original language
+National Multimodal Large Language Model Programme
+Initiative overview
+The initiative has the following objectives:To develop Singapore's research and engineering capabilities in multi-modal Large Language Models.
+ Name of responsible organisation (in English) 
+Infocomm Media Development Authority (IMDA)|National Research Foundation (NRF)
+AI Tags
+Data
+AI Capabilities
+AI Compute
+Generative AI
+About the policy initiative
+Singapore
+Organisation:
+ Infocomm Media Development Authority (IMDA)|National Research Foundation (NRF) 
+Category:
+ AI policy initiatives, programmes and projects 
+Initiative type:
+ Public procurement programmes 
+Status:
+ Active 
+Start Year:
+ 2023 
+Binding:
+ Non-binding 
+Target Sectors:
+ Public governance 
+ Investment 
+ Innovation 
+ Digital Economy 
+OECD AI Principles:
+ 2.1 Investing in AI research and development 
+Other relevant urls:
+—
+Related AI Initiatives
+ See all Policy Initiatives 
+ Global AI Assurance Sandbox 
+ The Global AI Assurance Sandbox is an ongoing initiative by Singapore's Infocomm Media Development Authority (IMDA) and the AI Verify Foundation, launched on 7 July 2025. Building on a successful pilot begun in February 2025, it connects builders and deployers of generative AI applications with specialist technical testers. It aims to reduce barriers to GenAI adoption, inform emerging testing standards, and support the growth of a viable AI assurance market. 
+ Start year: 2025 
+ Country/Organisation: Singapore 
+ MERaLiON (Multimodal Empathetic Reasoning and Learning in One Network) 
+ MERaLiON (Multimodal Empathetic Reasoning and Learning in One Network) is a large language model designed in Singapore and built for Southeast Asia. Launched in its upgraded version (v2) at the ATxSummit in May 2025, it expanded its language coverage to include Malay, Vietnamese, Thai, Tamil, Bahasa Indonesia, and Chinese dialects, aiming to reach approximately 450 million speakers across the region through empathetic, culturally aware, and context-sensitive AI interactions. 
+ Start year: 2025 
+ Country/Organisation: Singapore 
+ Enterprise Compute Initiative (ECI) 
+ The Enterprise Compute Initiative (ECI) is a Singapore government programme administered by Digital Industry Singapore (DISG), with up to SGD $150 million set aside at Budget 2025. Designed to support Singapore-based companies in advancing their AI transformation, the programme provides cloud credits and consultancy services through major cloud service providers, Google Cloud, Microsoft, AWS, and Oracle, to help companies develop a Minimum Viable Product and establish dedicated AI teams. 
+ Start year: 2025 
+ Country/Organisation: Singapore 
+ Joint Press Statement by Michael McGrath, European Commissioner for Democracy, Justice, the Rule of Law and Consumer Protection and Denise Wong, Acting Commissioner of Singapore's Personal Data Protection Commission 
+ Building on previous collaboration, the European Commission and PDPC  intend to further develop their partnership on issues of common interest, notably through the exchange of knowledge, experience and best practices to enhance data protection and trusted data flows, including exploring the use of privacy-enhancing technologies, in support of the digital economy and advancing the protection of children in the digital environment, which is a priority area for both sides. 
+ Start year: 2025 
+ Country/Organisation: Singapore 
+ Guidelines on Securing AI Systems 
+ The Guidelines on Securing AI Systems, published by the Cyber Security Agency of Singapore (CSA) in October 2024, aims to support system owners adopting or considering AI by identifying potential security risks and setting out guidance to mitigate them across the AI lifecycle. Grounded in the principle that AI should be "secure by design and secure by default," the guidelines cover five lifecycle stages; Planning and Design, Development, Deployment, Operations and Maintenance, and End of Life. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ Working Group on AI Governance Under the Asean Digital Senior Officials' Meeting 
+ The 4th ASEAN Digital Ministers' Meeting (ADGMIN) has accepted a recommendation to set up a new Working Group under the ASEAN Digital Senior Officials' Meeting (ADGSOM) on AI Governance, including initial work on generative AI. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ Google for Startups Accelerator: AI-First 
+ Google for Startups Accelerator: AI First Singapore to nurture and support globally-oriented innovators that use gen AI as the core technology to build their products. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ AI Compute 
+ Invest up to S$500mil to avail high-performance compute to support AI innovation and capability building. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ 10G Nationwide Broadband Network 
+ Upgrade Nationwide Broadband Network to 10Gbps with up to S$100mil to support future innovations and opportunities brought by artificial intelligence, immersive digital experiences and autonomous systems. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ Model AI Governance Framework for Generative AI 
+ This framework expands on the existing Model Governance Framework that covers Traditional AI, last updated in 2020. It covers nine dimensions for generative AI which should be looked at in totality - (a) accountability; (b) data; (c) trusted development and deployment; (d) incident reporting; (e) testing and assurance; (f) security; (g) establishing content provenance; (h) safety and alignment research & development; and (i) AI for Public Good. 
+ Start year: 2024 
+ Country/Organisation: Singapore 
+ Receive the OECD's artificial intelligence newsletter! 
+Sign up with Linkedin
+© 2026 OECD. All rights reserved
+Home
+ Terms & conditions 
+ Privacy policy 
+Follow us on:

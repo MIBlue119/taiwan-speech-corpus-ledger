@@ -1,0 +1,115 @@
+
+formospeech/tat_asr · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+formospeech
+/
+tat_asr
+Like
+0
+Follow
+FormoSpeech
+61
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Size:
+10K - 100K
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+You need to agree to the conditions to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+		Dataset Information
+Corpus
+: 
+tat_asr
+Status
+: 
+Public (Gated)
+Subset Stats
+Subset
+Train (Samples / Hours)
+Eval (Samples / Hours)
+Test (Samples / Hours)
+reading_clean
+41,185 / 40.72
+5,234 / 5.13
+5,432 / 4.88
+reading_mc
+41,185 / 40.65
+5,234 / 5.12
+5,432 / 4.88
+Total
+82,370 / 81.37
+10,468 / 10.25
+10,864 / 9.76
+ Copy to bucket
+More actions
+Downloads last month
+1,634
+Total file size:
+11.9 GB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

@@ -1,0 +1,126 @@
+
+formospeech/hakkatv · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+formospeech
+/
+hakkatv
+Like
+0
+Follow
+FormoSpeech
+61
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Size:
+100K - 1M
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+		Dataset Information
+Corpus
+: 
+hakkatv
+Status
+: 
+Public (Gated)
+Subset Stats
+Subset
+Train (Samples / Hours)
+Eval (Samples / Hours)
+cmn-tw
+169,086 / 132.13
+0 / 0.00
+hak-x-dapu
+3,773 / 2.89
+0 / 0.00
+hak-x-hailu
+3,622 / 2.83
+0 / 0.00
+hak-x-nansixian
+3,665 / 2.92
+0 / 0.00
+hak-x-raoping
+3,713 / 2.93
+0 / 0.00
+hak-x-sixian
+512,464 / 398.68
+0 / 0.00
+hak-x-zhaoan
+9,719 / 7.27
+0 / 0.00
+Total
+706,042 / 549.65
+0 / 0.00
+ Copy to bucket
+More actions
+Downloads last month
+6,269
+Total file size:
+96.3 GB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

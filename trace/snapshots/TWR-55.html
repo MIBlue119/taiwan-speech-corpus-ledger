@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+  	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta name="author" content="意傳科技 ÌTHUÂN KHOKI">
+	<meta name="description" content="A public domain speech dataset consisting of 13,100 short audio clips of a single speaker reading passages from 7 non-fiction books. A transcription is provided for each clip." />
+	<title>台灣媠聲(SuíSiann Dataset)</title>
+	<link rel="shortcut icon" type="image/x-icon" href="//xn--v0qr21b.xn--kpry57d/favicon-16x16.png">
+	<link rel="canonical" href="https://suisiann-dataset.ithuan.tw/" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+	<link rel="stylesheet" href="./statics/index.css">
+</head>
+<body>
+<div class="ui main container">
+	<div class="ui two column stackable grid">
+
+		<div class="four wide column" id="side">
+			<h5 class="ui header">
+				PÁN-PÚN
+				<div class="sub header">LATEST VERSION</div>
+				<span>0.2.1</span>
+			</h5>
+			<h5 class="ui header">
+	    		SIŪ-KHUÂN<div class="sub header">LICENSE</div>
+	    		<span>
+	    			<a href="./siū-khuân-su-TL.txt" target="_blank" rel="noopener">TL pán</a>,
+	    			<a href="./siū-khuân-su-POJ.txt" target="_blank" rel="noopener">POJ pán</a>
+	    		</span>
+	    	</h5>
+	    	<h5 class="ui header">
+	    		TSHÙN-TSHIOH<div class="sub header">DOWNLOAD SIZE</div>
+	        	<span>2.29 GB</span>
+	    	</h5>
+	    </div>
+	  	
+	  	<div class="twelve wide column">
+	    	<h1 class="ui header">
+	    		SuíSiann Dataset
+	    		<div class="sub header">Taioanoe speech dataset</div>
+	    	</h1>
+
+			<section>
+			<div class="abstract">
+			<h3 class="ui header">Tâi-bûn pán</h3>
+			<p>Tse sī tsi̍t pau siann-im ê gí-liāu-khòo. Tī 2018-2019 nî iau-tshiánn Ông Siù-iông(王秀容) lāu-su lâi lo̍k-im. Lóng-tsóng ū 3,467 tè im-tóng, ta̍k tè tn̂g-té ū 0.2 to 69.8, liōng-kî-iok tsóng 7 tiám-tsing.</p>
+
+			<p>Gí-kíng tsīn-liōng tsiâu-tsn̂g, tuì suànn-bûn kàu ji̍t-siông tuì-uē. Suànn-bûn sī 2015 nî tshut-pán--ê. Ta̍k kù lóng ū Hàn-jī kah Lô-má-jī.</p>
+
+			<p>Im-tóng ê siū-khuân sī CC BY-SA. M̄-koh thiann-phah-kó kan-na ē-táng iōng tī gí-im ha̍p-sîng, ha̍k-su̍t--ê a̍h-sī sing-lí--ê lóng ē-īng-tit. Put-tsún siu-kái thiann-phah-kó ê Hàn-jī. Nā-tsún lí m̄ sī beh iōng tī gí-im ha̍p-sîng, tshiánn liân-lo̍k bûn-tsiunn tsok-tsiá.</p>
+
+			<p>Pún kè-uē kám-siā Bûn-huà-pōo 2018 nî póo-tsōo.</p>
+			</div>
+			<div class="abstract">
+			<h3 class="ui header">English ver.</h3>
+			<p>This is a speech dataset consisting of 3,467 short audio clips of a single speaker Ms.Ông Siù-iông reading articles. A transcription is provided for each clip. Clips vary in length from 0.2 to 69.8 seconds and have a total length of approximately 7 hours.</p>
+			
+			<p>The dataset are designed with situation balance, from articles to conversation. The articles were published in 2015. Each sentence pair contains Chinese line and Lomaji line.</p>
+
+			<p>The audio is CC BY-SA license. The transcription is only allowed in speech synthesis project, academically or commercially, and the remix, rewrite of Chinese lines are not allowed. If there is any other usage purposes, please contact the author of articles.</p>
+
+			<p>This project received financial aid by Taiwan Ministry of Culture in 2018.</p>
+		</div>
+			<div class="center">
+				<a class="ui primary icon big button" href="https://tongan-puntiunn.ithuan.tw/SuiSiann/SuiSiann-0.2.1.tar" target="_blank" rel="noopener"><i class="download icon"></i>&nbsp;&nbsp;SuiSiann Dataset&nbsp;&nbsp; 0.2.1</a>
+			</div>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Lē
+					<div class="sub header">Sample Data</div>
+				</h2>
+				<div class="ui padded segment">
+					<audio src="./tuipiku_20181020.wav" type="audio/wav" controls>Oct 20, 2018 原始對比句.wav</audio>
+					<div class="description">
+					<p>To-guân bûn-huà beh siū lâng khíng-tīng, gí-giân tī kong líng-hi̍k ê thîng-hiān sī tsin tiōng-iàu ê khai-sí.<br/>
+					多元文化欲受人肯定，語言佇公領域的呈現是真重要的開始。</p>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Tóng-àn Keh-sik
+					<div class="sub header">File Format</div>
+				</h2>
+				<p>Tshing-tuann hō sui-siann.csv. Tóng-àn-lāi tsi̍t pit tuì tsi̍t tè im-tóng, iōng tāu-hō (,) keh--khui. Lāi-bīn:</p>
+					<ol class="ui big list">
+					<li><b>音檔</b>: Im-tong miâ (.wav)</li>
+					<li><b>來源</b>: Tuì tá tsi̍t phinn bûn-tsiunn (UTF-8)</li>
+					<li><b>漢字</b>: Guân-kó. Sòo-jī tsiàu liām--ê kái--kuè, tshiūnn 100 kái-tsò 一百 (UTF-8)</li>
+					<li><b>羅馬字</b>: Tâi-lô, siông-sè tī <a href="https://hackmd.io/@fjEdiTfyT82_NItLHomSLw/BkAC144zE" target="_blank" rel="noopener">phiau-kì guân-tsik</a>(UTF-8)</li>
+					<li><b>長短</b>: Tn̂g-té, im-tóng ê bió-sòo, sǹg kàu sió-sòo tē 2 uī.</li>
+				</ol>
+				<p>Lo̍k-im keh-sik ū nn̄g khuán. </p>
+				<ul class="ui no-marker big list">
+					<li>Muscene Studio: 48,000 Hz, 24-bit</li>
+					<li>Tâi-tāi: 44100 Hz, 16-bit</li>
+				</ul>
+
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Thóng-kè
+					<div class="sub header">Statistics</div>
+				</h2>
+				<table class="thongke table">
+					<tbody>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Im-tòng Sòo
+								<div class="sub header">
+								Total Clips</div>
+							</h3>
+						</td>
+						<td>3,467</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Tsuân-pōo Sû-sòo(Hâm piau-tiám)
+								<div class="sub header">
+								Total Words(including puncs)</div>
+							</h3>
+						</td>
+						<td>43,698</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Tsuân-pōo Im-tsiat-sòo(Hâm piau-tiám)
+								<div class="sub header">
+								Total Syllables(including puncs)</div>
+							</h3>
+						</td>
+						<td>62,355</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Im-tsiat Tsióng-luī
+								<div class="sub header">
+								# of Syllables Type(With Tone)</div>
+							</h3>
+						</td>
+						<td>2,048</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Siann-ūn Tsióng-luī
+								<div class="sub header">
+								# of Syllables Type(Without Tone)</div>
+							</h3>
+						</td>
+						<td>957</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Tsóng Sî-kan
+								<div class="sub header">
+								Total Duration</div>
+							</h3>
+						</td>
+						<td>4:44:02 (17042 bió)</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Im-tóng Pîng-kun Tn̂g-té
+								<div class="sub header">
+								Mean Clip Duration</div>
+							</h3>
+						</td>
+						<td>4.9 sec</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Siōng-té Im-tóng
+								<div class="sub header">
+								Min Clip Duration</div>
+							</h3>
+						</td>
+						<td>0.2 sec</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Siōng-tn̂g Im-tóng
+								<div class="sub header">
+								Max Clip Duration</div>
+							</h3>
+						</td>
+						<td>69.8 sec</td>
+					</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Lio̍k-im-sik Tsham-sòo
+					<div class="sub header">Studio parameters</div>
+				</h2>
+				<table class="thongke table">
+					<tbody>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Sóo-tsāi
+								<div class="sub header">
+								Positions</div>
+							</h3>
+						</td>
+						<td>Muscene Studio 瓦器錄音室 Studio C</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Tshò-im-té
+								<div class="sub header">
+								Noise Floor</div>
+							</h3>
+						</td>
+						<td>-65db</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								RT60
+							</h3>
+						</td>
+						<td>25 ms</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Mái-khuh
+								<div class="sub header">
+								Microphone</div>
+							</h3>
+						</td>
+						<td>Audio Technica AT4050</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								ADDA
+							</h3>
+						</td>
+						<td>Antelope Zen Studio</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Preamp
+							</h3>
+						</td>
+						<td>Antelope Zen Studio</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Gain
+							</h3>
+						</td>
+						<td>33</td>
+					</tr>
+					<tr>
+						<td>
+							<h3 class="ui header">
+								Dynamic Range
+							</h3>
+						</td>
+						<td>-2~-9db</td>
+					</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Pán-khuân
+					<div class="sub header">License</div>
+				</h2>
+				<p>Im-tóng sī CC BY-SA 4.0 siū-khuân. Thiann-phah-kó tshiánn tsun-siú:</p>
+				<ol class="ui big list">
+					<li>Bé-tàng kái hàn-jī</li>
+					<li>Kan-na ē-sái tsiânn-tsò gí-im ha̍p-sîng ê lōo-iōng</li>
+					<li>Pit-su siá-bîng lâi-guân</li>
+				</ol>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Bîng-siā
+					<div class="sub header">Credits</div>
+				</h2>
+				<p>Kìng-siā tsia-ê tsē-tsē tsok-tsiá guân-ì siū-khuân in ê tsok-phín:</p>
+				<ul class="ui no-marker big list" id="tsok-tsia-pio"></ul>
+				<p>Kám-siā Tâi-uân tāi-ha̍k Gí-giân-sóo 謝舒凱、馮怡蓁、邱振豪 káu-siū, kah Tshing-huâ tāi-ha̍k Gí-giân-sóo 謝豐帆、張月琴 káu-siū sio-thīn. To-siā Muscene Studio瓦器錄音室 tsí-tiám. Siōng tiōng-iàu--ê tsē-tsē sia̋n-pái tàu tshuē tsok-tsiá ê liân-lo̍k hong-sik, lóo-la̍t.</p>
+				<p>Mā to-siā Taiwan Bûn-huà-pōo ê 語言多樣性友善環境補助.</p>
+			</section>
+
+			<section>
+				<h2 class="ui header">
+					Kái-pán
+					<div class="sub header">Changelog</div>
+				</h2>
+				<ul class="ui big list">
+					<li>
+						<p>
+							<a href="https://tongan-puntiunn.ithuan.tw/SuiSiann/SuiSiann-0.2.1.tar" target="_blank" rel="noopener">0.2.1</a>(2021/03/12):<br/>
+							Huat-ka̍k 0.2 pán sī 22kHz ê gí-liāu, tîng huē--tshut 48kHz 24bits gí-liāu.<br/>
+						    Ka 長短(Tn̂g-té) nuâ-uī.<br/>
+							Lóng-tsóng 3,467 tóng, tn̂g-té 4:44:02 (17042 bió).<br/>
+						</p>
+					</li>
+					<li>
+						<p>
+							<a href="https://tongan-puntiunn.ithuan.tw/SuiSiann/SuiSiann-0.2.tar" target="_blank" rel="noopener">0.2</a>(2019/11/30):<br/>
+							Kā kù lóng tshiat-khui.<br/>
+							Huân-uî kah 0.1 pán kāng-khuán, ū tsiàu lio̍k-im-kó kā kù lóng īng kaldi tshiat--khui.<br/>
+							Lóng-tsóng 3,467 tóng, tn̂g-té 4:44:02 (17042 bió).<br/>
+						</p>
+					</li>
+					<li>
+						<p>
+							<a href="https://tongan-puntiunn.ithuan.tw/SuiSiann/SuiSiann-0.1.tar" target="_blank" rel="noopener">0.1</a>(2019/5/14):<br/>
+							Lio̍k-im-sik Tsuân-pōo gí-liāu.<br/>
+							Lóng-tsóng 2,897 tóng, tn̂g-té 7:00:54 (25254 bió).<br/>
+						</p>
+					</li>
+				</ul>
+			</section>
+			<div>
+	  	</div>
+		</div>
+	</div>
+
+<div class="ui horizontal divider">Lo̍k-im kàu-ha̍k</div>
+<section class="ui center aligned container">
+	<p>CC BY-SA 4.0</p>
+	<p>
+		Iau-tshiánn 瓦器錄音室 lâi kài-siāu gí-liāu-khòo lo̍k-im ê mê-mê-kak-kak. Hi-bāng hōo tsè-tsok jîn kah phuè-im uân ū kuá pang-tsān. 
+	</p>
+	<p>
+		<a href="https://www.muscene-studio.com/speech.html" target="_blank" rel="noopener">
+		「語音合成與錄音」講演資料
+		</a>
+	</p>
+	<div class="ui centered card">
+	  <a class="image" href="https://www.youtube.com/watch?v=wIrj7LU6JOo&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    <img src="./images/káng-ián_1.png">
+	  </a>
+	  <div class="content">
+	    <a href="https://www.youtube.com/watch?v=wIrj7LU6JOo&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    	<i class="youtube icon"></i>「語音合成與錄音」講演（頂半場）<br/>台灣媠聲2.0計畫</a>
+	  </div>
+	</div>
+	
+	<div class="ui centered card">
+	  <a class="image" href="https://www.youtube.com/watch?v=jAS9x1pGML8&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    <img src="./images/káng-ián_2.png">
+	  </a>
+	  <div class="content">
+	    <a href="https://www.youtube.com/watch?v=jAS9x1pGML8&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    	<i class="youtube icon"></i>「語音合成與錄音」講演（下半場）<br/>台灣媠聲2.0計畫</a>
+	  </div>
+	</div>
+
+	<div class="ui centered card">
+	  <a class="image" href="https://www.youtube.com/watch?v=Kog8Va2vXOk&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    <img src="./images/tuì-pí-kù.png">
+	  </a>
+	  <div class="content">
+	    <a href="https://www.youtube.com/watch?v=Kog8Va2vXOk&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    	<i class="youtube icon"></i>語音合成對比句準備<br/>台灣媠聲2.0計畫</a>
+	  </div>
+	</div>
+
+	<div class="ui centered card">
+	  <a class="image" href="https://www.youtube.com/watch?v=GJvtWyuizyA&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    <img src="./images/lo̍k-im.png">
+	  </a>
+	  <div class="content">
+	    <a href="https://www.youtube.com/watch?v=GJvtWyuizyA&list=PLGsG7mG2A9eup2E_Mx0yIjk4RgHUMeQ7n" target="_blank" rel="noopener">
+	    	<i class="youtube icon"></i>唸一句鉸一句<br/>台灣媠聲2.0計畫</a>
+	  </div>
+	</div>
+</section>
+
+<!--Ia̍h-kha-->
+	<div class="ui divider"></div>	
+	<section class="center">
+		<div class="ui vertical link list">
+			<a class="item" href="https://ithuan.tw/" target="_blank" rel="noopener">
+				<img class="ui footer mini image" src="./images/logo-greystyle.png">Ì-thuân 2021</a>
+		</div>
+
+		<div class="ui stackable grid">
+			<div class="ui two column row">
+				<div class="column">
+					<div class="ui link list">
+					<a class="item" href="https://www.facebook.com/i3thuan5/" target="_blank" rel="noopener">
+						<i class="facebook icon"></i>
+						Bīn-tsheh
+					</a>
+					</div>
+				</div>
+
+				<div class="column">
+					<div class="ui link list">
+						<a class="item" href="https://github.com/Sui-Siann-Dataset/Sui-Siann-BangTsam" target="_blank" rel="noopener">
+							<i class="github icon"></i>
+							Github
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>	
+	</section>
+
+</div>
+<script type="text/javascript" src="./statics/tsok-tsiá.js"></script>
+<script type="text/javascript">
+if (tsok_tsia) {
+	var pio = document.getElementById('tsok-tsia-pio')
+	for (var i = 0; i < tsok_tsia.length; i++) {
+		var elChild = document.createElement('li')
+		elChild.innerHTML = '「'+tsok_tsia[i][1]+'」'+tsok_tsia[i][2]
+		pio.appendChild(elChild)
+	}
+}
+</script>
+</body>
+</html>

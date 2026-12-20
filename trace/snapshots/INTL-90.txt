@@ -1,0 +1,207 @@
+
+Data Access Plan
+Defined.ai Awarded ISO 42001 Certification, Strengthening Leadership in Responsible AI Data
+Read the press release
+Browse Marketplace
+Solutions
+Solutions
+Data Annotation
+Model-in-the-loop, expert-verified labeling for text, audio, image and video
+Machine Translation
+High-quality multilingual content for global AI systems
+Data Collection
+Global, diverse datasets for AI training at scale
+Conversational AI
+Natural, bias-free voice and chat experiences worldwide
+Data and Model Evaluation
+Rigorous testing to ensure accuracy, fairness and quality
+Accelerat.ai
+Smarter multilingual AI agent support for global businesses
+Industries
+Automotive
+Financial Services
+Gaming
+Healthcare
+Retail
+Robotics
+Use cases
+Content Moderation
+Crowd as a Service
+Speech Recognition
+View All Use Cases
+Resources
+Resources
+API Documentation
+Start building apps with defined.ai
+Blog
+Your go-to blog for the latest in conversational AI, generative tech and speech recognition
+Case Studies
+Proven AI customer stories across industries and domains
+Use Cases
+Detailed use cases for a wide range of AI solutions
+White Papers
+See how our AI and ML case studies helped companies achieve their goals
+AI Avatars & Voice Bots
+Discover how AI-powered avatars are transforming digital connections worldwide
+FAQ
+Answers to common questions about our AI data and solutions
+Case Study
+Sensor Data Collection: Building Scalable Multimodal Robotics Data
+Read more
+Other
+Ethical AI
+AI Conferences
+Press room
+About
+About
+Who we are
+Meet Defined.ai — shaping the future of AI together
+AI Governance
+Ethical by default — how defined.ai delivers trustworthy AI
+Careers
+Shape tomorrow’s AI — your journey starts here
+Become a partner
+Contact Sales
+Contact Sales
+Browse Marketplace
+Solutions
+Data Annotation
+Model-in-the-loop, expert-verified labeling for text, audio, image and video
+Machine Translation
+High-quality multilingual content for global AI systems
+Data Collection
+Global, diverse datasets for AI training at scale
+Conversational AI
+Natural, bias-free voice and chat experiences worldwide
+Data and Model Evaluation
+Rigorous testing to ensure accuracy, fairness and quality
+Accelerat.ai
+Smarter multilingual AI agent support for global businesses
+Industries
+Automotive
+Financial Services
+Gaming
+Healthcare
+Retail
+Robotics
+Use cases
+Content Moderation
+Crowd as a Service
+Speech Recognition
+View All Use Cases
+Resources
+API Documentation
+Start building apps with defined.ai
+Blog
+Your go-to blog for the latest in conversational AI, generative tech and speech recognition
+Case Studies
+Proven AI customer stories across industries and domains
+Use Cases
+Detailed use cases for a wide range of AI solutions
+White Papers
+See how our AI and ML case studies helped companies achieve their goals
+AI Avatars & Voice Bots
+Discover how AI-powered avatars are transforming digital connections worldwide
+FAQ
+Answers to common questions about our AI data and solutions
+Other
+Ethical AI
+AI Conferences
+Press room
+About
+Who we are
+Meet Defined.ai — shaping the future of AI together
+AI Governance
+Ethical by default — how defined.ai delivers trustworthy AI
+Careers
+Shape tomorrow’s AI — your journey starts here
+Become a partner
+Contact Sales
+Press Room
+Defined.ai Launches Data Access Plan (DAP): Allowing Access to Speech Datasets at affordable prices
+26 September 2024
+The new Data Access Plan (DAP) offers businesses affordable and scalable access to high-quality speech datasets, with discounts of up to 55%. Designed to address the rising demand for AI training data, DAP provides flexible pricing options to support businesses at every stage of their AI journey.
+Seattle, WA – September 26, 2024
+ – Defined.ai, the leading marketplace for high-quality AI training data, announced today the launch of its 
+Data Access Plan (DAP)
+, a flexible and scalable plan that provides businesses with affordable access to off-the-shelf (OTS) speech datasets. With discounts of up to 55% compared to standard pricing, the Data Access Plan addresses a significant pain point in the AI industry: the high costs and complexities of acquiring diverse, high-quality speech datasets. With a tiered pricing structure, Defined.ai makes it easier for companies—from fast-growing startups to global enterprises—to access the essential data they need to drive their AI initiatives.
+How the Data Access Plan Works
+DAP offers several flexible pricing options, allowing businesses to choose the plan that fits their current needs while providing the opportunity to scale as their data demands grow. The four available plans—Standard, Premium, Ultimate, and Elite—offer discounted rates on high-quality speech datasets, ensuring that businesses only pay for what they need.
+Standard Plan
+: 315 hours of speech data for €50,000 (30% discount)
+Premium Plan
+: 625 hours of speech data for €100,000 (40% discount)
+Ultimate Plan
+: 1,565 hours for €250,000 (50% discount)
+Elite Plan
+: 3,125 hours for €500,000 (55% discount)
+In addition to affordability, DAP offers businesses the flexibility to transition between plans or add custom datasets as their AI models evolve. Each plan is designed to accommodate the growing data needs of companies working in the speech recognition, conversational AI, and voice assistant sectors.
+Addressing AI Development Challenges
+The demand for speech datasets continues to rise as more industries adopt AI-driven solutions, but finding reliable, diverse, and ethically sourced data remains a challenge. Defined.ai’s proprietary crowd platform, 
+Neevo
+, provides the source for these high-quality datasets, with contributors across the globe ensuring the availability of speech data in multiple languages and locales. With DAP, businesses can now access this data on-demand, without the need for large upfront investments.
+Join the Webinar to Learn More
+Defined.ai will host a webinar on 
+October 10th, 2024
+, to further explain the benefits of the Data Access Plan. The webinar, led by 
+Ian Turner
+, Sr. Director of Strategic AI Partnerships, will provide an overview of how companies can leverage DAP to access affordable, high-quality speech datasets.
+Webinar Details:
+Date:
+ Thursday, October 10th, 9am PST / 12pm EST
+Duration:
+ 30 minutes (including demo and Q&A)
+Host:
+ Ian Turner, Sr. Director of Strategic AI Partnerships
+About Defined.ai
+Defined.ai is building the world’s largest Ethical AI Data Marketplace. The company was established with the goal of providing superior AI data, tools, and services to answer customers’ questions in launching cutting-edge Artificial Intelligence systems. By sourcing, collecting, annotating, and evaluating data ethically and without bias, Defined.ai provides a variety of products and services to help accelerate your Artificial Intelligence/Machine Learning projects, always taking into account your goals, needs, budgets, timelines, and business outcomes.
+Defined.ai has offices in Seattle, USA, and Lisbon, Portugal, and has raised over $80 million in investment
+Contact
+[email protected]
+Couldn’t find the right dataset for you?
+Get in touch
+© 2026 DefinedCrowd. All rights reserved.
+Contacts
+[email protected]
+[email protected]
+Datasets
+Marketplace
+Dataset Types
+Audio
+Image
+Video
+Text
+Solutions
+Data Annotation
+Data Collection
+Data & Model Evaluation
+Machine Translation
+Conversational AI
+Accelerat.ai
+Partnerships
+Data Partner
+AI Service Supplier
+Resources
+API documentation
+Blog
+Case studies
+Use Cases
+White papers
+AI Avatars & Voice Bots
+AI Conferences
+FAQ
+About
+Who we are
+AI Governance
+Careers
+Privacy and Cookie Policy
+Terms & Conditions
+Data License Agreement
+Supplier Code of Conduct
+CCPA Privacy Statement
+Whistleblowing Channel
+Candidate Privacy Statement
+Contacts
+[email protected]
+[email protected]
+© 2026 DefinedCrowd. All rights reserved.

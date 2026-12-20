@@ -1,0 +1,971 @@
+
+espnet/yodas1.1 · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+espnet
+/
+yodas1.1
+Like
+152
+Follow
+ESPnet
+434
+Modalities:
+Text
+ArXiv:
+arxiv:
+2406.00899
+License:
+cc-by-4.0
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+15
+...\n        )\n    )\n","  File \"/usr/local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py\", line 558, in _http_backoff_base\n    raise err\n","  File \"/usr/local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py\", line 546, in _http_backoff_base\n    response = client.request(method=method, url=url, **kwargs)\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_client.py\", line 797, in request\n    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_client.py\", line 994, in send\n    raise exc\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_client.py\", line 988, in send\n    response.read()\n    ~~~~~~~~~~~~~^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_models.py\", line 876, in read\n    self._content = b\"\".join(self.iter_bytes())\n                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_models.py\", line 892, in iter_bytes\n    for raw_bytes in self.iter_raw():\n                     ~~~~~~~~~~~~~^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_models.py\", line 947, in iter_raw\n    for raw_stream_bytes in self.stream:\n                            ^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_client.py\", line 143, in __iter__\n    yield from self._stream\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py\", line 123, in __iter__\n    with map_httpcore_exceptions():\n         ~~~~~~~~~~~~~~~~~~~~~~~^^\n","  File \"/usr/local/lib/python3.14/contextlib.py\", line 162, in __exit__\n    self.gen.throw(value)\n    ~~~~~~~~~~~~~~^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py\", line 115, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\n","httpx2.ReadTimeout: The read operation timed out\n","\nThe above exception was the direct cause of the following exception:\n\n","Traceback (most recent call last):\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1835, in _prepare_split_single\n    for key, table in generator:\n                      ^^^^^^^^^\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 621, in wrapped\n    for item in generator(*args, **kwargs):\n                ~~~~~~~~~^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/text/text.py\", line 98, in _generate_tables\n    batch = f.read(self.config.chunksize)\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py\", line 863, in read_with_retries\n    raise ConnectionError(\"Server Disconnected\") from disconnect_err\n","ConnectionError: Server Disconnected\n","\nThe above exception was the direct cause of the following exception:\n\n","Traceback (most recent call last):\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 1379, in compute_config_parquet_and_info_response\n    parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(\n                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        builder, max_dataset_size_bytes=max_dataset_size_bytes\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n","  File \"/src/services/worker/src/worker/job_runners/config/parquet_and_info.py\", line 956, in stream_convert_to_parquet\n    builder._prepare_split(split_generator=splits_generators[split], file_format=\"parquet\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1702, in _prepare_split\n    for job_id, done, content in self._prepare_split_single(\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ):\n    ^\n","  File \"/usr/local/lib/python3.14/site-packages/datasets/builder.py\", line 1887, in _prepare_split_single\n    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e\n","datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset\n"],"error_code":"DatasetGenerationError"}},"jwt":"eyJhbGciOiJFZERTQSIsImtpZCI6IjVHZDBvd0g5MTM2eDZjc1FvbE1zcktNWUZoRVFoUm5PVVVybEpjOUhaUEEifQ.eyJyZWFkIjp0cnVlLCJwZXJtaXNzaW9ucyI6eyJyZXBvLmNvbnRlbnQucmVhZCI6dHJ1ZX0sInJlcG9JZHMiOlsiNjVjN2UzZGE0NDUxZTU4YjhkZWQ2MjEyIl0sImlhdCI6MTc5NzczNTc2OCwianRpIjoiZWMwNTIyNTQtZjc5MS00MWUzLTgyYWEtYzE1MDA2NTlhZTEzIiwic3ViIjoiL2RhdGFzZXRzL2VzcG5ldC95b2RhczEuMSIsImV4cCI6MTc5NzczOTM2OCwiaXNzIjoiaHR0cHM6Ly9odWdnaW5nZmFjZS5jbyJ9.tAS4Y4K_AboJIyyP0XU-Za2500fIW1LMRFa1GI307vmRDUgyQ2tpbU1_WxK9Vlu9P29a7CwWUHmgsphk45IqCg","displayUrls":true,"splitSizeSummaries":[]},"dataset":"espnet/yodas1.1","isGated":false,"isPrivate":false,"hasParquetFormat":false,"isTracesDataset":false,"author":{"_id":"60def300c8fcb7a9bbaf4cf9","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1625224006560-60d28bba010d938bba5c6ae9.png","fullname":"ESPnet","name":"espnet","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"plan":"team","followerCount":434,"isUserFollowing":false},"compact":true,"isLoggedIn":false}">
+Dataset Preview
+API
+Embed
+Duplicate
+Data Studio
+Subset (1)
+default
+default
+Split (1)
+train
+train
+The full dataset viewer is not available (click to read why). Only showing a preview of the rows.
+The dataset generation failed
+Error code:   DatasetGenerationError
+Exception:    ConnectionError
+Message:      Server Disconnected
+Traceback:    Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_exceptions.py", line 13, in map_exceptions
+                  yield
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_backends/sync.py", line 127, in read
+                  return self._sock.recv(max_bytes)
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/ssl.py", line 1285, in recv
+                  return self.read(buflen)
+                         ~~~~~~~~~^^^^^^^^
+                File "/usr/local/lib/python3.14/ssl.py", line 1140, in read
+                  return self._sslobj.read(len)
+                         ~~~~~~~~~~~~~~~~~^^^^^
+              TimeoutError: The read operation timed out
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+                  yield
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py", line 124, in __iter__
+                  yield from self._httpcore_stream
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_sync/connection_pool.py", line 426, in __iter__
+                  for chunk in iterator:
+                               ^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 320, in __iter__
+                  raise exc
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 312, in __iter__
+                  for chunk in iterator:
+                               ^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 188, in _receive_response_body
+                  event = self._receive_event(timeout=timeout)
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 200, in _receive_event
+                  data = self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_backends/sync.py", line 125, in read
+                  with map_exceptions(exc_map):
+                       ~~~~~~~~~~~~~~^^^^^^^^^
+                File "/usr/local/lib/python3.14/contextlib.py", line 162, in __exit__
+                  self.gen.throw(value)
+                  ~~~~~~~~~~~~~~^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpcore2/_exceptions.py", line 17, in map_exceptions
+                  raise to_exc(exc) from exc
+              httpcore2.ReadTimeout: The read operation timed out
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 838, in read_with_retries
+                  out = read(*args, **kwargs)
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 740, in track_read
+                  out = f_read(*args, **kwargs)
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 740, in track_read
+                  out = f_read(*args, **kwargs)
+                File "/usr/local/lib/python3.14/site-packages/huggingface_hub/hf_file_system.py", line 1692, in read
+                  return super().read(length)
+                         ~~~~~~~~~~~~^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/fsspec/spec.py", line 2189, in read
+                  out = self.cache._fetch(self.loc, self.loc + length)
+                File "/usr/local/lib/python3.14/site-packages/fsspec/caching.py", line 280, in _fetch
+                  self.cache = self.fetcher(start, end)  # new block replaces old
+                               ~~~~~~~~~~~~^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/huggingface_hub/hf_file_system.py", line 1626, in _fetch_range
+                  r = http_backoff("GET", url, headers=headers, timeout=constants.HF_HUB_DOWNLOAD_TIMEOUT)
+                File "/usr/local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 638, in http_backoff
+                  return next(
+                      _http_backoff_base(
+                  ...<9 lines>...
+                      )
+                  )
+                File "/usr/local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 558, in _http_backoff_base
+                  raise err
+                File "/usr/local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 546, in _http_backoff_base
+                  response = client.request(method=method, url=url, **kwargs)
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_client.py", line 797, in request
+                  return self.send(request, auth=auth, follow_redirects=follow_redirects)
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_client.py", line 994, in send
+                  raise exc
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_client.py", line 988, in send
+                  response.read()
+                  ~~~~~~~~~~~~~^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_models.py", line 876, in read
+                  self._content = b"".join(self.iter_bytes())
+                                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_models.py", line 892, in iter_bytes
+                  for raw_bytes in self.iter_raw():
+                                   ~~~~~~~~~~~~~^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_models.py", line 947, in iter_raw
+                  for raw_stream_bytes in self.stream:
+                                          ^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_client.py", line 143, in __iter__
+                  yield from self._stream
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py", line 123, in __iter__
+                  with map_httpcore_exceptions():
+                       ~~~~~~~~~~~~~~~~~~~~~~~^^
+                File "/usr/local/lib/python3.14/contextlib.py", line 162, in __exit__
+                  self.gen.throw(value)
+                  ~~~~~~~~~~~~~~^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/httpx2/_transports/default.py", line 115, in map_httpcore_exceptions
+                  raise mapped_exc(message) from exc
+              httpx2.ReadTimeout: The read operation timed out
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1835, in _prepare_split_single
+                  for key, table in generator:
+                                    ^^^^^^^^^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 621, in wrapped
+                  for item in generator(*args, **kwargs):
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/packaged_modules/text/text.py", line 98, in _generate_tables
+                  batch = f.read(self.config.chunksize)
+                File "/usr/local/lib/python3.14/site-packages/datasets/utils/file_utils.py", line 863, in read_with_retries
+                  raise ConnectionError("Server Disconnected") from disconnect_err
+              ConnectionError: Server Disconnected
+              The above exception was the direct cause of the following exception:
+              Traceback (most recent call last):
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 1379, in compute_config_parquet_and_info_response
+                  parquet_operations, partial, estimated_dataset_info = stream_convert_to_parquet(
+                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      builder, max_dataset_size_bytes=max_dataset_size_bytes
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  )
+                  ^
+                File "/src/services/worker/src/worker/job_runners/config/parquet_and_info.py", line 956, in stream_convert_to_parquet
+                  builder._prepare_split(split_generator=splits_generators[split], file_format="parquet")
+                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1702, in _prepare_split
+                  for job_id, done, content in self._prepare_split_single(
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+                      gen_kwargs=gen_kwargs, job_id=job_id, **_prepare_split_args
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  ):
+                  ^
+                File "/usr/local/lib/python3.14/site-packages/datasets/builder.py", line 1887, in _prepare_split_single
+                  raise DatasetGenerationError("An error occurred while generating the dataset") from e
+              datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset
+Need help to make the dataset viewer work? Make sure to review 
+how to configure the dataset viewer
+, and 
+open a discussion
+ for direct support.
+text
+string
+4VJY9Y50e1k-00000-00000000-00000200 2.00
+oT8sZi2K7ky-00000-00000267-00000358 0.90
+pWkA5IW5TPc-00000-00000000-00000200 2.00
+pWkA5IW5TPc-00001-00000200-00000400 2.00
+pWkA5IW5TPc-00002-00000400-00000600 2.00
+pWkA5IW5TPc-00003-00000600-00000800 2.00
+pWkA5IW5TPc-00004-00000800-00001000 2.00
+sQ5to6qT_P0-00000-00000000-00000200 2.00
+ylG-ZX8MY5M-00000-00000096-00000200 1.03
+FK25alLn-qI-00000-00000000-00000200 2.00
+FK25alLn-qI-00001-00000200-00000400 2.00
+FK25alLn-qI-00002-00000400-00000600 2.00
+KP1smbvZA0A-00000-00000000-00000200 2.00
+Ly1cpeMbEe4-00000-00000000-00000304 3.04
+Ly1cpeMbEe4-00001-00000304-00000504 2.00
+Ly1cpeMbEe4-00002-00000504-00000704 2.00
+Ly1cpeMbEe4-00003-00000704-00000904 2.00
+8qs0laKWEUo-00000-00000000-00000229 2.30
+zDXtgMyPJ4I-00000-00002305-00002505 2.00
+FQaQHQmesWA-00000-00000000-00000200 2.00
+6kqQwh9g9oy-00000-00000000-00000200 2.00
+oPeR8fiXXSo-00000-00005582-00005782 2.00
+tav4qGQE1YI-00000-00000000-00000200 2.00
+tav4qGQE1YI-00001-00000200-00000400 2.00
+tav4qGQE1YI-00002-00000400-00000600 2.00
+tav4qGQE1YI-00003-00000600-00000800 2.00
+tav4qGQE1YI-00004-00000800-00001000 2.00
+tav4qGQE1YI-00005-00001000-00001050 0.50
+tav4qGQE1YI-00006-00001050-00001250 2.00
+yPWThWZ6Hny-00000-00000000-00000200 2.00
+zg30ReP8C-Y-00000-00000000-00000200 2.00
+mLd1-jyETNQ-00000-00000153-00000183 0.30
+mLd1-jyETNQ-00001-00000183-00000396 2.13
+mLd1-jyETNQ-00002-00000396-00000447 0.51
+mLd1-jyETNQ-00003-00000447-00000552 1.05
+mLd1-jyETNQ-00004-00000552-00001008 4.56
+mLd1-jyETNQ-00005-00001008-00001682 6.75
+mLd1-jyETNQ-00006-00001683-00002142 4.59
+mLd1-jyETNQ-00007-00002142-00002613 4.71
+mLd1-jyETNQ-00008-00002613-00002823 2.10
+mLd1-jyETNQ-00009-00002823-00003147 3.24
+mLd1-jyETNQ-00010-00003495-00003753 2.58
+mLd1-jyETNQ-00011-00003753-00004014 2.61
+mLd1-jyETNQ-00012-00004014-00004485 4.71
+mLd1-jyETNQ-00013-00004485-00004797 3.12
+mLd1-jyETNQ-00014-00004797-00005088 2.91
+mLd1-jyETNQ-00015-00005187-00005415 2.28
+mLd1-jyETNQ-00016-00005520-00005829 3.09
+mLd1-jyETNQ-00017-00005829-00005988 1.59
+mLd1-jyETNQ-00018-00005988-00006270 2.82
+mLd1-jyETNQ-00019-00006270-00006828 5.58
+mLd1-jyETNQ-00020-00006828-00006993 1.65
+mLd1-jyETNQ-00021-00006993-00007089 0.96
+mLd1-jyETNQ-00022-00007089-00007251 1.62
+mLd1-jyETNQ-00023-00007251-00007323 0.72
+mLd1-jyETNQ-00024-00007422-00007737 3.15
+mLd1-jyETNQ-00025-00007737-00008055 3.18
+mLd1-jyETNQ-00026-00008055-00008316 2.61
+mLd1-jyETNQ-00027-00008316-00008412 0.96
+mLd1-jyETNQ-00028-00008412-00008784 3.72
+mLd1-jyETNQ-00029-00008784-00009120 3.36
+mLd1-jyETNQ-00030-00009120-00009294 1.74
+mLd1-jyETNQ-00031-00009294-00009513 2.19
+mLd1-jyETNQ-00032-00009513-00009672 1.59
+mLd1-jyETNQ-00033-00009672-00009855 1.83
+mLd1-jyETNQ-00034-00009855-00010107 2.52
+mLd1-jyETNQ-00035-00010107-00010797 6.90
+mLd1-jyETNQ-00036-00010797-00011166 3.69
+mLd1-jyETNQ-00037-00011166-00011310 1.44
+mLd1-jyETNQ-00038-00011310-00011403 0.93
+mLd1-jyETNQ-00039-00011403-00011733 3.30
+mLd1-jyETNQ-00040-00011733-00012315 5.82
+mLd1-jyETNQ-00041-00012315-00012696 3.81
+mLd1-jyETNQ-00042-00012696-00013035 3.39
+mLd1-jyETNQ-00043-00013035-00013287 2.52
+mLd1-jyETNQ-00044-00013287-00013472 1.86
+mLd1-jyETNQ-00045-00013473-00013596 1.23
+mLd1-jyETNQ-00046-00013596-00013791 1.95
+mLd1-jyETNQ-00047-00013791-00013838 0.48
+mLd1-jyETNQ-00048-00014241-00014591 3.51
+mLd1-jyETNQ-00049-00014715-00014781 0.66
+mLd1-jyETNQ-00050-00015135-00015234 0.99
+mLd1-jyETNQ-00051-00015234-00015357 1.23
+mLd1-jyETNQ-00052-00015525-00015603 0.78
+mLd1-jyETNQ-00053-00015909-00015984 0.75
+mLd1-jyETNQ-00054-00015984-00016254 2.70
+mLd1-jyETNQ-00055-00016254-00016362 1.08
+mLd1-jyETNQ-00056-00017190-00017460 2.70
+mLd1-jyETNQ-00057-00017460-00017913 4.53
+mLd1-jyETNQ-00058-00018630-00018660 0.30
+mLd1-jyETNQ-00059-00018660-00018804 1.44
+mLd1-jyETNQ-00060-00018804-00018966 1.62
+mLd1-jyETNQ-00061-00018966-00019284 3.18
+mLd1-jyETNQ-00062-00019284-00019449 1.65
+mLd1-jyETNQ-00063-00019614-00019686 0.72
+mLd1-jyETNQ-00064-00019686-00020097 4.11
+mLd1-jyETNQ-00065-00020097-00020436 3.39
+mLd1-jyETNQ-00066-00020625-00021027 4.02
+mLd1-jyETNQ-00067-00021027-00021267 2.40
+mLd1-jyETNQ-00068-00021267-00021795 5.28
+End of preview. 
+README
+Usage:
+Subsets/Shards
+Reference
+Contact
+Statistics
+Updates 
+2024/07/09: we also uploaded a new version of YODAS as 
+YODAS2
+, it provides unsegmented audios and higher sampling rate (24k)
+		README
+This is the YODAS manual/automatic subset from our YODAS dataset, it has 369,510 hours of speech. 
+This dataset contains audio utterances and corresponding captions (manual or automatic) from YouTube. Note that manual caption only indicates that it is uploaded by users, but not necessarily transcribed by a human. The original content was released under CC BY 3.0.
+For more details about YODAS dataset, please refer to 
+our paper
+		Usage:
+Considering the extremely large size of the entire dataset, we support two modes of dataset loadings:
+standard mode
+: each subset will be downloaded to the local dish before first iterating. 
+from
+ datasets 
+import
+ load_dataset
+# Note this will take very long time to download and preprocess
+# you can try small subset for testing purpose
+ds = load_dataset(
+'espnet/yodas'
+, 
+'en000'
+)
+print
+(
+next
+(
+iter
+(ds[
+'train'
+])))
+streaming mode
+ most of the files will be streamed instead of downloaded to your local deivce. It can be used to inspect this dataset quickly.
+from
+ datasets 
+import
+ load_dataset
+# this streaming loading will finish quickly
+ds = load_dataset(
+'espnet/yodas'
+, 
+'en000'
+, streaming=
+True
+)
+#{'id': '9774', 'utt_id': 'YoRjzEnRcqu-00000-00000716-00000819', 'audio': {'path': None, 'array': array([-0.009552  , -0.01086426, -0.012146  , ..., -0.01992798,
+#       -0.01885986, -0.01074219]), 'sampling_rate': 16000}, 'text': 'There is a saying'}
+print
+(
+next
+(
+iter
+(ds[
+'train'
+])))
+		Subsets/Shards
+There are 149 languages in this dataset, each language is sharded into at least 1 shard to make it easy for our processing and uploading purposes. The raw data of each shard contains 500G at most.
+Statistics of each shard can be found in the last section.
+We distinguish manual caption subset and automatic caption subset by the first digit in each shard's name. The first digit is 0 if it contains manual captions, 1 if it contains automatic captions. 
+For example, 
+en000
+ to 
+en005
+ are the English shards containing manual subsets, and 
+en100
+ to 
+en127
+ contains the automatic subsets.
+		Reference
+@inproceedings{li2023yodas,
+  title={Yodas: Youtube-Oriented Dataset for Audio and Speech},
+  author={Li, Xinjian and Takamichi, Shinnosuke and Saeki, Takaaki and Chen, William and Shiota, Sayaka and Watanabe, Shinji},
+  booktitle={2023 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)},
+  pages={1--8},
+  year={2023},
+  organization={IEEE}
+}
+		Contact
+If you have any questions, feel free to contact us at the following email address.
+We made sure that our dataset only consisted of videos with CC licenses during our downloading. But in case you find your video included in our dataset and would like to delete it, you can send a delete request to the following email.
+Remove the parenthesis 
+()
+ from the following email address
+(yodas)-(dataset)@googlegroups.com
+		Statistics
+Note that there are no overlappings across different subsets, each audio can be included in the dataset at most once.
+Subset name
+Hours
+aa000
+0.171472
+ab000
+0.358342
+af000
+0.880497
+ak000
+0.250858
+am000
+0.924708
+ar000
+289.707
+as000
+0.548239
+ay000
+0.0342722
+az000
+3.8537
+ba000
+0.0210556
+be000
+48.1537
+bg000
+46.8375
+bh000
+0.0127111
+bi000
+0.0125556
+bm000
+0.00214722
+bn000
+27.064
+bo000
+0.746211
+br000
+0.729914
+bs000
+9.36959
+ca000
+74.1909
+co000
+0.0418639
+cr000
+0.00584167
+cs000
+167.604
+cy000
+5.20017
+da000
+27.4345
+de000
+3063.81
+de100
+4998.11
+de101
+4995.08
+de102
+955.389
+dz000
+0.06365
+ee000
+0.0411722
+el000
+126.75
+en000
+4999.73
+en001
+5032.69
+en002
+5039.9
+en003
+5001.4
+en004
+5054.66
+en005
+4027.02
+en100
+5147.07
+en101
+5123.05
+en102
+5117.68
+en103
+5127.3
+en104
+5126.33
+en105
+5097.65
+en106
+5131.47
+en107
+5135.6
+en108
+5136.84
+en109
+5112.94
+en110
+5109
+en111
+5118.69
+en112
+5122.57
+en113
+5122.31
+en114
+5112.36
+en115
+5112.27
+en116
+5123.77
+en117
+5117.31
+en118
+5117.94
+en119
+5133.05
+en120
+5127.79
+en121
+5129.08
+en122
+5130.22
+en123
+5097.56
+en124
+5116.59
+en125
+5109.76
+en126
+5136.21
+en127
+2404.89
+eo000
+12.6874
+es000
+3737.86
+es100
+5125.25
+es101
+5130.44
+es102
+5145.66
+es103
+5138.26
+es104
+5139.57
+es105
+5138.95
+es106
+2605.26
+et000
+14.4129
+eu000
+19.6356
+fa000
+42.6734
+ff000
+0.0394972
+fi000
+212.899
+fj000
+0.0167806
+fo000
+0.183244
+fr000
+2423.7
+fr100
+5074.93
+fr101
+5057.79
+fr102
+5094.14
+fr103
+3222.95
+fy000
+0.0651667
+ga000
+1.49252
+gd000
+0.01885
+gl000
+9.52575
+gn000
+0.181356
+gu000
+1.99355
+ha000
+0.102931
+hi000
+480.79
+hi100
+2.74865
+ho000
+0.0562194
+hr000
+25.9171
+ht000
+1.07494
+hu000
+181.763
+hy000
+1.64412
+ia000
+0.0856056
+id000
+1420.09
+id100
+4902.79
+id101
+3560.82
+ie000
+0.134603
+ig000
+0.086875
+ik000
+0.00436667
+is000
+5.07075
+it000
+1454.98
+it100
+4989.62
+it101
+4242.87
+iu000
+0.0584278
+iw000
+161.373
+ja000
+1094.18
+ja100
+2929.94
+jv000
+1.08701
+ka000
+26.9727
+ki000
+0.000555556
+kk000
+3.72081
+kl000
+0.00575556
+km000
+3.98273
+kn000
+2.36041
+ko000
+2774.28
+ko100
+5018.29
+ko101
+5048.49
+ko102
+5018.27
+ko103
+2587.85
+ks000
+0.0150444
+ku000
+1.93419
+ky000
+14.3917
+la000
+7.26088
+lb000
+0.1115
+lg000
+0.00386111
+ln000
+0.188739
+lo000
+0.230986
+lt000
+17.6507
+lv000
+2.47671
+mg000
+0.169653
+mi000
+1.10089
+mk000
+5.54236
+ml000
+13.2386
+mn000
+2.0232
+mr000
+7.11602
+ms000
+28.0219
+my000
+2.35663
+na000
+0.0397056
+nd000
+0.00111111
+ne000
+2.34936
+nl000
+413.044
+nl100
+2490.13
+no000
+129.183
+nv000
+0.00319444
+oc000
+0.166108
+om000
+0.148478
+or000
+0.421436
+pa000
+1.58188
+pl000
+757.986
+ps000
+0.9871
+pt000
+1631.44
+pt100
+5044.57
+pt101
+5038.33
+pt102
+5041.59
+pt103
+3553.28
+qu000
+0.748772
+rm000
+0.192933
+rn000
+0.00401111
+ro000
+99.9175
+ru000
+4968.37
+ru001
+627.679
+ru100
+5098.3
+ru101
+5098
+ru102
+5119.43
+ru103
+5107.29
+ru104
+5121.73
+ru105
+5088.05
+ru106
+3393.44
+rw000
+0.640825
+sa000
+0.354139
+sc000
+0.00801111
+sd000
+0.0768722
+sg000
+0.000472222
+sh000
+0.250914
+si000
+4.2634
+sk000
+30.0155
+sl000
+22.9366
+sm000
+0.102333
+sn000
+0.0134722
+so000
+3.36819
+sq000
+3.48276
+sr000
+15.2849
+st000
+0.00324167
+su000
+0.0404639
+sv000
+127.411
+sw000
+1.93409
+ta000
+59.4805
+te000
+5.66794
+tg000
+0.272386
+th000
+497.14
+th100
+1.87429
+ti000
+0.343897
+tk000
+0.0651806
+tn000
+0.112181
+to000
+0.000555556
+tr000
+588.698
+tr100
+4067.68
+ts000
+0.00111111
+tt000
+0.0441194
+ug000
+0.0905
+uk000
+396.598
+uk100
+450.411
+ur000
+22.4373
+uz000
+5.29325
+ve000
+0.00355278
+vi000
+779.854
+vi100
+4963.77
+vi101
+4239.37
+vo000
+0.209436
+wo000
+0.0801528
+xh000
+0.126628
+yi000
+0.0810111
+yo000
+0.322206
+zh000
+299.368
+zu000
+0.139931
+ Copy to bucket
+More actions
+Downloads last month
+76,076
+Total file size:
+35 TB
+ Models trained or fine-tuned on 
+espnet/yodas1.1
+third-intelligence/Haas-ja-v1.0
+Automatic Speech Recognition
+•
+Updated
+2 days ago
+•
+ 4.52k
+•
+ 89
+futo-org/asr4all-l
+Automatic Speech Recognition
+•
+ 97M
+•
+Updated
+Nov 9
+•
+ 610
+•
+ 6
+futo-org/asr4all-m
+Automatic Speech Recognition
+•
+ 55.8M
+•
+Updated
+Nov 9
+•
+ 539
+•
+ 4
+futo-org/asr4all-s
+Automatic Speech Recognition
+•
+ 28.2M
+•
+Updated
+Nov 9
+•
+ 470
+•
+ 3
+bofenghuang/whisper-large-v3-distil-fr-v0.2
+Automatic Speech Recognition
+•
+ 0.8B
+•
+Updated
+Nov 13, 2024
+•
+ 335
+•
+ 3
+Sagicc/whisper-tiny-sr
+Automatic Speech Recognition
+•
+ 37.8M
+•
+Updated
+May 3, 2024
+•
+ 193
+Browse 53 models trained on this dataset
+ Spaces using 
+espnet/yodas1.1
+2
+🗂️
+danielrosehill/Hebrew-Datasets
+🏆
+severo/find_script_based_datasets_dependencies
+ Collection including 
+espnet/yodas1.1
+XEUS Model and Data
+ Collection
+Data and models used for EMNLP 2024 Best Paper "Towards Robust Speech Representation Learning for Thousands of Languages"
+•
+5 items
+•
+Updated 
+Mar 8, 2025
+ Paper for 
+espnet/yodas1.1
+YODAS: Youtube-Oriented Dataset for Audio and Speech
+ Paper 
+•
+ 2406.00899 
+•
+Published 
+Jun 2, 2024
+•
+ 5
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

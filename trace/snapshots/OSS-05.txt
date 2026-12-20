@@ -1,0 +1,1376 @@
+Creating ­community-driven
+datasets: Insights from
+Mozilla Common Voice
+activities in East Africa
+Published by
+Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH
+
+Registered offices
+Bonn and Eschborn
+FAIR Forward: Artificial Intelligence for All
+Friedrich-Ebert-Allee 32 + 36,
+53113 Bonn, Germany
+E: info@giz.de
+I: www.giz.de
+
+Responsible
+Mr. Daniel Brumund
+FAIR Forward - Artificial Intelligence for All
+E: daniel.brumund@giz.de
+
+Authors
+Jan Krewer, Independent consultant
+
+Content Review
+Daniel Brumund, Nadine Dammaschk, Mark Gachara, Christian Resch, GIZ
+Chenai Chair, Mozilla Foundation
+
+Design and Layout
+Studio GOOD, Berlin
+
+On behalf of
+German Federal Ministry for Economic Cooperation and Development (BMZ)
+
+GIZ is responsible for the content of this publication.
+
+Disclaimer
+The data in the publication has been collected, analyzed, and compiled with
+due care; and has been prepared in good faith based on information availa-
+ble at the date of publication without any independent verification. However,
+Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH does not
+guarantee the accuracy, reliability, completeness, or currency of the informa-
+tion in this publication. GIZ shall not be held liable for any loss, damage, cost,
+or expense incurred or arising by reason of any person using or relying on
+information in this publication.
+
+Bonn, Germany
+March 2023
+Contents
+
+Executive summary                                                                          1
+
+Quick guide: Too Long; Didn’t Read                                                         2
+
+Introduction                                                                               3
+    Background                                                                             3
+    Objective and scope of the review                                                      3
+    Methodology and interviewees                                                           5
+
+What is an open voice community?                                                           6
+  Definitions and differences with other voice communities                                 6
+  Key steps and stakeholders                                                               6
+
+Mobilizing and sustaining an open voice community                                          8
+   Translate your vision into the context of your local community                          8
+   Create motivations and incentives to join the community                                 9
+   Define roles and responsibilities among community members                              12
+   Mobilize diverse representatives of large communities                                  14
+
+Working around operational and technical challenges                                       16
+   Collecting and verifying sentences                                                     16
+   Collecting and verifying voice recordings                                              18
+   Bridging the digital gap: access to broadband, devices,
+   and digital literacy                                                                   20
+   Community building and social distancing                                               21
+
+Recommendations                                                                          22
+   For the Mozilla Foundation & Mozilla Fellows                                          22
+   For local community coordinators                                                      22
+   For donors, partners, and other enablers                                              23
+   For contributors                                                                      23
+   For users of voice technology                                                         23
+
+
+
+
+Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Executive summary
+
+Since 2019, the Mozilla Foundation has been working                       of the value contributors perceive in their participation
+with the GIZ FAIR Forward initiative to promote the                       in the community’s efforts. Contributors might have
+creation and utilization of open voice data and technol-                  various motivations to become a member of a communi-
+ogy in Kinyarwanda, Kiswahili and Luganda. These                          ty and as many expectations on how they should benefit
+efforts include the crowdsourcing of large voice datasets                 from this membership. Meeting all these expectations
+together with local communities. The objective of this                    can be a big challenge for large communities.
+review is to document the strategies that have been
+deployed to create publicly available voice datasets in                   To successfully build a dataset that can be used to train
+these three communities using the Mozilla Common                          effective and inclusive voice recognition models, there
+Voice platform. It aims to provide existing and future                    are two crucial factors: diversity and quantity. Contrib-
+voice communities as well as organizations who support                    utors therefore need to represent all the speakers of the
+them, with insights and recommendations, by exploring                     language. Diverse communities can be mobilized by
+not only the necessary technical steps but also the social                building alliances with existing communities. While
+dynamics and structures at work.                                          communication is important to raise awareness around
+                                                                          an initiative, engagement seems to come mostly from
+An open voice community includes the group of people                      peer mobilization through one-on-one communication
+and organizations who have a shared interest in the es-                   or existing social structures.
+tablishment of a publicly available dataset for the future
+development of automated voice recognition tools in                       Community efforts are not for free. Mobilizing a large
+one specific language. The review shows that building a                   community requires mobilizing funding, especially for
+voice community first requires to have a good under-                      the building of datasets that meet certain diversity and
+standing of the socio-cultural and political context of                   quality standards. Raising and managing funds requires
+one language. Making decisions about how language                         communities to transition from spontaneous and organ-
+variants, dialects or accents are integrated in a dataset                 ic distributions of roles and decision-making processes
+to build voice recognition models can be very sensitive.                  to more formalized rules of functioning. Kinyarwanda,
+Similarly, defining the right vision to start mobilizing                  Kiswahili, and Luganda voice communities have defined
+people means being able to align with the existing values,                specific roles and responsibilities and separated certain
+priorities and needs of potential community members.                      tasks from others. This is crucial for covering the critical
+                                                                          functions of open voice communities: coordination,
+Mobilizing contributors to build a voice dataset is                       mobilization, and contribution. Very often these distri-
+difficult because the writing and validation of sentences                 butions of roles and remuneration systems are developed
+or the recording and validation of voice clips can be a                   along the way, allowing most active contributors to
+repetitive, time-consuming, and tedious task. It does not                 receive leading roles. However, an early open and trans-
+offer direct or intrinsic learning or personal development                parent conversation about ground rules of engagement,
+opportunities and the future benefits a publicly available                including roles, remuneration, and visibility is essential
+voice dataset can offer to a community are indirect and                   to keep large groups engaged.
+uncertain. Participation in a voice community there-
+fore is everything but a given. The time, energy and                      Putting a voice community together and maintaining it
+resources contributors put into the building of a dataset                 is time-consuming work. It requires strong and sustained
+should always be recognized and valued, sometimes even                    commitment from local stakeholders. Partnerships with
+rewarded. The Kinyarwanda, Kiswahili and Luganda                          local organizations working on voice technology should
+communities managed to turn an activity that can be                       be a priority of future communities, to ensure they have
+solitary into an empowering and social one by offering                    an even greater visibility and ownership. The Mozilla
+contributors opportunities to play, learn, connect with                   Foundation, together with its global and local partners,
+others, or to participate in a collective project whose                   should further develop transparent governance frame-
+objectives they share. One important difference between                   works that support inclusion and diverse participation,
+community-driven efforts to build a large dataset and                     implement capacity building offers that multiply oppor-
+similar private and public initiatives is that monetary                   tunities for local value creation and ensure that contribu-
+or material forms of remuneration are not at the center                   tors benefit from these opportunities.
+
+
+1 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Quick guide:
+Too Long; Didn’t Read
+
+     I want to know…
+
+
+   What is an open voice community? (p.6)                      Click to go to section
+
+
+   What are the main steps to follow to build an open voice community? (p.6)
+
+   How can I define the vision for my community? (p.8)
+
+   How can I motivate people to join and stay in my community? (p.9)
+
+   How should responsibilities and roles be ­distributed in my community? (p.12)
+
+   How can I mobilize large and diverse groups to contribute? (p.14)
+
+   How can I organize sentence collection? (p.16)
+
+   How can I organize voice collection? (p.18)
+
+   What can I do about the lack of access to the Internet, devices, and ­digital literacy? (p.20)
+
+   What can I do about social distancing ­restrictions? (p.21)
+
+
+
+
+     I am …
+
+
+
+   the Mozilla Foundation (p.22)
+
+   a local community coordinator (p.22)
+
+   a donor or another partner (p.23)
+
+   a contributor to sentence and data collection (p.23)
+
+   a user of the MCV dataset or of the voice ­recognition model (p.23)
+
+
+     ….what are the key insights from this review for me?
+
+
+
+
+2 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Introduction
+
+Background                                                                Objective and scope of the review
+Voice technology is expected to become a primary                          The objective of this review is to document community
+method used by many people to interact with digital                       building strategies and efforts that have been deployed
+devices and services. However, there are significant                      to create open voice datasets for Kinyarwanda, Kiswahili
+barriers to innovation in voice technology for most of                    and Luganda using the MCV platform with support
+the world's languages. This includes the lack of open                     from GIZ, as well as other donors such as the Bill and
+and publicly available datasets necessary to build such                   Melinda Gates Foundation (BMGF). It aims to provide
+solutions in low-resource languages, especially in the                    existing and future voice communities as well as organ-
+global South.                                                             izations who support such communities with insights
+                                                                          and recommendations on how to sustainably estab-
+To overcome some of these barriers, the Mozilla                           lish and maintain open voice communities. While
+Foundation has launched the Mozilla Common Voice                          some recommendations might not be generalizable to all
+(MCV) project. At its core, MCV offers a platform that                    contexts, other community efforts to build open voice
+supports language communities and volunteers to con-                      datasets without using the MCV platform might be able
+tribute their speech recordings to an open dataset that                   to learn from insights provided in this review.
+is published in the public domain. People wanting to
+build voice applications can use these datasets to build                  Potential readers of this review therefore might be
+machine learning models.                                                  members of open voice communities and organizations
+                                                                          supporting them or other individuals and organizations
+Since 2019, the Mozilla Foundation has been working                       interested in better understanding the functioning of
+with the GIZ FAIR Forward initiative to promote the                       community-driven efforts to build publicly available
+creation and utilization of open voice data and tech-                     digital resources, especially in the field of AI.
+nology in Kinyarwanda, Kiswahili and Luganda. The
+initiative “FAIR Forward – Artificial Intelligence for                    The review is split into four parts. The first section
+All” is implemented by the Deutsche Gesellschaft für                      of this review provides a general introduction of voice
+Internationale Zusammenarbeit (GIZ) on behalf of the                      communities. It offers an overview of key steps and
+German Federal Ministry for Economic Cooperation                          stakeholders involved, based on the experience of
+and Development (BMZ). It strives for a more open,                        MCV communities for Kinyarwanda, Kiswahili and
+inclusive, and sustainable approach to artificial intelli-                Luganda. The second section provides guidance on
+gence (AI) on the international level.                                    mobilizing and sustaining communities that are both
+                                                                          dynamic and diverse, looking at successful conditions,
+The opening of voice technology in Kinyarwanda,                           roles, and measures. The third section explores some
+Kiswahili and Luganda has been achieved through ef-                       major operation and technical challenges that were en-
+forts to build a community to create and use voice tech-                  countered by voice communities and examines solution
+nology for each language that consists of commercial,                     strategies that were used to overcome these challenges.
+non-commercial and government actors. These efforts                       The review concludes with a list of recommendations
+include activities such as crowdsourcing voice datasets,                  specifically aimed at key stakeholders involved in a
+creating speech models and developing applications                        voice community. It also provides short lists of existing
+with voice technology. To date, these voice communi-                      practical tools that can be reused by both established
+ties have been mobilized to create open voice datasets                    and future voice communities.
+including more than 2.400 hours in ­K inyarwanda
+(one of the largest datasets on MCV), 900 hours in
+­K iswahili and 550 hours in Luganda. These datasets
+ have been used to build machine learning models ready
+ for use by local innovators, for instance a voice recogni-
+ tion model in Kinyarwanda.
+
+
+
+
+3 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+The review aims to complement existing resources                          The review primarily focuses on lessons-learnt, insights
+that have described the practical steps necessary                         and recommendations for mobilizing sustainably
+for the building of open speech and voice datasets                        engaged voice communities. It focuses on the social
+using the MCV tools and ultimately, to develop a                          dynamics at work - the processes of translation,
+voice recognition model and local applications in one                     enrolment, mobilization, reappropriation, or learn-
+language. These practical steps can be summarized in                      ing1 at the community level, rather than focusing on
+the following manner:                                                     the necessary technical steps. These observations shall
+                                                                          provide detailed guidance for the social processes and
+• The localization of MCV tools and materials to be                       structures required to allow communities to successful-
+  understood by contributors in their language.                           ly follow the technical steps described in the existing
+• The gathering, validating, and processing of a public                   documentation.
+  domain sentence corpus.
+• The recording and validation of voice clips to create
+  an open voice dataset.
+• The training and publication under an open license
+  of a machine learning model for voice recognition in
+  the targeted language.
+• The development of voice-based applications using
+  the recognition model.
+                                                                          1 These processes are understood here from a sociological perspective.
+                                                                          Translation is understood not only as the act of translating words
+To train a near-human general speech-to-text model,                       between languages but as all the ‘negotiations, intrigues, calculations,
+2 000 hours of verified voice clips are necessary. For                    and acts of persuasion’ necessary to represent something in a new
+                                                                          form. Reappropriation is understood as the process by which a com-
+this purpose, 1 800000 public domain sentences that                       munity can change or reclaim the meaning of something. Enrolment
+meet certain quality standards are needed and at least                    and mobilization refer to the processes of allocating roles to groups
+1 000 unique speakers per language. The development                       and organizing them to make them act in a certain manner. Similarly,
+                                                                          learning is not considered simply as the act of acquiring new knowl-
+of an open voice dataset hence requires the mobiliza-                     edge but as an act of dialogue and renegotiation of meaning in a given
+tion of a vast community of contributors.                                 social environment.
+
+
+
+
+                              Mobilizing a Voice
+                                Community
+
+
+                Localization of       Gathering and          Recording and
+                Common Voice         P­­rocessing of an    Validating Speech
+                  Materials          Open Text Corpus             Data
+
+                                                                                    Development of a         Development of
+                                                                                    Voice Recognition       Local Applications
+                                                                                          Model                (Use Cases)
+
+
+
+
+                                                                                   Building a Tech
+                                                                                     Community
+
+
+
+
+4 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+The review does not cover the development of the voice                    Chenai Chair, Mozilla Foundation
+recognition model and local applications, as these steps
+require the mobilization of a different community of                      Mark Gachara, FAIR Forward – GIZ
+actors, mostly involving local tech ecosystems. It will in
+fact look at communities engaged in data collection                       Robert Katavi Mrima, Kiswahili contributor
+and validation for speech data as well as sentence
+corpora. It will consider the tech community where                        Mercy King'ori, Community mobilizer for ­K iswahili
+it overlaps with the voice community – e.g., for
+domain-specific data collection for use cases. However,                   Jonathan Mukiibi, Community mobilizer
+this will not be the primary focus of this review.                        for ­Luganda
+
+                                                                          Eleanor Muyinza, Kiswahili contributor
+Methodology and interviewees                                              Britone Mwasaru, Mozilla Common Voice Fellow
+This review was conducted and compiled by Jan
+                                                                          Audace Niyonkuru, Community coordinator
+Krewer, an independent consultant contracted by
+                                                                          for ­K inyarwanda
+GIZ FAIR Forward, in collaboration with the Mozilla
+Foundation. Several existing resources were used for
+                                                                          Francis Nkurunziza, Kinyarwanda contributor
+the review, including the MCV Community Playbook,
+progress reports as well as existing blog posts and publi-
+                                                                          Christian Resch, FAIR Forward – GIZ
+cations by community members.
+                                                                          Rebecca Ryakitimbo, Mozilla Common Voice ­Fellow
+The consultant conducted four interview workshops
+with groups of stakeholders from every language
+                                                                          Kathleen Siminyu, Mozilla Common Voice Fellow
+community: Mozilla Foundation Fellows, community
+mobilizers, contributors, as well as Mozilla Foundation
+and GIZ staff members. These interviews were comple-
+mented by a short review of literature on community
+building. All people interviewed should be thanked
+again for their time and contributions. The observa-
+tions and ideas developed in this review mainly come
+from them.
+
+
+
+
+5 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+What is an open voice
+community?
+
+Definitions and differences with                                          Key steps and stakeholders
+other voice communities                                                   Four key roles have been traditionally identified by
+An open voice community includes the group of peo-                        open-source software practitioners to ensure a sus-
+ple and organizations who have a shared interest in                       tainable management of open resources. These are the
+the ­establishment of a publicly available dataset for                    critical functions that need to be performed by any
+the ­future development of automated voice recognition                    open community:
+tools in one specific language. While some of the indi-
+viduals contributing to the establishment of a publicly                   • “Maintainers” or coordinators, who are the
+available dataset do it on a voluntary basis, others might                  organizational owners of the open resource, taking
+be employed or remunerated by an organization. Voice                        primary responsibility for its management.
+communities can therefore be made of individuals,                         • Contributors, who are individuals or organizations
+commercial, non-commercial and government actors.                           contributing to the conservation and/or the develop-
+                                                                            ment of the open resource.
+Regarding the communities studied for this review,                        • “Sustainers” or donors/funders and other ena-
+the Mozilla Foundation stewards the overall Common                          blers, who provide the necessary financial and/or
+Voice project and is responsible for the platform direc-                    technical support for the resource to be built.
+tion and goals. Mozilla also oversees the development                     • Users, who are users of the open resource creating
+of tools and channels to support communities. Open                          environmental, social, and/or economic value from it.
+voice communities differ from other private or public
+efforts to build large, crowdsourced datasets, as they                    While it is not possible to attribute each of these func-
+rely on certain principles and modes of governance.                       tions to single groups of stakeholders participating in
+Unlike organizations or markets, which are coordinated                    open voice communities, this classification can be used
+exclusively by either hierarchy or price mechanisms,                      to provide an overview of some of the key activities
+these communities are governed using decentralized                        and stakeholders involved in the building of a pub-
+forms of communication and negotiation.                                   licly available dataset. It is based on the experience of
+                                                                          Kinyarwanda, Kiswahili, and Luganda communities
+• Open voice communities agree to create a voice da-                      and should therefore not be considered exhaustive or
+  taset that is publicly available under an open data                     something to be necessarily followed by. However,
+  license. This should allow anyone to use and build                      critical functions that need to be performed by at least
+  models with the dataset, and later develop applica-                     one stakeholder should be listed here. This classification
+  tions, both non-commercially and commercially, in                       is used in the final section of this review which offers
+  a specific language.                                                    recommendations for each category of stakeholders.
+• Open voice communities support local empower-
+  ment and capacity building. They contribute to the
+  decentralization of key technologies as they strive to
+  make the development of locally owned, appropriate
+  voice technology applications possible.
+• Open voice communities are self-organized com-
+  munities that support participation and account-
+  ability for the management of their activities. Since
+  communities can be made of heteronomous net-
+  works of actors, with some actors investing resources
+  and others contributing voluntarily, open voice
+  communities need to develop their own governance
+  models, ideally based on participatory and account-
+  able coordination mechanisms, to ensure that all
+  parties remain engaged in the long term.
+
+
+
+6 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+  Critical                   Linked activities in open voice communities                          Type of stakeholders involved in
+  f­unctions                                                                                      open voice communities
+
+  Coordinators               Develop and execute language and diversity strategies                Mozilla Foundation and Common
+                                                                                                  Voice fellows
+                             Develop and execute language and diversity strategies
+                                                                                                   Local community mobilizers
+                             Translate and localize MCV materials
+                                                                                                   (e.g. from the tech ­community,
+                             Provide governance framework for participation                        ­academia, or civil society
+                                                                                                  ­organizations)
+                             Provide legal framework for sentence and voice
+                             data collection
+                             Engage partnerships with donors and users
+                             Plan, budget, and coordinate contributor activities
+                             Provide technical support & debugging for sentence
+                             and voice data uploads
+                             Develop and execute mobilization and outreach
+                             strategies
+                             Develop and execute public relations and
+                             ­communication strategy
+                             Conduct quality and diversity monitoring
+                              Facilitate the development of the open voice
+                             ­recognition model
+
+  Contributors               Contribute to crowdsourced sentence collection                       Student groups
+                             and/or donation of large text corpus
+                                                                                                  Local civil society and media
+                             Contribute to sentence verification                                  groups, publishers, authors or
+                                                                                                  experts
+                             Contribute to recording of voice clips
+                                                                                                  Organizations and personalities
+                             Contribute to verification of voice clips
+                                                                                                  from cultural, religious, academic
+                                                                                                  sectors
+                                                                                                  Local authorities
+
+  Donors and                 Provide financial and in-kind support and/or                         Official development assistance
+  other enablers             ­technical assistance for coordinator, contributor,                  agencies
+                              and user activities
+                                                                                                  Universities (e.g. linguists and
+                                                                                                  ­natural language processing
+                                                                                                   ­experts)
+                                                                                                  Philanthropic foundations
+                                                                                                  Tech companies and tech hubs
+                                                                                                  from the public and private sector
+
+  Users                      Participate to the development of the open voice                     Local or international tech commu-
+                             recognition model                                                    nities (public and/or private sector)
+                             Develop local applications (use-cases) based on the                  Sector-specific communities (for
+                             publicly available dataset and voice recognition                     application in health, agriculture,
+                             model                                                                education…)
+
+
+
+
+7 / Lessons-learnt review of ­Mozilla Common Voice ­activities for Kinyarwanda, ­Kiswahili, and Luganda
+Mobilizing and sustaining an
+open voice community
+
+This section provides guidance on mobilizing and                          One of the first steps to launch an open voice commu-
+sustaining open voice communities that are both                           nity is the adaptation and translation of the MCV
+dynamic and diverse, looking at successful conditions,                    tools and materials, which help people to understand
+roles, and measures that can be identified from the                       and engage with the community and to use the MCV
+experience of communities for Kinyarwanda, Kiswahili                      platform in their respective language.
+and Luganda. This review complements the existing
+community playbook, that describes the technical steps
+to be followed to build an open dataset. The different                         Useful measures and tools
+processes described below should not necessarily be
+considered as a checklist to be followed in chronolog-                       Community Playbook – Community
+ical order. The lessons are organized thematically and                       guidance for languages and variants
+sometimes the activities they describe might overlap or                      https://common-voice.github.io/community-­
+even be ­repeated.                                                           playbook/sub_pages/Lang_Variant.html
+
+This section is mainly written for potential coordinators                    Community Playbook – Localization
+and mobilizers of open voice communities who are                             of tools and materials
+looking for advice and resources. The practical recom-                       https://common-voice.github.io/community-­
+mendations at the end of each section serve as short                         playbook/sub_pages/Localization.html
+summaries of key learnings.
+
+                                                                          Once the key elements of the MCV project are trans-
+                                                                          lated, communities need to define their own purpose
+Translate your vision into the                                            and vision, which can be understood and become
+context of your local community                                           attractive to people and organizations in their specific
+                                                                          context. This means formulating a problematization:
+Building a voice community requires a good under-                         what is the local problem that can be solved by this
+standing of the context of one language. This under-                      community? How can not having an open voice dataset
+standing is necessary to properly identify the communi-                   become an issue for the potential members of one
+ty of speakers of the language, to translate the Mozilla                  community? What are benefits of having an open voice
+Common Voice vision and communication materials,                          dataset for them specifically?
+but also to describe the problems that can be answered
+by an open voice community in terms that are adapted
+to local realities.
+
+First, it is necessary to understand if one language
+has variants, dialects or accents that need to be con-
+sidered. For this step, it can be necessary to work with
+linguists to scope the geography of one language and
+think about important areas that need to be covered
+to build a voice recognition model that integrates a
+language in all its diversity. The decisions to be made
+here might be politically sensitive, so it’s important to
+be fully aware of all their implications. For Kiswahili,
+for instance, the voice community worked with lan-
+guage experts to integrate not only the different coun-
+tries where Kiswahili is spoken, but also the different
+dialects of Kiswahili that exist within countries.
+
+
+
+
+8 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+     Challenge                                                            language and culture, that support technology innova-
+                                                                          tion and development, or that promote the inclusion of
+   Benefits of contribution in an open voice                              marginalized communities, for instance of people with
+   community can be very indirect                                         disabilities, should be consulted to adapt the vision to
+                                                                          existing issues and existing efforts.
+   The link between contributions to a publicly
+   available dataset and future benefits for a com-
+   munity can be very indirect and uncertain. It is                            Useful measures and tools
+   difficult to offer guarantees that a dataset will be
+   used to develop certain applications while there                          Create a list of concrete examples that can
+   is no voice data yet. Unlike community activ-                             show the benefit of having voice-recognition
+   ities to build a school, or to develop a software                         ­technologies in the communities’ language.
+   for health workers, building a dataset for poten-
+   tial applications does not come with impact that                          Develop a simple explanation for your language
+   can easily be identified, measured, or linked to                          and context of how machine learning tools use
+   the group that contributed. This challenge is                             data to develop a voice recognition model.
+   particularly important to consider in a context
+   where only a few people are already aware of the                          Engage with stakeholders from the language
+   functioning and convinced of the potential of                             community to align with their vocabulary,
+   voice-recognition technologies.                                           ­narratives, and priorities.
+
+
+One way of showing the potential benefit of voice tech-
+nologies is to use tangible examples of services that
+can be developed on top of an open voice dataset.
+These examples should either build on services that
+                                                                          Create motivations and incentives
+people already know, such as popular voice assistants                     to join the community
+that might have been used in English or another
+language or be examples that answer some concrete                         Finding good reasons for why other people and organ-
+problems of specific stakeholders within the communi-                     izations get on board of a community’s project is one
+ty. One Mozilla Fellow, for instance, explained to con-                   of the key issues of community building. This will first
+tributors how voice assistants could help reduce waiting                  require keeping an open mind and remaining flexible
+times for customer support and call centers.                              enough to mobilize members by aligning with their
+                                                                          own needs and priorities. It then requires having a good
+Some community mobilizers also mentioned the                              understanding of the interests and motivations of con-
+importance of preparing a simple explanation of how                       tributors to create the right incentives for participation
+voice recognition works: how machine learning uses                        and meet contributor’s expectations.
+data to train a voice recognition model in one language.
+This should help contributors to better understand                        It can be difficult to identify all the stakeholders who
+the result of their contributions and the different steps                 could potentially have a shared interest in the develop-
+needed. It should also answer questions regarding                         ment of an open voice dataset in one language, when
+privacy risks for instance. One question that was asked                   voice technologies are not developed yet. To this end,
+frequently by potential contributors in Kenya was                         a mapping of local stakeholders who are working
+“Where are our voices going?”.                                            in related areas can be useful. Such areas include
+                                                                          local tech ecosystems, universities, existing digital
+Finally, the definition of a vision for a community                       volunteering communities such as OpenStreetMap or
+should be as open and inclusive as possible, to engage                    ­Wikimedia local groups, NGOs working on digital in-
+many potential contributors, supporters, and allies from                   clusion, especially for people with disabilities, cultural
+the start. The vision of the community could for in-                       groups or local and national government authorities
+stance be redefined according to already existing objec-                   working on culture and language promotion. The voice
+tives of local authorities and organizations. In ­Rwanda,                  community for Kinyarwanda for instance built a part-
+the community used vocabulary from the Smart                               nership with the Rwanda Academy of Language and
+Rwanda Master Plan by stating that they were contrib-                      Culture (RALC) to get their support. The Luganda
+uting to building the infrastructure for the country’s                     voice community managed to enter into a partnership
+transition to a knowledge-based economy. In Uganda,                        with the Buganda Kingdom. Such partnerships do not
+the community adapted to the policy of the Buganda                         only allow communities to receive data donations (e.g.
+Kingdom to promote the Luganda language. Organi-                           for the text corpus), but also to benefit from the part-
+zations that support the promotion of the community’s                      ners’ political authority to mobilize more contributors.
+
+
+
+9 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Alignment with stakeholders should eventually lead to                        Participation in a voice community therefore is
+a continuous adaptation of a communities’ focus and                          everything but a given. The time, energy and
+priorities. Organizations can for instance be onboarded                      resources contributors put into the building of a
+with the prospect of a collaboration on sector-specific                      dataset should always be recognized and valued.
+datasets for the development of promising applications                       Contributors might have various motivations to
+in their field. Such organizations should be involved                        become a member of a community and as many
+from the beginning to have a more goal-oriented                              expectations on how they should benefit from
+approach. Other examples include collaboration with                          this membership. Meeting all these expectations
+blogger communities for sentence writing or even the                         can be a big challenge for large communities.
+mobilization of existing public volunteering mecha-
+nisms for data collection. In Rwanda, the pre-colonial
+concept of Umuganda, a concept of self-help and coop-                    One mindset many community mobilizers adopted for
+eration was used for that purpose. Every last Saturday                   Kinyarwanda, Kiswahili, and Luganda is to move away
+of the month, people gather in their communities,                        from the idea that volunteering should be considered
+bring efforts together to build physical infrastructures                 a given, and to understand that contributors should
+such as roads, schools, and more. A Rwandan start-                       have an interest in their participation to the com-
+up, Digital Umuganda, tapped into this concept of                        munities’ effort. This means that they should always
+­Umuganda to crowdsource community contributions                         see the value in contributing. The time, energy and
+ for the Kinyarwanda open voice dataset.                                 resources contributors put into the building of a
+                                                                         dataset should always be recognized and valued.
+The role of community coordinators is to create the                      This is even more crucial as many people have under-
+space that allows for the alignment between all these                    stood that applications that can be developed with the
+stakeholders and simultaneously to balance differ-                       crowdsourced data can be very lucrative. However, it
+ent interests and priorities, for instance between an                    does not mean that rewards for contributions should
+international tech company funding data collection                       necessarily be monetary or material. Other motivations
+and the local tech community. These partnerships are                     drive community involvement. To find the right in-
+usually established after a series of meetings. Alignment                centives for their community, community coordinators
+between several stakeholders can also be managed                         can mobilize user-research approaches, for instance by
+through regular meetups or even steering committees                      studying personas, i.e., fictional potential contributors
+at a later stage.                                                        and their motivations. They can also conduct surveys
+                                                                         to understand what contributors mostly expect from
+Finally, community coordinators need to understand                       their participation in the community. Such evaluations
+the interests of the individuals participating in the                    could be run on a regular basis to ensure that contribu-
+crowdsourcing of both the sentence and voice dataset.                    tors’ expectations are met.
+This requires exploring and evaluating potential
+motivation drivers for contributors and designing                        The table below shows some incentives that have been
+the right incentives for the community.                                  developed by open voice communities based on differ-
+                                                                         ent motivational drivers of contributors.
+
+     Challenge
+
+   Contributing to a voice dataset can be
+   time-consuming and tedious
+
+   Writing or verifying sentences, recording voice
+   clips, and validating them… The contribution
+   to a voice dataset can be a repetitive, time-con-
+   suming and tedious task. It does not offer
+   direct or intrinsic learning or personal develop-
+   ment opportunities, unlike other volunteering
+   activities such as taking care of a community
+   garden or writing an article on Wikipedia. Such
+   opportunities need to be created by the commu-
+   nity. To do this, the community also needs to
+   turn an activity that can be very solitary into an
+   empowering social activity.
+
+
+
+
+10 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+  Motivation drivers                                     Examples of incentives developed in open voice communities
+
+  Values, principles, and impact                         Contribution to the MCV vision (local technology innovation and
+                                                         ­development, inclusion, promotion of local language and culture)
+                                                          or the vision of other related initiatives (partnership with cultural or
+                                                          writing festivals).
+                                                         Opportunities to participate in coordination activities and be recruited
+                                                         as a community champion or ambassador.
+
+  Monetary or material rewards                           Small prizes or material rewards for top contributors or for contrib-
+                                                         utors reaching a minimum standard / goal (during one event or for
+                                                         regular contributions). Rewards can include mobile data bundles (up
+                                                         to 5 Gb), goodies with the Mozilla brand, giveaways (earphones),
+                                                         snacks and drinks.
+
+  Learning opportunities                                 Combination of writing or recording events with keynotes or training
+                                                         on a matter of interest for the community. Such training could be
+                                                         about artificial intelligence for women and girls, but also digital litera-
+                                                         cy training in remote areas. Some communities also organized cultural
+                                                         events about the history of one language, to create benefits other than
+                                                         those offered by MCV.
+
+  Professional opportunities                             Creation of spaces for networking of community members with
+                                                         ­partner organizations and personalities.
+                                                         Public recognition and advertisement of contributor’s participation to
+                                                         the community (social media or blog posts about contributors).
+                                                         Virtual social stickers or official certifications issued by the Mozilla
+                                                         Foundation for top contributors.
+                                                         Opportunities to participate in coordination activities and be recruited
+                                                         as a community champion or ambassador.
+
+  Playfulness                                            Competitions (like “data collection sprints”) with small rewards for
+                                                         top contributors.
+
+  Social connections                                     Public events and gatherings that leave space for social connections in
+                                                         a casual atmosphere, with snacks and drinks.
+
+
+
+
+Today many AI solutions have been developed thanks                              Useful measures and tools
+to the labor of largely invisible and exploited work-
+ers. Millions of underpaid workers around the world                           Map stakeholders who have a potential shared
+perform repetitive tasks under precarious conditions                          interest with the community.
+to train AI models. One important difference between
+this approach to building large datasets and communi-
+ty-driven efforts is that monetary or material forms of                       Organize meetings with key stakeholders to
+remuneration are not at the center of the value contrib-                      align the community’s objectives with the needs
+utors perceive in their participation in the community’s                      and priorities of both partners and contributors.
+efforts. Most communities have used some forms of
+monetary or material remuneration to create incentives
+for contributors. Many have distributed data bundles                          Explore and evaluate potential motivation
+or goodies, or simply offered snacks and drinks to                            ­drivers for contributors and design the right
+contributors, who can often be students. However,                              incentives for the community.
+there should be a clear internal warning system in the
+community to mitigate risks of exploitation, where
+competing for a small prize for instance becomes the                          Implement internal community warning
+main motivation driver of large parts of contributors.                        ­systems to mitigate risks of exploitation.
+
+
+11 / Lessons-learnt review of ­Mozilla Common Voice ­activities for Kinyarwanda, ­Kiswahili, and Luganda
+Define roles and responsibilities                                        This distribution of roles might vary from one com-
+                                                                         munity to another. It allows for a chain of outreach
+among community members                                                  and mobilization that has proven efficient in all three
+Open voice communities can take a large variety of                       communities. It is particularly adapted as contributors
+organizational forms, but to sustain themselves, they                    need to get informed, trained and sometimes support-
+need to define roles and responsibilities among their                    ed to participate efficiently. Contributors are often
+members, separate certain tasks from others, and                         encouraged to become mobilizers or to specialize on
+even create remuneration systems when necessary for                      certain tasks. Training can be provided for this pur-
+the enrollment of individuals to cover critical func-                    pose by coordinators or mobilizers, who will organize
+tions. Communication channels and decision-making                        regular meetings among specialized teams. This applies
+processes need to be flexible and decentralized enough                   for instance to community members who verify voice
+to reward most active contributors, but transparent                      recordings, as it requires a lot of time to train voice
+­governance frameworks are essential to keep large                       verifiers who can ensure that recordings meet certain
+ groups engaged.                                                         quality standards.
+
+The three main functions that need to be covered in
+open voice communities, based on the experience of                             Challenge
+Kinyarwanda, Kiswahili, and Luganda communities,
+are coordination, mobilization, and contribution. All                        The transition from an informal collective to
+the three communities have adopted a similar distri-                         an organized community can create friction
+bution of roles according to these three functions.                          among community members
+
+• The community coordinators work daily on the                               When self-organized communities grow, they
+  planning, budgeting, and coordination of commu-                            usually have to transition from spontaneous
+  nity activities. They are usually made of a core team                      and organic distributions of roles and decision-­
+  of up to four or five people, who can be Mozilla                           making processes to formalized rules of func-
+  Fellows and/or members of a partner organization,                          tioning. This formalization can create friction
+  such as Digital Umuganda in Rwanda, which signed                           among members of a community who can
+  a Memorandum of Understanding with the Mozilla                             compete for certain positions or for remunera-
+  Foundation and was contracted by GIZ.                                      tion, when funding becomes available.
+
+• Community mobilizers are the members of the                                Very often these distributions of roles and remu-
+  community who engage directly with most of the                             neration systems are developed along the way:
+  contributors. They execute training or data collec-                        most active contributors for instance progres-
+  tion events and enroll new contributors. They also                         sively gain reputation and therefore the legitima-
+  ensure that quality standards and guidelines are fol-                      cy to influence certain decisions. This flexibility
+  lowed. They are called ambassadors, “commoneers”,                          is important in a community, as it allows to
+  or community champions. There can be several                               reward active contributors with leading roles,
+  dozens of community mobilizers. They sometimes                             as opposed to a predefined organigram. An
+  also cover certain contribution activities that either                     early open and transparent conversation about
+  require certain skills or that are particularly tedi-                      ground rules of engagement, including roles,
+  ous or time-consuming, such as the verification of                         remuneration, and visibility is essential to keep
+  sentences or voice clips.                                                  large groups engaged. The Mozilla Foundation
+                                                                             could provide governance charters to help local
+• Contributors are the community members that par-                           communities in this effort.
+  ticipate in sentence collection and validation, as well
+  as recording and verification of voice clips. They
+  usually do not have coordination functions.
+
+
+
+
+12 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+           The structure of communication channels can vary                              Decisions about budget allocation and remuneration
+           depending on the size of the community. While a                               systems, guidelines, mobilization strategies, training,
+           young community that is progressively formalizing its                         or diversity strategies are mostly made by the coordi-
+           activities might have more centralized modes of com-                          nators, in consultation with some mobilizers and the
+           munication, bigger communities become increasingly                            Mozilla Foundation (MCV team and Mozilla Fellows).
+           federated. In a federated type of network, community                          Some donors and other enablers require to be informed
+           mobilizers increasingly talk to each other and coordi-                        about these decisions.
+           nate themselves, instead of communicating only with
+           one or two coordinators. Community mobilizers are                             Decisions about technical improvements of the
+           gradually trusted to innovate and develop their own                           sentence collector or the MCV platform or strategic ori-
+           solutions and mobilization strategies. In the case                            entations of data collection according to specific needs
+           of the Kiswahili community, for instance, mobilizers                          of use-cases are made by the Mozilla Foundation2,
+           received an honorarium for their time and an allow-                           in consultation with coordinators and other involved
+           ance to cover activities for the management of smaller                        partners (donors and enablers, potential users). This
+           groups of mobilizers, data collection events, etc. This is                    multi stakeholder approach should ensure a collec-
+           reflected by groups created on messaging applications,                        tive ownership and trust in the initiative. It could be
+           where all the community mobilizers exchange among                             further formalized and extended to contributor and/
+           each other and support coordination efforts.                                  or local coordinator representatives. One could for
+                                                                                         instance implement a steering committee that meets on
+                                                                                         a regular basis where all different community groups
+                                                                                         are represented equally.
+
+
+
+
+             Centralized communication
+
+           Contri-             Contri-
+           buters              buters
+Contri-
+buters               Contri-
+                     buters
+          Contri-                 Contri-
+          buters                  buters
+                                                      Mobilizers
+                     Contri-
+                                                                       Mobilizers
+                     buters
+                                                                                                             Federated communication
+                                         Mobilizers
+
+
+                                                       Coordinaters         Mobilizers
+                                                                                                    Contri-             Contri-
+                                                                                                    buters              buters
+                                    Mobilizers                                           Contri-
+                                                                                         buters               Contri-
+                                                                      Mobilizers                              buters
+                                                      Mobilizers                                   Contri-                 Contri-
+                                                                                                   buters                  buters
+                                                                                                                                               Mobilizers
+                                                                                                              Contri-
+                                                                                                              buters                                            Mobilizers
+
+                                                                                                                                  Mobilizers
+
+
+                                                                                                                                                Coordinaters         Mobilizers
+
+
+                                                                                                                             Mobilizers
+
+                                                                                                                                                               Mobilizers
+           2 As the Mozilla Foundation hosts the MCV platform,                                                                                 Mobilizers
+           communities must accept some of its decisions, in particular
+           the decision to publish datasets under a CC0 license. They also
+           need to follow certain principles and guidelines. Some com-
+           munities have mentioned that they have an interest in using
+           more restrictive licensing to better reward local communities of
+           contributors and limit the reuse by global commercial actors.
+           The only option for communities right now is to accept these
+           terms or to exit the global MCV community.
+
+
+
+           13 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+While there is a formalized governance model for                         Mobilize diverse representatives
+Mozilla communities at the global level with the
+­Mozilla Common Voice Governance Doc and the
+                                                                         of large communities
+ ­creation of a Common Voice Language Reps ­Council,                     To successfully build a dataset that can be used to train
+  local language communities are self-organized and                      effective and inclusive voice recognition models, there
+  do not necessarily have frameworks that describe                       are two crucial factors: diversity and quantity. Contrib-
+  governance models or accountability and consul-                        utors need to represent all the different groups of the
+  tation mechanisms at this stage. It is not clear for                   speakers of the language. Diverse communities can be
+  instance what rules govern the renewal of community                    mobilized by building alliances with existing commu-
+  coordinators and mobilizers.                                           nities and networks of potential contributors. To reach
+                                                                         large numbers of contributors, outreach and communi-
+                                                                         cation strategies based on multiple channels need to be
+     Useful measures and tools                                           implemented, with a focus on peer engagement.
+
+   Define roles and responsibilities based on the
+   critical functions of an open voice community:                              Challenge
+   coordination, mobilization, contribution.
+                                                                             Contributors to an open voice community
+   Progressively develop federated communication                             might not represent the diversity of language
+   channels that allow smaller groups to execute                             speakers
+   their own strategies and solutions.
+                                                                             Contributors usually participating in open
+   Create transparent governance frameworks that                             voice communities are mostly urban and tech-­
+   describe roles and responsibilities, decision-­                           savvy young men. As described in the Mozilla
+   making, remuneration systems, accountability,                             Kiswahili Project Gender Action Plan: “Women
+   and consultation mechanisms.                                              especially in developing countries have less ac-
+                                                                             cess to technology than men, in terms of access
+   Build multi stakeholder steering structures for                           to devices and the internet. The gaps in access
+   strategic decisions regarding the evolution of the                        and affordability are experienced more so by
+   open voice community.                                                     women in comparison to men in lower income
+                                                                             segments, lower levels of education, limited
+   Mozilla Common Voice Governance Doc:                                      access to resources as well as urban and rural
+   https://docs.google.com/document/d/1QHDh­dJ                               disparities. These gaps result in less contribution
+   zBQzWRzjw88Br674OINtok09znq0vmpgVBZ                                       to and making use of technologies for women in
+   Qo/edit#heading=h.hxndvjrxe92a                                            marginalized groups.”
+
+   Mozilla Common Voice Community                                            If women participation in the recordings of a
+   ­Participation Guidelines and Channels:                                   voice dataset is low, it will automatically lead
+    https://github.com/common-voice/­common-                                 to the creation of biases that will make voice
+    voice/blob/main/docs/COMMUNITIES.md                                      assistants less accurate for women.
+
+   Mission Driven Mozillians – Volunteer
+   ­Leadership Principles & Practices:                                   Robust and inclusive voice recognition models can only
+    https://discourse.mozilla.org/t/mission-­driven-                     be trained with data that represents all the diversity of
+    mozillians-volunteer-leadership-principles-                          speakers in terms of location, accent, age, income, educa-
+    practices/22386                                                      tion background, and gender diversity groups. Commu-
+                                                                         nities therefore need to design and implement diversity
+                                                                         strategies and work plans right from the start. These
+                                                                         strategies should detail how specific target groups can
+                                                                         be reached out to and engaged to contribute. This could
+                                                                         include the adaptation of communication and publica-
+                                                                         tions, but also the creation of customized incentives or
+                                                                         compensations. Community coordinators have tried to
+                                                                         organize data collection events that specifically focus on
+                                                                         women, older contributors, or rural areas for instance.
+
+                                                                         One positive measure that was implemented in the
+                                                                         Kinyarwanda, Kiswahili and Luganda communities
+                                                                         is the recruitment of community mobilizers who
+
+
+14 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+­represent the diversity of speakers of the language.                    Three strategies have been used in open voice commu-
+ These community mobilizers will then act as ambas-                      nities to use existing social structures:
+ sadors in their respective communities and will find it                 • building alliances with other communities,
+ easier to encourage their peers to participate.                         • recruiting community champions who are part
+                                                                            of targeted social networks,
+The results of a diversity work plan should be made                      • and receiving official support from political or
+measurable, to be able to adapt mobilization strate-                        ­other institutions’ authority.
+gies. This requires implementing accurate monitoring
+systems that allow a community to be informed in                         The Luganda community for instance managed to
+real-time of the diversity of the dataset being built.                   receive the public support of the Buganda Kingdom for
+One way to do this is to ensure data can be disaggregat-                 mobilizing people, which was broadcasted in the news.
+ed by diversity categories. Another way is to train voice                Other communities have tried to reach out to the min-
+data verifiers to measure the gender diversity of collected              istries of education or youth. In Rwanda, community
+data.                                                                    mobilizers worked with high school professors to mo-
+                                                                         bilize students while in Tanzania and the Democratic
+The next big challenge is to mobilize large numbers                      Republic of Congo they reached out to active religious
+of contributors. A voice dataset should have at least                    groups to tap into their network of volunteers.
+1 000 unique speakers, with more than 2 000 hours
+of verified voice recordings. This standard can vary as                  Community mobilizers who are part of different social
+it is possible to build models with smaller numbers for                  structures (family, friends, student or working envi-
+certain languages or specific applications. Reaching                     ronments) usually directly recruit contributors at the
+these objectives however always requires developing                      grassroot level. They try to organize events in spaces
+an ambitious communication and outreach strategy.                        where potential contributors already are, or to organize
+Community mobilizers have conducted campaigns on                         them during existing community gatherings. Some of
+multiple communication channels, from traditional                        the typical groups that communities have tried to target
+mass media like radio advertisements or reports in the                   are student groups (like language or computer clubs)
+news, to publications social media or instant messag-                    and professional associations or networks (members of
+ing publications. Broadcasting short advertisements or                   tech hubs or mobile operator street agents).
+creating flyers and other materials to disseminate them
+online can help to create visibility and attract more
+contributors, when these materials are customized for                          Useful measures and tools
+the identified target groups.
+                                                                             Develop a diversity strategy and work plan with
+     Useful measures and tools                                               specific target groups and appropriate monitor-
+                                                                             ing mechanisms.
+   Community Social Media Campaign Guide:
+   https://github.com/common-voice/­community-                               Develop an outreach strategy based on multiple
+   playbook/blob/master/assets/img/CV_Social_                                channels that is customized for the identified
+   Media_Community_Campaign.pdf                                              target groups.
+
+   Common Voice Graphics for Community Use:                                  Build alliances with existing communities and
+   https://drive.google.com/drive/folders/1Qn5e_                             networks of potential contributors.
+   jKmj_Kw-tc1W7P3ZcvYCZETkEmN?us­p­
+   =sharing                                                                  Community Playbook - Community
+                                                                             ­mobilization:
+                                                                              https://common-voice.github.io/community-­
+One key learning from all the three studied voice com-                        playbook/sub_pages/mobilization.html
+munities is that most contributors will join the commu-
+nity because someone else they know is a contributor                         Mozilla Kiswahili Project Gender Action Plan:
+as well. While communication is important to raise                           https://assets.mofoprod.net/network/documents/
+awareness around an initiative, engagement seems to                          Gender_Action_Plan.pdf
+come mostly from peer mobilization through one-­
+on-one communication or existing social structures.                          #BreaktheBias Workshop with Common Voice:
+Mass media advert campaigns alone indeed did not                             https://mozillafoundation.typeform.com/to/
+necessarily result in greater traffic and engagement                         yluCogH1?typeform-source=common-voice.
+(based on new accounts created).                                             github.io
+
+
+
+
+15 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Working around operational
+and technical challenges
+
+Collecting and verifying sentences                                             Useful measures and tools
+
+The preparation of a voice dataset requires first to build                   Community Playbook – Text Corpus:
+a large corpus of sentences that can later be used for the                   https://common-voice.github.io/community-­
+recording of corresponding voice clips. Sentences need                       playbook/sub_pages/text.html
+to be diverse in terms of phonemes, variants, and do-
+mains. They cannot be subject to copyright as ­Mozilla                       Community Playbook – CC0 Waiver:
+Common Voice datasets are released under a CC0                               https://common-voice.github.io/community-­
+License3 and are part of the public domain. They also                        playbook/sub_pages/cc0waiver_process.html
+need to follow certain criteria (for instance on length,
+punctuation, abbreviation and acronyms, or numbers).
+
+Open voice communities usually either gather sentenc-
+es from accessible public domain sources online, from
+donations of partners, or through crowdsourcing, by
+using the Mozilla sentence collector. The bulk upload
+of large files of sentences usually requires preliminary
+cleaning of text sources. Finally, sentences need to be
+verified before they are uploaded to the MCV platform
+and contributors can start recording voice clips.
+
+This section describes some of the main challenges
+open communities have faced while collecting and
+verifying sentences and the positive measures they took
+to address them.
+
+
+
+
+    CHALLENGE : Finding public domain sentences                          POSITIVE MEASURE
+
+    Getting legal agreements based on public domain                      Enroll donors for text by showing potential benefits of
+    licensing can be very difficult. Only a few organi-                  speech-to-text applications (for instance journalists).
+    zations have an incentive to share their text corpus.
+    Additionally, the understanding of a CC0 license can                 Show the development benefits of the project to excite
+    be limited, and often there is confusion with content                people about being part of it.
+    available on the Internet.
+                                                                         Focus on media agencies instead of publishers, who
+                                                                         have large archives of articles that are no longer cur-
+                                                                         rent news and therefore no longer marketable.
+
+
+
+
+3 The CC0 “No Rights Reserved” License is a Creative Commons public domain equivalent license that allows anyone to freely build upon,
+enhance, and reuse one work for any purposes without restriction under copyright or database law. For more information, see:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+
+16 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+    CHALLENGE : Find text sources in easily reusable                     POSITIVE MEASURE
+    formats
+                                                                         Use web scraping and other automatic sentence
+    Some publishers can only share text in formats that are              ­extractor tools.
+    not easily reusable, such as PDF files.
+
+
+    CHALLENGE : Diversity of sentences                                   POSITIVE MEASURE
+
+    Sentences need to cover all types of domains and                     Find multiple text sources.
+    therefore come from various sources. Sentence collec-
+    tion also needs to target all dialects: some sentences               Introduce topics for writing competitions to have
+    might not work in all dialects, as there can be different            diversity of themes and inspire people.
+    writing for one specific dialect.
+
+
+    CHALLENGE: Finding contributors to crowdsource                       POSITIVE MEASURE
+    sentence collection
+                                                                         Try to focus on sentence contributions based on the
+    Sentence writing requires more focus than the                        scrapping of public domain sources.
+    ­recording of voice clips. Especially the required skills
+     in grammar for sentence collection can create frustra-              Organize “Write-A-Thons” (writing competitions) for
+     tion and dropouts.                                                  university students, writers, or linguists.
+
+
+    CHALLENGE : Verification of sentences                                POSITIVE MEASURE
+
+    The verification of sentences is a challenging and                   Develop hybrid solutions for verification: an auto-
+    ­exhausting task. Writing sentences can sometimes be                 matic tool (script) for the deletion of repetitions, and
+     less time-consuming than editing very poor-­quality                 the adaptation of raw text (break down paragraph
+     sentences. Web scraping usually leads to a lower                    into sentences for instance), combined with people
+     ­quality sentence. Sometimes meaning gets lost. The                 ­verifying sentences, especially checking meaning.
+      same sentences can be repeated several times. Verifica-
+                                                                         Community mobilizers can be specifically recruited
+      tion of sentences cannot be fully automated.
+                                                                         to go through excel sheets to clean them / They can be
+                                                                         recruited among core contributors or specific groups
+                                                                         that have demonstrated their skills during writing
+                                                                         challenges.
+
+
+    CHALLENGE : Sentence uploads                                         POSITIVE MEASURE
+
+    Sentence collection is not a user-friendly tool, for                 Address issues to receive support on the Mozilla
+    bulk uploads.                                                        ­Common Voice community platforms and with the
+                                                                          Mozilla Common Voice fellows.
+
+                                                                         Find guiding online on how to do bulk sentence
+                                                                         ­verification and upload.
+
+
+    CHALLENGE: Coordination of sentence and voice                        POSITIVE MEASURE
+    collection activities
+                                                                         Make estimations of the time needed for sentence
+    Sentence uploads on the platform can sometimes take                  writing, verification, and upload to ensure voice
+    time: if not anticipated, this can lead to shortages of              recording activities are not impacted.
+    sentences on the MCV platform for voice recordings.
+
+
+
+
+17 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Collecting and verifying                                                       Useful measures and tools
+
+voice recordings                                                             Community Playbook – Voice data collection:
+Once enough sentences have been uploaded to the                              https://common-voice.github.io/community-­
+MCV platform, the recording of voice clips can start.                        playbook/sub_pages/voice.html
+Open voice communities either mobilize contributors
+to participate online on their own, during online group                      Community Drive with planning templates
+challenges or they organize data collection events. The                      and tips: ­
+strongest and most sustainable engagement can usually                        https://drive.google.com/drive/folders/1YsLzb
+be observed during data collection events, which are                         zttpJ9VuyJSqwtfx9lFi4gwj6Lf?usp=sharing
+organized by community mobilizers. Recordings
+should be made by a diversity of contributors in terms                       Validation Parties slides:
+of location, accent, age, income, education background,                      https://docs.google.com/presentation/d/1P_rvM
+and gender diversity groups. Once recorded, the voice                        LjiC51Y6QAqU0TM9W-EGvzuF6Qu6F
+clips need to be verified again by contributors to ensure                    wvgLGkI24/edit?usp=sharing
+that the quality guidelines for voice data are followed.
+                                                                             Common Voice Event Explainer:
+This section describes some of the main challenges                           https://docs.google.com/presentation/d/
+open communities have faced while collecting and                             1HatIkqvhj--4mYvEGAWHAGQ6y
+verifying voice data and the positive measures they took                     f3O7t6iI3LmF6lFPNc/edit?usp=sharing
+to address them.
+
+
+
+
+    CHALLENGE : Event planning and management                            POSITIVE MEASURE
+
+    Finding resources to design and execute attractive data              Prepare a budget for events with attractive venues,
+    collection events in the absence of financial remunera-              internet access, lunches, and drinks.
+    tion for contributions.
+                                                                         Organize goal-oriented data collection sprints during
+                                                                         off-peak business hours.
+
+
+    CHALLENGE : Quality of recordings                                    POSITIVE MEASURE
+
+    During the initial recording phases in Kinyarwanda,                  Organize short training sessions before recordings
+    for instance, more than half of the recordings were                  and create awareness around bad quality recordings.
+    rejected because of their bad quality. This can be due               Encourage people to test their audio first.
+    to background noises in small rooms during data
+    collection events, misuse of the platform and record-                Organize frequent small events in addition to longer
+    ing button, or bad microphones. Rewards targeting a                  gatherings with large attendance.
+    high quantity of contributors can also have a negative
+    impact on the quality of recordings. Very large data                 Monitor error rates after data collection events to eval-
+    collection events can also be detrimental for the qual-              uate training. Understand the main type of mistakes
+    ity of data, as they are more difficult to manage for                that are done with trained data verifiers to better adapt
+    moderators, there is less room for one-on-one training               collection events and train contributors accordingly.
+    and as they create more distractions.
+                                                                         Use an agile approach to avoid losing many record-
+                                                                         ings: start verifying while you record to adjust bad
+                                                                         recording approaches.
+
+
+
+
+18 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+    CHALLENGE : Verification of recordings                               POSITIVE MEASURE
+
+    Crowdsourced verification can lead to low quality                    Recruit specific community mobilizers focused on
+    of datasets: verification requires good training about               verification mobilization. Relying on a core team of
+    pronunciation and accents. In general, contributors                  verifiers helps avoid common mistakes and increases
+    are also less excited about verification than record-                the speed of verification.
+    ing, which can create a gap between unvalidated and
+    validated voice clips.                                               Train verifiers on dialects to avoid having dialects
+                                                                         flagged as mistakes. Identify potential verifiers among
+                                                                         best contributors.
+
+
+    CHALLENGE: Uploads monitoring                                        POSITIVE MEASURE
+
+    Updates of the count of unverified and verified data                 Organize your own tracking methods with contribu-
+    hours can sometimes lag behind real uploads and                      tors to regularly review progress.
+    make monitoring of progress more difficult.
+
+
+    CHALLENGE : Diversity monitoring                                     POSITIVE MEASURE
+
+    Monitoring age, social background and gender during                  Allow self-identification as women to better monitor
+    data collection events and online contribution can                   gender balance.
+    be difficult.
+                                                                         Train sentence and speech validators on diversity
+                                                                         indexes to report back to mobilizers and use this
+                                                                         ­feedback to adapt mobilization strategies.
+
+
+    CHALLENGE : Privacy concerns                                         POSITIVE MEASURE
+
+    Some contributors can show concerns about how                        Ensure the privacy and security of personal data.
+    their personal data (linked to their MCV accounts)                   Limit any collection of personal information. Allow
+    and their voices can be used. Some contributors from                 contributions without logins.
+    ­Kenya for instance were worried that their voices
+     could be misused once recorded and stored on the                    Be transparent and clear about how voice is used, and
+     MCV platform. Some mobile service providers in the                  voice data anonymized.
+     country have indeed started to develop electronic sig-
+     natures based on the unique voiceprints of their users.
+
+
+
+
+19 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Bridging the digital gap: access                                               Useful measures and tools
+
+to broadband, devices, and digital                                           Mozilla blog – Advancing platform inclusion:
+literacy                                                                     https://foundation.mozilla.org/nl/blog/common-
+                                                                             voice-for-everyone-mozilla-advances-projects-
+Unequal access to the internet or to the devices needed                      with-nvidia-enabling-voice-data-donation-in-
+to use the MCV platform can make contributions                               low-internet-contexts/
+difficult, especially for usually marginalized communi-
+ties. Different levels of literacy and digital literacy can
+also lead to a poor representation of these marginalized
+communities in the dataset. This lack of diversity could
+further reproduce existing discrimination as voice
+recognition models would be built for only a certain
+part of the population. Open voice communities have
+therefore implemented measures to bridge some of
+these gaps to allow more people to contribute. Such
+measures include collective access to Internet or devices                This section describes some of the main challenges open
+during onsite events, offline data collection and storage,               communities have faced regarding digital accessibility
+or even the association of data collection events with                   and literacy gaps and the positive measures they took to
+digital literacy training.                                               address them.
+
+
+
+
+    CHALLENGE : Cost of Internet connection and                          POSITIVE MEASURE
+    bandwidth                                                            Provide collective access to devices and Internet con-
+    Some potential contributors can’t afford the cost of                 nection, by organizing data collection events in venues
+    Internet connection or devices necessary to participate              with Wi-fi or use portable hotspots (such as university
+    in sentence and voice collection activities.                         venues). Use devices of facilities or if necessary, of
+                                                                         Mozilla fellows or community mobilizers.
+
+
+    CHALLENGE : Digital literacy                                         POSITIVE MEASURE
+
+    The use of the platform can be challenging for people                Organize data collection events that combine data
+    with low digital literacy. Some contributors will                    collection with digital literacy training opportunities
+    struggle to use devices, web browsers, register to the               (on use of devices or web applications). Try to explain
+    platform and use it. All contributors won’t have the                 in simple terms the objective and impact of data
+    technical background to completely grasp the purpose                 collection.
+    of the voice community.
+                                                                         Adapt data collection and training approaches to the
+    Contribution can also be difficult to use for people                 target group.
+    with disabilities such as dyslexia or visual impairment,
+    as sentences need to be read quickly.
+
+
+    CHALLENGE : Accessibility                                            POSITIVE MEASURE
+
+    The MCV platform is not always accessible on all
+    devices, systems, and browsers, who are not always
+    updated to the latest version.
+
+
+    CHALLENGE: Use of data                                               POSITIVE MEASURE
+
+    The MCV web application is data consuming. Events                    Engage with the Mozilla Foundation to work on an
+    in slow Internet access where mobile hotspots are used               offline or light version of the MCV platform.
+    can suffer from this: some data recordings of data
+    collection events in remote areas were lost.
+
+
+
+
+20 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Community building and
+social distancing
+The community mobilization activities for Kinyar-
+wanda, Kiswahili and Luganda were affected by the
+COVID-19 pandemic and social distancing measures
+established by governments. Lockdowns, curfews, or
+limitations of social gatherings created new challenges
+for community coordinators. This section provides
+an overview of these challenges and positive measures
+which the communities implemented to address them.
+
+
+
+
+    CHALLENGE : Restrictions for physical gathering                      POSITIVE MEASURE
+
+    Many communities had to face restrictions for social                 Organize online events if access to the internet
+    gatherings and events. This led to reduced engagement                and devices is given. Create weekly challenges and
+    by contributors.                                                     ­competitions to attract contributors.
+
+
+    CHALLENGE : Limited training and support                             POSITIVE MEASURE
+    ­opportunities
+                                                                         Organize webinars and training and online sessions in
+    Physical training and supervision on the use of the                  groups with a supporting team.
+    platform to ensure the quality of data is not possible.
+
+
+    CHALLENGE : Digital accessibility gap                                POSITIVE MEASURE
+
+    Existing challenges around digital access are amplified              Give out data bundles as rewards.
+    by forced remote contribution.
+
+
+
+
+21 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+Recommendations
+
+This section offers recommendations on how to sustain-                   delegate as many decisions and activities as possible. To
+ably establish and maintain open voice communities                       ensure plurality, openness and an equal distribution of
+for the different categories of stakeholders involved.                   benefits within the local ecosystem, formalize these del-
+It is based on the efforts that have been deployed to                    egations of activities through partnerships that clearly
+create open voice datasets for Kinyarwanda, Kiswahili                    state principles which community coordinators need
+and Luganda using the MCV platform with support                          to follow to leave space for other interested individuals
+from GIZ, as well as other donors such as the Bill and                   and organizations to join the community.
+Melinda Gates Foundation (BMGF). While some
+recommendations cannot be generalized to all contexts,                   Create focal point positions that can support commu-
+other community efforts to build open voice datasets                     nities by bringing credibility and legitimacy to their
+without the MCV platform might be able to learn from                     activities, notably for partnership building, giving
+these insights.                                                          them quick access to decision makers and resources,
+                                                                         providing expertise and proactive support for technical
+                                                                         issues regarding the use of tools and materials but also
+                                                                         learnings on community mobilization strategies and
+For the mozilla foundation &                                             challenges, for instance on the establishment of govern-
+mozilla fellows                                                          ance charters.
+
+Pursue global efforts to establish official consultation                 Continue updating tools and materials for both sen-
+bodies that permanently strengthen the inclusion of                      tence and voice data collection to reduce barriers to
+communities in strategic decisions regarding the future                  entry and make participation to Common Voice even
+of Common Voice. Increase the visibility and power                       more accessible and inclusive. Technical and operation-
+of spaces for community coordinators to give feedback                    al solutions to overcome the challenges of the global
+on their needs and challenges. Create transparency and                   digital divide could for instance be better documented
+accountability mechanisms towards the global com-                        and made more visible in key community tools such as
+munity of contributors on orientations regarding the                     the Community Playbook.
+selection of languages that get support, partnerships,
+licensing options and technical developments.
+                                                                         For local community coordinators
+Create opportunities both for organizations and
+individuals by giving contributor’s work visibility and                  Recognize and value the work and interests of con-
+encouraging local entrepreneurs to participate in com-                   tributors. Make sure that they can clearly state their
+munities and the definition of solutions based on MCV                    expectations for the participation of your community.
+datasets. Communication on social media or Mozilla                       Develop recognition and rewarding models for contrib-
+blog posts highlighting the achievement of local com-                    utors to make them benefit from the creation of local
+munity members or organizations are very important.                      applications (financial or material rewards, learning
+While communities should have flexibility in finding                     or professional opportunities, applications focused on
+the right motivational drivers for their community                       local needs, etc.). Create warning systems to prevent
+members, the Mozilla Foundation could assist them                        exploitation of contributors and ensure that value for
+by developing standardized recognition tools such as                     contributors is not derived from small rewards only.
+certifications for top contributors.
+                                                                         Create transparent governance frameworks that
+Support local ownership of community coordinators by                     describe roles and responsibilities, decision-making,
+prioritizing local organizations from academia or from                   remuneration, accountability, and consultation mecha-
+the public and private sector for coordination roles,                    nisms for contributors. Start an early conversation with
+especially when there are already organized groups                       contributors on how they would like the community
+working with voice technology in one specific lan-                       to be organized and roles distributed. Build steering
+guage. Ensure that local organizations have the primary                  structures that meet regularly where all the different
+responsibility for the coordination of communities and                   groups participating in your community are equally
+
+
+22 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+­represented (e.g. Mozilla Foundation, contributors,                     For contributors
+ partners and donors, potential users) and where you can
+ discuss strategic decisions regarding the evolution of                  Clearly state your expectations regarding your contri-
+ your open voice community.                                              bution to your voice community and make sure that
+                                                                         you understand how your expectations can be met.
+Develop numerous and diverse partnerships with                           Raise your voice to ensure that you receive the recog-
+organizations in your community to share the owner-                      nition that you deserve. Engage community mobilizers
+ship of the dataset and voice recognition model. Try                     and coordinators on how they believe you can reach
+to onboard as early as possible other organizations that                 your goals.
+can see the direct value of speech recognition tools in
+your language and genuinely support your efforts.                        Give feedback on your experience as a contributor to
+                                                                         community mobilizers and coordinators. Ask questions
+                                                                         on the future of your open voice communities and par-
+                                                                         ticipate in both online and physical MCV community
+For donors, partners, and                                                spaces to make your voice count.
+other enablers
+Community efforts are not for free. Mobilizing a di-                     For users of voice technology
+verse and large community requires funding. Finan-
+cial support is essential for open voice communities,                    Invest in the open voice communities that create the
+especially for the building of inclusive datasets. Support               digital public goods that you rely on. Try to contribute
+these efforts with grants that can cover the costs of                    directly to the dataset or to set up future reward mech-
+logistics, stipends, and small rewards. This financial                   anisms for the community.
+support should be given in priority to local organiza-
+tions from academia or from the public and private                       Use opportunities for networking with contributors,
+sector, especially when there are already organized                      coordinators or donors and enablers during the sentence
+groups working with voice technology in one specific                     and data collection phases. Events and social gatherings
+language. Ensure that local organizations have the pri-                  can be used to build communities that help you create
+mary responsibility for the management of these funds.                   user-oriented applications.
+To ensure plurality, openness, and an equal distribution
+of benefits within the local ecosystem, formalize these                  Make use of the support opportunities that can be of-
+delegations of coordination activities through partner-                  fered by Mozilla and other enablers for the development
+ships that clearly state principles community coordi-                    of solutions that are relevant for sustainable develop-
+nators need to follow to leave space for other interested                ment goals.
+individuals and organizations to join the community.
+
+Localize knowledge and expertise by building capaci-
+ties for local users that allow value to be created locally
+from open voice resources. Connect communities with
+international experts but also encourage peer-learning
+between communities.
+
+Build strong local communities by providing capacity
+building and organizational development for com-
+munity coordinators and mobilizers. Align with their
+priorities and needs. Support their communication and
+public relations efforts by helping them to engage in
+partnerships with other institutions.
+
+Increase efforts to promote the global commitment to
+fund global public goods that benefit all and contribute
+to the realization of sustainable development goals by
+advocating for increased support by other stakeholders.
+Use pilot projects to demonstrate the viability of com-
+munity efforts and onboard more partners.
+
+
+
+
+23 / Creating ­community-driven datasets: Insights from Mozilla Common Voice activities in East Africa
+

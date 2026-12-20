@@ -1,0 +1,89 @@
+
+FSW
+Search this site
+Embedded Files
+Skip to main content
+Skip to navigation
+Formosa Speech Recognition Challenge 2025 - Hakka ASR II
+FSR-2025 - Hakka ASR II
+FSW
+Home
+NER Corpus
+TAT - Phase I
+TAT-TTS Corpus
+TAT - Phase II
+HAT - Phase I
+HAT - Phase II
+Challenge 2025
+Rules
+Registration
+Challenge 2023
+Rules
+Registration
+Challenge 2020
+Rules
+Registration
+SSPW 2021
+Challenge 2018
+Rules
+Registration
+Workshop 2018
+Tutorials
+Annotation
+Publications
+Benchmark
+台語語料庫Logo徵稿
+FSW
+Formosa Speech in the Wild 
+The language habits of Taiwanese people are diverse and unique due to its geographic location and long immigration history. In order to boost the development of Taiwan-specific speech recognition, synthesis and natural language processing techniques, This project will collect and transcribe Real-Life Spontaneous Speech of Taiwanese People from various sources.
+Corpora
+Mandarin from National Education Radio（NER, 3200 hours）
+Taiwanese Across Taiwan - Phase I（TAT, 100*6 hours）
+Taiwanese Across Taiwan - TTS (TAT-TTS, 2 males, 2 females, 10 hours/per speaker)
+Taiwanese Across Taiwan - Phase II（TAT
+-MOE
+, 
+2
+00*6 hours）
+Hakka
+ Across Taiwan - Phase 
+I
+（
+H
+AT, 2*
+150
+*
+8
+ hours）
+Benchmark Datasets
+Please follow the hyperlinks to download the benchmark datasets
+Mandarin: 
+Taigi: 
+TAT_s2st_benchmark
+Hakka: 
+Activities
+Formosa Speech Recognition Challenge 2025 - Hakka ASR
+ II
+Formosa Speech Recognition Challenge 202
+3 - Hakka ASR
+Formosa Speech Recognition Challenge 2020 - Taiwanese ASR
+Formosa Speech Recognition Challenge 2018 - Mandarin ASR
+Resources
+Gitlab
+Baseline Recipe
+Tutorials
+Facebook社團: Formosa Speech in the Wild
+Publications
+Contact
+Yuan-Fu Liao (廖元甫)
+Full Professor, 
+Institute of Artificial Intelligence Innovation, Industry-Academia Innovation School, National Yang Ming Chiao Tung University
+yfliao (at) nycu.edu.tw
+,
+https://sites.google.com/nycu.edu.tw/sarc/members/prof-yuan-fu-liao
+Orgznization
+© 2024 
+Formosa Speech in the Wild
+, All rights reserved.
+Report abuse
+Report abuse

@@ -1,0 +1,439 @@
+
+Datasets — Lacuna Fund Domain Areas
+Lacuna Fund
+Training and evaluation data for social impact
+Home
+About
+Governance
+Datasets
+Agriculture
+Language
+Health
+Climate
+Apply
+Collapse sidebar
+Mobilizing funding for training and evaluation data that solve urgent problems
+English
+Light
+Apply
+Home
+Datasets
+Datasets
+Datasets by domain
+Lacuna Fund grantees produce openly accessible, locally owned training and evaluation data. Explore released datasets in each domain area.
+Domains
+Choose a domain
+11 funded datasets
+Agriculture
+Providing personalized services to smallholder farmers is difficult if the data needed to accurately estimate crop yields does not exist. Lacuna Fund grantees are enabling new and more robust AI applications through remote sensing and other critical datasets.
+Explore datasets
+31 funded datasets
+Language
+If automated speech recognition (ASR) systems are only built for a small percentage of international languages, the result is a pronounced gap in access to the digital world that is glaring in low- and middle-income contexts globally. Translation, speech recognition, and more datasets enable the promise of digital communication for all.
+Explore datasets
+23 funded datasets
+Health
+AI can inform healthcare responses, but only with available and representative data. Lacuna Fund health datasets are improving the robustness and availability of AI solutions in healthcare across the value chain.
+Explore datasets
+25 funded datasets
+Climate
+Climate change disproportionately affects people in low-and middle-income contexts. Yet often these communities do not have the information they need to make informed decisions about how to mitigate or prepare for climate change. Lacuna Fund supports the creation of machine learning models made by and for communities across the globe most affected by climate change.
+Explore datasets
+Dataset explorer
+Search the complete collection
+Search all published datasets at once, then narrow the results by domain, language or location.
+Search datasets
+All datasets
+90
+Agriculture
+11
+Climate
+25
+Health
+23
+Language
+31
+Clear filters
+Showing 
+90
+ of 
+90
+01
+Agriculture
+Crop Image and Spectral Datasets for Machine Learning
+Joyce Nakatumba-Nabende, Andrew Katumba, Claire Babirye, Jeremy Francis Tusubira, Godliver Owomugisha, Neema Mduma, Darlington Akogo, Blessing Sibanda
+02
+Agriculture
+Helmets Labeling Crops / CropHarvest
+Taryn Devereux, Catherine Nakalembe
+03
+Agriculture
+A decision supporting tool for developing community-led land use plans
+Dr. Divine Ekwem (University of Glasgow); Gladness Mwanga (Nelson Mandela African Institution of Science and Technology), Professor Gabriel Shirima (Nelson Mandela African Institution of Science and Technology), Professor Mizech Chagunda (University of Hohenheim)
+04
+Agriculture
+High-Accuracy Maize Plot Location and Yield Dataset in East Africa
+Amy Bray, Celina Lee, Delilah Gesicho
+05
+Agriculture
+Eyes on the Ground Image Data
+Lilian Waithaka, Koen Hufkens, Berber Kramer and Benson Njuguna
+06
+Agriculture
+Sensor-Based Aquaponics Fish Pond Dataset: IoT Fish Pond Monitoring Datasets
+Udanor Collins, Blessing Ogbuokiri, and Nweke Onyiny
+07
+Agriculture
+A New Open Dataset for Rangeland and Pasture Management in Namibia
+Valerio Perrucci, Maria Luisa de la Puerta Fernandez
+08
+Agriculture
+Mobile ELISA Syndromic Datasets to Enable Rapid Machine Learning Automation for Pen-Side Disease Diagnostics in Livestock
+Mutembesa Daniel
+09
+Agriculture
+Enhanced agriculture datasets for remote crop monitoring
+Pula Advisors
+10
+Agriculture
+A region-wide, multi-year set of crop field boundary labels for Sub-Saharan Africa
+Worlali Senyo, Amos Olertey Wussah, Mary Dziedzorm Afenyo
+11
+Agriculture
+Drone-based Agricultural Dataset for Crop Yield Estimation
+Darlington Akogo
+12
+Language
+IgboSynCorp: Dataset for Igbo Natural Language Processing Tasksâ€¯
+Gerald Nweya
+13
+Language
+Financial Inclusion Speech Dataset for Some Ghanaian Languages
+available **[here](https://www.dsfsi.co.za/lacunafund-mirror/announcing-new-datasets-for-african-languages-2020-natural-language-processing-nlp-awardees/index.html).**
+14
+Language
+Building NLP Text and Speech Datasets for Low Resourced Languages in East Africa
+Andrew Katumba
+15
+Language
+Multimodal Datasets for Bemba
+Claytone Sikasote
+16
+Language
+Machine Translation Benchmark Dataset for Languages in the Horn of Africa
+Asmelash Teka Hadgu, Gebrekirstos G. Gebremeskel, Abel Aregawi
+17
+Language
+Masakhane MT: Decolonizing Scientific Writing for Africa
+available **[here](https://www.dsfsi.co.za/lacunafund-mirror/announcing-new-datasets-for-african-languages-2020-natural-language-processing-nlp-awardees/index.html).**
+18
+Language
+Bayelemabaga Aligned Bambara French Corpus for Machine Translation
+Allahsera Auguste Tapo, Michael Leventhal, Valentin Vydrin, Sebastian Diarra, Marcos Zampieri,Emily Prudâ€™Hommeaux, Jean Jacque MÃ©ric,
+19
+Language
+A Nigerian Twitter Sentiment Corpus for Multilingual Sentiment Analysis
+Shamsuddeen Hassan Muhammad, David Ifeoluwa Adelani, Sebastian Ruder, Ibrahim Said Ahmad, Idris Abdulmumin, Bello Shehu Bello, Monojit Choudhury, Chris Chinenye Emezue, Saheed Salahudeen Abdullahi, Anuoluwapo Aremu, Alipio Jeorge, and Pavel Brazdil
+20
+Language
+Named Entity Recognition and Parts of Speech datasets for African languages
+available **[here](https://www.dsfsi.co.za/lacunafund-mirror/announcing-new-datasets-for-african-languages-2020-natural-language-processing-nlp-awardees/index.html).**
+21
+Language
+KenCorpus: Kenyan Languages Corpus
+Owen McOnyango (Maseno University), Florence Indede (Maseno University), Lilian D.A. Wanzare (Maseno University), Barack Wanjawa (University of Nairobi), Edward Ombui (Africa Nazarene University), Lawrence Muchemi (University of Nairobi)
+22
+Language
+Igbo Dictionary API
+Ijemma Onwuzulike
+23
+Language
+KALLAAMA - Speech Datasets for 5 Senegal Local Languages
+Ndeye Amy Kebe, Aminata Ndiaye
+24
+Language
+NaijaVoice:  Curation of speech-text corpora for ibo, hau and yor
+The NaijaVoices Community ( [https://naijavoices.com/](https://naijavoices.com/))
+25
+Language
+Domain adaptation datasets for African languages
+Clement Odoje
+26
+Language
+Masakhane NLU: Conversational AI & Benchmark datasets for African languages
+David Adelani, Andiswa Bukula
+27
+Language
+Datasets marking Personal Identifiable Information (PII) and Gender Bias
+Andrew Katumba
+28
+Language
+AfriHate: A Multilingual Hate and Offensive Corpus for Africa
+Shamsuddeen Muhammad
+29
+Language
+Development of Speech Corpora for Six Ethiopian Languages
+Solomon Teferra
+30
+Language
+Collection of Hate Speech and Fake News Dataset for Ethiopian Languages
+Esubalew Alemneh Jalew, Abinew Ali Ayele
+31
+Language
+Building parallel corpora for Kenyaâ€™s Indigenous Languages and Swahili
+Audrey Mbogho
+32
+Language
+Expanding a parallel corpus of Portuguese and the Bantu language Emakhuwa
+Felermino D.M. Ali
+33
+Language
+Corpus sobre cultura Qom
+Belu Ticona
+34
+Language
+Crafting a Bilingual Dataset for Biomedical Natural Language Processing
+Daudi Jjingo
+35
+Language
+Proyect Empowering Indigenous Communities
+Jaime Coquelet
+36
+Language
+Resources for Guarani
+Aldo AndrÃ©s Alvarez LÃ³pez
+37
+Language
+AfriFact & AfriGuard: Dataset for Fact-Checking, Robust Refusal
+Israel Abebe Azime
+38
+Language
+Empowering Ethnic Voices in Tanzania
+Joseph  Telemala
+39
+Language
+MOZNLP-UP: Scaling Up Mozambican Language Coverage towards NLP inclusion
+Felermino D.M. Ali
+40
+Language
+Constructing a Multilingual Parallel Corpus Dataset of Nahuatl and Totonaco
+David Eduardo Pinto AvendaÃ±o
+41
+Language
+Multi-modal Time-Aligned Corpora for 6 African languages
+Ife Adebara
+42
+Language
+AfriScience-MT
+43
+Health
+Reducing childhood malnutrition in Chile
+Maria Paz de Hermosilla, Jorge Pacheco, Hsiao-Lan Sung Hsieh
+44
+Health
+Smartphone artificial intelligence platform for paper record digitization
+Bhiken Naik, Dave Alpern
+45
+Health
+Expanding BraTS Data to Capture African Populations (Africa-BraTS)
+Udunna Anazodo
+46
+Health
+ML from Real Patient Outcomes to Reduce Racial Disparities in Chronic Pain
+Emily Bembeneck, Senthil Nachimuthu, Misra Sanjog
+47
+Health
+Datasets for AI Based Diagnosis of Malaria
+Rose Nakasi
+48
+Health
+National Chest X-ray Imaging Dataset for Multiple Cardiorespiratory Diseases in Ethiopia
+Asme Teka
+49
+Health
+A Machine Learning-Ready Tuberculosis Chest X-ray Database for Africa
+Michael Kawooya, Richard Malumba
+50
+Health
+Establishment of Machine Learning Datasets for Better Healthcare Outcomes
+Asa Kalonga, Kennedy Lushasi
+51
+Health
+AI assisted smartphone microscopy for automatic detection of parasites
+Bishesh Khanal
+52
+Health
+ACCELERATOR - fAir Clinical maChinE LEaRning dAta Training cOnsoRtium
+Judy Wawira Gichoya
+53
+Health
+Exposure pathways between climate and health
+Agnes N  Kiragga
+54
+Health
+Linking Village Level Data for Climate and Health in Philippine Cities
+Pia Faustino, Veronica Araneta
+55
+Health
+Climate Change, Built Environment and Health in Informal Settlements
+Alex Quistberg
+56
+Health
+Tanzania Climate Sensitive Waterborne Diseases Dataset for Predictive Machine Learning
+Joseph  Telemala
+57
+Health
+PRE-VIEW: Perinatal health outcomes and climate change observatory
+Rodolfo de Carvalho Pacagnella
+58
+Health
+Smart Discharges for Mom&Baby: Building capacity for data-driven quality improvement in maternal-newborn care
+Nathan Kenya-Mugisha, Catherine Kiggundu, Haneen Amhaz
+59
+Health
+Dataset for Maternal Health Risks Stratification in Tanzania for Predictive and Responsible Machine Learning
+Rukia Mwifunyi
+60
+Health
+Curating a Dataset of Digital Pap Smear Images for Automated Cervical Cancer Screening in Uganda
+Rose Nakasi
+61
+Health
+The African Breast Imaging Dataset for Equitable Cancer Care
+Michael Kawooya
+62
+Health
+Dataset for Fast Detection of Bacteria & its Geo-location & Disease Mapping
+Gul Muhammad Khan
+63
+Health
+Data-Driven Infrastructure for Combating Antimicrobial Resistance in Uganda
+Ronald Galiwango
+64
+Health
+Database of medicinal plants of Nepal having anti-microbial properties
+Ravi Mohan Tiwari
+65
+Health
+sAMPle: Uma Ferramenta Web para IdentificaÃ§Ã£o de PeptÃ­deos Antimicrobianos
+Frederico Kremer
+66
+Climate
+Development of abattoir emission dataset for Southern Nigeria
+Emmanuel Chibundu Chukwuma
+67
+Climate
+Solar Irradiance Dataset for Mauritius, Rodrigues and Agalega
+Yogesh Beeharry
+68
+Climate
+Ecuadorian Dataset on Access, Demand, & Availability of Electricity Supply
+Jose Cordova-Garcia
+69
+Climate
+Labelled Open solar panel data for Madagascar
+Fabienne Rafidy
+70
+Climate
+Climate and Energy - Demand Side Management Sri Lanka
+Nilusha Kapugama
+71
+Climate
+Distributed energy resource management dataset
+Chirath Pathiravasam, Sunimal Rathnayake
+72
+Climate
+Artificial Intelligence for Energy Access (AI4EA)
+Catherina Cader, Clara Neyrand, Christine Kuhnel
+73
+Climate
+Residential Energy and Weather Dataset (REWD) of Pakistan
+Naveed Arshad
+74
+Climate
+Data acquisition for Energy consumption/forecasting using Indigenous tools
+Gul Muhammad Khan, Zeeshan Shafiq, Atif Zeeshan
+75
+Climate
+Datasets for transportation impact evaluation
+Maria F. Ramirez B., Don Spencer, Camilo Urbano
+76
+Climate
+Hyperlocal mapping of Air Pollution and GHG Emissions in India
+Soumen Maity, Shubham Tandon
+77
+Climate
+Machine learning training data for continental Ecuador and Galapagos
+Carmen Josse
+78
+Climate
+Forest carbon sequestration in the Congo Basin
+Kendie Kenmoe, Isere  Oremille Mafodjui Fosso
+79
+Climate
+GEO Indigenous Alliance
+Diana Mastracci Sanchez
+80
+Climate
+Ivorian mangroves and carbon stock
+Therence Temfack
+81
+Climate
+Reference Data Collection for Improving Land Use Change Mapping in Ghana
+Foster Mensah
+82
+Climate
+Remote sensing and weather dataset for improved reforestation monitoring
+Ciira wa Maina
+83
+Climate
+DATASETS FOR PREDICTION OF LAND USE/COVER CHANGES IN UGANDA
+Sarah Akello
+84
+Climate
+African Trees for Climate Resilience: A Comprehensive Database
+Guy Franklin Midgley
+85
+Climate
+Datasets to understand mangroves health in relationship to climate change
+Romain Glele Kakai
+86
+Climate
+Advancing oil palm mapping with social forestry and machine learning
+Pete Cutter, David Ganz
+87
+Climate
+Inclusive MRV for India's Eastern Himalayas
+Jo Dawson
+88
+Climate
+Data-enabled climate shock absorbance through agroforestry (Agrof4resilience)
+Elfaith M. Dr. Abdel-Rahman
+89
+Climate
+QUANTIFYING COLOMBIAN MANGROVES ABOVEGROUND BIOMASS AND CARBON CONTENT
+Maria Cuevas-Gonzalez
+90
+Climate
+Phenological Dataset for Ecological Forecasting (PheDEF Project)
+Bismark Ofosu-Bamfo
+Licensing
+How to use these datasets
+Open by design
+All datasets produced with Lacuna Fund support are locally developed and owned, and openly accessible to the international community while adhering to best practices regarding ethics and privacy.
+Lacuna Fund
+Mobilizing funding for training and evaluation data that solve urgent problems
+ in low- and middle-income contexts globally.
+Explore
+Home
+About
+Governance
+Datasets
+Apply
+Policies & Secretariat
+Datawise Impact Assessment Report
+Conflict of Interest Policy
+Intellectual Property Policy
+African Centre for Technology Studies (ACTS) (Secretariat)
+Lacuna Fund
+ — a funder collaborative for equitable machine learning data.

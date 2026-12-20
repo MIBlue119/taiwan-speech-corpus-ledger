@@ -1,0 +1,346 @@
+
+formospeech (FormoSpeech)
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+FormoSpeech
+non-profit
+Activity Feed
+ Request to join this org
+Follow
+ 61
+ Advancing Speech AI for the Linguistic Diversity of Taiwan\n\n## About Us\n\nWelcome to **FormoSpeech** (Speech in Formosa), an open-source initiative and community hub hosted on Hugging Face. We are dedicated to the development and promotion of speech and language technologies for the languages of Taiwan.\n\nThis organization is founded by **[Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/)** at NTNU, with support from **[Li-Wei Chen (陳力瑋)](https://www.linkedin.com/in/chen-li-wei/)** at Voxmosa. It aims to bring together researchers, developers, and language enthusiasts to build and share high-quality, accessible resources for the Taiwanese linguistic context.\n\n## Our Mission\n\nOur primary goal is to create and curate foundational models, datasets, and tools to support the rich linguistic tapestry of Taiwan. We believe that advancing AI capabilities for these languages is crucial for digital inclusion, cultural preservation, and future innovation.\n\nWe are specifically focused on:\n\n* **Taiwanese Mandarin (國語):** Developing models that capture the unique accent, lexicon, and nuances of Mandarin spoken in Taiwan.\n* **Taiwan Taigi (臺灣台語):** Building resources for a vital language with a rich oral tradition but historically fewer digital resources.\n* **Taiwan Hakka (臺灣客語):** Supporting the various dialects of Hakka spoken across Taiwan.\n* **Formosan Languages (臺灣原住民語):** Contributing to the digital preservation and revitalization of Taiwan's Formosan languages.\n\n## License and Data Access\n\nTo ensure the ethical use and sustainable development of our resources, please adhere to the following guidelines:\n\n**Models:** All models released by FormoSpeech are licensed under **Creative Commons Attribution-NonCommercial (CC BY-NC)**. They are strictly for non-commercial use.\n\n**Datasets:** Our datasets are currently used **ONLY** for internal academic research and remain restricted to ensure privacy and proper usage. Please note that although access requests are currently enabled for most datasets, they will **NOT** be granted or released at this time. If you have special inquiries, exceptional needs, or feedback, please feel free to reach out to us via email.\n\n## What You'll Find Here\n\nThis organization will host a growing collection of:\n\n* **Models:** Pre-trained models for tasks such as Automatic Speech Recognition (ASR), Text-to-Speech (TTS), Machine Translation (MT), speaker/language identification, and more, all fine-tuned or trained on Taiwanese language data.\n* **Datasets:** Curated and pre-processed speech corpora suitable for training and evaluating speech AI models.\n* **Demos & Tools:** Interactive demos (Spaces) and tools to facilitate research and application development.\n\n## Citation\n\nIf you use any models, datasets, or demos from FormoSpeech in your research or projects, we would be incredibly grateful if you could cite our organization.\n\nYou can use the following BibTeX entry:\n\n```bibtex\n@misc{formospeech,\n  author       = {Hung-Shin Lee and Li-Wei Chen},\n  title        = {FormoSpeech: Advancing Speech AI for the Linguistic Diversity of Taiwan},\n  year         = {2025},\n  publisher    = {Hugging Face},\n  howpublished = {\\url{[https://huggingface.co/FormoSpeech](https://huggingface.co/FormoSpeech)}}\n}\n```","html":"<h1>FormoSpeech (Speech in Formosa)</h1>\n<blockquote>\n<p>Advancing Speech AI for the Linguistic Diversity of Taiwan</p>\n</blockquote>\n<h2>About Us</h2>\n<p>Welcome to <strong>FormoSpeech</strong> (Speech in Formosa), an open-source initiative and community hub hosted on Hugging Face. We are dedicated to the development and promotion of speech and language technologies for the languages of Taiwan.</p>\n<p>This organization is founded by <strong><a href=\"https://web.ntnu.edu.tw/~hslee/\" rel=\"nofollow\">Hung-Shin Lee (李鴻欣)</a></strong> at NTNU, with support from <strong><a href=\"https://www.linkedin.com/in/chen-li-wei/\" rel=\"nofollow\">Li-Wei Chen (陳力瑋)</a></strong> at Voxmosa. It aims to bring together researchers, developers, and language enthusiasts to build and share high-quality, accessible resources for the Taiwanese linguistic context.</p>\n<h2>Our Mission</h2>\n<p>Our primary goal is to create and curate foundational models, datasets, and tools to support the rich linguistic tapestry of Taiwan. We believe that advancing AI capabilities for these languages is crucial for digital inclusion, cultural preservation, and future innovation.</p>\n<p>We are specifically focused on:</p>\n<ul>\n<li><strong>Taiwanese Mandarin (國語):</strong> Developing models that capture the unique accent, lexicon, and nuances of Mandarin spoken in Taiwan.</li>\n<li><strong>Taiwan Taigi (臺灣台語):</strong> Building resources for a vital language with a rich oral tradition but historically fewer digital resources.</li>\n<li><strong>Taiwan Hakka (臺灣客語):</strong> Supporting the various dialects of Hakka spoken across Taiwan.</li>\n<li><strong>Formosan Languages (臺灣原住民語):</strong> Contributing to the digital preservation and revitalization of Taiwan's Formosan languages.</li>\n</ul>\n<h2>License and Data Access</h2>\n<p>To ensure the ethical use and sustainable development of our resources, please adhere to the following guidelines:</p>\n<p><strong>Models:</strong> All models released by FormoSpeech are licensed under <strong>Creative Commons Attribution-NonCommercial (CC BY-NC)</strong>. They are strictly for non-commercial use.</p>\n<p><strong>Datasets:</strong> Our datasets are currently used <strong>ONLY</strong> for internal academic research and remain restricted to ensure privacy and proper usage. Please note that although access requests are currently enabled for most datasets, they will <strong>NOT</strong> be granted or released at this time. If you have special inquiries, exceptional needs, or feedback, please feel free to reach out to us via email.</p>\n<h2>What You'll Find Here</h2>\n<p>This organization will host a growing collection of:</p>\n<ul>\n<li><strong>Models:</strong> Pre-trained models for tasks such as Automatic Speech Recognition (ASR), Text-to-Speech (TTS), Machine Translation (MT), speaker/language identification, and more, all fine-tuned or trained on Taiwanese language data.</li>\n<li><strong>Datasets:</strong> Curated and pre-processed speech corpora suitable for training and evaluating speech AI models.</li>\n<li><strong>Demos &amp; Tools:</strong> Interactive demos (Spaces) and tools to facilitate research and application development.</li>\n</ul>\n<h2>Citation</h2>\n<p>If you use any models, datasets, or demos from FormoSpeech in your research or projects, we would be incredibly grateful if you could cite our organization.</p>\n<p>You can use the following BibTeX entry:</p>\n<pre><code class=\"language-bibtex\">@misc{formospeech,\n  author       = {Hung-Shin Lee and Li-Wei Chen},\n  title        = {FormoSpeech: Advancing Speech AI for the Linguistic Diversity of Taiwan},\n  year         = {2025},\n  publisher    = {Hugging Face},\n  howpublished = {\\url{[https://huggingface.co/FormoSpeech](https://huggingface.co/FormoSpeech)}}\n}\n</code></pre>\n","classNames":"hf-sanitized hf-sanitized-cXdK6c7e_QkjP3WZXEHbK"},"users":[{"_id":"645b8d5e4093d5c140e0fcfc","avatarUrl":"/avatars/645b8d5e4093d5c140e0fcfc.svg","isPro":false,"fullname":"Li-Wei Chen","user":"txya900619","type":"user"},{"_id":"645881b032ac1687a28d87df","avatarUrl":"/avatars/645881b032ac1687a28d87df.svg","isPro":false,"fullname":"Hung-Shin Lee","user":"hungshinlee","type":"user"}],"userCount":2,"collections":[],"datasets":[{"author":"formospeech","downloads":1081,"gated":"manual","id":"formospeech/twisas","lastModified":"2026-12-19T03:07:20.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":186850,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":259,"gated":"manual","id":"formospeech/tat_moe_multichannel","lastModified":"2026-12-17T12:11:30.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":98091,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":2455,"gated":"manual","id":"formospeech/tat_asr_multichannel","lastModified":"2026-12-17T11:22:04.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":53087,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":1571,"gated":"manual","id":"formospeech/tat_moe","lastModified":"2026-12-17T10:58:32.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":96239,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":1634,"gated":"manual","id":"formospeech/tat_asr","lastModified":"2026-12-17T10:08:58.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":51851,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":1526,"gated":"manual","id":"formospeech/tat_tts","lastModified":"2026-12-17T09:36:23.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":41701,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":11442,"gated":"manual","id":"formospeech/hat_asr_multichannel","lastModified":"2026-12-11T09:22:01.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":244017,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":6269,"gated":"manual","id":"formospeech/hakkatv","lastModified":"2026-12-11T03:07:49.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":706042,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":256,"gated":"manual","id":"formospeech/hat_asr","lastModified":"2026-12-10T18:08:28.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":564522,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},{"author":"formospeech","downloads":31907,"gated":"manual","id":"formospeech/klokah","lastModified":"2026-12-10T13:40:14.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":470037,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false}],"models":[{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":7602,"gated":"manual","id":"formospeech/whisper-large-v2-taiwanese-hakka-v1","availableInferenceProviders":[],"lastModified":"2026-11-27T18:59:42.000Z","likes":1,"pipeline_tag":"automatic-speech-recognition","private":false,"repoType":"model","isLikedByUser":false,"numParameters":1543304960},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":30,"gated":"manual","id":"formospeech/cutetts-hakka-community-1","availableInferenceProviders":[],"lastModified":"2026-11-10T11:50:10.000Z","likes":0,"pipeline_tag":"text-to-speech","private":false,"repoType":"model","isLikedByUser":false},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":30,"gated":"manual","id":"formospeech/cutetts-hakka-community-1-distill","availableInferenceProviders":[],"lastModified":"2026-11-10T11:50:08.000Z","likes":0,"pipeline_tag":"text-to-speech","private":false,"repoType":"model","isLikedByUser":false},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":378,"gated":"manual","id":"formospeech/omnivoice-hakka-community-1","availableInferenceProviders":[],"lastModified":"2026-10-08T18:22:52.000Z","likes":4,"pipeline_tag":"text-to-speech","private":false,"repoType":"model","isLikedByUser":false,"numParameters":612577288},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":118,"gated":false,"id":"formospeech/yourtts-htia-240704","availableInferenceProviders":[],"lastModified":"2026-05-15T11:45:12.000Z","likes":3,"pipeline_tag":"text-to-speech","private":false,"repoType":"model","isLikedByUser":false},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":0,"gated":"manual","id":"formospeech/cohere-transcribe-03-2026-taiwanese-hakka","availableInferenceProviders":[],"lastModified":"2026-05-12T05:03:48.000Z","likes":0,"pipeline_tag":"automatic-speech-recognition","private":false,"repoType":"model","isLikedByUser":false,"numParameters":2065770752},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":0,"gated":"manual","id":"formospeech/f5-tts-hita-finetune-v1","availableInferenceProviders":[],"lastModified":"2026-05-12T05:00:44.000Z","likes":1,"pipeline_tag":"text-to-speech","private":false,"repoType":"model","isLikedByUser":false},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":5,"gated":"manual","id":"formospeech/whisper-large-v3-taiwanese-hakka","availableInferenceProviders":[],"lastModified":"2026-05-12T04:59:22.000Z","likes":19,"pipeline_tag":"automatic-speech-recognition","private":false,"repoType":"model","isLikedByUser":false,"numParameters":1543490560},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":0,"gated":"manual","id":"formospeech/Hakka_Sixian-hakka_251203","availableInferenceProviders":[],"lastModified":"2025-12-04T16:18:14.000Z","likes":0,"private":false,"repoType":"model","isLikedByUser":false},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"downloads":0,"gated":"manual","id":"formospeech/Hakka_Raoping-hakka_251203","availableInferenceProviders":[],"lastModified":"2025-12-04T16:17:23.000Z","likes":0,"private":false,"repoType":"model","isLikedByUser":false}],"paperPreviews":[],"spaces":[{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"colorFrom":"green","colorTo":"yellow","createdAt":"2026-04-15T15:52:23.000Z","disabled":false,"emoji":"🌖","id":"formospeech/omnivoice-taiwanese-hakka","lastModified":"2026-05-12T05:21:15.000Z","likes":0,"pinned":true,"private":false,"sdk":"gradio","repoType":"space","runtime":{"stage":"RUNNING","hardware":{"current":"cpu-basic","requested":"cpu-basic"},"gcTimeout":172800,"replicas":{"current":1,"requested":1},"devMode":false,"domains":[{"domain":"formospeech-omnivoice-taiwanese-hakka.hf.space","stage":"READY"}],"sha":"c6f18c623dc10d7fe550576d9f890badc64325d6"},"title":"Omnivoice Taiwanese Hakka","isLikedByUser":false,"ai_short_description":"Generate Taiwanese Hakka speech from text and a voice sample","ai_category":"Speech Synthesis","trendingScore":0,"tags":["gradio","region:us"],"featured":false,"visibility":"public"},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"colorFrom":"purple","colorTo":"gray","createdAt":"2025-12-03T06:24:47.000Z","disabled":false,"emoji":"🐠","id":"formospeech/taiwanese-hakka-f5-tts","lastModified":"2026-05-12T05:19:58.000Z","likes":1,"pinned":false,"private":false,"sdk":"gradio","repoType":"space","runtime":{"stage":"SLEEPING","hardware":{"current":null,"requested":"cpu-basic"},"gcTimeout":172800,"replicas":{"requested":1},"devMode":false,"domains":[{"domain":"formospeech-taiwanese-hakka-f5-tts.hf.space","stage":"READY"}]},"title":"Taiwanese Hakka F5 Tts","isLikedByUser":false,"ai_short_description":"Synthesize Taiwanese Hakka speech from reference audio","ai_category":"Speech Synthesis","trendingScore":0,"tags":["gradio","region:us"],"featured":false,"visibility":"public"},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"colorFrom":"green","colorTo":"blue","createdAt":"2025-12-04T14:00:40.000Z","disabled":false,"emoji":"🗣️","id":"formospeech/taiwanese-hakka-asr-kaldi","lastModified":"2025-12-04T15:13:08.000Z","likes":0,"pinned":false,"private":false,"sdk":"docker","repoType":"space","runtime":{"stage":"RUNTIME_ERROR","hardware":{"current":null,"requested":"cpu-basic"},"gcTimeout":172800,"errorMessage":"Exit code: 1. Reason: /local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py\", line 2518, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py\", line 1002, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/gradio/routes.py\", line 335, in main\n    return templates.TemplateResponse(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/starlette/templating.py\", line 148, in TemplateResponse\n    template = self.get_template(name)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/starlette/templating.py\", line 115, in get_template\n    return self.env.get_template(name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/jinja2/environment.py\", line 1016, in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/jinja2/environment.py\", line 964, in _load_template\n    template = self.cache.get(cache_key)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/jinja2/utils.py\", line 477, in get\n    return self[key]\n           ~~~~^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/jinja2/utils.py\", line 515, in __getitem__\n    rv = self._mapping[key]\n         ~~~~~~~~~~~~~^^^^^\nTypeError: unhashable type: 'dict'\nRunning on local URL:  http://0.0.0.0:7860\nIMPORTANT: You are using gradio version 3.50.2, however version 4.44.1 is available, please upgrade.\n--------\nTraceback (most recent call last):\n  File \"/app/app.py\", line 690, in <module>\n    app.launch(\n  File \"/usr/local/lib/python3.11/site-packages/gradio/blocks.py\", line 2115, in launch\n    raise ValueError(\nValueError: When localhost is not accessible, a shareable link must be created. Please set share=True or check your proxy settings to allow access to localhost.\n","replicas":{"requested":1},"devMode":false,"domains":[{"domain":"formospeech-taiwanese-hakka-asr-kaldi.hf.space","stage":"READY"}]},"title":"Taiwanese Hakka ASR with Kaldi","isLikedByUser":false,"ai_short_description":"Convert speech to text in Taiwanese Hakka","ai_category":"Speech Recognition","trendingScore":0,"tags":["docker","region:us"],"featured":false,"visibility":"public"},{"author":"formospeech","authorData":{"_id":"655ebf1cd3934dc402047d7b","avatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","fullname":"FormoSpeech","name":"formospeech","type":"org","isHf":false,"isHfAdmin":false,"isMod":false,"followerCount":61,"isUserFollowing":false},"colorFrom":"pink","colorTo":"pink","createdAt":"2024-04-25T18:08:22.000Z","disabled":false,"emoji":"📚","id":"formospeech/taiwanese-hakka-kaldi","lastModified":"2025-04-07T04:44:00.000Z","likes":0,"pinned":false,"private":false,"sdk":"gradio","repoType":"space","runtime":{"stage":"RUNTIME_ERROR","hardware":{"current":null,"requested":"cpu-basic"},"gcTimeout":172800,"errorMessage":"Exit code: 1. Reason: **kwargs))\n  File \"/usr/local/lib/python3.10/site-packages/tqdm/std.py\", line 1181, in __iter__\n    for obj in iterable:\n  File \"/usr/local/lib/python3.10/concurrent/futures/_base.py\", line 621, in result_iterator\n    yield _result_or_cancel(fs.pop())\n  File \"/usr/local/lib/python3.10/concurrent/futures/_base.py\", line 319, in _result_or_cancel\n    return fut.result(timeout)\n  File \"/usr/local/lib/python3.10/concurrent/futures/_base.py\", line 458, in result\n    return self.__get_result()\n  File \"/usr/local/lib/python3.10/concurrent/futures/_base.py\", line 403, in __get_result\n    raise self._exception\n  File \"/usr/local/lib/python3.10/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py\", line 429, in _inner_hf_hub_download\n    hf_hub_download(  # type: ignore\n  File \"/usr/local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1007, in hf_hub_download\n    return _hf_hub_download_to_cache_dir(\n  File \"/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1135, in _hf_hub_download_to_cache_dir\n    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n  File \"/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1734, in _raise_on_head_call_error\n    raise LocalEntryNotFoundError(\nomegaconf.errors.InterpolationResolutionError: LocalEntryNotFoundError raised while resolving interpolation: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.\n    full_key: htia-0.1.model.htia_sixian\n    object_type=dict\n\rDownloading (incomplete total...): 100%|██████████| 1.04G/1.04G [00:10<00:00, 98.5MB/s]\n","replicas":{"requested":1},"devMode":false,"domains":[{"domain":"formospeech-taiwanese-hakka-kaldi.hf.space","stage":"READY"}]},"title":"Taiwanese Hakka Kaldi","isLikedByUser":false,"ai_short_description":"Convert spoken Taiwanese Hakka into written Chinese text","ai_category":"Speech Synthesis","trendingScore":0,"tags":["gradio","region:us"],"featured":false,"visibility":"public"}],"buckets":[],"numBuckets":0,"containers":[],"numContainers":0,"kernels":[],"numKernels":0,"numDatasets":68,"numModels":17,"numSpaces":5,"lastOrgActivities":[{"time":"2026-12-19T03:06:38.168Z","user":"hungshinlee","userAvatarUrl":"/avatars/645881b032ac1687a28d87df.svg","orgAvatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","type":"update","repoData":{"author":"formospeech","downloads":1081,"gated":"manual","id":"formospeech/twisas","lastModified":"2026-12-19T03:07:20.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":186850,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},"repoId":"formospeech/twisas","repoType":"dataset","org":"formospeech"},{"time":"2026-12-17T12:10:55.580Z","user":"hungshinlee","userAvatarUrl":"/avatars/645881b032ac1687a28d87df.svg","orgAvatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","type":"update","repoData":{"author":"formospeech","downloads":259,"gated":"manual","id":"formospeech/tat_moe_multichannel","lastModified":"2026-12-17T12:11:30.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":98091,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},"repoId":"formospeech/tat_moe_multichannel","repoType":"dataset","org":"formospeech"},{"time":"2026-12-17T11:22:00.174Z","user":"hungshinlee","userAvatarUrl":"/avatars/645881b032ac1687a28d87df.svg","orgAvatarUrl":"/avatars/orgs/655ebf1cd3934dc402047d7b.svg","type":"update","repoData":{"author":"formospeech","downloads":2455,"gated":"manual","id":"formospeech/tat_asr_multichannel","lastModified":"2026-12-17T11:22:04.000Z","datasetsServerInfo":{"viewer":"viewer","numRows":53087,"libraries":["datasets","dask","polars","mlcroissant"],"formats":["parquet"],"modalities":["audio","text"]},"private":false,"repoType":"dataset","likes":0,"isLikedByUser":false,"isBenchmark":false,"isTraces":false,"isEnvironment":false},"repoId":"formospeech/tat_asr_multichannel","repoType":"dataset","org":"formospeech"}],"acceptLanguages":["*"],"canReadRepos":false,"canReadSpaces":false,"blogPosts":[],"currentRepoPage":0,"filters":{},"orgEmailDomains":[],"paperView":false,"paperPage":0,"articleView":false,"articlePage":0}">
+ AI & ML interests
+None defined yet.
+ Recent Activity
+hungshinlee
+updated
+ a dataset
+about 24 hours ago
+formospeech/twisas
+hungshinlee
+updated
+ a dataset
+3 days ago
+formospeech/tat_moe_multichannel
+hungshinlee
+updated
+ a dataset
+3 days ago
+formospeech/tat_asr_multichannel
+View all activity
+Team members 
+2
+ Organization Card
+ Community
+ About org cards
+FormoSpeech (Speech in Formosa)
+Advancing Speech AI for the Linguistic Diversity of Taiwan
+About Us
+Welcome to 
+FormoSpeech
+ (Speech in Formosa), an open-source initiative and community hub hosted on Hugging Face. We are dedicated to the development and promotion of speech and language technologies for the languages of Taiwan.
+This organization is founded by 
+Hung-Shin Lee (李鴻欣)
+ at NTNU, with support from 
+Li-Wei Chen (陳力瑋)
+ at Voxmosa. It aims to bring together researchers, developers, and language enthusiasts to build and share high-quality, accessible resources for the Taiwanese linguistic context.
+Our Mission
+Our primary goal is to create and curate foundational models, datasets, and tools to support the rich linguistic tapestry of Taiwan. We believe that advancing AI capabilities for these languages is crucial for digital inclusion, cultural preservation, and future innovation.
+We are specifically focused on:
+Taiwanese Mandarin (國語):
+ Developing models that capture the unique accent, lexicon, and nuances of Mandarin spoken in Taiwan.
+Taiwan Taigi (臺灣台語):
+ Building resources for a vital language with a rich oral tradition but historically fewer digital resources.
+Taiwan Hakka (臺灣客語):
+ Supporting the various dialects of Hakka spoken across Taiwan.
+Formosan Languages (臺灣原住民語):
+ Contributing to the digital preservation and revitalization of Taiwan's Formosan languages.
+License and Data Access
+To ensure the ethical use and sustainable development of our resources, please adhere to the following guidelines:
+Models:
+ All models released by FormoSpeech are licensed under 
+Creative Commons Attribution-NonCommercial (CC BY-NC)
+. They are strictly for non-commercial use.
+Datasets:
+ Our datasets are currently used 
+ONLY
+ for internal academic research and remain restricted to ensure privacy and proper usage. Please note that although access requests are currently enabled for most datasets, they will 
+NOT
+ be granted or released at this time. If you have special inquiries, exceptional needs, or feedback, please feel free to reach out to us via email.
+What You'll Find Here
+This organization will host a growing collection of:
+Models:
+ Pre-trained models for tasks such as Automatic Speech Recognition (ASR), Text-to-Speech (TTS), Machine Translation (MT), speaker/language identification, and more, all fine-tuned or trained on Taiwanese language data.
+Datasets:
+ Curated and pre-processed speech corpora suitable for training and evaluating speech AI models.
+Demos & Tools:
+ Interactive demos (Spaces) and tools to facilitate research and application development.
+Citation
+If you use any models, datasets, or demos from FormoSpeech in your research or projects, we would be incredibly grateful if you could cite our organization.
+You can use the following BibTeX entry:
+@misc{formospeech,
+  author       = {Hung-Shin Lee and Li-Wei Chen},
+  title        = {FormoSpeech: Advancing Speech AI for the Linguistic Diversity of Taiwan},
+  year         = {2025},
+  publisher    = {Hugging Face},
+  howpublished = {\url{[https://huggingface.co/FormoSpeech](https://huggingface.co/FormoSpeech)}}
+}
+spaces
+5
+ Sort: 
+		Recently updated
+pinned
+ Running 
+Agents
+Omnivoice Taiwanese Hakka
+🌖
+Generate Taiwanese Hakka speech from text and a voice sample
+ formospeech
+May 12
+ Sleeping 
+Agents
+1
+Taiwanese Hakka F5 Tts
+🐠
+Synthesize Taiwanese Hakka speech from reference audio
+ formospeech
+May 12
+ Runtime error 
+Taiwanese Hakka ASR with Kaldi
+🗣
+Convert speech to text in Taiwanese Hakka
+ formospeech
+Dec 4, 2025
+ Runtime error 
+Agents
+Taiwanese Hakka Kaldi
+📚
+Convert spoken Taiwanese Hakka into written Chinese text
+ formospeech
+Apr 7, 2025
+ View 5
+							Spaces
+models
+17
+ Sort: 
+		Recently updated
+formospeech/whisper-large-v2-taiwanese-hakka-v1
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+22 days ago
+•
+ 7.6k
+•
+ 1
+formospeech/cutetts-hakka-community-1
+Text-to-Speech
+•
+Updated
+Nov 10
+•
+ 30
+formospeech/cutetts-hakka-community-1-distill
+Text-to-Speech
+•
+Updated
+Nov 10
+•
+ 30
+formospeech/omnivoice-hakka-community-1
+Text-to-Speech
+•
+ 0.6B
+•
+Updated
+Oct 8
+•
+ 378
+•
+ 4
+formospeech/yourtts-htia-240704
+Text-to-Speech
+•
+Updated
+May 15
+•
+ 118
+•
+ 3
+formospeech/cohere-transcribe-03-2026-taiwanese-hakka
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+May 12
+formospeech/f5-tts-hita-finetune-v1
+Text-to-Speech
+•
+Updated
+May 12
+•
+ 1
+formospeech/whisper-large-v3-taiwanese-hakka
+Automatic Speech Recognition
+•
+ 2B
+•
+Updated
+May 12
+•
+ 5
+•
+ 19
+formospeech/Hakka_Sixian-hakka_251203
+Updated
+Dec 4, 2025
+formospeech/Hakka_Raoping-hakka_251203
+Updated
+Dec 4, 2025
+ View 17
+							models
+datasets
+68
+ Sort: 
+		Recently updated
+formospeech/twisas
+Viewer
+•
+Updated
+about 24 hours ago
+•
+187k
+•
+ 1.08k
+formospeech/tat_moe_multichannel
+Viewer
+•
+Updated
+3 days ago
+•
+98.1k
+•
+ 259
+formospeech/tat_asr_multichannel
+Viewer
+•
+Updated
+3 days ago
+•
+53.1k
+•
+ 2.46k
+formospeech/tat_moe
+Viewer
+•
+Updated
+3 days ago
+•
+96.2k
+•
+ 1.57k
+formospeech/tat_asr
+Viewer
+•
+Updated
+3 days ago
+•
+51.9k
+•
+ 1.63k
+formospeech/tat_tts
+Viewer
+•
+Updated
+3 days ago
+•
+41.7k
+•
+ 1.53k
+formospeech/hat_asr_multichannel
+Viewer
+•
+Updated
+9 days ago
+•
+244k
+•
+ 11.4k
+formospeech/hakkatv
+Viewer
+•
+Updated
+9 days ago
+•
+706k
+•
+ 6.27k
+formospeech/hat_asr
+Viewer
+•
+Updated
+9 days ago
+•
+565k
+•
+ 256
+formospeech/klokah
+Viewer
+•
+Updated
+10 days ago
+•
+470k
+•
+ 31.9k
+ View 68
+							datasets
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

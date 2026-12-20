@@ -1,0 +1,155 @@
+
+Donate speech to help artificial intelligence understand dialects | University of Helsinki
+        Skip to main content
+News
+                    News
+                            News and press releases
+                            War in Ukraine
+                            Think Corner
+                            Events calendar
+Opens in a new tab
+                            Public examinations
+                            Unitube videos
+                            Press and media services
+                            Newsletters
+                            University on social media
+Close menu
+Admissions and 
+ education
+                    Admissions and education
+                            Search for programmes and courses
+                            Apply to bachelor's and master's programmes
+                            Apply to doctoral programmes
+                            For international students
+                            Open university
+                            Apply for exchange and visiting studies
+                            Continuous learning
+                            Education
+                            Apply to supplementary studies
+                            Admission Services and Study Guidance
+Close menu
+Research
+                    Research
+Explore our research, our research units, services for researchers and our top-notch research infrastructures.
+                            Top research areas and researchers
+                            Find a researcher
+                            Research units and infrastructures
+                            Doctoral school
+                            Research integrity
+                            Services for researchers
+Close menu
+Innovations and 
+ cooperation
+                    Innovations and cooperation
+Innovations, services and collaboration opportunities for researchers, businesses, alumni and donors.
+                            For decision-makers
+                            Innovations and entrepreneurship
+                            Support us
+                            For alumni
+                            Business collaboration and partnership
+                            International cooperation
+Close menu
+About us
+                    About us
+                            Strategy, economy and quality
+                            This is the University of Helsinki
+                            Sustainability and responsibility
+                            Careers
+                            People
+                            Archive and registration services
+                            Processing of data at the University
+                            Book a venue
+                            Visit us
+Close menu
+Faculties and 
+ units
+                    Faculties and units
+                            Faculty of Agriculture and Forestry
+                            Faculty of Biological and Environmental Sciences
+                            Faculty of Educational Sciences
+                            Faculty of Humanities
+                            Faculty of Law
+                            Faculty of Medicine
+                            Faculty of Pharmacy
+                            Faculty of Science
+                            Faculty of Social Sciences
+                            Faculty of Theology
+                            Faculty of Veterinary Medicine
+                            Swedish School of Social Science
+Close menu
+Home
+Home
+Close
+              Support us
+            Donate speech to help artificial intelligence understand dialects
+From June onward, the Finnish public broadcasting company Yle has been prominently marketing the Donate Speech campaign though its channels. Among the parties contributing to the project is the University of Helsinki.
+The goal of the 
+, which is carried out in cooperation with the University, is to collect a 10,000-hour corpus of natural, contemporary and diverse speech into the 
+ , which can be safely utilised under permission in research as well as by companies developing technical and Finnish-language AI solutions. The corpus is being compiled from different Finnish dialects, while artificial intelligence is being developed to recognise colloquial speech, with its dialects and hesitations. Also contributing to the project is the 
+.
+By now, over 2,600 hours' worth of speech in a range of dialects has been accumulated. Research Director 
+  from the Department of Digital Humanities and the 
+ consortium  says that, to begin with, only young men were expected to become interested in the campaign and to install the Donate Speech application, or to contribute to the campaign through its website. In reality, 60% of the participants have been women. The age distribution is heterogeneous, with people of all ages involved. The goal is for artificial intelligence to be able to recognise dialects as well as the speech and speaking style of people of different ages.
+A project with international significance
+Donate Speech is an internationally unique project, where data protection has been taken into consideration and people can anonymously donate their everyday speech. The donors are aware of the purpose for which they are donating their speech, and the companies involved in AI development gain no other data associated with them outside the speech. The project consolidates collaboration between the humanities at the University of Helsinki and the business sector.
+The project is aimed at making services accessible throughout Finland, as it became apparent that the tools needed for AI development, and accessible by all, are lacking in Finnish.
+“AI solutions must be developed so that they understand ordinary speech spoken anywhere in Finland, not only standard speech,” Lindén says.
+“There is also social pressure to develop such solutions,” adds 
+, project planning officer at the Language Bank of Finland.
+“Artificial intelligence helps provide personalised services that also take people with special needs into consideration.”
+For example, care robots must be able to understand their patients’ speech, literally. By the tone of voice, robots can identify the moods of their patients. Artificial intelligence must also be developed to understand Finnish spoken by immigrants, which may not be perfect. Services must be reliable so that customers are not afraid to speak to machines and are also understood.
+Self-service for large groups of people and service applications for special needs groups require user interfaces that can be reliably operated by text and speech in the native language of the user. With the help of the Donate Speech campaign, an up-to-date speech and linguistic resource is being established for the benefit of everyone, also resulting in the development of smoothly functioning applications and services operable by speech.
+Cooperation with Yle provides widespread visibility
+Yle, the University’s cooperation partner, is monitoring the amount of data accumulated and concurrently boosting the campaign in those regions in Finland where donation activity appears to be dropping. Among the factors being monitored is the share of participants belonging to different age groups.
+“In the summer, much of the speech collected naturally revolved around the coronavirus pandemic, but also around animals and sports. There are several themes to speak about in the project,” Lennes says. And more themes has been added in the autumn.
+Dear University community members, alumni and partners, 
+ for researchers anonymously, free of charge and with your personal data in secure hands. 
+            Partners in the Donate Speech campaign 
+ is carried out collaboratively by 
+Yle
+, the 
+  and the University of Helsinki. Also participating in the speech collection project are 
+, a consortium coordinated by Finnish universities, 
+., and the 
+, which, among other things, helps researchers in the humanities utilise and further process research datasets. The 
+, a collection of services provided by the consortium, offers corpora and tools for research purposes. The University of Helsinki is responsible for the acquisition of corpora, tools and related education, while CSC is responsible for technical administration. Specialists from
+ Aalto University
+ and the 
+University of Turku 
+have also contributed to the project.
+29.10.2020
+News
+Society and learning
+Share this page
+    Opens in a new window
+    Opens in a new window
+    Opens in a new window
+Newsletter
+            Partners in the Donate Speech campaign 
+ is carried out collaboratively by 
+Yle
+, the 
+  and the University of Helsinki. Also participating in the speech collection project are 
+, a consortium coordinated by Finnish universities, 
+., and the 
+, which, among other things, helps researchers in the humanities utilise and further process research datasets. The 
+, a collection of services provided by the consortium, offers corpora and tools for research purposes. The University of Helsinki is responsible for the acquisition of corpora, tools and related education, while CSC is responsible for technical administration. Specialists from
+ Aalto University
+ and the 
+University of Turku 
+have also contributed to the project.
+            Back
+                              News and press releases
+              News and press releases
+              War in Ukraine
+              Think Corner
+              Public examinations
+              Unitube videos
+              Press and media services
+              Newsletters
+              University on social media
+        P.O. Box 3
+(Fabianinkatu 33)
+00014 University of Helsinki
+Switchboard:
++358 (0) 2941 911 (mobile call charge / local network charge)

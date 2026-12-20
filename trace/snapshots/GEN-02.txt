@@ -1,0 +1,600 @@
+  Evaluating Workflows for Creating Orthographic Transcripts for
+     Oral Corpora by Transcribing from Scratch or Correcting
+                           ASR-Output
+
+                                   Jan Gorisch♠ , Thomas Schmidt♣
+                       ♠
+                           Leibniz-Institute for the German Language, ♣ linguisticbits.de
+                                   ♠
+                                     Mannheim, Germany, ♣ Bingen, Germany
+                            ♠
+                              gorisch@ids-mannheim.de, ♣ thomas@linguisticbits.de
+
+                                                      Abstract
+Research projects incorporating spoken data require either a selection of existing speech corpora, or they plan
+to record new data. In both cases, recordings need to be transcribed to make them accessible to analysis. Un-
+derestimating the effort of transcribing can be risky. Automatic Speech Recognition (ASR) holds the promise to
+considerably reduce transcription effort. However, few studies have so far attempted to evaluate this potential. The
+present paper compares efforts for manual transcription vs. correction of ASR-output. We took recordings from
+corpora of varying settings (interview, colloquial talk, dialectal, historic) and (i) compared two methods for creating
+orthographic transcripts: transcribing from scratch vs. correcting automatically created transcripts. And (ii) we eval-
+uated the influence of the corpus characteristics on the correcting efficiency. Results suggest that for the selected
+data and transcription conventions, transcribing and correcting still take equally long with 7 times real-time on av-
+erage. The more complex the primary data, the more time has to be spent on corrections. Despite the impressive
+latest developments in speech technology, to be a real help for conversation analysts or dialectologists, ASR sys-
+tems seem to require even more improvement, or we need sufficient and appropriate data for training such systems.
+Keywords: oral corpora, automatic transcription, ASR-correction, corpus curation, spoken German
+
+
+                1. Introduction                              pauses, other disfluencies) must be represented
+                                                             in the data, while most other usage scenarios (say,
+With the latest generation of automatic speech
+                                                             a transcript used for journalistic purposes) will ap-
+recognition (ASR) systems, new opportunities
+                                                             preciate if such phenomena are ignored or nor-
+arise for making larger existing collections of (as
+                                                             malized in some way or other. Evaluating the
+yet untranscribed) spoken language recordings
+                                                             effort of transcribing is important for corpus cre-
+accessible to (corpus) linguistic analysis (Moore,
+                                                             ation projects and has therefore been documented
+2015; Coats, 2022). For the first time, some of
+                                                             for example by Goedertier et al. (2000) on the
+these systems are available free and open source,
+                                                             Spoken Dutch Corpus. The ratio of transcribing-
+and, provided that sufficient hardware (CPU/GPU
+                                                             time to real-time ranged from 9 for read speech to
+and RAM) is available, can be installed and run
+                                                             47 for a very difficult multilogue. These numbers
+on local machines (Radford et al., 2023), thus re-
+                                                             make clear how much potential ASR holds for sav-
+moving the data protection barrier that, up to now,
+                                                             ing time and resources. However, there are still
+often prevented recordings from being subject to
+                                                             data that seem to resist the proposed facilitation
+commercial ASR services.
+                                                             of transcription with ASR. Ghyselen et al. (2020)
+While, undoubtedly, quality and robustness of                tested ASR systems available in the year 2020 on
+ASR technology has substantially improved over               their Dutch dialectal data and decided against us-
+the last two or three years, the systems must still          ing ASR in the transcription process. Their deci-
+be expected to make errors of various types and              sion was based on 164 words in slightly dialec-
+magnitude, depending on such diverse factors as              tal form that resulted in 66% WER and a dialec-
+recording quality, (non-)proximity of the language           tal stretch of speech that resulted in 90% WER,
+to the standard (or training data), and interactivity        which was enough evidence for them to rule out
+of the recorded speech events (Ghyselen et al.,              ASR. Only from a WER lower than 30%, the ASR-
+2020). Moreover, the requirements that linguists             output starts to be objectively beneficial as a start-
+(such as conversation analysts, dialectologists)             ing point for transcription (Gaur et al., 2016).
+have for transcripts to be included in their research
+corpora usually differ from (and sometimes contra-           Against this background, the present paper inves-
+dict) the criteria according to which ASR technol-           tigates and attempts to quantify if and how an
+ogy developers will judge the quality of their sys-          ASR-aided workflow, where a first machine-made
+tems. Most importantly, ASR “accurateness” from              version of a transcript is manually corrected in a
+a linguist’s perspective will mean that certain “per-        second step, is more efficient than the established
+formance phenomena” (such as filled or unfilled              method of transcribing the same recording “from
+
+                                                        6564
+                                       LREC-COLING 2024, pages 6564–6574
+                    20-25 May, 2024. © 2024 ELRA Language Resource Association: CC BY-NC 4.0
+scratch” and manually (with the help of specialized
+transcription tools, though).                                 ZW                                                   1,076
+This study is carried out in the context of the               DR                         385
+Archive for Spoken German (AGD, https://agd.                  OS                       328
+ids-mannheim.de, Stift & Schmidt 2014). The                     IS                    291
+AGD has a large and growing collection of cor-               ISW         51
+pora of spoken German, assembled over more                    ISZ               164
+than 70 years, and documenting diverse aspects                MV         20
+of spoken German. The archive’s holdings fall into          MVEX         28                   transcribed
+four major categories: interaction corpora (such as            SV          79                un-transcribed
+FOLK, Schmidt 2014), variation corpora, corpora                BB         42                semi-transcribed
+of German Abroad (such as German in Namibia,                GDSA         27
+Zimmer et al. 2021 ) and interview/oral history cor-        WISC           79
+pora (such as the Berliner Wendekorpus, Dittmar                                              475
+                                                            DH-IV
+2019). The present study focuses on the vari-
+ation corpora, i.e. collections documenting Ger-                     0        200     400      600   800   1,000
+man dialects and/or regional variation of German,
+                                                                                             hours
+mainly because it is in this category that the largest
+amounts of un-transcribed material sit.                  Figure 1: Overview on a selection of corpora
+Our paper is structured as follows: We introduce         from the AGD (Archive for Spoken German) and
+the data and method of the study in Section 2. A         the proportion of hours that are either transcribed
+summary of the study’s results is given in Section       or un-transcribed.The Interviews of the “Deutsch
+3. Section 4. discusses these results. In Sec-           Heute” corpus (DH-IV) are a special case (semi-
+tion 5., we draw a few conclusions for the practical     transcribed), as for most recordings, the utter-
+work at the AGD and outline further possible future      ances of the interviewees are transcribed, while
+work. Section 6. addresses the limitations of this       those of the interviewers are not.
+study.
+
+            2.   Data and Method
+2.1.   Data selection
+Out of the four major categories of corpora de-                the 1960s with dialectal language distant from
+scribed above, the variation corpora were selected             the standard
+as the most relevant for the present study, be-
+cause (a) they make up the largest proportion of         From DH, we selected 4 recordings from Han-
+the overall archive, and (b) larger parts of them        nover (where the regional variant is hardly distin-
+have not been transcribed yet. Figure 1 provides         guishable from standard German), 4 from Inns-
+an overview of the larger variation corpora with the     bruck (in Austria, where Southern German/Bavar-
+respective proportions of transcribed material.          ian is the regional standard) and later added 4 from
+The variation corpora differ a lot on several dimen-     Zürich (in Switzerland, where an Alemannic vari-
+sions, such as recording quality, recording period       ant is the regional standard), with an overall dura-
+(ranging from the 1950s to the 2000s), proximity         tion of 07:22:12. From SV, we selected 11 record-
+to the standard and interactivity of the recordings,     ings (02:57:55),1 and from BB 2 recordings ran-
+e.g. largely monologic interviews vs. free multi-        domly (00:24:06), which amounts to a total dura-
+party talk. To reflect these varying dimensions, we      tion of 10:44:13.
+selected our datasets from the following corpora:
+                                                         2.2. Setup for ASR and speaker
+  • Speech-biographic interviews from ‘Deutsch                diarization
+    Heute’ (DH, (AGD-DH, 2006)) from the 2000s           For the entire study, we used OpenAI’s Whisper
+    with use of regional language not too distant        model(s) for automatic transcription of the audio
+    from the standard                                    (Radford et al., 2023). We changed the model
+  • Conversation-like interviews from ‘Deutsche          size over the course of the study. We started
+    Mundarten: Südwestdeutschland und Vorarl-            with a laptop with standard equipment, for which
+    berg’ (SV, (AGD-SV, 1963)) from the 1960s            it was only possible to run Whisper with up to the
+    with dialectal language distant from the stan-       medium size model as shown in Table 1. Later, we
+    dard                                                 were able to switch to a more powerful computer
+
+  • Interactive talk from ‘Deutsche Mundarten:              1
+                                                              At the moment of calculating the results, 7 of the 11
+    Kreis Böblingen’ (BB, (AGD-BB, 1963)) from           recordings of SV have been annotated.
+
+                                                     6565
+  Corp.      Recordings        Model       Align.                       five-minute stretches
+   DH      HAN1 to HAN4       medium      segment             0-5          5-10       10-15          15-20
+   DH       IBK1 to IBK4      medium      segment           HAN1-1•     HAN1-2N HAN1-3N             HAN1-4•
+   BB      BB08 & BB09         large        word            HAN2-1N     HAN2-2• HAN2-3•             HAN2-4N
+   DH       ZRI1 to ZRI4       large        word            HAN3-1•     HAN3-2N HAN3-3N             HAN3-4•
+   SV      SV19 to SV29        large        word            HAN4-1N     HAN4-2• HAN4-3•             HAN4-4N
+                                                            IBK1-1•     IBK1-2N      IBK1-3N        IBK1-4•
+Table 1: Overview of the selection of audio-                IBK2-1N     IBK2-2•      IBK2-3•        IBK2-4N
+files (corpora and recordings) and the ASR setup            IBK3-1•     IBK3-2N      IBK3-3N        IBK3-4•
+(model size and alignment level) for the automatic          IBK4-1N     IBK4-2•      IBK4-3•        IBK4-4N
+transcription. From top to down runs the order at
+which a specific set of files was processed.             Table 2: Distribution of the 5-minute stretches of
+                                                         the recordings from HAN1 to HAN4 and IBK1 to
+                                                         IBK4 to the annotators MP (•) and PR (N) and
+                                                         tasks Correction (blue) and Transcription (red).
+                                                         Every item is treated only once (by one annota-
+and run the large model. An additional shift in the      tor and in one task).
+setup concerned the precision of the alignment of
+the Whisper output which changed from the stan-
+dard output of Whisper based on the segment-
+level (chunks of words) to a word-alignment, which
+became available over the course of our experi-          not coinciding with a speaker stretch were put on
+ment. The changes in model size and alignment            an “orphaned” tier.
+type concerned the same recordings, cf. Table 1.         The segment-level had the disadvantage that seg-
+All of our selected data contain at least two speak-     ments with speech from both speakers could not
+ers, mostly an interviewer and an interviewee.           be split without the required timing information of
+Up to the present, no speaker diarization feature        the respective words and had to be assigned in
+is available within Whisper. Therefore we had            their entirety to one or the other speaker.
+to use a different system for that purpose and           To improve readability, we merged the words at
+chose pyannote.audio (Bredin, 2023), which can           punctuation marks back into segments. Figure 2
+be called with a parameter for the specific number       shows an example display of a resulting transcript
+of speakers expected to appear in the audio file.        in the EXMARaLDA Partitur-Editor.
+The result is a text file with information about start
+and end times of stretches and a label for a de-         2.4. Experimental setup: transcribing
+tected speaker. The stretches may also overlap,               vs. correcting
+which needs to be accounted for in the process           For the first part of the selected data, we gave the
+of merging this output with the output of the ASR        annotators the following two tasks: they should (a)
+system (see Section 2.3. below).                         transcribe the recording from scratch or (b) cor-
+                                                         rect the automatically derived transcript. In both
+2.3.   Preparation of transcripts                        cases, the instructions were to follow the “Deutsch
+For both tasks, transcribing from scratch and cor-       Heute” transcription conventions3 , whose main cri-
+recting ASR-transcripts, we chose EXMARaLDA              teria are: normalized orthography, no normaliza-
+(Schmidt, 2012), a standard tool for editing tran-       tion of grammar, and transcribe every word you
+scripts of spoken data. The conversion steps from        hear (also hesitation markers and response to-
+Whisper’s JSON and pyannote.audio’s RTTM for-            kens). Nonverbal speaker sounds, such as cough-
+mat was performed with custom scripts2 with              ing, laughter, clearing the throat, etc. are not tran-
+which we merged both information into one                scribed, neither is noise in the background. Ad-
+EXMARaLDA EXB format (Schmidt, 2005). As the             ditional instructions were to mark proper names
+Whisper output contains a stream of segments,            on an additional tier, e.g. names of the partici-
+later words (with start and end times), and the          pants, classmates, etc. for the purpose of mask-
+RTTM-format a stream of speaker labels (equally          ing the audio accordingly at a later stage4 . In
+with start and end times), we re-distributed all seg-        3
+                                                               The DH conventions can be accessed (after a one-
+ments/words whose mid point coincided with a
+                                                         off registration) via the DGD under the “Zusatzmaterial”
+stretch of a detected speaker and pushed them
+                                                         (additional material) of the DH-corpus.
+into that specific speaker tier. Segments/words              4
+                                                               Current data protection laws require pseudonymisa-
+                                                         tion and anonymisation when working with audio record-
+   2
+     Since May 2023, EXMARaLDA also provides an im-      ings, cf. the EU General Data Protection Regulation
+port option for Whisper JSON format.                     (GDPR) https://gdpr-info.eu/.
+
+                                                     6566
+Figure 2: Example of a resulting EXB transcript in the EXMARaLDA Partitur-Editor. Such transcripts
+were given to the annotators in the correcting task. In this stretch from ZRI1 (interview with speaker 1
+from Zurich), we can see the word “Er” on the tier “orphanedEvents” as well as the word “aber” on both
+speakers’ tiers, as we don’t know which speaker they belong to without listening to the audio.
+
+
+summary, the resulting transcripts should adhere        To obtain measures of the time an annotator spent
+to minimum standards of transcripts that can be         working on a transcript file, we asked them to stop-
+used for variation-linguistic research and that can     watch the time themselves and note it in an Excel
+be archived.                                            sheet.
+Specific instructions for the correction task were:     Before the annotators were given the selected
+  • correct wording and/or spelling                     data, we trained them on about 30 minutes of
+                                                        recordings for transcribing and about 15 minutes
+  • add words that the ASR-system missed (in-           of recordings for correcting. Through this train-
+    cluding hesitation markers and response to-         ing, we expected them to get acquainted with the
+    kens)                                               transcription conventions and the editing tool. This
+                                                        training data was also from the DH-corpus, namely
+  • delete words that do not appear in the audio        interviews from Hausach (HAU1 to HAU4). After
+  • correct (at least roughly) the alignment of the     training, the annotation process took months with
+    segments (so that every word you hear in the        one of the annotators (MP) spending 20 h/month,
+    segment is included – and every word you do         and the other (PR) spending 40 h/month on this
+    not hear is excluded)                               project.
+                                                        The first 20 minutes of the first 8 recording-files
+  • correct for utterances that ended up on the         (DH: HAN1-HAN4 and IBK1-IBK4; see overview in
+    wrong speaker tier                                  Table 2) were split into 5-minute long stretches (±
+The annotators were also given the instruction to       a few seconds) and distributed to the two annota-
+listen to segments maximally two or three times.        tors as shown in Table 2. For these stretches, the
+If a stretch was still unintelligible thereafter, the   annotators were asked to work in one go (if possi-
+annotators should mark it as such (“[?]”) in the        ble – short interruptions were accounted for by the
+transcript. We used this instruction of “diminish-      use of the stopwatch).
+ing marginal utility” to keep the transcript quality    For all subsequent recordings (the rest of HAN and
+constant and to prevent annotators from getting         IBK, BB08, BB09 and SV19 to SV29), the annota-
+trapped in a loop of listening – a sort of trade-off    tors were free in organizing their working time and
+decision between getting as much correctly tran-        the recording stretches themselves as long as they
+scribed words vs. losing time.                          kept track of their working time and the start and
+
+                                                    6567
+Figure 3: Length of audio-stretches that the annotators were free to chose after the first 16. Below each
+item is displayed the stretch number per recording.
+
+
+end times of the part of the recording they were            the data with the direct comparison of transcription
+currently working on. Figure 3 shows an overview            task vs. correction task. The other subset contains
+on the lengths of audio stretches. It seems that            all data except data from the transcription task.
+annotator PR tended to choose longer stretches,             In order to address research question 1 on the ef-
+while annotator MP decided for shorter ones.                ficiency of transcribing vs. correcting ASR-output,
+For the statistical analysis, we chose linear regres-       we took the dataset of the first 16 trials per anno-
+sion modelling (Chambers, 1992) in R Statistical            tator and ran a linear regression model with ratio
+Software (R Core Team, 2022, v4.2.2). Our crite-            as the criterion variable and task, order, place and
+rion variable is the ratio of working time by audio         annotator as the predictor variables.
+length. As predictors we take the task (transcribing        The model, cf. Table 3, indicates that the order in
+vs. correcting), the corpus, the recording place,           which the annotators worked on the transcription
+annotator, and the order in which the annotators            files had a significant effect on the working time.
+worked on specific stretches of the recordings.             The more they worked on the files, the faster they
+                                                            got, cf. Figure 5a. It seems that working on 30
+                   3.    Results                            minutes training material was not enough to get
+Overall, our two annotators worked for 64 hours5            the student assistants acquainted with the task,
+on 9 hours of recordings6 , which is a ratio of             tool, transcription conventions, etc. What we ob-
+7.1 (working-time/audio-time) on average. This              serve here could be a “practice effect”.
+roughly answers our research questions on how               The identity of the annotator was also a significant
+long it takes to get from audio to orthographic tran-       factor for working time. Annotator PR tended to
+scripts. However, there seems to be variation ac-           be faster than annotator MP, cf. Figure 5b. Since
+cording to the individual ratios per corpus, record-        we do not have any measures of transcript qual-
+ing place, transcript-stretch, annotator, and task          ity, we have to assume that PR is either faster in
+as shown in Figure 4 (and potentially the audio             typing, needs less listening, uses fewer lookups
+length of each stretch).                                    in the transcription conventions, performs fewer
+We split the data in two sets. One subset contains          searches on the internet (e.g. for place names
+all the data from the first 16 trials per annotator, i.e.   mentioned in the recording), spends less time on
+                                                            aligning the text to the audio, or is simply less ac-
+   5
+     This is the raw annotation time (exact values are:     curate in her/his work in general.
+2d 16H 0M 1S), excluding time for meetings, extensive       As the research question was whether the task,
+look-ups in the transcription conventions or searches on    i.e. transcribing from scratch or correcting ASR-
+the internet, e.g. for place-names.
+   6                                                        transcripts, has an influence on the working time
+     This number diverges from the one described in
+Section 2. as 7 out of 11 recordings from SV have been
+                                                            (assuming comparable transcript-quality as out-
+annotated at the time of calculating these results. Exact   put), it is worth mentioning that the task did not
+values are: 9H 1M 2S.                                       have a significant effect. The recording place
+
+                                                        6568
+Figure 4: Ratio of working-time by audio-length per annotator and task for each part of recording across
+time, i.e. the order of files being annotated. For the first 16 files (per annotator), the audio-length was
+constant with 5 minutes, cf. Figure 3.
+
+
+                 Factor        Estimate          Std. Error     z                p
+                 (Intercept)  9.4537              0.4913    19.240          < 2e-16      ***
+                 taskT       −0.1105              0.3705    −0.298          0.76780
+                 order       −0.1923              0.0618    −3.115          0.0043       **
+                 placeIBK     0.5344              0.5685     0.940          0.3555
+                 annotatorPR −0.8195              0.3692    −2.220           0.035       *
+
+Table 3: Regression analysis result overview on the transcribing vs. correcting dataset (adjusted R-
+squared: 0.33).
+
+
+
+
+                (a) Order effect plot                                  (b) Annotator effect plot
+
+                Figure 5: Effect plots for order and annotator based on the first 16 trials.
+
+
+                                                   6569
+(Hannover vs. Innsbruck) did not have a signifi-           4.1. Benchmarking
+cant effect either. We have to note here, that the         Benchmarking ASR-output with WER is tradition-
+factors task and place did not have a significant          ally one of the standard evaluation practices in
+effect in our data, but with different place constel-      ASR-research. This makes especially sense,
+lations, such effects might become significant.            when comparing one (state of a) system with an-
+In order to explain the variation in the data fur-         other (state of a) system based on the same (gold-
+ther, we took the subset that included merely data         standard) reference dataset. Here, we could count
+from the correction task and ran a linear regres-          the final transcripts as the reference dataset and
+sion model taking into account the ratio as the cri-       the initial ASR-output as the hypothesis dataset.
+terion variable, and task, order, corpus, annotator        However, we decided against this procedure for
+and audio-length as predictor variables.                   the following reasons: Our final transcripts in-
+The model, cf. Table 4, indicates that working             clude numerous segments marked as “unintelligi-
+time depends on the corpus the data was drawn              ble”, where it is unclear how this should be treated
+from, cf. Figure 6a. Especially data from the cor-         compared to the ASR hypothesis for the same
+pus BB (Deutsche Mundarten: Kreis Böblingen)               segment (error or not?). Quite a number of ut-
+require more work than the corpus DH (Deutsch              terances overlap: while Whisper outputs only one
+Heute). Also data from SV (Südwestdeutschland              tier, we would need to compare that with two
+and Vorarlberg) require more work. One explana-            or more speaker-tiers. The segment boundaries
+tion could be that SV and BB are both interviews           may have changed after correction: it would be
+with the intention to grasp the local speaker’s di-        necessary to identify which segments belong to
+alect, while the focus of the DH-Interviews was            which. We don’t know of a freely available tool
+the local standard-use. A further complication in          that does that.8 Finally, we doubt that the WER
+the transcription process (for humans and a ma-            would help much in evaluating the system itself, as
+chine) of the BB data is the relatively high number        that WER-measure would be strongly influenced
+of speakers (3 or 4) in a very informal and chatty         by the fact that our transcription conventions in-
+setting where the interacting participants seem to         clude hesitation markers and backchannel signals,
+be well acquainted with each other.                        which are extremely rare in Whisper’s output. The
+As for the previous analysis, annotator PR needed          WER would follow this pattern and (over)empha-
+less time for the same amount of recording time,           size such errors.
+cf. Figure 6b. Also the order had a significant ef-        An alternative measure could be the mean proba-
+fect, cf. Figure 6c, however, this result might be         bility (across all recognized words), which is for ex-
+confounded with the effect corpus.                         ample used in the IAIS metric “ASR-quality”, that
+                                                           seems to correlate with WER as shown by Gorisch
+                 4.   Discussion                           et al. (2020). In future, we plan to employ such
+Our results are based on two annotators, which             metrics when combining ASR-system and corpus.
+limits generalizability. Still, they show that tran-
+scribing from scratch and correcting ASR-output            4.2. Qualitative Aspects
+approximately require the same amount of work-             Apart from the quantitative results described
+ing time.7 This result is in line with prior studies,      above, the annotators also reported qualitatively
+e.g. (Goedertier et al., 2000).                            on their subjective impressions regarding the qual-
+So far we did not make direct comparisons of how           ity of the ASR-output and on areas that involved
+much the two versions of a transcript (before cor-         more (or less) correcting work than others, cf. Ta-
+rection vs. after correction) diverge. Such an anal-       ble 5. While the annotators were impressed by
+ysis could also give a hint on how conscientiously         how well the dialectal speech is recognized by the
+an annotator was or how much of a dialect one or           system, quite a bit of correcting work needed to
+the other annotator understood.                            be spent on regions of overlap and errors of the
+Regarding the quality of the ASR-output itself,            speaker diarization. We hope that future devel-
+there are two aspects that we want to address              opments in speech technology will help to reduce
+in the following two sections: Benchmarking and            these errors that are currently hard to quantify.
+some qualitative analyses that might give a hint on        It is also known that ASR-systems such as Whis-
+how to deal with the newest generation of speech           per are trained to produce output with highly nor-
+technology with the intention of using it for the pro-     malized speech. Apart form missing hesitation
+duction of transcripts for non-standard data.              markers, discourse markers, modal particles or
+   7                                                          8
+     Of course, our annotators could also have cheated         We know of the “Benchmark Viewer” from the
+in the correction task by deleting the entire ASR-output   Fraunhofer IAIS in St. Augustin, Germany, which does
+and simply transcribe everything manually, but we as-      segment-mapping before WER calculation, but their tool
+sume that both annotators are trustworthy and followed     (or code) is only for in-house use and is not available
+our instructions.                                          outside the IAIS.
+
+                                                       6570
+                    Factor              Estimate                      Std. Error     z                       p
+                    (Intercept)        9.451                           0.691     13.679                 < 2e-16        ***
+                    corpusBB           8.888                           0.7327    12.131                 < 2e-16        ***
+                    corpusSV           2.0189                          0.7552     2.637                 0.0094         **
+                    annotatorPR       −2.2656                          0.5945    −3.811                 0.0003         ***
+                    order             −0.0787                          0.0244    −3.232                 0.0019         **
+                    audio_length_in_s −0.0004                          0.000 98   0.374                 0.7094
+
+   Table 4: Regression analysis result overview on the correcting dataset (adjusted R-squared: 0.73).
+
+
+
+
+         (a) Corpus effect plot                            (b) Annotator effect plot                        (c) Order effect plot
+
+            Figure 6: Effect plots for corpus, annotator and order for the data of the correction task.
+
+
+backchannels, even the grammar can have under-                           how can we respect that language when it comes
+gone changes. An example is a change in tense                            to fine-tuning a system? Even when it comes to
+from past perfect to simple past. The data from the                      specific words, e.g. “Frönde” (die Fremde, ‘the for-
+corpus SV are rich of instances such as the follow-                      eign’) as used by the same interviewee as above,
+ing (SV-Corpus: Event 00019, 1966), where the                            which word should be chosen for the output:
+interviewee (Ref = reference transcript) reports on
+how things have been formerly. Whisper (Hyp =                            Ref: mein Vater ist  bis   zu 60 Jahre in   die Frönde
+                                                                         Ref: my   father has until    60 years into the foreign
+hypothesis transcript) changes this to simple past,                      gegangen
+i.e. how things were:                                                    gone
+                                                                         ‘Ref: my father has been going abroad until he was 60’
+Ref:   aber das ist  früher   nicht gewesen
+Ref:   but  that has formerly not   been
+‘Ref: but formerly that has not been’                                    Here, even Whisper’s hypothesis contained the
+Hyp:   aber das war früher    nicht so
+                                                                         dialectal word “Frönde” instead of the standard-
+Hyp:   but  that was formerly not   like this                            German word “Fremde”, which is counter-intuitive
+‘Hyp: but formerly that was not like this’                               considering Whisper’s strong tendency towards
+                                                                         normalization.
+The amount of material between “ist” (has) and
+“gewesen” (been) can be quite long, but Whis-
+                                                                             5. Conclusions and Future Work
+per erroneously still produces the grammatical
+change, as in the following example:                                     Our study has shown that, although the output
+                                                                         of a modern ASR system like Whisper is of im-
+Ref: wir sind zuerst natürlich selbstständiger Konsum
+Ref: we have first   of course autonomous      cooperative               pressive quality, it does not yet help to reduce
+gewesen                                                                  the transcription bottleneck for linguistic corpora
+been
+                                                                         as efficiently as one might have hoped. This con-
+‘Ref: at the beginning we have been an autonomous cooperative of
+course’                                                                  firms other researchers’ experience in corpus cu-
+                                                                         ration facing similar challenges in variational lin-
+Hyp:   Wir waren zuerst natürlich selbstständiger Konsum
+Hyp:   we were   first  of course autonomous      cooperative            guistics (Ghyselen et al., 2020) as in interactional
+‘Hyp: first we were an autonomous cooperative of course’                 linguistics (Liesenfeld et al., 2023). At least for the
+                                                                         type of language variation recordings selected for
+Examples like these raise the general question of                        this study, and for the type and precision of tran-
+what is still a variety vs. what is already a lan-                       scription aimed at variation corpora at the AGD,
+guage? And if a variety would count as language,                         the somewhat sobering finding is that correcting
+
+                                                                    6571
+   Stretch    Comment
+   HAN2-1     Speakers are extremely often on the wrong tier. Much overlap.
+   HAN3-2     Again often the wrong tier. The interviewee speaks rather clear.
+   HAN4-1     Little overlap. Missing uhm and yes, as always.
+   HAN4-4     Extremely often wrong tier.
+   IBK1-2     Extremely often overlap.
+   IBK1-3     No opportunity is missed to overlap. On the contrary, the dialect is surprisingly well transcribed.
+   IBK2-4     As above; and the interviewee speaks extremely unclear and quiet.
+   IBK2-1     Again missing uhm and yes in overlap.
+   IBK3-3     The interviewee speaks a lot.
+   IBK3-2     Very often wrong tier; repetitions are almost never detected.
+   IBK4-1     Little talk and little overlap.
+   IBK1-5     The alignment of the last minute was completely off; the first time this kind of error.
+   HAN3-5     More often the wrong tier than in all previous transcripts.
+   HAN4-5     Both speak very clear and in longer sequences.
+   BB08       Correction might have taken longer as more listening was necessary.
+   SV19-1     Despite strong dialect, easy to transcribe because of little overlap.
+   SV22-1     One speaker speaks very unclearly and the interviewer is extremely quiet.
+   SV26-1     Possibly shorter correction time, as much was simply incomprehensible.
+
+                     Table 5: Annotator’s feedback on specific recording stretches.
+
+
+and editing ASR-output takes about the same ef-                              6.    Limitations
+fort as creating the transcriptions “manually” from        Lastly, our study has some limitations. For exam-
+scratch.                                                   ple, we did not keep the data selection and the
+We see two possible conclusions to draw from               configuration of the ASR system constant. With
+that finding: if the transcription bottleneck is the       the fast-evolving technology, we were under some
+problem and ASR the proposed solution as sug-              pressure to make use of the latest implementa-
+gested by Moore (2015), future work could, on              tions, making sure that our annotators work on
+the one hand, focus on improving and optimizing            data with the highest quality possible. Additionally,
+that solution, for instance, by exploiting Whisper’s       the experiment had to fit into the daily workflow of
+prompting mechanism (OpenAI, 2023), by finding             corpus curation – with the aim of getting as many
+other ways of tapping into the finer parametriza-          transcriptions published as possible – we therefore
+tions of the system (e.g. avoid some normal-               did not make annotators work on the same audio
+izations), by applying more or different automatic         twice. We also let the annotators work on con-
+post-processing steps to the ASR result, cf. the           tinuous audios and transcripts as this workflow is
+speaker recognition step described above (Haberl           current standard in corpus transcription and sup-
+et al., 2024), or by adapting the system with our          ported by the current generation of transcription
+own data (requiring, of course, a non-negligible           tools, cf. also Draxler (2023). We did not split
+amount of manual transcription). It would also be          the audio into chunks, which would be possible for
+beneficial if ASR systems gave some processing             low overlap speech. Such chunks are necessary
+options back to the user. For example, removing            for direct comparisons between the quality of the
+response tokens such as ”hmm, mm, mhm, mmm,                ASR-transcript and the corrected transcript (Stol-
+uh, um” from the system’s output, cf. Radford et al.       cke and Droppo, 2017). In future experiments it
+(2023, Appendix C, p. 21), might be useful in some         makes sense to adopt this procedure to obtain re-
+scenarios, but not in others.                              curring patterns of insertions, deletions and sub-
+On the other hand, we may keep the solution as is          stitutions that could go into post-processing ASR-
+and try to adjust or redefine the problem: for some,       output automatically before manual correction.
+or even many, research questions addressed to a            We therefore think that more studies like the
+spoken language corpus, the imperfect output of            present one will help to better understand the op-
+Whisper’s ASR may in fact be sufficient. Where             portunities and limitations of ASR technology in
+it is not, a two-step process could be imagined,           the curation of spoken language corpora.
+where first a generic query is carried out on the
+entire ASR-transcribed corpus, and then only the                       7. Acknowledgements
+results of that query refined manually. This, how-         We would like to thank our two annotators Maja
+ever, would require a very precise understanding           Peer and Paul Rölle for their annotation work and
+of the type and magnitude of different errors in the       for insightful feedback on the data and the ASR
+ASR-output (and this in turn would require manual          performance. Many thanks to Sandra Hansen for
+transcripts for comparison).                               her helpful advice on the statistical analysis.
+
+                                                      6572
+    8.    Bibliographical References                  Armin Haberl, Jürgen Fleiß, Dominik Kowald, and
+                                                        Stefan Thalmann. 2024. Take the atrain. intro-
+                                                        ducing an interface for the accessible transcrip-
+Hervé Bredin. 2023. pyannote.audio 2.1 speaker          tion of interviews. Journal of Behavioral and Ex-
+ diarization pipeline: principle, benchmark, and        perimental Finance, 41.
+ recipe. In Proc. INTERSPEECH 2023, pages
+ 1983–1987.                                           Andreas Liesenfeld, Alianda Lopez, and Mark
+                                                        Dingemanse. 2023. The timing bottleneck:
+John M. Chambers. 1992. Linear models. In Sta-          Why timing and overlap are mission-critical for
+  tistical Models in S. Routledge.                      conversational user interfaces, speech recog-
+                                                        nition and dialogue systems. arXiv preprint
+Steven Coats. 2022. The corpus of british isles         arXiv:2307.15493.
+  spoken english (CoBISE): A new resource of
+  contemporary British and Irish speech. In Pro-      Robert J. Moore. 2015. Automated transcription
+  ceedings of the 6th Digital Humanities in the        and conversation analysis. Research on Lan-
+  Nordic and Baltic Countries Conference, Up-          guage and Social Interaction, 48(3):253–270.
+  psala, Sweden, March 15–18, 2022, pages
+  187–194. RWTH Aachen University.                    OpenAI. 2023. Speech to text – Prompting. Doc-
+                                                       umentation.
+Norbert Dittmar and Christine Paul. 2019.
+ Sprechen im Umbruch. Zeitzeugen erzählen             R Core Team. 2022. R: A Language and Environ-
+ und argumentieren rund um den Fall der Mauer           ment for Statistical Computing. R Foundation
+ im Wendekorpus. Leibniz-Institut für Deutsche          for Statistical Computing, Vienna, Austria.
+ Sprache (IDS), Mannheim.
+                                                      Alec Radford, Jong Wook Kim, Tao Xu, Greg
+Christoph Draxler. 2023. Analysis of transcrip-         Brockman, Christine McLeavey, and Ilya
+ tions using Octra ― a pilot study. In Studien-         Sutskever. 2023. Robust speech recognition
+ texte zur Sprachkommunikation: Elektronische           via large-scale weak supervision.     In Pro-
+ Sprachsignalverarbeitung 2023, pages 17–23.            ceedings of the 40th International Conference
+ TUDpress, Dresden.                                     on Machine Learning, pages 28492–28518.
+                                                        PMLR.
+Yashesh Gaur, Walter S. Lasecki, Florian Metze,
+  and Jeffrey P. Bigham. 2016. The effects of         Thomas Schmidt. 2005.         Computergestützte
+  automatic speech recognition quality on human         Transkription – Modellierung und Visualisierung
+  transcription latency. In Proceedings of the 13th     gesprochener Sprache mit texttechnologischen
+  International Web for All Conference, pages           Mitteln. Peter Lang, Frankfurt am Main, Ger-
+  1–8, New York. Association for Computing Ma-          many.
+  chinery.
+                                                      Thomas Schmidt. 2012. EXMARaLDA and the
+Anne-Sophie Ghyselen, Anne Breitbarth, Melissa          FOLK tools ― two toolsets for transcribing and
+  Farasyn, Jacques Van Keymeulen, and Arjan             annotating spoken language. In Proceedings of
+  van Hessen. 2020. Clearing the transcription          the Eight International Conference on Language
+  hurdle in dialect corpus building: The corpus of      Resources and Evaluation (LREC’12), Istanbul,
+  southern dutch dialects as case study. Frontiers      Turkey. European Language Resources Asso-
+  in Artificial Intelligence, 3:10.                     ciation (ELRA).
+
+Wim Goedertier, Simo Goddijn, and Jean-Pierre         Thomas Schmidt. 2014. The research and teach-
+ Martens. 2000. Orthographic transcription of           ing corpus of spoken german ― FOLK. In
+ the spoken Dutch corpus.     In Proceedings            Proceedings of the Ninth International Confer-
+ of the Second International Conference on              ence on Language Resources and Evaluation
+ Language Resources and Evaluation (LREC                (LREC’14), Reykjavik, Iceland. European Lan-
+ 2000), Athens, Greece. European Language               guage Resources Association (ELRA).
+ Resources Association (ELRA).
+                                                      Ulf-Michael Stift and Thomas Schmidt. 2014.
+Jan Gorisch, Michael Gref, and Thomas Schmidt.          Mündliche Korpora am IDS: vom deutschen
+  2020. Using automatic speech recognition in           Spracharchiv zur Datenbank für gesproch-
+  spoken corpus curation. In Proceedings of             enes Deutsch.         In Melanie Steinle and
+  the Twelfth Language Resources and Evalua-            Franz Josef Berens, editors, Ansichten und Ein-
+  tion Conference, pages 6423–6428, Marseille,          sichten. 50 Jahre Institut für Deutsche Sprache,
+  France. European Language Resources Asso-             pages 360–375. Institut für Deutsche Sprache,
+  ciation.                                              Mannheim, Germany.
+
+                                                  6573
+Andreas Stolcke and Jasha Droppo. 2017. Com-
+  paring human and machine errors in conver-
+  sational speech transcription. arXiv preprint
+  arXiv:1708.08615.
+Christian Zimmer, Heike Wiese, Horst J. Simon,
+ Marianne Zappen-Thomson, Yannic Bracke,
+ Britta Stuhl, and Thomas Schmidt. 2020. Das
+ korpus deutsch in namibia (DNam): Eine
+ ressource für die kontakt-, variations- und sozi-
+ olinguistik. Deutsche Sprache, 48(3):210 – 232.
+
+
+ 9.   Language Resource References
+
+AGD-BB. 1963. Deutsche Mundarten: Kreis
+ Böblingen. Leibniz-Institute for the German Lan-
+ guage. Archive for Spoken German, distributed
+ via the DGD, Database for Spoken German.
+ PID http://hdl.handle.net/10932/00-0332-BD34-
+ 1B74-2701-E.
+AGD-DH. 2006. Deutsch heute. Leibniz-Institute
+ for the German Language. Archive for Spo-
+ ken German, distributed via the DGD, Database
+ for Spoken German.          PID http://hdl.han-
+ dle.net/10932/00-0439-7224-E314-7301-1.
+AGD-SV. 1963. Deutsche Mundarten: Südwest-
+ deutschland und Vorarlberg. Leibniz-Institute
+ for the German Language. Archive for Spo-
+ ken German, distributed via the DGD, Database
+ for Spoken German.          PID http://hdl.han-
+ dle.net/10932/00-0332-CC09-D434-B301-0.
+SV-Corpus: Event 00019. 1966. SV–_E_00019.
+ Leibniz-Institute for the German Language.
+ Archive for Spoken German, distributed via
+ the DGD, Database for Spoken German.
+ PID http://hdl.handle.net/10932/00-0332-CC14-
+ DBF4-D501-4.
+
+
+
+
+                                                 6574
+

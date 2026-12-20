@@ -1,0 +1,230 @@
+
+reazon-research/reazonspeech · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+reazon-research
+/
+reazonspeech
+Like
+144
+Follow
+Reazon Human Interaction Lab
+100
+Tasks:
+Automatic Speech Recognition
+Languages:
+Japanese
+Size:
+10M<n<100M
+License:
+other
+Dataset card
+Files
+Files and versions
+ Xet 
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+Dataset Summary
+Disclaimer
+Dataset Format
+Access the older versions
+License
+		Dataset Card for ReazonSpeech
+		Dataset Summary
+This dataset contains a diverse set of natural Japanese speech, collected
+from terrestrial television streams. It contains more than 35000 hours of
+audio.
+Paper: 
+ReazonSpeech: A Free and Massive Corpus for Japanese ASR
+		Disclaimer
+TO USE THIS DATASET, YOU MUST AGREE THAT YOU WILL USE THE DATASET
+SOLELY FOR THE PURPOSE OF JAPANESE COPYRIGHT ACT ARTICLE 30-4.
+		Dataset Format
+Audio files are available in FLAC format, sampled at 16000 hz.
+Each audio file is accompanied with a transcription.
+{
+    'name': '000/0000000000000.flac',
+    'audio': {
+        'path': '/path/to/000/0000000000000.flac',
+        'array': array([ 0.01000000,  ...], dtype=float32),
+        'sampling_rate': 16000
+    },
+    'transcription': '今日のニュースをお伝えします。'
+}
+We provide 5 different dataset sizes. Here is the list of available
+sizes and their approximate recording hours.
+Name
+Size
+Hours
+tiny
+600MB
+8.5 hours
+small
+6GB
+100 hours
+medium
+65GB
+1000 hours
+large
+330GB
+5000 hours
+all
+2.3TB
+35000 hours
+You can access this dataset through Hugging Face 
+datasets
+ library.
+from datasets import load_dataset
+ds = load_dataset("reazon-research/reazonspeech", "all", trust_remote_code=True)
+		Access the older versions
+If you want to access the older versions of ReazonSpeech corpus,
+you can use the following tags.
+Name
+Size
+Hours
+small-v1
+350MB
+5 hours
+medium-v1
+22GB
+300 hours
+all-v1
+1TB
+19000 hours
+		License
+CDLA-Sharing-1.0
+TO USE THIS DATASET, YOU MUST AGREE THAT YOU WILL USE THE DATASET
+SOLELY FOR THE PURPOSE OF JAPANESE COPYRIGHT ACT ARTICLE 30-4.
+ Copy to bucket
+More actions
+Downloads last month
+1,131
+Homepage:
+research.reazon.jp
+GitHub:
+github.com
+Total file size:
+9.39 kB
+ Models trained or fine-tuned on 
+reazon-research/reazonspeech
+yky-h/japanese-hubert-base
+Feature Extraction
+•
+ 94.4M
+•
+Updated
+Dec 15, 2025
+•
+ 37.5k
+•
+ 6
+prj-beatrice/japanese-hubert-base-phoneme-ctc-v4
+Automatic Speech Recognition
+•
+ 94.4M
+•
+Updated
+Oct 6, 2025
+•
+ 20.3k
+•
+ 5
+reazon-research/japanese-wav2vec2-large-rs35kh
+Automatic Speech Recognition
+•
+ 0.3B
+•
+Updated
+Nov 29, 2024
+•
+ 13.6k
+•
+ 4
+prj-beatrice/japanese-hubert-base-phoneme-ctc-v2
+Automatic Speech Recognition
+•
+ 94.4M
+•
+Updated
+Sep 23, 2025
+•
+ 12.3k
+•
+ 4
+nvidia/parakeet-tdt_ctc-0.6b-ja
+Automatic Speech Recognition
+•
+Updated
+Feb 18, 2025
+•
+ 10.8k
+•
+ 73
+reazon-research/japanese-wav2vec2-large
+Feature Extraction
+•
+ 0.3B
+•
+Updated
+Nov 25, 2024
+•
+ 10.1k
+Browse 64 models trained on this dataset
+ Space using 
+reazon-research/reazonspeech
+1
+📉
+aka7774/reazonspeech
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

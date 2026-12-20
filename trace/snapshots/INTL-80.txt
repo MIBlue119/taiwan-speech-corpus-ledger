@@ -1,0 +1,788 @@
+                            Cheap, Fast and Good Enough:
+              Automatic Speech Recognition with Non-Expert Transcription
+
+                                    Scott Novotney and Chris Callison-Burch
+                                    Center for Language and Speech Processing
+                                             Johns Hopkins University
+                                      snovotne@bbn.com ccb@jhu.edu
+
+
+
+                           Abstract                         et al., 2009). In this paper we focus on reducing the
+                                                            cost of transcribing conversational telephone speech
+         Deploying an automatic speech recognition          (CTS) data. Previous measurements of Mechanical
+         system with reasonable performance requires        Turk stopped at agreement/disagreement with pro-
+         expensive and time-consuming in-domain
+         transcription. Previous work demonstrated
+                                                            fessional annotation. We take the next logical step
+         that non-professional annotation through           and measure performance on systems trained with
+         Amazon’s Mechanical Turk can match pro-            non-professional transcription.
+         fessional quality. We use Mechanical Turk             Mechanical Turk is an online labor market where
+         to transcribe conversational speech for as         workers (or Turkers) perform simple tasks called
+         little as one thirtieth the cost of professional   Human Intelligence Tasks (HITs) for small amounts
+         transcription. The higher disagreement of
+                                                            of money – frequently as little as $0.01 per HIT.
+         non-professional transcribers does not have
+         a significant effect on system performance.        Since HITs can be tasks that are difficult for com-
+         While previous work demonstrated that              puters, but easy for humans, they are ideal for nat-
+         redundant transcription can improve data           ural language processing tasks (Snow et al., 2008).
+         quality, we found that resources are better        Mechanical Turk has even spawned a business that
+         spent collecting more data. Finally, we            specializes in manual speech transcription.2
+         describe a quality control method without             Automatic speech recognition (ASR) of conver-
+         needing professional transcription.
+                                                            sational speech is an extremely difficult problem.
+                                                            Characteristics like rapid speech, phonetic reduc-
+1       Introduction                                        tions and speaking style limit the value of non-CTS
+                                                            data, necessitating in-domain transcription. Even a
+Successful speech recognition depends on huge in-
+                                                            few hours of transcription is sufficient to bootstrap
+vestments in data collection. Even after training on
+                                                            with unsupervised methods like self-training (Lamel
+2000+ hours of transcribed conversational speech,
+                                                            et al., 2002). The speech community has built ef-
+over a billion words of language modeling text, and
+                                                            fective downstream solutions for the past twenty
+hand-crafted pronunciation dictionaries, state of the
+                                                            years despite imperfect recognition. In topic clas-
+art systems still have an error rate of around 15%
+                                                            sification, 90% accuracy is possible on conversa-
+for English (Prasad et al., 2005) Transcribing the
+                                                            tional data even with 80%+ word error rate (WER)
+large volumes of data required for Large Vocabulary
+                                                            (Gillick et al., 1993). Other successful tasks in-
+Continuous Speech Recognition (LVCSR) of new
+                                                            clude information retrieval from speech (Miller et
+languages appears prohibitively expensive. Recent
+                                                            al., 2007) and spoken dialogue processing (Young et
+work has shown that Amazon’s Mechanical Turk1
+                                                            al., 2007). Inexpensive transcription would quickly
+can be used to cheaply create data for other natu-
+                                                            open new languages or domains (like meeting or lec-
+ral language processing applications (Snow et al.,
+                                                            ture data) for automatic speech recognition.
+2008; Zaidan and Callison-Burch, 2009; McGraw
+    1                                                         2
+        http://www.mturk.com                                      http://castingwords.com/
+    In this paper, we make the following points:          transcripts exhibited almost no degradation in per-
+                                                          formance, although discrimanitve training was sen-
+    • Quality control isn’t necessary as a system built   sitive to transcription errrors.
+      with non-professional transcription is only 6%
+                 1
+      worse for 30 the cost of professional transcrip-    3       Experiment Description
+      tion.
+                                                          3.1      Corpora
+    • Resources are better spent collecting more data
+      than improving data quality.                        We conducted most experiments on a twenty hour
+                                                          subset of the English Switchboard corpus (Godfrey
+    • Transcriber skill can be accurately estimated       et al., 1992) where two strangers converse about
+      without gold standard data.                         an assigned topic. We used two sets of transcrip-
+                                                          tion as our gold standard: high quality transcription
+2    Related Work                                         from the LDC and those following the Fisher quick
+Research into Mechanical Turk by the NLP commu-           transcription guidelines (Kimball et al., 2004) pro-
+nity has largely focused on comparing the quality of      vided by a professional transcription company. All
+annotations produced by non-expert Turkers against        English ASR models were tested with the carefully
+annotations created by experts. Snow et al. (2008)        transcribed three hour Dev04 test set from the NIST
+conducted a comprehensive study across a variety of       HUB5 evaluation.3 A 75k word lexicon taken from
+NLP tasks. They showed that high agreement could          the EARS Fisher training corpus covers the LDC
+be reached with gold-standard expert annotation for       training data and has a test OOV rate of 0.18%.
+these tasks through a weighted combination of ten            We also conducted experiments in Korean and
+redundant annotations produced by Turkers.                collected Hindi and Tamil data from the Callfriend
+   Callison-Burch (2009) showed similar results for       corpora 4 . Participants were given a free long dis-
+machine translation evaluation, and further showed        tance phone call to talk with friends or family in
+that Turkers could accomplish complex tasks like          their native language, although English frequently
+translating Urdu or creating reading comprehension        appears. Since Callfriend was originally intended
+tests.                                                    for language identification, only the 27 hour Korean
+   McGraw et al. (2009) used Mechanical Turk to           portion has been transcribed by the LDC.
+improve an English isolated word speech recognizer
+                                                          3.2      LVCSR System
+by having Turkers listen to a word and select from
+a list of probable words at a cost of $20 per hour of     We used Byblos, a state-of-the-art multi-pass
+transcription.                                            LVCSR system with state-clustered Gaussian tied-
+   Marge et al. (2010) collected transcriptions of ver-   mixture acoustic models and modified Kneser-Ney
+bal instructions to robots with clean speech. By us-      smoothed language models (Prasad et al., 2005).
+ing five duplicate transcriptions, the average tran-      While understanding the system details is not essen-
+scription disagreement with experts was reduced           tial for this work, we provide a brief description for
+from 4% to 2%.                                            completeness.
+   Previous efforts at reducing the cost of transcrip-       Recognition begins with cepstral feature extrac-
+tion include the EARS Fisher project (Cieri et al.,       tion using concatenated frames with cepstral mean
+2004), which collected 2000+ hours of English CTS         subtraction and HLDA to reduce the feature dimen-
+data – an order of magnitude more than had previ-         sion space. Vocal track length normalization fol-
+ously been transcribed. To speed transcription and        lows. Decoding then requires three passes: a fast
+lower costs, Kimball et al. (2004) created new tran-      forward pass with coarse one-gaussian-per-phone
+scription guidelines and used automatic segmenta-         models and bigram LM followed by a backward pass
+tion. These improved the speed of transcription from      with triphone models and a trigram LM to generate
+fifty times real time to six times real time, and made        3
+                                                              http://www.itl.nist.gov/iad/mig/tests/
+it cost effective to transcribe 2000 hours at an aver-    ctr/1998/current-plan.html
+                                                            4
+age of $150 per hour. Models trained on the faster            http://www.ldc.upenn.edu/CallFriend2/
+                                                                                    Average Turker Transcription Productivity for English
+word confusion lattices. The lattices are rescored                                                                       Mean Turker Productivity 12xRT
+with a more powerful quinphone cross-word acous-
+                                                                              100
+tic model and trigram LM to extract the one best out-
+put. These three steps are repeated after unsuper-                            80
+
+
+
+
+                                                                                                                                                          Typical High Quality Speed
+vised speaker adaptation with constrained MLLR.
+
+
+
+                                                                                          Fisher QuickTrans Speed
+                                                          Number of Turkers
+Decoding is around ten times real time.                                       60
+
+
+3.3    Transcription Task                                                     40
+
+Using language-independent speaker activity detec-
+tion models, we segmented each ten minute conver-                             20
+
+sation into five second utterances, greatly simplify-
+ing the transcription task (Roy and Roy, 2009). Ut-                           0
+
+terances were assigned in batches of ten per HIT and                                  0                             10        20        30        40                            50     60
+
+played with a simple flash player with a text box for                                                               Transcription time / Utterance length (xRT)
+entry. All non-empty HITs were approved and we
+                                                         Figure 1: Histogram of per-turker transcription rate for
+did not award bonuses except as described in Sec-
+                                                         twenty hours of English CTS data. Historical estimates
+tion 5.1.                                                for high quality transcription are 50xRT. The 2004 Fisher
+                                                         transcription effort achieved 6xRT and the average here
+3.4    Measuring Annotation Quality                      is 11xRT.
+The usefullness of the transcribed data is ultimately
+measured by how much it benefits a speech recogni-
+                                                         disagreement was nearly identical at 18%, although
+tion system. Factors that inflate disagreement (word
+                                                         a few Turkers complained about the low pay.
+error rate) between Turkers and professionals do not
+                                                            Using this price, we then paid for the full twenty
+necessarily impact system performance. These in-
+                                                         hours to be redundantly transcribed three times.
+clude typographical mistakes, transcription incon-
+                                                         1089 Turkers participated in the task at an incoming
+sistencies (like improperly marking hesitations or
+                                                         rate of 10 hours of transcription per day. On aver-
+the many variations of um) and spelling variations
+                                                         age, each Turker transcribed 30 utterance (earning
+(geez or jeez are both valid spellings). Addition-
+                                                         15 cents) at an average professional disagreement of
+ally, the gold standard is itself imperfect, with typ-
+                                                         23%. Transcribing one minute of audio required an
+ical estimates of professional disagreement around
+                                                         average eleven minutes of effort (denoted 11xRT).
+five percent. Therefore, we judge the quality of Me-
+                                                         63 workers transcribed more than one hundred ut-
+chanical Turk data by comparing the performance
+                                                         terances and one prolific worker transcribed 1223
+of one LVCSR system trained on Turker annotation
+                                                         utterances.
+and another trained on professional transcriptions of
+the same dataset.                                        4.1                    Comparing Non-Professional to
+                                                                                Professional Transcription
+4     Establishing Best Practices with English
+      Switchboard                                        Table 1 details the results of different selection
+                                                         methods for redundant transcription. For each
+As an initial test to see how cheaply conversational     method of selection, we build an acoustic and lan-
+data could be transcribed, we uploaded one hour of       guage model and report WER on the heldout test set
+test data from Hub5 Dev04. We first paid $0.20           (transcribed at very high accuracy).
+per HIT ($0.02 per utterance). This test finished           We first randomly selected one of the three tran-
+quickly, and we measured the average disagreement        scriptions per utterance (as if the data were only tan-
+with professionals at 17%. Next, we reduced pay-         scribed once) and repeated this three times with little
+ment to $0.10 per HIT and disagreement was again         variance. Selecting utterances randomly by Turker
+17%. Finally, we pushed the price down to $0.05          performed similarly. Performance of an LVCSR sys-
+per HIT or $5 per hour of transcription and again        tem trained on the non-professional transcription de-
+                        Disagreement                       4.2           Combining with External Sources
+      Transcription                     ASR WER
+                         with LDC
+    Random Utterance        23%           42.0%            While in-domain speech transcription is typically
+     Random Turker          20%           41.4%            the only effective way to improve the acoustic
+     Oracle Utterance       13%           40.9%            model, out-of-domain transcripts tend to be use-
+      Oracle Turker         18%           41.1%
+                                                           ful for language models of conversational speech.
+       Contractor           < 5%          39.6%
+          LDC                 -           39.5%            Broadcast News (BN) transcription is particularly
+Table 1: Quality of Non-Professional Transcription on      well suited for English Switchboard data as the top-
+20 hours of English Switchboard. Even though dis-          ics tend to cover news items like terrorism or pol-
+agreement for random selection without quality control     itics. We built a small one million word language
+has 23% disagreement with professional transcription, an   model (to simulate a resource-poor language) and
+ASR system trained on the data is only 2.5% worse than     interpolated it with varying amounts of LDC or Me-
+using LDC transcriptions. The upper bound for quality      chanical Turk transcriptions. Figure 2 details the re-
+control (row 3) recovers only 50% of the total loss.
+                                                           sults.
+
+                                                                                          Improving the Language Model
+                                                                                   (All decodes with a fixed 16 hour LDC acoustic model)
+
+grades by only 2.5% absolute (6% relative) despite                     48%    ●
+                                                                                                                                MTurk only
+                                                                                                                                LDC Only
+a disagreement of 23%. This is without any quality                            ●
+                                                                                                                                MTurk + 1M BN
+                                                                                                                                LDC + 1M BN
+control besides throwing out empty utterances. The                     46%                    ●
+
+
+degradation held constant as we swept the amount                                              ●           0.8% Average Degradation
+
+
+of training data frome one to twenty hours. Bot                        44%                                     ●
+
+
+
+                                                            Test WER
+the acoustic and language models exhibited the log-                                                            ●
+
+
+
+linear relationship between WER and the amount of                      42%
+                                                                                                                               ●
+
+                                                                                                                               ●
+training data. Independent of the amount of training                          1M word BN LM Initial WER
+                                                                                                                                                ●
+
+
+data, the acoustic model degraded by a nearly con-                     40%
+                                                                              ●               ●
+                                                                                                                                                ●
+                                                                              ●               ●                ●
+
+stant 1.7% and the language model by 0.8%.                                                                     ●
+                                                                                                                               ●                ●
+
+                                                                                                                               ●
+
+                                                                       38%
+                                                                                                                                                ●
+                                                                                                          0.6% Average Degradation
+
+   To evaluate the benefit of multiple transcriptions,                       10K            20K               40K             80K          160K
+we built two oracle systems. The Turker oracle                                         Words of Transcription for Training (log scale)
+ranks Turkers by the average error rate of their tran-
+scribed utterances against the professionals and se-       Figure 2: WER with a varied amount of LM training data
+                                                           and a fixed 16hr acoustic model. MTurk transcription de-
+lects utterances by Turker until the twenty hours is
+                                                           grades WER by 0.8% absolute across LM size. When in-
+covered (Section 4.3 discusses a fair way to rank          terpolated with 1M words of broadcast news, this degra-
+Turkers). The utterance oracle selects the best of         dation shrinks to 0.6%.
+the three different transcriptions per utterance. The
+best of the three Turkers per utterance wrote the best
+                                                           4.3           The Value of Quality Control
+transcription two thirds of the time.
+                                                           With a fixed transcription budget, should one even
+   The utterance oracle only recovered half of the         bother with redundant transcription to improve an
+degradation for using non-professional transcrip-          ASR system? To find out, we transcribed 40 addi-
+tion. Cutting the disagreement in half (from 23%           tional hours of Switchboard using Mechanical Turk.
+to 13%) reduced the WER gap by about half (from            Disagreement to the LDC transcriptions was 24%,
+2.5% to 1%). Using the standard system combi-              similar to the initial 20 hours. The two percent
+nation algorithm ROVER (Fiscus, 1997) to com-              degradation of test WER when using Mechanical
+bine the three transcriptions per utterance only re-       Turk compared to LDC held up with 40 and 60 hours
+duced disagreement from 23% to 21%. While previ-           of training.
+ous work benefited from combining multiple anno-              Given a fixed budget of 60 hours of transcription,
+tations, this task shows little benefit.                   we compared the quality of 20 hours transcribed
+three times to 60 hours transcribed once. The best
+                                                                                  Comparing Cost of Reducing WER
+we could hope to recover from the three redundant                           Test WER with 20−60 hours of Switchboard Transcription
+transcriptions is the utterance oracle. Oracle and                   45
+
+singly transcribed data had 13% and 24% disagree-
+ment with LDC respectively. System performance                                                                          ●
+was 40.9% with 20 hours of the former and 37.6%                      40
+with 60 hours of the latter. Even though perfect
+                                                          Test WER
+                                                                                                                                   ●
+selection cuts disagreement in half, three times as
+much data helps more.
+                                                                     35                                                                  ●
+   The 2004 Fisher effort averaged a price of $150
+per hour of English CTS transcription. The company                                                            MTurk − $5/hr
+                                                                                                              Mturk w/Oracle QC − $15/hr
+                                                                                                              Casting Words − $90/hr
+CastingWords produces high quality (Passy, 2008)                                                          ●   Private Contractor − $150/hr
+
+English transcription for $90 an hour using Mechan-                  30
+ical Turk by a multi-pass process to collect and clean                    100    200         500      1000      2000          5000      10000
+Turker-provided transcripts. While we did not use
+                                                                                 Total Cost (Dollars) to Collect Data (log scale)
+their service, we assume it is of comparable qual-
+ity to the private contractor used earlier. The price    Figure 3: Historical cost estimates are $150 per hour of
+for LDC transcription is not comparable here since       transcription (blue cirlces). The company Casting Words
+                                                         uses Turkers to transcribe English at $90 per hour which
+it was intended for more precise linguistic tasks. Ex-
+                                                         we estimated to be high quality (green triangles). Tran-
+trapolating from Figure 3, the entire 2000 Fisher cor-   scription without quality control on Mechanical Turk (red
+pus could be transcribed using Mechanical Turk at        squares) is drastically cheaper at $5 per hour. With a fixed
+the same cost of collecting 60 hours of professional     budget, it is better to transcribe more data at lower qual-
+transcription.                                           ity than to improve quality. Contrast the oracle WER for
+                                                         20 hours transcribed three times (red diamond) with 60
+5     Collection in Other Languages                      hours transcribed once (bottom red square).
+To test the feasability of improving low-resource
+languages, we attempted to collect transcriptions for
+Korean, Hindi, Tamil CTS data. We built an LVCSR
+system in Korean since it is the only one with refer-    quite successful as two referred Turkers contributed
+ence LDC transcriptions to use as a test set.            over 80% of the total transcription (at a cost of $25
+                                                         per hour instead of $20). We collected three hours of
+5.1    Korean
+                                                         transcriptions after five weeks, paying eight Turkers
+Korean is spoken by roughly 78 million speakers          $113 at a transcription rate of 10xRT.
+world wide and is written in Hangul, a phonetic or-
+thography, although Chinese characters frequently           Average Turker disagreement to the LDC refer-
+appear in written text. Since Korean has essen-          ence was 17% (computed at the character level). Us-
+tially arbitrary spacing (Chong-Woo et al., 2001),       ing these transcripts to train an LVCSR system in-
+we report Phoneme Error Rate (PER) instead of            stead of those provided by LDC degraded PER by
+WER, which would be unfairly penalized. Both be-         0.8% from 51.3% to 52.1%. For comparison, a sys-
+have similarly as system performance improves. For       tem trained on the entire 27 hours of LDC data had
+comparison, an English WER of 39.5% has a PER            41.2% PER.
+of 34.8%.
+   We uploaded ten hours of audio to be transcribed         Although performance seems poor, it is suffi-
+once, again segmented into short snippets. Tran-         ciently good to bootstrap with acoustic model self-
+scription was very slow at first and we had to pay       training (Lamel et al., 2002). The language model
+$0.20 per HIT to attract workers. We posted a sepa-      can be improved by finding ‘conversational’ web
+rate HIT to refer Korean transcribers, paying a 25%      text found with n-gram queries extracted from the
+bonus of the income earned by referrals. This was        three hours of transcripts (Bulyko et al., 2003).
+5.2    Hindi and Tamil
+                                                                                                 Distribution of Turker Skill
+As a feasability experiment, we collected one hour
+                                                                                           25%
+of transcription in Hindi and Tamil, paying $20                                           23%
+
+per hour of transcription. Hindi and Tamil tran-
+scription finished in eight days, perhaps due to the
+high prevalence of Turkers in India (Ipeirotis, 2008).
+
+
+                                                                     Normalized Density
+While we did not have any professional reference,
+                                                                                                                  Estimated Against Professionals
+Hindi speaking colleagues viewed some of the data                                                                 Estimated Against Other Turkers
+
+
+and pointed out errors in English transliteration, but
+overall quality appeared fine. The true test will be to
+build an LVCSR system and report WER.
+
+6     Quality Control sans Quality Data
+                                                                     0% 10%                       30%       50%        70%           90%
+Although we have shown that redundantly transcrib-
+                                                                    Average Disagreement of Transcribed Utterances by Each Turker
+ing an entire corpus gives little gain, there is value in
+some amount of quality control. We could improve
+system performance by only rejecting Turkers with           Figure 4: Each Turker was judged against professional
+high disagreement, similar to confidence selection          and non-professional reference and assigned an overall
+for active learning or unsupervised training (Ma and        disagreement. The distribution of Turker disagreement
+Schwartz, 2008). But if we are transcribing a truly         follows a gamma distribution, with a tight cluster of av-
+                                                            erage Turkers and a long-tail of bad Turkers. Estimat-
+new domain, there is no gold-standard data to use as
+                                                            ing with non-professionals (even though the reference is
+reference, so we must estimate disagreement against         23% wrong on average) is surprisingly well matched to
+errorful reference. In this section we provide a prac-      professional estimate. Turker estimation over-estimated
+tical use for quality control without gold standard         disagreement by only 2%.
+reference data.
+
+6.1    Estimating Turker Skill                              professionals. For each Turker, we started by ran-
+Using the twenty hour English transcriptions from           domly selecting one utterance and computed the
+Section 4, we computed disagreement for each                non-professional disagreement. We compared the
+Turker against the professional transcription for all       estimate to the true professional disagreement over
+utterances longer than four words. Note that each           all of the utterances and repeatedly sample 20 times.
+utterance was transcribed by three random turkers,          Then we increased the number of utterances used to
+so there is not one set of utterances which were tran-      estimate non-professional disagreement until all ut-
+scribed by all turkers. Each Turker transcribed a dif-      terances by that Turker are selected.
+ferent, partially overlapping, subset of the data.             Figure 5 shows a boxplot of the differences of
+   For a particular Turker, we estimated the disagree-      non-professional to professional disagreement on all
+ment with other Turkers by using the two other tran-        utterances. As few as fifteen utterances need to be
+scripts as reference and taking the average. Fig-           redundantly transcribed to accurately estimate three
+ure 4 shows the density estimate of Turker disagree-        out of four Turkers within 5% of the professional
+ment when calculated against professional and non-          disagreement.
+professional transcription. On average, the non-
+professional estimate was 3% off from the profes-           6.2   Finding the Right Turkers
+sional disagreement.                                        Since we can accurately predict a Turker’s skill with
+   Given that non-professional disagreement is a            as few as fifteen utterances on average, we can rank
+good estimate of professional disagreement over all         Turkers by their professional and non-professional
+of a Turker’s utterances, we wondered how few               disagremeents. By thresholding on disagreement,
+needed to be redundantly transcribed by other non-          we can either select good turkers or equivalently re-
+                                                                                                                                                                                                                                                                     +
+                                                                                    Quickly Estimating Disagreement                                                                         Rating Turkers: Professional v. Non−Professional
+                                                                                                                                                                                                        Threshold at Mean Disagreement of 23.17%
+
+
+
+
+    Difference from Professional Estimation on All Utterances
+                                                                30%
+                                                                                                                                                                                            Incorrect Reject                                             Correct Reject
+                                                                                                                                                                                      1.0   12.5%                                                              25.46%+
+                                                                                                                      Maximum
+
+
+
+
+                                                                                                                                          Turker Disagreement against other Turkers
+                                                                                                                  Third Quartile
+
+                                                                25%                                                     Median
+                                                                                                                                                                                      0.8
+                                                                                                                  First Quartile                                                                                                                   ++
+                                                                                                                                                                                                        +
+                                                                                                                      Minimum
+                                                                20%                                                                                                                                                                          +++
+                                                                                                                                                                                      0.6                                                 + +
+                                                                                                                                                                                                                    +                 + + + +
+                                                                                                                                                                                                                          +                +
+                                                                15%                                                                                                                                                             + ++++ +++ +
+                                                                                                                                                                                                                                      ++++ + +
+                                                                                                                                                                                                                                     ++
+                                                                                                                                                                                                                 + + +++++       ++
+                                                                                                                                                                                                                                  ++
+                                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                                   ++
+                                                                                                                                                                                                                   +         ++++   ++
+                                                                                                                                                                                                                                   + ++  +
+                                                                                                                                                                                      0.4                          +++++ +++++
+                                                                                                                                                                                                                             ++
+                                                                                                                                                                                                                                 ++
+                                                                                                                                                                                                                                +++
+                                                                                                                                                                                                                                  ++++ +
+                                                                                                                                                                                                        ++++ ++
+                                                                                                                                                                                                               ++
+                                                                                                                                                                                                              ++   ++  ++ ++
+                                                                                                                                                                                                                          ++ +
+                                                                                                                                                                                                                             +++++ +++
+                                                                10%                                                                                                                                          +  ++
+                                                                                                                                                                                                                 + +
+                                                                                                                                                                                                                   ++
+                                                                                                                                                                                                                    ++
+                                                                                                                                                                                                                     +++++
+                                                                                                                                                                                                                         +++
+                                                                                                                                                                                                                           +++
+                                                                                                                                                                                                                             ++
+                                                                                                                                                                                                                              +
+                                                                                                                                                                                                   + ++    +++++
+                                                                                                                                                                                                               +
+                                                                                                                                                                                                               +  ++
+                                                                                                                                                                                                                   ++
+                                                                                                                                                                                                                    +++
+                                                                                                                                                                                                                      ++
+                                                                                                                                                                                                                     ++ ++
+                                                                                                                                                                                                                         +
+                                                                                                                                                                                                                        ++++++++ ++
+                                                                                                                                                                                                                           +
+                                                                                                                                                                                                                           + +++
+                                                                                                                                                                                                       ++
+                                                                                                                                                                                                        ++
+                                                                                                                                                                                                         + ++
+                                                                                                                                                                                                            ++
+                                                                                                                                                                                                             +
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                              ++
+                                                                                                                                                                                                               +
+                                                                                                                                                                                                               +
+                                                                                                                                                                                                                +
+                                                                                                                                                                                                                +
+                                                                                                                                                                                                                +
+                                                                                                                                                                                                                +
+                                                                                                                                                                                                                 +
+                                                                                                                                                                                                                 +
+                                                                                                                                                                                                                 +
+                                                                                                                                                                                                                 +++
+                                                                                                                                                                                                                  +
+                                                                                                                                                                                                                  +
+                                                                                                                                                                                                                  +
+                                                                                                                                                                                                                  +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                    +
+                                                                                                                                                                                                                    +
+                                                                                                                                                                                                                    +
+                                                                                                                                                                                                                    +
+                                                                                                                                                                                                                    +
+                                                                                                                                                                                                                     +
+                                                                                                                                                                                                                     +
+                                                                                                                                                                                                                     +
+                                                                                                                                                                                                                     +
+                                                                                                                                                                                                                     +
+                                                                                                                                                                                                                      +
+                                                                                                                                                                                                                      +
+                                                                                                                                                                                                                      +
+                                                                                                                                                                                                                      +
+                                                                                                                                                                                                                       +
+                                                                                                                                                                                                                       ++
+                                                                                                                                                                                                                       ++
+                                                                                                                                                                                                                        +
+                                                                                                                                                                                                                        +
+                                                                                                                                                                                                                        +
+                                                                                                                                                                                                                         +
+                                                                                                                                                                                                                         +
+                                                                                                                                                                                                                         + ++
+                                                                                                                                                                                                                            + + +
+                                                                                                                                                                                            Correct + ++
+                                                                                                                                                                                                     ++
+                                                                                                                                                                                                      + ++
+                                                                                                                                                                                                        +   ++
+                                                                                                                                                                                                           ++
+                                                                                                                                                                                                           ++
+                                                                                                                                                                                                           + + ++
+                                                                                                                                                                                                              ++
+                                                                                                                                                                                                             ++
+                                                                                                                                                                                                              +++ +
+                                                                                                                                                                                                                 ++
+                                                                                                                                                                                                                 + +
+                                                                                                                                                                                                                   ++
+                                                                                                                                                                                                                    +++
+                                                                                                                                                                                                                     +++
+                                                                                                                                                                                                                       +++++
+                                                                                                                                                                                                      ++++++   +++
+                                                                                                                                                                                                                 +++
+                                                                                                                                                                                                                  + ++++                    +
+                                                                                                                                                                                                    Accept
+                                                                                                                                                                                                      ++ ++ ++                                          Incorrect Accept
+                                                                                                                                                                                      0.2   57.54%+++
+                                                                                                                                                                                                    ++ +++
+                                                                                                                                                                                                       ++
+                                                                                                                                                                                                       + +
+                                                                                                                                                                                                         ++
+                                                                                                                                                                                                          +
+                                                                                                                                                                                                          ++
+                                                                                                                                                                                                          ++
+                                                                                                                                                                                                           +++
+                                                                                                                                                                                                            ++
+                                                                                                                                                                                                            ++++
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                              +++
+                                                                                                                                                                                                                +
+                                                                                                                                                                                                                ++
+                                                                                                                                                                                                                ++
+                                                                                                                                                                                                                  +
+                                                                                                                                                                                                                 ++
+                                                                                                                                                                                                                 ++
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                   +
+                                                                                                                                                                                                                    ++
+                                                                                                                                                                                                                     +++
+                                                                                                                                                                                                                   ++
+                                                                                                                                                                                                   + +++++ +++                                                     4.5%
+                                                                5%                                                                                                                              +  +
+                                                                                                                                                                                                   +
+                                                                                                                                                                                                   ++
+                                                                                                                                                                                                    +
+                                                                                                                                                                                                    ++
+                                                                                                                                                                                                     +
+                                                                                                                                                                                                     +
+                                                                                                                                                                                                     +
+                                                                                                                                                                                                      +
+                                                                                                                                                                                                      +
+                                                                                                                                                                                                      +
+                                                                                                                                                                                                      +
+                                                                                                                                                                                                       +
+                                                                                                                                                                                                       +
+                                                                                                                                                                                                       +
+                                                                                                                                                                                                       +
+                                                                                                                                                                                                        +
+                                                                                                                                                                                                        +
+                                                                                                                                                                                                        +
+                                                                                                                                                                                                        +
+                                                                                                                                                                                                         +
+                                                                                                                                                                                                         +
+                                                                                                                                                                                                         ++
+                                                                                                                                                                                                          +
+                                                                                                                                                                                                          ++
+                                                                                                                                                                                                           +
+                                                                                                                                                                                                           +
+                                                                                                                                                                                                           +
+                                                                                                                                                                                                            +
+                                                                                                                                                                                                            +
+                                                                                                                                                                                                            +
+                                                                                                                                                                                                             +
+                                                                                                                                                                                                             +
+                                                                                                                                                                                                             +++
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                              +
+                                                                                                                                                                                                               +++ +
+                                                                                                                                                                                                                    + ++
+                                                                                                                                                                                             +    ++
+                                                                                                                                                                                                   ++++++
+                                                                                                                                                                                                        +++++ +
+                                                                                                                                                                                                ++++++++ ++
+                                                                                                                                                                                                          +
+                                                                                                                                                                                                 ++++
+                                                                0%                                                                                                                    0.0    +
+
+                                                                      0         5         10      15        20        25           30                                                       0.0             0.2             0.4              0.6           0.8             1.0
+
+                                                                      Number of Utterances to Estimate Non−Professional Disagreement                                                                      Turker Disagreement against Professional
+
+
+
+
+Figure 5: Boxplot of the difference of non-professional                                                                                 Figure 6: Each Turker is a point with professional
+disagreement with a fixed number of utterances to pro-                                                                                  (X axis) plotted against non-professional (Y axis) dis-
+fessional disagreement over all utterances. While error is                                                                              agreement. The non-professional disagreement corre-
+expectedly high with one utterance, 50% of the estimates                                                                                lates surprisingly well with professional disagreement
+are within 3% of the truth after ten utterances and 75% of                                                                              even though the transcripts used as reference are 23%
+the estimates are within 6% after fifteen utterances.                                                                                   wrong on average. By setting a selection threshold, the
+                                                                                                                                        space is divided into four quadrants. The bottom left
+                                                                                                                                        are correctly accepted: both non-professional and pro-
+ject bad turkers. We can view the ranking as a pre-                                                                                     fessional disagreement are below the threshold. The top
+cision/recall problem to select only the ‘good’ Turk-                                                                                   left are incorrectly rejected: using their transcripts would
+ers below the threshold. Figure 6 plots each Turker                                                                                     have helped, but they don’t hurt system performance, just
+where the X axis is the professional disagreement                                                                                       waste money. The top right are correctly rejected for hav-
+                                                                                                                                        ing high disagreement. The bottom right are the trouble-
+and the Y axis is the non-professional disagreement.
+                                                                                                                                        some false positives that are included in training but ac-
+Sweeping the disagreement threshold from zero to                                                                                        tually may hurt performance. Luckily, the ratio of false
+one generates Figure 7, which reports F-score (the                                                                                      negatives to false positives is usually much larger.
+harmonic mean of precision and recall). This sec-
+tion suggests a concrete qualification test by first                                                                                    author’s own disagreement on a few dozen English
+transcribing 15-30 utterance multiple times to cre-                                                                                     utterances were 17.7% and 26.8% despite an honest
+ate a gold standard. Using the transcription from the                                                                                   effort.
+best Turker as reference, approve new Turkers with                                                                                         Instead, we spent most of our time normalizing
+a WER less than the average WER from the initial                                                                                        the transcriptions for English acoustic model train-
+set.                                                                                                                                    ing. Every single misspelling or new word had to
+                                                                                                                                        be mapped to a pronunciation in order to be used in
+7                                                               Experience with Mechanical Turk                                         training. We initially discarded any utterance with
+                                                                                                                                        an out of vocabulary word, but after losing half of
+We initially expected to invest most of our effort in
+                                                                                                                                        the data, we used a set of simple heuristics to pro-
+managing Turker transcription. But the vast major-
+                                                                                                                                        duce pronunciations. Even though there were a few
+ity of Turkers completed the effort in good faith with
+                                                                                                                                        thousand of these errors, they were all singletons
+few complaints about pay. Many left positive com-
+                                                                                                                                        and had little effect on performance. Turkers some-
+ments5 despite the very difficult task. Indeed, the
+                                                                                                                                        times left comments in the transcription box such as
+                                                        5
+    One Turker left a comment “You don’t grow pickles!!” in                                                                             “no audio” or “man1: man2:”. These errant tran-
+regards to the misinformed speakers she was transcribing.                                                                               scriptions could be detected by force aligning the
+                                                                                                             8   Conclusion
+                              Selecting Turkers by Estimated Skill
+                                                                                                             Unlike previous work which studied the quality of
+            1.0                                        ●   ●   ●   ●     ●   ●   ●   ●     ●   ●   ●   ●
+
+
+                                        ●
+                                             ●
+                                                 ●
+                                                                                                             Mechanical Turk annotations alone, we judge its
+                                                                                                             value in terms of the real task: improving system
+            0.8                     ●
+                                                                                                             performance. Despite relatively high disagreement
+                                                                                                             with professional transcription, data collected with
+            0.6
+                                                                                                             Mechanical Turk was nearly as effective for train-
+  F−score
+                               ●
+                                                                                                             ing speech models. Since this degradation is so
+            0.4
+                                                                                                             small, redundant annotation to improve quality is not
+                                                                                                             worth the cost. Resources are better spent collect-
+            0.2
+                          ●
+                                                                                                             ing more transcription. In addition to English, we
+                                                                                                             demonstrated similar trends in Korean and also col-
+            0.0   ●   ●
+                                                                                                             lected transcripts for Hindi and Tamil. Finally, we
+                              0.2                0.4               0.6               0.8               1.0   proposed an effective procedure to reduce costs by
+                                            WER Selection Threshold                                          maintaining the quality of the annotator pool with-
+                                                                                                             out needing high quality annotation.
+Figure 7: It is difficult to find only good Turkers since the                                                Acknowledgments
+false positives outnumber the few good workers. How-
+ever, rejecting bad Turkers becomes very easy once past                                                      This research was supported by the EuroMatrix-
+the mean error rate of 23%. It is better to use disagree-                                                    Plus project funded by the European Commission
+ment estimation to reject poor workers instead of finding                                                    by the DARPA GALE program under Contract No.
+good workers.
+                                                                                                             HR0011-06-2-0001, and the NSF under grant IIS-
+                                                                                                             0713448. Additional funding and compute re-
+transcript with the audio and rejecting any with low                                                         sources provided by BBN Technologies. The views
+scores (Lamel et al., 2000). Extending transcription                                                         and findings are the authors’ alone.
+to thousands of hours will require robust methods to
+automatically deal with errant transcripts and addi-                                                         References
+tionally run the risk of exhausting the available pool
+of workers.                                                                                                  Ivan Bulyko, Mari Ostendorf, and A. Stolcke. 2003.
+                                                                                                                Getting more mileage from web text sources for con-
+   Modeling Korean pronunciations was straightfor-
+                                                                                                                versational speech language modeling using class-
+ward since the language is phonetic. We split syl-                                                              dependent mixtures. In HLT-NAACL.
+lables into component Jamo characters6 and treated                                                           Chris Callison-Burch. 2009. Fast, Cheap, and Creative:
+the graphemes as the pronunciation. Finding Korean                                                              Evaluating Translation Quality Using Amazons Me-
+transcribers required the most creativity. We found                                                             chanical Turk. EMNLP.
+success in interacting with the transcribers, provid-                                                        Seung-Shik Kang Chong-Woo, Chong woo Woo, and
+ing feedback, encouragement and paying bonuses                                                                  Kookmin Univerity. 2001. Automatic segmentation
+for referring other workers. Cultivating a group of                                                             of words using syllable bigram statistics. In 6th Natu-
+                                                                                                                ral Language Processing Pacific Rim Symposium.
+workers for a new language is definitely a ‘hands                                                            Christopher Cieri, David Miller, and Kevin Walker.
+on’ process.                                                                                                    2004. The fisher corpus: a resource for the next gen-
+   For Hindi and Tamil, Turkers sometimes misin-                                                                erations of speech-to-text. In LREC.
+terpreted or ignored instructions and translated into                                                        Jonathan G. Fiscus. 1997. A post-processing system to
+English or transliterated into Roman characters. Ad-                                                            yield reduced word error rates: Recognizer output vot-
+ditionally, some linguistic knowledge is required to                                                            ing error reduction (rover).
+classify phonemic categories (like fricative or sono-                                                        L. Gillick, J. Baker, J. Bridle, M. Hunt, Y. Ito, S. Lowe,
+                                                                                                                J. Orloff, B. Peskin, R. Roth, and F. Scattone. 1993.
+rant) required for acoustic model training.
+                                                                                                                Application of large vocabulary continuous speech
+        6                                                                                                       recognition to topic and speaker identification using
+   http://search.cpan.org/˜sadahiro/
+Lingua-KO-Hangul-Util-0.23/Util.pm                                                                              telephone speech. In ICASSP.
+Jack Godfrey, Edward Holliman, and Jane McDaniel.
+   1992. Switchboard: Telephone speech corpus for re-
+   search and development. In ICASSP.
+Panos Ipeirotis. 2008. Mechanical turk: The demograph-
+   ics.      http://behind-the-enemy-lines.
+   blogspot.com/2010/03/
+   new-demographics-of-mechanical-turk.
+   html.
+Owen Kimball, Chai-Lin Kao, Teodoro Arvizo, John
+   Makhoul, and Rukmini Iyer. 2004. Quick transcrip-
+   tion and automatic segmentation of the fisher conver-
+   sational telephone speech corpus. In RT04 Workshop.
+Lori Lamel, Jean luc Gauvain, and Gilles Adda. 2000.
+   Lightly supervised acoustic model training. In ISCA
+   ITRW ASR2000.
+Lori Lamel, Jean luc Gauvain, and Gilles Adda. 2002.
+   Lightly supervised and unsupervised acoustic model
+   training. Computer Speech and Language, 16(1).
+Jeff Ma and Rich Schwartz. 2008. Unsupervised ver-
+   sus supervised training of acoustic models. In INTER-
+   SPEECH.
+Matthew Marge, Satanjeev Banerjee, and Alexander
+   Rudnicky. 2010. Using the amazon mechanical turk
+   for transcription of spoken language. ICASSP, March.
+Ian McGraw, Alexander Gruenstein, and Andrew Suther-
+   land. 2009. A self-labeling speech corpus: Collecting
+   spoken words with an online educational game. In IN-
+   TERSPEECH.
+D. Miller, M. Kleber, C. Kao, O. Kimball, T. Colthurst,
+   S.A. Lowe, R.M. Schwartz, and H. Gish. 2007. Rapid
+   and Accurate Spoken Term Detection. In INTER-
+   SPEECH.
+Charles Passy. 2008. Turning audio into words on the
+   screen. http://online.wsj.com/article/
+   SB122351860225518093.html.
+R. Prasad, S. Matsoukas, CL Kao, J.Z. Ma, DX Xu,
+   T. Colthurst, O. Kimball, R. Schwartz, J.L. Gauvain,
+   L. Lamel, et al. 2005. The 2004 BBN/LIMSI 20xRT
+   English conversational telephone speech recognition
+   system. In INTERSPEECH.
+Brandon Roy and Deb Roy. 2009. Fast transcription of
+   unstructured audio recordings. In INTERSPEECH.
+Rion Snow, Brendan O’Connor, Daniel Jurafsky, and An-
+   drew Y. Ng. 2008. Cheap and fast—but is it good?:
+   evaluating non-expert annotations for natural language
+   tasks. In EMNLP.
+Steve. Young, Jost. Schatzmann, Karl. Weilhammer, and
+   Hui. Ye. 2007. The hidden information state approach
+   to dialog management. In ICASSP.
+Omar F. Zaidan and Chris Callison-Burch. 2009. Feasi-
+   bility of human-in-the-loop minimum error rate train-
+   ing. In EMNLP.
+

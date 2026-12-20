@@ -1,0 +1,1312 @@
+                         Pilot Project
+
+
+             Call for proposals document
+
+Developing a strategic research, innovation and implementation agenda
+and a roadmap for achieving full digital language equality in Europe by
+                                  2030
+
+                                Version 1.1
+                               06 May 2021
+
+
+
+
+                                                                          0
+                               EUROPEAN COMMISSION
+                               Directorate-General for Communications Networks, Content and Technology
+
+                               Data
+                               Accessibility, Multilingualism and Safer Internet
+
+
+
+
+                             CALL FOR PROPOSALS:
+                                           PILOT PROJECT
+
+Developing a strategic research, innovation and implementation agenda
+and a roadmap for achieving full digital language equality in Europe by
+                                  2030
+1.         INTRODUCTION – BACKGROUND
+Twenty-four official languages, some 60 regional and minority languages, as well as the
+languages of immigrants and important international trade partners determine the fabric
+of the EU’s linguistic landscape. Several studies and resolutions, as noted in the
+European Parliament resolution P8_TA-PROV(2018)0332 “Language equality in the
+digital age”, have found a striking imbalance in terms of digital language technologies
+available for the European languages. Only a few languages, such as English, French and
+Spanish, are well supported in the digital domain, while more than 20 official languages
+as well as many more regional and minority languages are considered to be in danger of
+digital extinction.
+European human language technologies have the potential to overcome the linguistic
+divide in the digital sphere. To unleash the full potential of language technologies and
+ensure that users of digital technologies are not disadvantaged in the digital sphere
+because of the language they use, a clear and comprehensive strategic research,
+innovation and implementation agenda is needed which will ensure that language
+technologies are available for all European languages and deployed in digital products
+and services that Europeans use.
+A strategic research, innovation and implementation agenda with a roadmap for
+achieving full digital language equality in Europe by 2030 has been developed by the
+ELE pilot project1 resulting from the work programme for 20202.
+On 4 May 2021 the European Commission adopted the Commission decision on the
+financing of pilot projects and preparatory actions in the field of "Communications
+Networks, Content and Technology" and the adoption of the work programme for 20213.
+The work programme foresees a continuation of the pilot project on the digital language
+equality launched under 2020 work programme.
+
+
+
+1
+    European Language Equality project https://european-language-equality.eu/
+2
+    C(2020) 2259 of 20.4.2020. https://ec.europa.eu/digital-single-market/en/news/commission-decision-
+      financing-pilot-projects-and-preparatory-actions-and-adoption-2020-work
+
+3
+    C(2021) 3006 final
+
+                                                                                                         1
+Legal Basis
+Pilot project within the meaning of Article 58(2)(a) of Regulation (EU, Euratom)
+2018/1046 of the European Parliament and of the Council on the financial rules
+applicable to the general budget of the Union, amending Regulations (EU) No
+1296/2013, (EU) No 1301/2013, (EU) No 1303/2013, (EU) No 1304/2013, (EU) No
+1309/2013, (EU) No 1316/2013, (EU) No 223/2014, (EU) No 283/2014, and Decision
+No 541/2014/EU and repealing Regulation (EU, Euratom) No 966/2012 (OJ L 193,
+30.7.2018, p. 1).
+
+The annual work programme was adopted under Commission Decision C/2021/3006 of
+4/5/2021.
+
+2.     OBJECTIVE(S) – THEME(S) – PRIORITIES
+The European Union has 24 official languages, in addition to many regional languages,
+as well as those of minorities, migrants and important international trade partners.
+Several studies have found a striking imbalance in terms of digital language technologies.
+Only a few languages, such as English, French and Spanish, are well supported in the
+digital domain, while more than 20 official languages as well as regional and minority
+languages are considered to be in danger of digital extinction. European human language
+technologies have the potential to overcome this linguistic divide in the digital sphere,
+but need a strategic research and implementation agenda (SRIA) and roadmap defining
+tools, processes, actions and actors that need to be involved.
+To be practical and implementable, the agenda and the roadmap need to define concrete
+steps for implementation with tangible and measurable outputs and have a wide
+endorsement by the relevant stakeholders. There must be an agreement and documented
+commitment of the relevant stakeholders, and a critical mass.
+Building on the results of the first pilot project, in particular the developed SRIA,
+the specific objectives of this pilot project are the following:
+- to maintain and further define the strategic research and implementation agenda
+for achieving full digital language equality in Europe by 2030 developed in the first pilot
+project funded on the basis of 2020 work programme;
+In particular, the project should define a prioritized list of missing language resources
+and/or tools for each language covered which are needed to improve the technological
+support for this language. The prioritized language resource and/or tools should be
+defined in qualitative and quantified terms, listing digital tools, products and services that
+they will enable, as well as stakeholders interested in working and contributing to the
+development of such resources and stakeholders interested in subsequently using those
+resources and tools in their digital products and services.
+The project shall also extend the SRIA with clearly defined use cases and best-practice
+examples of language resource development and language technology implementations
+in all relevant industry sectors and areas of life, including feasibility studies, cost
+estimates, KPIs, and guidelines for concrete implementations in order to facilitate the buy
+in and take-up from the funders and implementing parties.
+- to strengthen the engagement and dissemination effort towards stakeholders who
+can contribute to or benefit from the developed agenda;
+In particular, the project should liaise with all relevant stakeholders through public
+consultations and on-going dialogues with view to maintaining and refining the agenda;
+
+                                                                                                 2
+the project should specifically target those stakeholders who were less well represented
+in the first phase of the project and deepen the engagement with those already involved
+towards eliciting concrete commitments.
+The project shall also promote the SRIA beyond the existing stakeholders (language
+specialists and technology developers) and reach end-users from all industry sectors and
+areas of life, including EU citizens at large with a view to increase the language
+technology take-up;
+- to document stakeholder commitment to the implementation of the agenda;
+In particular, the project should engage with the relevant policy-making bodies and
+funding agencies, research, industry and user stakeholders on European, national and
+regional level to document their interest and commitment in engaging own resources in
+the development and a later usage/uptake of specific language resources and/or tools. The
+commitment can take the form of, for example, concrete letters of intent, agreements in
+principle, specific LT measures defined in national/regional funding programmes, digital
+agendas or industrial initiatives.
+- to provide incentives to stakeholders in user industries to implement language
+technologies based on the SRIA.
+In particular, the project can provide financing to third parties for elaboration of
+feasibility studies for concrete LT implementations, the preparation of best-
+practices/guidelines for LT deployment for concrete scenarios or for actual deployment
+of LT for a specific end-user, if these are aligned with the SRIA and help demonstrate the
+feasibility of specific agenda items.
+The strategic agenda shall be extended and further elaborated based on the results and
+lessons learnt from these actions.
+
+3.     TIMETABLE
+The indicative schedule for the different steps and stages of the selection procedure are as
+follows:
+
+                                  Steps                            Date and time or
+                                                                   indicative period
+(a)   Publication of the call                                         14/10/2021
+(b)   Deadline for submitting applications                             6/01/2022
+(c)   Evaluation period                                        January – February 2022
+(d)   Information to applicants                                       March 2022
+(e)   Signature of grant agreement(s)                                  June 2022
+(f)   Start date of the project                                        July 2022
+
+
+The proposed maximum duration of the project is 12 months.
+
+4.     BUDGET AVAILABLE
+The total budget earmarked for the co-financing of projects under this call for proposals
+is estimated at EUR 1 000 000 (one million euros).
+
+                                                                                               3
+The EU co-financing is limited to a maximum co-funding rate of 90 % of the total
+eligible costs.
+
+The maximum grant will be EUR 1 000 000 (one million euros).
+
+The Commission expects to fund 1 proposal.
+
+The Commission reserves the right not to distribute all the funds available.
+
+5.         ADMISSIBILITY REQUIREMENTS
+In order to be admissible, applications must be:
+        sent no later than the deadline for submitting applications referred to in section 3;
+        submitted in writing and in electronic form (pdf) (see section 14), using the
+         electronic submission system available at https://ec.europa.eu/info/funding-
+         tenders/opportunities/portal/screen/home
+        drafted in one of the EU official languages4. If the application is submitted in
+         another language than English, please provide at least a summary of the action in
+         English.
+Failure to comply with those requirements will lead to rejection of the application.
+Please note: Due to technical constraints, some of the forms used in the submission
+system are standard forms for Horizon 2020 (H2020) actions. Nevertheless, this Pilot
+Project is not a H2020 action and any reference to H2020 in the forms or in the templates
+must be disregarded. The only reference document is this Call document and the related
+Commission Decision C(2021)3006 of 04.05.2021.
+
+6.         ELIGIBILITY CRITERIA
+6.1.       Eligible applicants
+Proposals may be submitted by any of the following applicants or combinations of:
+        non-profit organisation (private or public);
+        public authorities (national, regional, local);
+        international organisations;
+        universities and academia;
+        research centres;
+        profit making entities.
+
+
+Affiliated entities
+
+Entities affiliated5 to the applicants are not eligible to receive funding under this Call for
+proposals. They may take part in the action as affiliated entities at their own costs only.
+
+
+4
+    To speed up the evaluation process, proposals could consider to draft the application in English.
+
+5
+    In accordance with Article 187 FR, entities that satisfy the eligibility criteria and that do not fall within
+       one of the situations referred to in Articles 136(1) and 141(1) FR and that have a link with the
+                                                                                                                    4
+Country of establishment
+Only applications from legal entities established in the following countries are eligible:
+     EU Member States.
+
+
+Consortium requirements
+     In order to be eligible, a proposal must be submitted by a consortium composed
+      of at least 3 legal entities from at least 2 different eligible countries.
+
+
+Supporting documents
+In order to assess the applicants' eligibility, the following supporting documents are
+requested:
+     private entity: extract from the official journal, copy of articles of association,
+      extract of trade or association register, certificate of liability to VAT (if, as in
+      certain countries, the trade register number and VAT number are identical, only
+      one of these documents is required);
+     public entity: copy of the resolution,                   decision or other official document
+      establishing the public-law entity;
+     natural persons: photocopy of identity card and/or passport; certificate of
+      liability to VAT, if applicable (e.g. some self-employed persons)
+     entities without legal personality: documents providing evidence that their
+      representative(s) have the capacity to undertake legal obligations on their behalf.
+
+Before submitting a project proposal, all organisations involved in the proposal must first
+be registered in the Funding & Tenders Portal Participant Register and have their 9-digit
+Participant Identification Code (PIC number).
+
+In case applicants are already registered in the EC system (Participant Register) and
+possess a validated PIC number, it is sufficient to provide only the corresponding PIC
+number in the application form Part A (supporting document already uploaded in the
+Register).
+
+In case of not validated PIC number, please provide the supporting documents directly in
+the Participant Register or as attachment part B (uploaded under Annexes (If applicable,
+Supporting documents, Call document section 6.1)).
+
+6.2.   Eligible activities
+The following types of activities are eligible under this call for proposals:
+     cooperation projects;
+     awareness and dissemination actions;
+     actions aiming at the creation and improvement of networks, exchanges of good
+      practices;
+
+   applicant, in particular a legal or capital link, which is neither limited to the action nor established for
+   the sole purpose of its implementation, will be considered as entities affiliated to the applicant.
+
+                                                                                                                  5
+       desk research, consultations, surveys, studies, analyses, mapping projects;
+       research activities;
+       project website;
+       putting together best practice examples, preparation and publishing of ready-to-
+        use guidelines;
+       financial support to third parties (see point 11.7. d)).
+6.3       Implementation period
+The maximum duration of the project is 12 months.
+
+Applications for projects scheduled to run for a longer period than that specified in this
+call for proposals will not be accepted.
+
+The activities may not start before 1 July 2022.
+
+7.       EXCLUSION CRITERIA
+7.1.     Exclusion
+The authorising officer shall exclude an applicant from participating in call for proposals
+procedures where:
+(a) the applicant is bankrupt, subject to insolvency or winding-up procedures, its assets
+    are being administered by a liquidator or by a court, it is in an arrangement with
+    creditors, its business activities are suspended, or it is in any analogous situation
+    arising from a similar procedure provided for under EU or national laws or
+    regulations;
+(b) it has been established by a final judgment or a final administrative decision that the
+    applicant is in breach of its obligations relating to the payment of taxes or social
+    security contributions in accordance with the applicable law;
+(c) it has been established by a final judgment or a final administrative decision that the
+    applicant is guilty of grave professional misconduct by having violated applicable
+    laws or regulations or ethical standards of the profession to which the applicant
+    belongs, or by having engaged in any wrongful intent or gross negligence, including,
+    in particular, any of the following:
+        (i)    fraudulently or negligently misrepresenting information required for the
+               verification of the absence of grounds for exclusion or the fulfilment of
+               eligibility or selection criteria or in the performance of a contract, a grant
+               agreement or a grant decision;
+        (ii)   entering into agreement with other applicants with the aim of distorting
+               competition;
+        (iii) violating intellectual property rights;
+        (iv) attempting to influence the decision-making process of the Commission
+             during the award procedure;
+        (v)    attempting to obtain confidential information that may confer upon it undue
+               advantages in the award procedure;
+(d) it has been established by a final judgment that the applicant is guilty of any of the
+    following:
+
+                                                                                                6
+      (i)    fraud, within the meaning of Article 3 of Directive (EU) 2017/1371 of the
+             European Parliament and of the Council and Article 1 of the Convention on
+             the protection of the European Communities' financial interests, drawn up by
+             the Council Act of 26 July 1995;
+      (ii)   corruption, as defined in Article 4(2) of Directive (EU) 2017/1371 or Article
+             3 of the Convention on the fight against corruption involving officials of the
+             European Communities or officials of Member States of the European Union,
+             drawn up by the Council Act of 26 May 1997, or conduct referred to in
+             Article 2(1) of Council Framework Decision 2003/568/JHA, or corruption as
+             defined in the applicable law;
+      (iii) conduct related to a criminal organisation, as referred to in Article 2 of
+            Council Framework Decision 2008/841/JHA;
+      (iv) money laundering or terrorist financing within the meaning of Article 1(3),
+           (4) and (5) of Directive (EU) 2015/849 of the European Parliament and of the
+           Council;
+      (v)    terrorist offences or offences linked to terrorist activities, as defined in
+             Articles 1 and 3 of Council Framework Decision 2002/475/JHA,
+             respectively, or inciting, aiding, abetting or attempting to commit such
+             offences, as referred to in Article 4 of that Decision;
+      (vi) child labour or other offences concerning trafficking in human beings as
+           referred to in Article 2 of Directive 2011/36/EU of the European Parliament
+           and of the Council;
+(e) the applicant has shown significant deficiencies in complying with main obligations
+    in the performance of a contract, a grant agreement or a grant decision financed by
+    the Union's budget, which has led to its early termination or to the application of
+    liquidated damages or other contractual penalties, or which has been discovered
+    following checks, audits or investigations by an authorising officer, OLAF or the
+    Court of Auditors;
+(f) it has been established by a final judgment or final administrative decision that the
+    applicant has committed an irregularity within the meaning of Article 1(2) of
+    Council Regulation (EC, Euratom) No 2988/95;
+(g) It has been established by a final judgement or final administrative decision that the
+    applicant has created an entity in a different jurisdiction with the intent to circumvent
+    fiscal, social or any other legal obligations of mandatory application in the
+    jurisdiction of its registered office, central administration or principal place of
+    business;
+(h) it has been established by a final judgement or final administrative decision that an
+    entity has been created with the intent referred to in point (g);
+(i) for the situations referred to in points (c) to (h) above, the applicant is subject to:
+      (i)    facts established in the context of audits or investigations carried out by
+             European Public Prosecutor's Office after its establishment, the Court of
+             Auditors, the European Anti-Fraud Office or the internal auditor, or any other
+             check, audit or control performed under the responsibility of an authorising
+             officer of an EU institution, of a European office or of an EU agency or body;
+      (ii)   non-final judgments or non-final administrative decisions which may include
+             disciplinary measures taken by the competent supervisory body responsible
+             for the verification of the application of standards of professional ethics;
+
+                                                                                                7
+         (iii) facts referred to in decisions of persons or entities being entrusted with EU
+               budget implementation tasks;
+         (iv) information transmitted by Member States implementing Union funds;
+         (v)    decisions of the Commission relating to the infringement of Union
+                competition law or of a national competent authority relating to the
+                infringement of Union or national competition law; or
+         (vi) decisions of exclusion by an authorising officer of an EU institution, of a
+              European office or of an EU agency or body.
+
+7.2. Remedial measures
+If an applicant declares one of the situations of exclusion listed above (see section 7.1), it
+must indicate the measures it has taken to remedy the exclusion situation, thus
+demonstrating its reliability. This may include e.g. technical, organisational and
+personnel measures to correct the conduct and prevent further occurrence, compensation
+of damage or payment of fines or of any taxes or social security contributions. The
+relevant documentary evidence which illustrates the remedial measures taken must be
+provided in annex to the declaration. This does not apply for situations referred in point
+(d) of section 7.1.
+
+7.3. Rejection from the call for proposals
+The authorising officer shall not award a grant to an applicant who:
+(a) is in an exclusion situation established in accordance with section 7.1; or
+(b) has misrepresented the information required as a condition for participating in the
+    procedure or has failed to supply that information; or
+(c) was previously involved in the preparation of documents used in the award
+    procedure where this entails a breach of the principle of equal treatment, including
+    distortion of competition, that cannot be remedied otherwise.
+
+Administrative sanctions (exclusion) may be imposed on applicants, if any of the
+declarations or information provided as a condition for participating in this procedure
+prove to be false.
+
+7.4. Supporting documents
+Applicants must provide an original “blue ink” or “qualified electronic” signed6
+declaration on their honour7 certifying that they are not in one of the situations referred to
+in Articles 136(1) and 141 FR, by filling in the relevant form attached to the application
+form accompanying the call for proposals and available in the submission system.
+
+This obligation may be fulfilled in one of the following ways:
+
+
+6
+    A hand-written “blue ink” signature or a “qualified electronic” signature (QES) within the meaning of
+      Regulation (EU) No 910/2014 (eIDAS Regulation) is mandatory. While scans of the “blue ink”
+      signature suffice before the deadline of proposals, the original “blue ink” versions must be provided
+      before any grant agreement can be signed by the Commission.
+7
+    To be signed by the legal representative of the company in the name of the authorized person with the
+      legal power to represent, and enter into binding obligations on behalf of, the entity s/he represents in
+      accordance with the law or the articles of association of the company
+
+                                                                                                                 8
+– for multi-beneficiary grants8
+
+(i)      the coordinator of a consortium signs a declaration on behalf of all applicants; OR
+(ii)     each applicant in the consortium signs a declaration in its name.
+
+
+8.         SELECTION CRITERIA
+8.1. Financial capacity
+At the application submission stage, the applicants are requested to provide only the
+financial capacity data by filling in the provided table in Part B, under section 4.1.
+Participants (applicants). In case of reasonable doubts, on the basis of available
+information, on the financial capacity of individual applicant of the proposal, the
+Commission may request supporting financial documents stated below from the
+applicants at any time during the evaluation process.
+Financial supporting documents stated below will be requested at the Grant preparation
+stage from the applicants from the selected proposal.
+Applicants must have stable and sufficient sources of funding to maintain their activity
+throughout the duration of the grant and to participate in its funding.
+The verification of the financial capacity shall not apply to public bodies, including
+Member States organisations and to International Organisations.
+In the event of an application grouping several applicants (consortium), the below
+thresholds apply to each applicant.
+The financial capacity of a single applicant or the coordinator will always be assessed
+based on documents to be provided under point 8.1 b).
+The individual applicants' financial capacity will be assessed on the basis of the
+following supporting documents to be submitted with the application:
+       a) Low value grants (≤ EUR 60 000):
+                    a declaration on their honour.
+       b) Grants > EUR 60 000:
+                    a declaration on their honour
+           AND
+                 the profit and loss account as well as the balance sheet for the last 2 (two)
+                  financial years for which the accounts were closed;
+                 for newly created entities: the business plan might replace the above
+                  documents;
+                 the table with the financial figures provided for in Annex to the
+                  application form (BS and P&L Financial Capacity Check table) , filled in
+                  with the relevant statutory accounting figures.
+       c) Grants for an action > EUR 750 000:
+             (i)      the information and supporting documents mentioned in point b) above,
+                      and
+
+8
+    A combination of the options is also possible as long as all participating entities are covered.
+
+                                                                                                       9
+        (ii)   an audit report produced by an approved external auditor certifying the
+               accounts for the last 2 (two) financial years available, where such an audit
+               report is available or whenever a statutory report is required by law.
+               If the audit report is not available AND a statutory report is not required
+               by law, a self-declaration signed by the applicant's authorised
+               representative certifying the validity of its accounts for the last 2 (two)
+               financial years available must be provided.
+On the basis of an analysis of the documents submitted, if the Authorised Representative
+Officer of the Commission considers that financial capacity of an applicant is weak or
+insufficient, s/he may:
+    request further information;
+    decide not to give pre-financing to the applicant or reduce the pre-financing to
+     the applicant;
+    decide to give pre-financing paid in instalments;
+    decide to give pre-financing covered by a bank guarantee (see section 11.7.2
+     below);
+    where applicable, impose unconditionally and irrevocably the joint and several
+     financial liability of all the co-beneficiaries;
+    decide to reject the participation of the applicant in the proposal and request
+     reallocation of the tasks to another applicant of the consortium or his replacement
+     without compromising the quality of the proposal.
+If the financial capacity of the consortium as a whole or of the coordinator or single or
+“sole” applicant is considered insufficient, the Authorised Representative Officer of the
+Commission will reject the application.
+
+8.2. Operational capacity
+Applicants must have the professional competencies as well as appropriate qualifications
+necessary to complete the proposed action. The applicants must demonstrate/have proven
+knowledge or previous activity in the fields of: research and/or development of language
+technologies, language resources, digital technologies, community building and/or
+strategy development.
+
+In this respect, applicants have to submit a declaration on their honour, and the following
+supporting documents:
+
+    curriculum vitae or description of the profile of the people primarily responsible
+     for managing and implementing the operation (accompanied where appropriate,
+     like in the field of research and education, by a list of relevant publications);
+    an exhaustive lists of previous projects and activities performed and connected to
+     the policy field of a given call or to the actions to be carried out.
+
+
+In the event of an application grouping several applicants (consortium), the above
+requirements shall apply to the combined capacity of all members of the consortium.
+Combined capacity means that individually, each member of the consortium should
+comply with the criteria corresponding to its task in the project.
+
+
+
+                                                                                              10
+9.       AWARD CRITERIA
+Eligible applications/projects will be assessed on the basis of the following criteria:
+
+                                                                  Maximum
+                      Award criterion                                              Threshold
+                                                                   score
+
+Excellence                                                             30                 15
+
+The following aspects will be taken into account, to the
+extent that the proposed work corresponds to the topic
+description in the work programme:
+
+      the relevance of the project and the contribution of
+       its expected results to the objectives of the call
+      soundness of the concept, and credibility of the
+       proposed methodology
+    quality of the proposed stakeholder engagement
+      measures
+Impact                                                                 50                 25
+The extent to which the outputs of the project contribute to
+each of the expected results mentioned in the work
+programme.
+Quality of the proposed measures to:
+     -   maintain and refine the agenda developed in the
+         first project;
+     -   strengthen dissemination effort;
+     -   document stakeholder commitment             to   the
+         implementation of the agenda,
+     -   strengthen the engagement of end-users; and
+     -   define use cases/feasibility studies for concrete
+         application scenarios in selected areas.
+
+
+
+
+                                                                                               11
+Quality and efficiency of the implementation                            20            10
+       the effectiveness and rationale of the proposed
+        methodology, work plan and organisation,
+        including the timetable and assignment of
+        resources to work packages and tasks;
+       appropriateness of the management structures and
+        procedures;
+       complementarity of the participants and extent to
+        which the consortium as whole brings together the
+        necessary expertise;
+       appropriateness of the allocation of tasks, ensuring
+        that all participants have a valid role and adequate
+        resources in the project to fulfil that role;
+       cost effectiveness of the proposed action, and in
+           particular the relevance and quality of the means of
+           implementation and the resources deployed in
+           relation to the objectives envisaged.
+       TOTAL                                                            100           60
+
+
+Minimum score per criterion (threshold): Proposals scoring less than 50% of the
+maximum score for any award criterion will be considered of insufficient quality and
+rejected.
+
+Minimum total score (threshold): Proposals with a total score of less than 60 points at the
+end of the evaluation process will be considered of insufficient quality and rejected.
+
+
+
+10.        LEGAL COMMITMENTS
+In the event of a grant awarded by the Commission, a grant agreement, drawn up in euro
+and detailing the conditions and level of funding, will be sent to the applicant, as well as
+the information on the procedure to formalise the agreement of the parties.
+The original agreement must be signed first by the legal representative9 (person
+authorised to sign the agreement) of the coordinator on behalf of the consortium and
+returned to the Commission immediately. The Commission will sign it last.
+The applicants understand that submission of a grant application implies acceptance of
+the general conditions attached to this call for proposals in Annex II to the model grant
+agreement. These general conditions bind the beneficiaries to whom the grant is awarded
+and shall constitute an annex to the grant agreement.
+
+11.        FINANCIAL PROVISIONS
+11.1. Form of the grant
+11.1.1        Reimbursement of costs actually incurred10
+
+9
+    The Commission reserves the right to ask the proof of appointment
+
+                                                                                               12
+The grant will be defined by applying a maximum co-financing rate of 90 % to the
+eligible costs actually incurred and declared by the beneficiary.
+
+Eligible costs must be declared under the following forms (‘forms of costs’):
+
+           (a) for direct personnel costs: as actually incurred costs (‘actual costs’),
+           (b) for direct costs of subcontracting: as actually incurred costs (actual costs);
+           (c) for direct costs of providing financial support to third parties: as actually
+           incurred costs (actual costs).
+           (d) for other direct costs: as actually incurred costs (actual costs);
+           (e) for indirect costs: on the basis of a flat-rate applied (maximum 7% of the
+           eligible direct costs, excluding direct costs of subcontracting, and direct costs of
+           financial support to third parties.
+
+
+Financial support to third party should not represent more than 30% of the total eligible
+costs of the action.
+
+For details on eligibility of costs, please refer to section 11.2.
+
+11.1.2 Reimbursement of eligible costs declared on the basis of lump sums and/or
+flat-rate(s) – only applicable as a form of Financial support to third parties
+The payment scheme for the Financial Support to Third Parties (FSTP) is up to the
+applicants to decide and can take among others also a form of lump sums and/or
+flatrate(s). See point 11.7.d.
+The grant (FSTP) will be defined by applying a maximum co-financing rate of up to
+100% to the eligible costs declared by the beneficiary on the basis of:
+(a) a lump sum of a maximum of EUR 25 000 (‘reimbursement of lump sum costs’) for
+the following categories of costs: see point 11.7.d.
+The lump sum will be paid provided the above activities were properly implemented;
+(b) a flat rate of to maximum 100 % of the eligible direct costs (‘reimbursement of
+flatrate costs’) and a maximum of EUR 25 000 for the following categories of costs: see
+point 11.7.d.
+The flat rate will be paid following acceptance of the costs to which the flat rate is to be
+applied.
+
+
+11.2. Eligible costs11
+Eligible costs shall meet all the following criteria:
+        they are incurred by the beneficiary;
+        they are incurred during the duration of the action, with the exception of costs
+         relating to final reports and audit certificates;
+
+
+10
+       See point (i) of Article I.3.2(a) of the model grant agreement
+11
+     Article II.19.1 of the Model Grant Agreement
+
+                                                                                                  13
+               o The period of eligibility of costs will start as specified in the grant
+                 agreement.
+               o If a beneficiary can demonstrate the need to start the action before the
+                 agreement is signed, the costs eligibility period may start before that
+                 signature. Under no circumstances can the eligibility period start before
+                 the date of submission of the grant application.
+        they are indicated in the estimated budget of the action;
+        they are necessary for the implementation of the action which is the subject of the
+         grant;
+        they are identifiable and verifiable, in particular being recorded in the accounting
+         records of the beneficiary and determined according to the applicable accounting
+         standards of the country where the beneficiary is established and according to the
+         usual cost accounting practices of the beneficiary;
+        they comply with the requirements of applicable tax and social legislation;
+        they are reasonable, justified, and comply with the principle of sound financial
+         management, in particular regarding economy and efficiency.
+
+The beneficiary's internal accounting and auditing procedures must permit direct
+reconciliation of the costs and revenue declared in respect of the action/project with the
+corresponding accounting statements and supporting documents.
+Eligible costs may be direct or indirect.
+
+
+11.2.1. Eligible direct costs 12
+The eligible direct costs for the action are the costs which:
+with due regard to the conditions of eligibility set out above, are identifiable as
+specific costs directly linked to the performance of the action and which can therefore be
+booked to it directly, such as :
+(a)      the costs of personnel working under an employment contract with the beneficiary
+         or an equivalent appointing act and assigned to the action, provided that these
+         costs are in line with the beneficiary’s usual policy on remuneration.
+
+         Those costs include actual salaries plus social security contributions and other
+         statutory costs included in the remuneration. They may also comprise additional
+         remunerations, including payments on the basis of supplementary contracts
+         regardless of the nature of those contracts, provided that they are paid in a
+         consistent manner whenever the same kind of work or expertise is required,
+         independently from the source of funding used;
+
+         The costs of natural persons working under a contract with the beneficiary other
+         than an employment contract or who are seconded to the beneficiary by a third
+         party against payment may also be included under such personnel costs, provided
+         that the following conditions are fulfilled:
+
+                  (i)   the person works under conditions similar to those of an employee (in
+                        particular regarding the way the work is organised, the tasks that are
+                        performed and the premises where they are performed);
+
+
+12
+     Article II.19.2 of the Model Grant Agreement
+
+                                                                                                 14
+                  (ii)   the result of the work belongs to the beneficiary (unless exceptionally
+                         agreed otherwise); and
+
+                  (iii) the costs are not significantly different from the costs of staff
+                        performing similar tasks under an employment contract with the
+                        beneficiary;
+
+The recommended methods for the calculation of direct personnel costs are provided
+in Appendix.
+
+(b)      NOT APPLICABLE
+
+(c)      costs of travel and related subsistence allowances, provided that these costs are in
+         line with the beneficiary’s usual practices on travel;
+
+(d)      the depreciation costs of equipment or other assets (new or second-hand) as
+         recorded in the beneficiary’s accounting statements, provided that the asset:
+
+                  (i) is written off in accordance with the international accounting standards
+                       and the beneficiary’s usual accounting practices; and
+
+                  (ii) has been purchased in accordance with the rules on implementation
+                       contracts laid down in the grant agreement, if the purchase occurred
+                       within the implementation period;
+
+         The costs of renting or leasing equipment or other assets are also eligible,
+         provided that these costs do not exceed the depreciation costs of similar equipment
+         or assets and are exclusive of any finance fee;
+
+         Only the portion of the equipment’s depreciation, rental or lease costs
+         corresponding to the implementation period and the rate of actual use for the
+         purposes of the action may be taken into account when determining the eligible
+         costs. By way of exception, the full cost of purchase of equipment may be eligible
+         under the Special Conditions, if this is justified by the nature of the action and the
+         context of the use of the equipment or assets;
+
+(e)      costs of consumables and supplies, provided that they:
+
+                    (i) are purchased in accordance with the rules on implementation
+                          contracts laid down in the grant agreement; and
+
+                    (ii) are directly assigned to the action;
+
+(f)      costs arising directly from requirements imposed by the Agreement (dissemination
+         of information, specific evaluation of the action, audits, translations,
+         reproduction), including the costs of requested financial guarantees, provided that
+         the corresponding services are purchased in accordance with the rules on
+         implementation contracts laid down in the grant agreement;
+
+(g)      costs derived from subcontracts, provided that specific conditions                  on
+         subcontracting as laid down in the grant agreement are met13;
+
+
+13
+     Article II.11 of the Model Grant Agreement
+
+                                                                                                   15
+(h)         costs of financial support to third parties, provided that the conditions laid down in
+            the grant agreement are met14;(see section 11.7.d)
+
+(i)         duties, taxes and charges paid by the beneficiary, notably value added tax (VAT),
+            provided that they are included in eligible direct costs, and unless specified
+            otherwise in the grant agreement.
+
+
+11.2.2. Eligible indirect costs (overheads) 15
+Indirect costs are costs that are not directly linked to the action implementation and
+therefore cannot be attributed directly to it.
+
+A flat-rate amount of maximum 7% of the total eligible direct costs of the action,
+excluding direct costs of subcontracting and direct costs of financial support to third
+parties is eligible as indirect costs, representing the beneficiary's general administrative
+costs which can be regarded as chargeable to the action/project.
+
+
+Indirect costs may not include costs entered under another budget heading.
+
+
+Applicants’ attention is drawn to the fact that if they are receiving an operating
+grant financed by the EU or Euratom budget, they may not declare indirect costs
+for the period(s) covered by the operating grant, unless they can demonstrate that
+the operating grant does not cover any costs of the action.
+In order to demonstrate this, in principle, the beneficiary should:
+       a.     use analytical cost accounting that allows to separate all costs (including
+              overheads) attributable to the operating grant and the action grant. For that
+              purpose the beneficiary should use reliable accounting codes and allocation keys
+              ensuring that the allocation of the costs is done in a fair, objective and realistic
+              way.
+       b.     record separately:
+              all costs incurred for the operating grants (i.e. personnel, general running
+               costs and other operating costs linked to the part of its usual annual activities),
+               and
+              all costs incurred for the action grants (including the actual indirect costs
+               linked to the action)
+If the operating grant covers the entire usual annual activity and budget of the
+beneficiary, the latter is not entitled to receive any indirect costs under the action grant.
+
+
+
+
+14
+     Article II.12 of the Model Grant Agreement
+
+15
+     Article II.19.3 of the Model Grant Agreement
+
+                                                                                                     16
+11.3. Ineligible costs 16
+
+The following items are not considered as eligible costs:
+
+       a) return on capital and dividends paid by a beneficiary;
+       b) debt and debt service charges;
+       c) provisions for losses or debts;
+       d) interest owed;
+       e) doubtful debts;
+       f) exchange losses;
+       g) costs of transfers from the Commission charged by the bank of a beneficiary;
+       h) costs declared by the beneficiary under another action receiving a grant financed
+          from the Union budget. Such grants include grants awarded by a Member State
+          and financed from the Union budget and grants awarded by bodies other than the
+          Commission for the purpose of implementing the Union budget. In particular,
+          beneficiaries receiving an operating grant financed by the EU or Euratom budget
+          cannot declare indirect costs for the period(s) covered by the operating grant,
+          unless they can demonstrate that the operating grant does not cover any costs of
+          the action.
+       i) contributions in kind from third parties;
+       j) excessive or reckless expenditure;
+       k) deductible VAT.
+
+
+
+11.4. Balanced budget
+The estimated budget of the action must be attached to the application form. It must have
+revenue and expenditure in balance.
+The budget must be drawn up in euros.
+Applicants for whom costs will not be incurred in euros should use the exchange rate
+published in the Official Journal of the European Union.
+The applicant must ensure that the resources which are necessary to carry out the action
+are not entirely provided by the EU grant.
+Co-financing of the action may take the form of:
+             the beneficiary's own resources,
+             income generated by the action,
+             financial contributions from third parties.
+
+11.5. Calculation of the final grant amount17
+
+The final amount of the grant is calculated by the Commission at the time of the payment
+of the balance. The calculation involves the following steps:
+
+         Step 1 — Application of the reimbursement rate to the eligible costs
+
+
+16
+     Article II.19.4 of the Model Grant Agreement
+
+17
+     Article II.25 of the Model Grant Agreement
+
+                                                                                              17
+The amount under step 1 is obtained by applying the reimbursement rate specified in
+section 11.1.1 to the eligible costs actually incurred and accepted by the Commission.
+
+         Step 2 — Limit to the maximum amount of the grant
+
+The total amount paid to the beneficiaries by the Commission may in no circumstances
+exceed the maximum amount of the grant as indicated in the grant agreement. If the
+amount obtained following Step 1 is higher than this maximum amount, the final amount
+of the grant is limited to the latter.
+
+          Step 3 — Reduction due to the no-profit rule
+
+‘Profit’ means the surplus of receipts over the total eligible costs of the action, where
+receipts are the amount obtained following Steps 1 and 2 plus the revenue generated by
+the action for beneficiaries other than non-profit organisations.
+
+In-kind and financial contributions by third parties are not considered receipts.
+
+The total eligible costs of the action are the consolidated total eligible costs approved by
+the Commission. The revenue generated by the action is the consolidated revenue
+established, generated or confirmed for beneficiaries other than non-profit organisations
+on the date on which the request for payment of the balance is drawn up.
+
+If there is a profit, it will be deducted in proportion to the final rate of reimbursement of
+the actual eligible costs of the action approved by the Commission.
+
+Step 4 — Reduction due to improper implementation or breach of other obligations
+
+The Commission may reduce the maximum amount of the grant if the action has not been
+implemented properly (i.e. if it has not been implemented or has been implemented
+poorly, partially or late), or if another obligation under the Agreement has been breached.
+
+The amount of the reduction will be proportionate to the degree to which the action has
+been implemented improperly or to the seriousness of the breach.
+
+11.6. Reporting and payment arrangements
+11.7.1 Payment arrangements 18
+The beneficiary may request the following payments provided that the conditions of the
+grant agreement are fulfilled (e.g. payment deadlines, ceilings, etc.). The payment
+requests shall be accompanied by the documents provided below and detailed in the grant
+agreement:
+                   Payment request                               Accompanying documents
+
+A pre-financing payment corresponding to financial guarantee (see section
+                                                19
+                                         11.7.2)
+75 % of the maximum grant amount
+
+
+18
+     Articles I.4 and I.5 of the Model Grant Agreement
+
+19
+     The decision on the request of a financial guarantee will be taken by the Authorised Representative
+      Officer of the Commission in line with the financial capacity assessment (section 8.1)
+
+                                                                                                           18
+                                                                (a) final technical report
+Payment of the balance
+                                                                (b) final financial statement
+The Commission will establish the amount of                     (c) summary financial statement
+this payment on the basis of the calculation of                     aggregating the financial
+the final grant amount (see section 11.6 above).                    statements already submitted
+If the total of earlier payments is higher than                     previously and indicating the
+the final grant amount, the beneficiary will be                     receipts
+required to reimburse the amount paid in                        (d) a certificate on the financial
+excess by the Commission through a recovery                         statements and underlying
+order.                                                              accounts20
+
+
+
+Please note that the beneficiary/consortium will deliver an interim report not linked to a
+payment at mid-term of the project.
+
+In case of a weak financial capacity of a beneficiary, section 8.1 above applies.
+
+11.7.2 Pre-financing guarantee
+A pre-financing guarantee for up to the same amount as the pre-financing may be
+requested in order to limit the financial risks linked to the pre-financing payment.
+
+The financial guarantee, in euro, shall be provided by an approved bank or financial
+institution established in one of the EU Member States. When the beneficiary is
+established in a third country, the Commission may agree that a bank or financial
+institution established in that third country may provide the guarantee if it considers that
+the bank or financial institution offers equivalent security and characteristics as those
+offered by a bank or financial institution established in a Member State. Amounts
+blocked in bank accounts shall not be accepted as financial guarantees.
+The guarantee may be replaced by:
+        a joint and several guarantee by a third party or,
+        a joint guarantee of the beneficiaries of an action who are parties to the same
+         grant agreement.
+The guarantee shall be released as the pre-financing is gradually cleared against interim
+payments or the payment of the balance, in accordance with the conditions laid down in
+the grant agreement.
+
+11.7. Other financial conditions
+
+
+       a) Non-cumulative award
+           An action may only receive one grant from the EU budget.
+
+
+
+20
+     The decision on the request for certificates on the financial statements and the threshold will be taken by
+      the Authorised Representative Officer of the Commission during the evaluation of the proposal. Such a
+      certificate shall be requested on the basis of a risk assessment taking into account, in particular, the
+      amount of the grant, the amount of the payment, the nature of the beneficiary and the nature of the
+      supported activities.
+
+                                                                                                                   19
+           Under no circumstances shall the same costs be financed twice by the Union
+           budget. To ensure this, applicants shall indicate in the grant application the
+           sources and amounts of Union funding received or applied for the same action or
+           part of the action or for its (the applicant's) functioning during the same financial
+           year as well as any other funding received or applied for the same action.
+
+
+       b) Non-retroactivity
+           No grant may be awarded retrospectively for actions already completed.
+
+           A grant may be awarded for an action which has already begun only where the
+           applicant can demonstrate in the grant application the need to start the action
+           before the grant agreement is signed.
+           In such cases, costs eligible for financing may not have been incurred prior to the
+           date of submission of the grant application.
+
+
+       c) Implementation contracts/subcontracting21
+           Where the implementation of the action requires the award of procurement
+           contracts (implementation contracts), the beneficiary may award the contract in
+           accordance with its usual purchasing practices provided that the contract is
+           awarded to the tender offering best value for money or the lowest price (as
+           appropriate), avoiding conflicts of interest.
+           The beneficiary is expected to clearly document the tendering procedure and
+           retain the documentation in the event of an audit.
+           Entities acting in their capacity as contracting authorities within the meaning of
+           Directive 2014/24/EU22 or contracting entities within the meaning of Directive
+           2014/25/EU23 must comply with the applicable national public procurement rules.
+           Beneficiaries may subcontract tasks forming part of the action. If they do so, they
+           must ensure that, in addition to the above-mentioned conditions of best value for
+           money and absence of conflicts of interests, the following conditions are also
+           complied with:
+            a) subcontracting does not cover core tasks of the action;
+            b) recourse to subcontracting is justified because of the nature of the action and
+               what is necessary for its implementation;
+            c) the estimated costs of the subcontracting are clearly identifiable in the
+               estimated budget;
+            d) any recourse to subcontracting, if not provided for in description of the
+               action, is communicated by the beneficiary and approved by the Commission.
+               The Commission may grant approval:
+
+
+
+21
+     Articles II.10 and II.11 of the Model Grant Agreement
+
+22
+       Directive 2014/24/EU of the European Parliament and of the Council of 26 February 2014 on public
+       procurement and repealing Directive 2004/18/EC (OJ L 94, 28.3.2014, p. 65-242)
+23
+       Directive 2014/25/EU of the European Parliament and of the Council of 26 February 2014 on
+       procurement by entities operating in the water, energy, transport and postal services sectors and
+       repealing Directive 2004/17/EC (OJ L 94, 28.3.2014, p. 243-374)
+                                                                                                           20
+               (i) before any recourse to subcontracting, if the beneficiaries requests an
+                   amendment
+               (ii) after recourse to subcontracting if the subcontracting:
+                     is specifically justified in the interim or final technical report and
+                     does not entail changes to the grant agreement which would call into
+                      question the decision awarding the grant or be contrary to the equal
+                      treatment of applicants;
+         e) the beneficiaries ensure that certain conditions applicable to beneficiaries,
+            enumerated in the grant agreement (e.g. visibility, confidentiality, etc.), are
+            also applicable to the subcontractors.
+
+
+     d) Financial support to third parties24
+         The applications may envisage provision of financial support to third parties. In
+         such case the applications must include:
+                  an exhaustive list of the types of activities for which a third party may
+                   receive financial support out of the following fixed list: elaboration of
+                   feasibility studies, best-practice/guidelines or deployment of LT, aligned
+                   with SRIA or supporting the SRIA elaboration;
+                  the definition of the persons or categories of persons which may receive
+                   financial support;
+                  the criteria for awarding financial support;
+                  the maximum amount to be granted to each third party and the criteria
+                   for determining it.
+         The amount of financial support per third party must not exceed € 25.000.
+Up to 30 % of the budget of this action can be dedicated to financial support to third
+parties selected via open calls. The maximum amount of financial support to third parties,
+distributed through a grant, is EUR 25.000 per third party for the entire action duration
+but smaller amounts may also be justified. How the payment scheme for the Financial
+Support to Third Parties (FSTP) is set up, is up to the applicants to decide (e.g. a lump
+sum, multiple instalments or reimbursement of costs incurred by the third parties). The
+project beneficiaries are responsible for the proper use of the funding received by the
+third parties.
+As a rule, the financial support to third parties should only finance costs that are non-
+recurrent in nature and fall within the time horizon of the action. The financial support to
+third parties should not cover administrative expenditure such as staff costs and operating
+costs. For example, maintenance costs of a recurrent nature would not be eligible but
+investments in upgrades, including overdue maintenance, should be possible to be
+supported under this action.
+Additionally, the following conditions have to be fulfilled. Projects must publish widely
+their open calls and adhere to Horizon 2020 standards with respect to transparency, equal
+treatment, conflict of interest and confidentiality. All calls for third parties must be
+published on the Horizon 2020 Programme page of the Funding & Tenders Portal, and
+on the projects own web site. The calls must remain open for at least two months. If call
+
+24
+     Article II.12 of the Model Grant Agreement
+
+                                                                                                21
+deadlines are changed this must immediately be published on the call page on the
+Funding & Tenders Portal and all registered applicants must be informed of the change.
+Without delay, projects must publish the outcome of the call, including a description of
+the third party action, the date of the award, duration, and the legal name and country.
+The FSTP calls(s) must have a clear European dimension.
+The beneficiary of the EU grant must ensure that the recipients of the financial support
+allow the Commission, the European Anti-fraud Office (OLAF) and the Court of
+Auditors to exercise their powers of control on documents, information, even stored on
+electronic media, or on the final recipient's premises.
+
+
+12.       PUBLICITY
+12.1. By the beneficiaries
+Beneficiaries must clearly acknowledge the European Union’s contribution in all
+publications or in conjunction with activities for which the grant is used.
+In this respect, beneficiaries are required to give prominence to the name and emblem of
+the European Commission on all their publications, posters, programmes and other
+products realised under the co-financed project.
+To do this they must use the text, the emblem and the disclaimer available at
+https://ec.europa.eu/info/resources-partners/european-commission-visual-identity_en.
+If this requirement is not fully complied with, the beneficiary’s grant may be reduced in
+accordance with the provisions of the grant agreement.
+The EU is not responsible for the views displayed in the publications and/or in
+conjunction with the activities for which the grant is used.
+
+12.2. By the Commission
+With the exception of scholarships paid to natural persons and other direct support paid
+to natural persons in most need, all information relating to grants awarded in the course
+of a financial year shall be published on an internet site of the European Union
+institutions no later than the 30 June of the year following the financial year in which the
+grants were awarded.
+The Commission will publish the following information:
+       name of the beneficiary;
+       address of the beneficiary when the latter is a legal person, region when the
+        beneficiary is a natural person, as defined on NUTS 2 level25 if he/she is
+        domiciled within the EU or equivalent if domiciled outside the EU;
+       subject of the grant;
+       amount awarded.
+Upon a reasoned and duly substantiated request by the beneficiary, the publication shall
+be waived if such disclosure risks threatening the rights and freedoms of individuals
+
+
+25
+      Commission Regulation (EC) No 105/2007 of 1 February 2007 amending the annexes to Regulation
+      (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common
+      classification of territorial units for statistics (NUTS), OJ L39, 10.2.2007, p.1.
+
+                                                                                                         22
+concerned as protected by the Charter of Fundamental Rights of the European Union or
+harm the commercial interests of the beneficiaries.
+
+13.       PROCESSING OF PERSONAL DATA
+If processing your reply to the call for proposals involves the recording and processing of
+personal data (such as your name, address and CV), such data will be processed pursuant
+to Regulation (EU) 2018/1725 on the protection of natural persons with regard to the
+processing of personal data by the Union institutions, bodies, offices and agencies and on
+the free movement of such data, and repealing Regulation (EC) No 45/2001 and Decision
+No 1247/2002/EC.
+
+Unless indicated otherwise, the questions and any personal data requested are required to
+evaluate your application in accordance with the call for proposals and will be processed
+solely for that purpose by Ms June Lowery-Kingston, Head of Unit, Unit G3
+Accessibility, Multilingualism and Safer Internet, Directorate-General for
+Communications Networks, Content and Technology.
+
+Details concerning the processing of your personal data are available on the privacy
+statement        at:      https://ec.europa.eu/info/data-protection-public-procurement-
+procedures_en.
+
+
+Personal data may be registered in the Early Detection and Exclusion System (EDES) by
+the Commission, should the beneficiary be in one of the situations mentioned in Articles
+136 and 141 of the Financial Regulation (EU, Euratom) 2018/104626. For more
+information, see the Privacy Statement for the database of the Early Detection and
+Exclusion                System                 (EDES)                at               :
+http://ec.europa.eu/budget/library/explained/management/protecting/privacy_statement_e
+des_en.pdf
+
+
+
+14.       PROCEDURE FOR THE SUBMISSION OF PROPOSALS
+Proposals must be submitted by the deadline set out under section 3.
+No modification to the application is allowed once the deadline for submission has
+elapsed. However, if there is a need to clarify certain aspects or to correct clerical
+mistakes, the Commission may contact the applicant during the evaluation process.
+
+Applicants will be informed in writing about the results of the selection process.
+
+Applicants are requested to log in at https://ec.europa.eu/info/funding-
+tenders/opportunities/portal/screen/home and follow the procedure for submitting an
+application.
+Applications sent by fax or e-mail will not be accepted.
+
+       Contacts
+
+
+26
+     https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32018R1046
+
+                                                                                              23
+Questions and requests for clarification may be sent to: CNECT-G3@ec.europa.eu with
+a reference to the Call's title CNECT/2021/5038556 – PPPA-LANGEQ-2021
+The Commission is not bound to reply to requests for additional information received
+less than six working days before the deadline for submitting applications set in
+section 3.
+
+The answers will also be published in the FAQs section on the call website.
+
+
+
+    Annexes:
+   –   Application form Part A and Part B (provided in the submission system)
+   –   Declaration on honour (provided in the submission system)
+   –   Model grant agreement - Multi-beneficiary (for information)
+   –   Financial report template (for information)
+
+
+
+
+                                                                                       24
+                                         Appendix
+                     Specific conditions for direct personnel costs
+
+
+1. Calculation
+
+The ways of calculating eligible direct personnel costs laid down in points (a) and (b)
+below are recommended and accepted as offering assurance as to the costs declared being
+actual.
+
+The Commission may accept a different method of calculating personnel costs used by
+the beneficiary, if it considers that it offers an adequate level of assurance of the costs
+declared being actual.
+
+
+a) for persons working exclusively on the action:
+
+{monthly rate for the person
+
+multiplied by
+
+number of actual months worked on the action}
+
+The months declared for these persons may not be declared for any other EU or Euratom
+grant.
+
+The monthly rate is calculated as follows:
+
+{annual personnel costs for the person
+
+divided by 12}
+
+using the personnel costs for each full financial year covered by the reporting period
+concerned.
+
+If a financial year is not closed at the end of the reporting period, the beneficiaries must
+use the monthly rate of the last closed financial year available;
+
+b) for persons working part time on the action
+
+       (i) If the person is assigned to the action at a fixed pro-rata of their working time:
+
+{monthly rate for the person multiplied by pro-rata assigned to the action
+
+multiplied by
+
+number of actual months worked on the action}
+
+The working time pro-rata declared for these persons may not be declared for any other
+EU or Euratom grant.
+
+The monthly rate is calculated as above.
+
+                                                                                                25
+        (ii) In other cases:
+
+{hourly rate for the person multiplied by number of actual hours worked on the action}
+
+or
+
+{daily rate for the person multiplied by number of actual days worked on the action}
+
+(rounded up or down to the nearest half-day)
+
+The number of actual hours/days declared for a person must be identifiable and
+verifiable.
+
+The total number of hours/days declared in EU or Euratom grants, for a person for a year,
+cannot be higher than the annual productive hours/days used for the calculations of the
+hourly/daily rate. Therefore, the maximum number of hours/days that can be declared for
+the grant are:
+
+{number of annual productive hours/days for the year (see below)
+
+minus
+
+total number of hours and days declared by the beneficiary, for that person for that year,
+for other EU or Euratom grants}.
+
+The ‘hourly/daily rate’ is calculated as follows:
+
+{annual personnel costs for the person
+
+divided by
+
+number of individual annual productive hours/days} using the personnel costs and the
+number of annual productive hours/days for each full financial year covered by the
+reporting period concerned.
+
+If a financial year is not closed at the end of the reporting period, the beneficiaries must
+use the hourly/daily rate of the last closed financial year available.
+
+The ‘number of individual annual productive hours/days’ is the total actual hours/days
+worked by the person in the year. It may not include holidays and other absences (such as
+sick leave, maternity leave, special leave, etc). However, it may include overtime and
+time spent in meetings, trainings and other similar activities.
+
+
+2. Documentation to support personnel costs declared as actual costs
+
+For persons working exclusively on the action, where the direct personnel costs are
+calculated following point (a), the beneficiaries must keep time records for the number
+of hours/days declared. The time records must be in writing and approved by the persons
+working on the action and their supervisors, at least monthly.
+                                                                                               26
+For persons assigned to the action at a fixed pro-rata of their working time, where
+the direct personnel costs are calculated following point (b)(i), the beneficiaries must
+keep time records for the number of hours/days declared. The time records must be in
+writing and approved by the persons working on the action and their supervisors, at least
+monthly.
+
+For persons working part time on the action, where direct personnel costs are
+calculated following point (b)(ii), the beneficiaries must keep time records for the
+number of hours/days declared. The time records must be in writing and approved by the
+persons working on the action and their supervisors, at least monthly.
+
+In the absence of reliable time records of the hours worked on the action, the
+Commission may accept alternative evidence supporting the number of hours/days
+declared, if it considers that it offers an adequate level of assurance.
+
+
+
+
+                                                                                            27
+

@@ -1,0 +1,441 @@
+
+IIT Madras launches 'Nilekani Centre at AI4Bharat' to advance Indian language technology | Indian Institute of Technology Madras
+      Skip to main content
+Students
+Faculty & Staff
+Alumni
+Industry
+Directory
+Contact
+A
+Visual Assist
+A
+Normal
+A- 
+Decrease Font Size
+A 
+Standard Font Size
+A+ 
+Increase Font Size
+தமிழ்
+हिन्दी
+Eng
+Toggle Menu
+An Institute of Eminence
+Give to IITM
+Search on IITM
+Academics
+Overview
+Study @ IITM
+Non-campus BS programmes
+Undergraduate Programmes
+Postgraduate Programmes
+Research Programmes
+International Students' Academic Programs 
+Joint Master Programmes
+Joint Doctoral Programmes 
+Exchange Programmes
+IITM Zanzibar campus
+Departments
+Aerospace Engineering
+Applied Mechanics & Biomedical Engineering
+Biotechnology
+Chemical Engineering
+Chemistry
+Civil Engineering
+Computer Science and Engineering
+Data Science & Artificial Intelligence
+Electrical Engineering
+Engineering Design
+Humanities and Social Sciences
+Management Studies
+Mathematics
+Mechanical Engineering
+Medical Science and Technology
+Metallurgical and Materials Engineering
+Ocean Engineering
+Physics
+Learning for All
+Centre for Outreach and Digital Education (CODE)
+National Programme (NPTEL)
+Global Initiative (GIAN)
+Teaching Learning Centre
+Academic Calendar
+Academic Curricula
+Academic Facilities
+Central Library
+P G Senapathy Computer Centre
+Central Skill Training and Fabrication Facility (CSTF)
+Academic Services
+Timetable
+Fees
+Scholarships & Financial Assistance
+Ordinances
+Transcripts & Other Academic Services
+Duplicate Degree
+Orientation Programme
+Downloads
+Inclusive Education Services
+Research
+Research Highlights
+Research Areas
+National Research Centres
+Indo-German Centre for Sustainability
+National Cancer Tissue Biobank (NCTB)
+National Centre for Combustion Research and Development (NCCRD)
+National Technology Centre for Ports, Waterways and Coasts (NTCPWC)
+Institute Research Centres
+The Centre for Information and Society
+Advanced Manufacturing Technology Development Centre (AMTDC)
+Centre for Computational Brain Research
+Centre of Excellence in Wireless Technology (CEWiT)
+Centre for NEMS and Nanophotonics (CNNP)
+Centre for Railway Research
+Centre for Technology and Policy (CTAP)
+Healthcare Technology Innovation Centre (HTIC)
+IITM China Studies Centre
+International Centre for Clean Water (ICCW)
+Robert Bosch Centre for Data Science and Artificial Intelligence
+TTK Center for Rehabilitation Research and Device Development (R2D2)
+SynBioME: IIT Madras Biofoundry
+The Centre of Excellence for Zero Emission Trucking (CoEZET)
+Herbalife–IIT Madras Centre of Excellence on Plant Cell Fermentation Technology
+Research Facilities
+Sophisticated Analytical Instrumentation Centre (SAIF)
+Central Electronic Centre (CEC)
+High Performance Computing Environment (HPCE)
+SERB National Facility for Cryo - Electron Microscopy (CryoEM)
+IITM Journal
+Innovation
+Industrial Consultancy
+Gopalakrishnan-Deshpande Centre
+Technology Transfer
+Centre for Innovation
+Research Park
+IITM Research Park
+Incubation Cell
+IITM Bioincubator
+IITM Pravartak
+Happenings
+Events
+Achievements
+Campus Chronicles
+Campus News
+IITM News
+Recognitions
+Distinguished Professors
+Institute Professors
+Chair Professors
+Industry & Ministry Chairs
+Endowed Chairs & Faculty Fellowships
+Faculty Awards
+Students Awards
+Distinguished Alum Awards
+Young Alumni Achiever Awards
+Distinguished Alumni Service Award
+Distinguished Chair Professors
+Campus Life
+Overview
+Wellness Community Centre
+Hostel Life
+Student Governance
+Women's Forum
+Sports
+Clubs
+Technology & Innovation
+Student Activities
+Social Consciousness
+Campus Festivals
+Campus Publications
+Campus Amenities
+Other Facilities
+Careers
+Overview
+Prospective Faculty
+Non Teaching Positions
+Post Doctoral Opportunities
+Project Positions
+The Institute
+About IIT Madras
+Overview
+Mission
+History
+Milestones
+Heritage Centre
+Archive of IIT Madras
+Publications
+NIRF
+ARIIA
+Past Directors
+Administration
+Overview
+Governing Board
+Academic Administration
+Senate
+Administration Section
+Building and Works Committee
+Central Administration
+Complaint Committee
+Convenors and Coordinators
+Engineering Unit
+Finance Committee
+High Power Committee - SC/ST
+High Power Committee - OBC
+Institutional Ethics Committee
+Recruitment and Promotion Norms
+Right to Information
+Technical Committee
+Security Section
+Alumni and Corporate Relations
+Global Engagement
+Climate Action Plan
+IITM Strategic Plans
+Dean Students
+SAFE Handbook for Parents
+Home
+                    Happenings
+IITM News
+IIT Madras launches 'Nilekani Centre at AI4Bharat' to advance Indian language technology
+IIT Madras launches 'Nilekani Centre at AI4Bharat' to advance Indian language technology
+28th Jul 2022
+Press Release
+Indian Institute of Technology Madras (IIT Madras) is launching the 'Nilekani Centre at AI4Bharat' to advance the state of Indian language technology with the intention to create a societal impact.  This Centre is being supported by Rohini and Nandan Nilekani with a generous grant of Rs. 36 crores through Nilekani Philanthropies.
+This new Centre will work on advancing Indian language technology to create a wider impact. It was inaugurated on the campus today (28th July 2022) by Mr Nandan Nilekani. As part of this launch event, a workshop open to students, researchers, and startups was held to discuss the resources available to build Indian language technologies.
+AI4Bharat was set up as an initiative of IIT Madras to build open-source language AI for Indian languages. Over the past two years, the team led by Dr Mitesh Khapra, Dr Pratyush Kumar and Dr Anoop Kunchukuttan has made several contributions to Indian language technology including state-of-the-art models for Machine Translation and Speech Recognition.
+Speaking about the launch of this centre, Mr Nandan Nilekani said, "The Digital India Bhashini mission has been launched with the goal of all services and information being available to citizens in their own language with 'collaborative AI' at the core of the design. AI4Bharat will further contribute to and accelerate the Indic language AI work as a public good and is fully aligned with the goals of the Bhashini mission."
+Congratulating the team behind the 'Nilekani Centre at AI4Bharat,' Prof. V Kamakoti, Director, IIT Madras, said, "I am happy that IIT Madras is taking a leadership role in Indian language AI which is of national importance. I am looking forward to AI4Bharat's cutting-edge research being translated to real-world use."
+Elaborating on the Nilekani Center, Dr Mitesh M. Khapra, Associate Professor, Department of Computer Science and Engineering, IIT Madras, said, "Given the rich diversity of languages in India coupled with a rapidly expanding digital world, it is important to make significant advances in language technology to benefit the common man. While language technology has significantly improved for English and a few languages, Indian languages are lagging behind. The focus of the Centre would be to bridge this gap."
+elaborating further on this Centre, Dr Pratyush Kumar, Researcher, Microsoft Research and Adjunct Faculty, IIT Madras, said, "The Centre is advantageously situated at the intersection of academia, industry, and organisations working for the public good. This allows its contributions to be broad-based, spanning cutting-edge AI research, open datasets as infrastructure, and applications for use by people."
+Speaking about the technology being developed at the Centre, Dr Anoop Kunchukuttan, Researcher at Microsoft said, "Building AI technologies for the diverse set of Indian languages is expensive given the need for large datasets and computing power. In this context, we are grateful that several organisations have been supporting the efforts to build open-source AI."
+Adding on, Dr Vivek Raghavan who is the Chief AI Evangelist at EkStep Foundation and will be acting as a mentor to the Centre said, "The Centre will focus on doing foundational work which can benefit society at large. We hope that start-ups and other industries working on Indian language technology will benefit from the datasets, tools, and pre-trained models being developed at the Centre. The idea is to energise the ecosystem to do more for Indian languages."
+On Campus:
+Cloudy Weather
+Weather Temperature
+Facebook
+LinkedIn
+Twitter
+Instagram
+Youtube
+Students
+Faculty & Staff
+Alumni
+Industry
+Directory
+Contact
+Academics
+Overview
+Study @ IITM
+Non-campus BS programmes
+Undergraduate Programmes
+Postgraduate Programmes
+Research Programmes
+International Students' Academic Programs 
+Joint Master Programmes
+Joint Doctoral Programmes 
+Exchange Programmes
+IITM Zanzibar campus
+Departments
+Aerospace Engineering
+Applied Mechanics & Biomedical Engineering
+Biotechnology
+Chemical Engineering
+Chemistry
+Civil Engineering
+Computer Science and Engineering
+Data Science & Artificial Intelligence
+Electrical Engineering
+Engineering Design
+Humanities and Social Sciences
+Management Studies
+Mathematics
+Mechanical Engineering
+Medical Science and Technology
+Metallurgical and Materials Engineering
+Ocean Engineering
+Physics
+Learning for All
+Centre for Outreach and Digital Education (CODE)
+National Programme (NPTEL)
+Global Initiative (GIAN)
+Teaching Learning Centre
+Academic Calendar
+Academic Curricula
+Academic Facilities
+Central Library
+P G Senapathy Computer Centre
+Central Skill Training and Fabrication Facility (CSTF)
+Academic Services
+Timetable
+Fees
+Scholarships & Financial Assistance
+Ordinances
+Transcripts & Other Academic Services
+Duplicate Degree
+Orientation Programme
+Downloads
+Inclusive Education Services
+Research
+Research Highlights
+Research Areas
+National Research Centres
+Indo-German Centre for Sustainability
+National Cancer Tissue Biobank (NCTB)
+National Centre for Combustion Research and Development (NCCRD)
+National Technology Centre for Ports, Waterways and Coasts (NTCPWC)
+Institute Research Centres
+The Centre for Information and Society
+Advanced Manufacturing Technology Development Centre (AMTDC)
+Centre for Computational Brain Research
+Centre of Excellence in Wireless Technology (CEWiT)
+Centre for NEMS and Nanophotonics (CNNP)
+Centre for Railway Research
+Centre for Technology and Policy (CTAP)
+Healthcare Technology Innovation Centre (HTIC)
+IITM China Studies Centre
+International Centre for Clean Water (ICCW)
+Robert Bosch Centre for Data Science and Artificial Intelligence
+TTK Center for Rehabilitation Research and Device Development (R2D2)
+SynBioME: IIT Madras Biofoundry
+The Centre of Excellence for Zero Emission Trucking (CoEZET)
+Herbalife–IIT Madras Centre of Excellence on Plant Cell Fermentation Technology
+Research Facilities
+Sophisticated Analytical Instrumentation Centre (SAIF)
+Central Electronic Centre (CEC)
+High Performance Computing Environment (HPCE)
+SERB National Facility for Cryo - Electron Microscopy (CryoEM)
+IITM Journal
+Innovation
+Industrial Consultancy
+Gopalakrishnan-Deshpande Centre
+Technology Transfer
+Centre for Innovation
+Research Park
+IITM Research Park
+Incubation Cell
+IITM Bioincubator
+IITM Pravartak
+Happenings
+Events
+Achievements
+Campus Chronicles
+Campus News
+IITM News
+Recognitions
+Distinguished Professors
+Institute Professors
+Chair Professors
+Industry & Ministry Chairs
+Endowed Chairs & Faculty Fellowships
+Faculty Awards
+Students Awards
+Distinguished Alum Awards
+Young Alumni Achiever Awards
+Distinguished Alumni Service Award
+Distinguished Chair Professors
+Campus Life
+Overview
+Wellness Community Centre
+Hostel Life
+Student Governance
+Women's Forum
+Sports
+Clubs
+Technology & Innovation
+Student Activities
+Social Consciousness
+Campus Festivals
+Campus Publications
+Campus Amenities
+Other Facilities
+Careers
+Overview
+Prospective Faculty
+Non Teaching Positions
+Post Doctoral Opportunities
+Project Positions
+The Institute
+About IIT Madras
+Overview
+Mission
+History
+Milestones
+Heritage Centre
+Archive of IIT Madras
+Publications
+NIRF
+ARIIA
+Past Directors
+Administration
+Overview
+Governing Board
+Academic Administration
+Senate
+Administration Section
+Building and Works Committee
+Central Administration
+Complaint Committee
+Convenors and Coordinators
+Engineering Unit
+Finance Committee
+High Power Committee - SC/ST
+High Power Committee - OBC
+Institutional Ethics Committee
+Recruitment and Promotion Norms
+Right to Information
+Technical Committee
+Security Section
+Alumni and Corporate Relations
+Global Engagement
+Climate Action Plan
+IITM Strategic Plans
+Dean Students
+SAFE Handbook for Parents
+Departments
+Aerospace Engineering
+Civil Engineering
+Humanities and Social Sciences
+Mathematics
+Applied Mechanics
+Computer Science and Engineering
+Management Studies
+Ocean Engineering
+Biotechnology
+Data Science & Artificial Intelligence
+Mechanical Engineering
+Physics
+Chemical Engineering
+Electrical Engineering
+Medical Science and Technology
+Chemistry
+Engineering Design
+Metallurgical and Materials Engineering
+Annual Reports
+Annual Accounts
+Annual Budget
+Act and Statutes
+Quality Policy
+ISO 9001:2015
+Accessibility
+Privacy Policy
+Term of Use
+Sitemap
+© 2020 IIT Madras - All rights reserved
+Powered by
+Rage Communications
+                                                    Website last updated on: 2026-12-18 20:00:01 PM
+Close
+IITM Search:
+Hello. 
+Search
+More ways to search
+-->
+Academics
+Research
+News & Events
+Campus Life
+Locations
+People
+More ways to search
+-->
+Scroll to Top
+Bz7nCf0e9OE8iL9QuRW8_X0CHx4sldkCSu_Qb8Kxcfo=.html

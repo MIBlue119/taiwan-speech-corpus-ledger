@@ -1,0 +1,409 @@
+
+Samrómur Children: An Icelandic Speech Corpus - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Scientific indexing
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+Samrómur Children: An 
+I
+celandic Speech Corpus
+Carlos Daniel Hernandez Mena
+,
+David Erik Mollberg
+,
+Michal Borský
+,
+Jón Guðnason
+Correct Metadata for 
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important
+: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See 
+our corrections
+guidelines
+ if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for 
+bold
+, <i>...</i> for 
+italic
+, <u>...</u> for 
+underline
+, <sc>...</sc> for 
+small-caps
+, <tt>...<tt> for 
+typewriter text
+, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Code and data
+Links to code or data released with this
+paper, one per line. Each must be a GitHub repository (https://github.com/…), a Zenodo record
+(https://zenodo.org/…), or a Zenodo DOI (https://doi.org/10.5281/zenodo.…).
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult 
+the PDF
+.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.
+Create GitHub issue for staff review
+Abstract
+Samrómur Children is an Icelandic speech corpus intended for the field of automatic speech recognition. It contains 131 hours of read speech from Icelandic children aged between 4 to 17 years. The test portion was meticulously selected to cover a wide range of ages as possible; we aimed to have exactly the same amount of data per age range. The speech was collected with the crowd-sourcing platform Samrómur.is, which is inspired on the “Mozilla’s Common Voice Project”. The corpus was developed within the framework of the “Language Technology Programme for Icelandic 2019 − 2023”; the goal of the project is to make Icelandic available in language-technology applications. Samrómur Children is the first corpus in Icelandic with children’s voices for public use under a Creative Commons license. Additionally, we present baseline experiments and results using Kaldi.
+Anthology ID:
+2022.lrec-1.105
+Volume:
+Proceedings of the Thirteenth Language Resources and Evaluation Conference
+Month:
+June
+Year:
+2022
+Address:
+Marseille, France
+Editors:
+Nicoletta Calzolari
+,
+Frédéric Béchet
+,
+Philippe Blache
+,
+Khalid Choukri
+,
+Christopher Cieri
+,
+Thierry Declerck
+,
+Sara Goggi
+,
+Hitoshi Isahara
+,
+Bente Maegaard
+,
+Joseph Mariani
+,
+Hélène Mazo
+,
+Jan Odijk
+,
+Stelios Piperidis
+Venue:
+LREC
+SIG:
+Publisher:
+European Language Resources Association
+Note:
+Pages:
+995–1002
+Language:
+URL:
+https://aclanthology.org/2022.lrec-1.105/
+DOI:
+Bibkey:
+hernandez-mena-etal-2022-samromur
+Cite (ACL):
+Carlos Daniel Hernandez Mena, David Erik Mollberg, Michal Borský, and Jón Guðnason. 2022. 
+Samrómur Children: An Icelandic Speech Corpus
+. In 
+Proceedings of the Thirteenth Language Resources and Evaluation Conference
+, pages 995–1002, Marseille, France. European Language Resources Association.
+Cite (Informal):
+Samrómur Children: An Icelandic Speech Corpus
+ (Hernandez Mena et al., LREC 2022)
+Copy Citation:
+BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…
+PDF:
+https://aclanthology.org/2022.lrec-1.105.pdf
+PDF
+Cite
+Search
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{hernandez-mena-etal-2022-samromur,
+    title = "Samr{\'o}mur Children: An {I}celandic Speech Corpus",
+    author = "Hernandez Mena, Carlos Daniel  and
+      Mollberg, David Erik  and
+      Borsk{\'y}, Michal  and
+      Gu{\dh}nason, J{\'o}n",
+    editor = "Calzolari, Nicoletta  and
+      B{\'e}chet, Fr{\'e}d{\'e}ric  and
+      Blache, Philippe  and
+      Choukri, Khalid  and
+      Cieri, Christopher  and
+      Declerck, Thierry  and
+      Goggi, Sara  and
+      Isahara, Hitoshi  and
+      Maegaard, Bente  and
+      Mariani, Joseph  and
+      Mazo, H{\'e}l{\`e}ne  and
+      Odijk, Jan  and
+      Piperidis, Stelios",
+    booktitle = "Proceedings of the Thirteenth Language Resources and Evaluation Conference",
+    month = jun,
+    year = "2022",
+    address = "Marseille, France",
+    publisher = "European Language Resources Association",
+    url = "https://aclanthology.org/2022.lrec-1.105/",
+    pages = "995--1002",
+    abstract = "Samr{\'o}mur Children is an Icelandic speech corpus intended for the field of automatic speech recognition. It contains 131 hours of read speech from Icelandic children aged between 4 to 17 years. The test portion was meticulously selected to cover a wide range of ages as possible; we aimed to have exactly the same amount of data per age range. The speech was collected with the crowd-sourcing platform Samr{\'o}mur.is, which is inspired on the ``Mozilla{'}s Common Voice Project''. The corpus was developed within the framework of the ``Language Technology Programme for Icelandic 2019 {\ensuremath{-}} 2023''; the goal of the project is to make Icelandic available in language-technology applications. Samr{\'o}mur Children is the first corpus in Icelandic with children{'}s voices for public use under a Creative Commons license. Additionally, we present baseline experiments and results using Kaldi."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="hernandez-mena-etal-2022-samromur">
+    <titleInfo>
+        <title>Samrómur Children: An Icelandic Speech Corpus</title>
+    </titleInfo>
+    <name type="personal">
+        <namePart type="given">Carlos</namePart>
+        <namePart type="given">Daniel</namePart>
+        <namePart type="family">Hernandez Mena</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">David</namePart>
+        <namePart type="given">Erik</namePart>
+        <namePart type="family">Mollberg</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Michal</namePart>
+        <namePart type="family">Borský</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Jón</namePart>
+        <namePart type="family">Gu\dhnason</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <originInfo>
+        <dateIssued>2022-06</dateIssued>
+    </originInfo>
+    <typeOfResource>text</typeOfResource>
+    <relatedItem type="host">
+        <titleInfo>
+            <title>Proceedings of the Thirteenth Language Resources and Evaluation Conference</title>
+        </titleInfo>
+        <name type="personal">
+            <namePart type="given">Nicoletta</namePart>
+            <namePart type="family">Calzolari</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Frédéric</namePart>
+            <namePart type="family">Béchet</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Philippe</namePart>
+            <namePart type="family">Blache</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Khalid</namePart>
+            <namePart type="family">Choukri</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Christopher</namePart>
+            <namePart type="family">Cieri</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Thierry</namePart>
+            <namePart type="family">Declerck</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Sara</namePart>
+            <namePart type="family">Goggi</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Hitoshi</namePart>
+            <namePart type="family">Isahara</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Bente</namePart>
+            <namePart type="family">Maegaard</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Joseph</namePart>
+            <namePart type="family">Mariani</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Hélène</namePart>
+            <namePart type="family">Mazo</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Jan</namePart>
+            <namePart type="family">Odijk</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Stelios</namePart>
+            <namePart type="family">Piperidis</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <originInfo>
+            <publisher>European Language Resources Association</publisher>
+            <place>
+                <placeTerm type="text">Marseille, France</placeTerm>
+            </place>
+        </originInfo>
+        <genre authority="marcgt">conference publication</genre>
+    </relatedItem>
+    <abstract>Samrómur Children is an Icelandic speech corpus intended for the field of automatic speech recognition. It contains 131 hours of read speech from Icelandic children aged between 4 to 17 years. The test portion was meticulously selected to cover a wide range of ages as possible; we aimed to have exactly the same amount of data per age range. The speech was collected with the crowd-sourcing platform Samrómur.is, which is inspired on the “Mozilla’s Common Voice Project”. The corpus was developed within the framework of the “Language Technology Programme for Icelandic 2019 \ensuremath- 2023”; the goal of the project is to make Icelandic available in language-technology applications. Samrómur Children is the first corpus in Icelandic with children’s voices for public use under a Creative Commons license. Additionally, we present baseline experiments and results using Kaldi.</abstract>
+    <identifier type="citekey">hernandez-mena-etal-2022-samromur</identifier>
+    <location>
+        <url>https://aclanthology.org/2022.lrec-1.105/</url>
+    </location>
+    <part>
+        <date>2022-06</date>
+        <extent unit="page">
+            <start>995</start>
+            <end>1002</end>
+        </extent>
+    </part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T Samrómur Children: An Icelandic Speech Corpus
+%A Hernandez Mena, Carlos Daniel
+%A Mollberg, David Erik
+%A Borský, Michal
+%A Gu\dhnason, Jón
+%Y Calzolari, Nicoletta
+%Y Béchet, Frédéric
+%Y Blache, Philippe
+%Y Choukri, Khalid
+%Y Cieri, Christopher
+%Y Declerck, Thierry
+%Y Goggi, Sara
+%Y Isahara, Hitoshi
+%Y Maegaard, Bente
+%Y Mariani, Joseph
+%Y Mazo, Hélène
+%Y Odijk, Jan
+%Y Piperidis, Stelios
+%S Proceedings of the Thirteenth Language Resources and Evaluation Conference
+%D 2022
+%8 June
+%I European Language Resources Association
+%C Marseille, France
+%F hernandez-mena-etal-2022-samromur
+%X Samrómur Children is an Icelandic speech corpus intended for the field of automatic speech recognition. It contains 131 hours of read speech from Icelandic children aged between 4 to 17 years. The test portion was meticulously selected to cover a wide range of ages as possible; we aimed to have exactly the same amount of data per age range. The speech was collected with the crowd-sourcing platform Samrómur.is, which is inspired on the “Mozilla’s Common Voice Project”. The corpus was developed within the framework of the “Language Technology Programme for Icelandic 2019 \ensuremath- 2023”; the goal of the project is to make Icelandic available in language-technology applications. Samrómur Children is the first corpus in Icelandic with children’s voices for public use under a Creative Commons license. Additionally, we present baseline experiments and results using Kaldi.
+%U https://aclanthology.org/2022.lrec-1.105/
+%P 995-1002
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[Samrómur Children: An Icelandic Speech Corpus](https://aclanthology.org/2022.lrec-1.105/) (Hernandez Mena et al., LREC 2022)
+Samrómur Children: An Icelandic Speech Corpus
+ (Hernandez Mena et al., LREC 2022)
+ACL
+Carlos Daniel Hernandez Mena, David Erik Mollberg, Michal Borský, and Jón Guðnason. 2022. 
+Samrómur Children: An Icelandic Speech Corpus
+. In 
+Proceedings of the Thirteenth Language Resources and Evaluation Conference
+, pages 995–1002, Marseille, France. European Language Resources Association.
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the 
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License
+. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a 
+Creative Commons Attribution 4.0 International License
+.
+The ACL Anthology is managed and built by the 
+ACL Anthology team
+ of volunteers.
+Site last built on 19 December 2026 at 21:49 UTC with 
+commit 61a1c09
+.

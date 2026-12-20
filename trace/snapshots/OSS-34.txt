@@ -1,0 +1,387 @@
+
+STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Scientific indexing
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+STT
+4
+SG
+-350: A Speech Corpus for All 
+S
+wiss 
+G
+erman Dialect Regions
+Michel Plüss
+,
+Jan Deriu
+,
+Yanick Schraner
+,
+Claudio Paonessa
+,
+Julia Hartmann
+,
+Larissa Schmidt
+,
+Christian Scheller
+,
+Manuela Hürlimann
+,
+Tanja Samardžić
+,
+Manfred Vogel
+,
+Mark Cieliebak
+Correct Metadata for 
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important
+: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See 
+our corrections
+guidelines
+ if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for 
+bold
+, <i>...</i> for 
+italic
+, <u>...</u> for 
+underline
+, <sc>...</sc> for 
+small-caps
+, <tt>...<tt> for 
+typewriter text
+, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Code and data
+Links to code or data released with this
+paper, one per line. Each must be a GitHub repository (https://github.com/…), a Zenodo record
+(https://zenodo.org/…), or a Zenodo DOI (https://doi.org/10.5281/zenodo.…).
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult 
+the PDF
+.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.
+Create GitHub issue for staff review
+Abstract
+We present STT4SG-350, a corpus of Swiss German speech, annotated with Standard German text at the sentence level. The data is collected using a web app in which the speakers are shown Standard German sentences, which they translate to Swiss German and record. We make the corpus publicly available. It contains 343 hours of speech from all dialect regions and is the largest public speech corpus for Swiss German to date. Application areas include automatic speech recognition (ASR), text-to-speech, dialect identification, and speaker recognition. Dialect information, age group, and gender of the 316 speakers are provided. Genders are equally represented and the corpus includes speakers of all ages. Roughly the same amount of speech is provided per dialect region, which makes the corpus ideally suited for experiments with speech technology for different dialects. We provide training, validation, and test splits of the data. The test set consists of the same spoken sentences for each dialect region and allows a fair evaluation of the quality of speech technologies in different dialects. We train an ASR model on the training set and achieve an average BLEU score of 74.7 on the test set. The model beats the best published BLEU scores on 2 other Swiss German ASR test sets, demonstrating the quality of the corpus.
+Anthology ID:
+2023.acl-short.150
+Volume:
+Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)
+Month:
+July
+Year:
+2023
+Address:
+Toronto, Canada
+Editors:
+Anna Rogers
+,
+Jordan Boyd-Graber
+,
+Naoaki Okazaki
+Venue:
+ACL
+SIG:
+Publisher:
+Association for Computational Linguistics
+Note:
+Pages:
+1763–1772
+Language:
+URL:
+https://aclanthology.org/2023.acl-short.150/
+DOI:
+10.18653/v1/2023.acl-short.150
+Bibkey:
+pluss-etal-2023-stt4sg
+Cite (ACL):
+Michel Plüss, Jan Deriu, Yanick Schraner, Claudio Paonessa, Julia Hartmann, Larissa Schmidt, Christian Scheller, Manuela Hürlimann, Tanja Samardžić, Manfred Vogel, and Mark Cieliebak. 2023. 
+STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions
+. In 
+Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)
+, pages 1763–1772, Toronto, Canada. Association for Computational Linguistics.
+Cite (Informal):
+STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions
+ (Plüss et al., ACL 2023)
+Copy Citation:
+BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…
+PDF:
+https://aclanthology.org/2023.acl-short.150.pdf
+Video:
+ https://aclanthology.org/2023.acl-short.150.mp4
+PDF
+Cite
+Search
+Video
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{pluss-etal-2023-stt4sg,
+    title = "{STT}4{SG}-350: A Speech Corpus for All {S}wiss {G}erman Dialect Regions",
+    author = {Pl{\"u}ss, Michel  and
+      Deriu, Jan  and
+      Schraner, Yanick  and
+      Paonessa, Claudio  and
+      Hartmann, Julia  and
+      Schmidt, Larissa  and
+      Scheller, Christian  and
+      H{\"u}rlimann, Manuela  and
+      Samard{\v{z}}i{\'c}, Tanja  and
+      Vogel, Manfred  and
+      Cieliebak, Mark},
+    editor = "Rogers, Anna  and
+      Boyd-Graber, Jordan  and
+      Okazaki, Naoaki",
+    booktitle = "Proceedings of the 61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 2: Short Papers)",
+    month = jul,
+    year = "2023",
+    address = "Toronto, Canada",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.acl-short.150/",
+    doi = "10.18653/v1/2023.acl-short.150",
+    pages = "1763--1772",
+    abstract = "We present STT4SG-350, a corpus of Swiss German speech, annotated with Standard German text at the sentence level. The data is collected using a web app in which the speakers are shown Standard German sentences, which they translate to Swiss German and record. We make the corpus publicly available. It contains 343 hours of speech from all dialect regions and is the largest public speech corpus for Swiss German to date. Application areas include automatic speech recognition (ASR), text-to-speech, dialect identification, and speaker recognition. Dialect information, age group, and gender of the 316 speakers are provided. Genders are equally represented and the corpus includes speakers of all ages. Roughly the same amount of speech is provided per dialect region, which makes the corpus ideally suited for experiments with speech technology for different dialects. We provide training, validation, and test splits of the data. The test set consists of the same spoken sentences for each dialect region and allows a fair evaluation of the quality of speech technologies in different dialects. We train an ASR model on the training set and achieve an average BLEU score of 74.7 on the test set. The model beats the best published BLEU scores on 2 other Swiss German ASR test sets, demonstrating the quality of the corpus."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="pluss-etal-2023-stt4sg">
+    <titleInfo>
+        <title>STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions</title>
+    </titleInfo>
+    <name type="personal">
+        <namePart type="given">Michel</namePart>
+        <namePart type="family">Plüss</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Jan</namePart>
+        <namePart type="family">Deriu</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Yanick</namePart>
+        <namePart type="family">Schraner</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Claudio</namePart>
+        <namePart type="family">Paonessa</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Julia</namePart>
+        <namePart type="family">Hartmann</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Larissa</namePart>
+        <namePart type="family">Schmidt</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Christian</namePart>
+        <namePart type="family">Scheller</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Manuela</namePart>
+        <namePart type="family">Hürlimann</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Tanja</namePart>
+        <namePart type="family">Samardžić</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Manfred</namePart>
+        <namePart type="family">Vogel</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <name type="personal">
+        <namePart type="given">Mark</namePart>
+        <namePart type="family">Cieliebak</namePart>
+        <role>
+            <roleTerm authority="marcrelator" type="text">author</roleTerm>
+        </role>
+    </name>
+    <originInfo>
+        <dateIssued>2023-07</dateIssued>
+    </originInfo>
+    <typeOfResource>text</typeOfResource>
+    <relatedItem type="host">
+        <titleInfo>
+            <title>Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)</title>
+        </titleInfo>
+        <name type="personal">
+            <namePart type="given">Anna</namePart>
+            <namePart type="family">Rogers</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Jordan</namePart>
+            <namePart type="family">Boyd-Graber</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <name type="personal">
+            <namePart type="given">Naoaki</namePart>
+            <namePart type="family">Okazaki</namePart>
+            <role>
+                <roleTerm authority="marcrelator" type="text">editor</roleTerm>
+            </role>
+        </name>
+        <originInfo>
+            <publisher>Association for Computational Linguistics</publisher>
+            <place>
+                <placeTerm type="text">Toronto, Canada</placeTerm>
+            </place>
+        </originInfo>
+        <genre authority="marcgt">conference publication</genre>
+    </relatedItem>
+    <abstract>We present STT4SG-350, a corpus of Swiss German speech, annotated with Standard German text at the sentence level. The data is collected using a web app in which the speakers are shown Standard German sentences, which they translate to Swiss German and record. We make the corpus publicly available. It contains 343 hours of speech from all dialect regions and is the largest public speech corpus for Swiss German to date. Application areas include automatic speech recognition (ASR), text-to-speech, dialect identification, and speaker recognition. Dialect information, age group, and gender of the 316 speakers are provided. Genders are equally represented and the corpus includes speakers of all ages. Roughly the same amount of speech is provided per dialect region, which makes the corpus ideally suited for experiments with speech technology for different dialects. We provide training, validation, and test splits of the data. The test set consists of the same spoken sentences for each dialect region and allows a fair evaluation of the quality of speech technologies in different dialects. We train an ASR model on the training set and achieve an average BLEU score of 74.7 on the test set. The model beats the best published BLEU scores on 2 other Swiss German ASR test sets, demonstrating the quality of the corpus.</abstract>
+    <identifier type="citekey">pluss-etal-2023-stt4sg</identifier>
+    <identifier type="doi">10.18653/v1/2023.acl-short.150</identifier>
+    <location>
+        <url>https://aclanthology.org/2023.acl-short.150/</url>
+    </location>
+    <part>
+        <date>2023-07</date>
+        <extent unit="page">
+            <start>1763</start>
+            <end>1772</end>
+        </extent>
+    </part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions
+%A Plüss, Michel
+%A Deriu, Jan
+%A Schraner, Yanick
+%A Paonessa, Claudio
+%A Hartmann, Julia
+%A Schmidt, Larissa
+%A Scheller, Christian
+%A Hürlimann, Manuela
+%A Samardžić, Tanja
+%A Vogel, Manfred
+%A Cieliebak, Mark
+%Y Rogers, Anna
+%Y Boyd-Graber, Jordan
+%Y Okazaki, Naoaki
+%S Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)
+%D 2023
+%8 July
+%I Association for Computational Linguistics
+%C Toronto, Canada
+%F pluss-etal-2023-stt4sg
+%X We present STT4SG-350, a corpus of Swiss German speech, annotated with Standard German text at the sentence level. The data is collected using a web app in which the speakers are shown Standard German sentences, which they translate to Swiss German and record. We make the corpus publicly available. It contains 343 hours of speech from all dialect regions and is the largest public speech corpus for Swiss German to date. Application areas include automatic speech recognition (ASR), text-to-speech, dialect identification, and speaker recognition. Dialect information, age group, and gender of the 316 speakers are provided. Genders are equally represented and the corpus includes speakers of all ages. Roughly the same amount of speech is provided per dialect region, which makes the corpus ideally suited for experiments with speech technology for different dialects. We provide training, validation, and test splits of the data. The test set consists of the same spoken sentences for each dialect region and allows a fair evaluation of the quality of speech technologies in different dialects. We train an ASR model on the training set and achieve an average BLEU score of 74.7 on the test set. The model beats the best published BLEU scores on 2 other Swiss German ASR test sets, demonstrating the quality of the corpus.
+%R 10.18653/v1/2023.acl-short.150
+%U https://aclanthology.org/2023.acl-short.150/
+%U https://doi.org/10.18653/v1/2023.acl-short.150
+%P 1763-1772
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions](https://aclanthology.org/2023.acl-short.150/) (Plüss et al., ACL 2023)
+STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions
+ (Plüss et al., ACL 2023)
+ACL
+Michel Plüss, Jan Deriu, Yanick Schraner, Claudio Paonessa, Julia Hartmann, Larissa Schmidt, Christian Scheller, Manuela Hürlimann, Tanja Samardžić, Manfred Vogel, and Mark Cieliebak. 2023. 
+STT4SG-350: A Speech Corpus for All Swiss German Dialect Regions
+. In 
+Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)
+, pages 1763–1772, Toronto, Canada. Association for Computational Linguistics.
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the 
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License
+. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a 
+Creative Commons Attribution 4.0 International License
+.
+The ACL Anthology is managed and built by the 
+ACL Anthology team
+ of volunteers.
+Site last built on 19 December 2026 at 21:49 UTC with 
+commit 61a1c09
+.

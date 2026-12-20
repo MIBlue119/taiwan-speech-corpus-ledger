@@ -1,0 +1,1560 @@
+
+
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+    <head>
+    <meta charset="utf-8">
+    <title>The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English</title>
+
+    <meta name="referrer" content="always">
+
+    <link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,200,200italic,300,300italic,400italic,600,600italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Spectral' rel='stylesheet' type='text/css'>
+
+        <meta property="og:type" content="article"/>
+                    <meta property="og:title" content="The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English"/>
+                            <meta property="og:image" content="https://researchdata.edu.au/assets/img/ARDC_Research_Data_RGB_FA_Reverse_sml.png"/>
+                                        <meta ng-non-bindable property="og:description" content="Identifier: http://purl.org/au-research/grants/arc/LE100100211
+The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English. Contemporary speech science and technology are driven by the availability of large speech corpora. While audio databases exist for languages spoken in America, Europe and Japan, there is currently no large auditory-visual database of spoken language, and certainly not one for Australian English. Here we will establish the Big Australian Speech Corpus, which will support a speech science research and development using Australian English and facilitate the development of Australian speech technology applications from automatic speech recognition and text-to-speech synthesis used in taxi and other ordering services, to hearing prostheses and talking head aids for learning-impaired children, and a range of security and forensic applications."/>
+                            <meta property="og:url" content="http://purl.org/au-research/grants/arc/LE100100211"/>
+                            <meta property="og:site_name" content="Research Data Australia"/>
+                <script>
+	var base_url = "https://researchdata.edu.au/";
+	var registry_url = "https://researchdata.edu.au/registry/";
+	var api_url = "https://researchdata.edu.au/api/";
+	var google_api_key = "AIzaSyDSTLLxCKB506QfRzd6o4VNpPm1Y-DbijQ"
+</script>
+
+                <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-K697GRB');</script>
+        <!-- End Google Tag Manager -->
+                <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-VMT9K8LM9L"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-VMT9K8LM9L', {
+                cookie_domain: 'researchdata.edu.au',
+                cookie_flags: 'SameSite=None;Secure',
+            });
+        </script>
+        
+    <script src="https://researchdata.edu.au/assets/core/dist/lib.58759ec0.js"></script>
+
+						<script type="text/javascript" src="https://researchdata.edu.au/assets/core/vendor/jquery-ui/jquery-ui.js"></script>
+        						            <script>
+                function loadGoogleMaps() {
+                    var script = document.createElement('script');
+                    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDSTLLxCKB506QfRzd6o4VNpPm1Y-DbijQ&callback=onMapsReady';
+                    document.head.appendChild(script);
+                }
+
+                function onMapsReady() {
+                    // Drawing is deprecated, load the drawing polyfill, then its shapes extension
+                    var polyfill = document.createElement('script');
+                    polyfill.src = 'https://researchdata.edu.au/assets/core/js/mcx-drawing-polyfill.js?v=1794878114';
+
+                    polyfill.onload = function() {
+                        var shapes = document.createElement('script');
+                        shapes.src = 'https://researchdata.edu.au/assets/core/js/mcx-drawing-shapes.js?v=1794878114';
+
+                        shapes.onload = function() {
+                            document.dispatchEvent(new CustomEvent('gmaps:ready'));
+                            if (typeof window.onGoogleMapsReady === 'function') {
+                                window.onGoogleMapsReady();
+                            }
+                        };
+
+                        document.head.appendChild(shapes);
+                    };
+
+                    document.head.appendChild(polyfill);
+                }
+
+                loadGoogleMaps();
+            </script>
+        	
+    <script src="https://researchdata.edu.au/assets/core/dist/portal_lib.536e3e00.js"></script>
+
+<!-- script type="text/javascript" src="https://jira.ardc.edu.au/plugins/servlet/issueCollectorBootstrap.js?collectorId=4d89e3f4&locale=en_UK"></script -->
+
+<script>
+    _.contains = _.includes;
+</script>
+<script src="https://unpkg.com/survey-jquery@1.8.31/survey.jquery.min.js"></script>
+
+			<script src="https://researchdata.edu.au/assets/registry_object/js/view.js"></script>
+			<script src="https://researchdata.edu.au/assets/registry_object/js/view_app.js"></script>
+			<script src="https://researchdata.edu.au/assets/registry_object/js/tag_controller.js"></script>
+	
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <link rel="stylesheet" type="text/css" href="https://researchdata.edu.au/assets/core/dist/portal.combine.0c7ada20.css" media="screen">
+<link rel="stylesheet" type="text/css" href="https://researchdata.edu.au/assets/core/css/print.css" media="print">
+<link href="https://unpkg.com/survey-knockout@1.8.31/modern.css" type="text/css" rel="stylesheet"/>
+    <link href="https://unpkg.com/survey-jquery@1.8.29/modern.css" type="text/css" rel="stylesheet" />
+    <script src="https://unpkg.com/survey-jquery@1.8.29/survey.jquery.min.js"></script>
+</head>
+<!-- Environment Indicator -->
+
+
+    <body>
+        <div class="navbar swatch-black" role="banner" xmlns="http://www.w3.org/1999/html">
+    <div class="container" style="z-index:10">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".main-navbar">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <div >
+                <a href="https://researchdata.edu.au/" class="navbar-brand">
+                    <img  class="header_logo"  src="https://researchdata.edu.au/assets/img/ARDC_Research_Data_RGB_FA_Reverse_sml.png" alt=""/>
+                </a>
+            </div>
+
+                        <!-- <div class="clear"><small>Find data for research</small></div> -->
+                    </div>
+        <nav class="collapse navbar-collapse main-navbar" role="navigation">
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Explore <i class="fa fa-caret-down"></i></a>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="https://researchdata.edu.au/subjects"><i class="fa fa-eye icon-portal"></i> Browse By Subjects</a></li>
+                        <li><a href="https://researchdata.edu.au/themes"><i class="fa fa-folder-open icon-portal"></i> Themed collections</a></li>
+                        <li><a href="https://researchdata.edu.au/theme/services"><i class="fa fa-wrench icon-portal"></i> Services and Tools</a></li>
+                        <li><a href="https://researchdata.edu.au/grants"><i class="fa fa-flask icon-portal"></i> Grants and Projects</a></li>
+                        <li><a href="https://researchdata.edu.au/theme/open-data"><i class="fa fa-unlock icon-portal"></i> Open data</a></li>
+                        <li><a href="https://researchdata.edu.au/theme/software"><i class="fa fa-file-code-o icon-portal"></i> Software</a></li>
+                        <li><a href="https://researchdata.edu.au/theme/ardc-program-highlights"><i class="fa fa-sun-o icon-portal"></i> Program Highlights</a></li>
+                                                    <li><a href="https://ardc.edu.au/researcher/?utm_source=RDA&utm_medium=referral-G&utm_id=TRDC&utm_term=generic&utm_content=rda-search" target="_blank">
+                                    <i class="fa fa-folder-open icon-portal"></i> Researcher Guides
+                                </a>
+                            </li>
+                        
+                    </ul>
+                </li>
+                <li><a href="https://researchdata.edu.au/page/about">About</a></li>
+                                    <li><a href="https://researchdata.edu.au/profile/login" class="login_btn">MyRDA Login</a></li>
+                                                                                <li><a href="https://researchdata.edu.au/page/survey" class="click_to_long">
+                        <div class="sv_nav1"><input type="button"  class="sv-btn sv-footer__start-btn" value="RDA Survey" id="click_to_long" style="height:34px"/></div></a></li>
+                
+            </ul>
+        </nav>
+    </div>
+
+</div>
+
+
+
+
+    <script src="https://researchdata.edu.au/assets/core/js/rda_survey.js"></script>
+            <style>
+    /* Self-contained survey styles - no external dependencies */
+    .rda-survey-popup {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 35rem;
+        max-width: 90vw;
+        display: none;
+        z-index: 9999;
+        font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        border-radius: 8px;
+        overflow: hidden;
+        background: white;
+        border: 1px solid #00b0d5;
+    }
+
+    .rda-survey-header {
+        background: linear-gradient(#00A2C4, #00819D);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .rda-survey-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+    }
+
+    .rda-survey-close:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .rda-survey-body {
+        padding: 20px;
+        background: white;
+        color: #333;
+    }
+
+    .rda-form-group {
+        margin-bottom: 20px;
+    }
+
+    .rda-form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .rda-form-select, .rda-form-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        font-family: inherit;
+        background: white;
+        color: #333;
+        box-sizing: border-box;
+    }
+
+    .rda-form-select {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 16px;
+        padding-right: 40px;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+    }
+
+    .rda-form-select:focus, .rda-form-textarea:focus {
+        outline: none;
+        border-color: #00A2C4;
+        box-shadow: 0 0 0 2px rgba(0, 162, 196, 0.2);
+    }
+
+    .rda-form-textarea {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    .rda-comment-container {
+        margin-top: 10px;
+        display: none;
+    }
+
+    .rda-button-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 25px;
+        gap: 10px;
+    }
+
+    .rda-btn {
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        font-family: 'Roboto', sans-serif;
+        transition: all 0.2s ease;
+    }
+
+    .rda-btn-primary {
+        background: linear-gradient(#00A2C4, #00819D);
+        color: white;
+        border: 1px solid #00b0d5;
+    }
+
+    .rda-btn-primary:hover {
+        background: #026d84;
+        border-color: #00A2C4;
+        transform: translateY(-1px);
+    }
+
+    .rda-btn-secondary {
+        background: white;
+        color: #00A2C4;
+        border: 2px solid #00A2C4;
+    }
+
+    .rda-btn-secondary:hover {
+        background: #00A2C4;
+        color: white;
+    }
+
+    .rda-alert {
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 0;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .rda-alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+        .rda-survey-popup {
+            bottom: 10px;
+            right: 10px;
+            left: 10px;
+            width: auto;
+            max-width: none;
+        }
+
+        .rda-button-group {
+            flex-direction: column;
+        }
+
+        .rda-btn {
+            width: 100%;
+        }
+    }
+
+    /* Animation */
+    .rda-survey-popup.rda-show {
+        display: block;
+        animation: rdaSlideInFromBottom 0.4s ease-out;
+    }
+
+    @keyframes rdaSlideInFromBottom {
+        from {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* Fade out animation */
+    .rda-survey-popup.rda-fadeout {
+        animation: rdaFadeOut 0.3s ease-out forwards;
+    }
+
+    @keyframes rdaFadeOut {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    }
+</style>
+<!-- Survey Popup - Completely self-contained -->
+<div id="rda-survey-popup" class="rda-survey-popup">
+    <div class="rda-survey-header">
+        <span>Quick Survey</span>
+        <button type="button" class="rda-survey-close" onclick="dismissSurvey(true)" title="Close">&times;</button>
+    </div>
+    <div class="rda-survey-body">
+        <!-- Q1 -->
+        <div class="rda-form-group">
+            <label for="rda-orgType" class="rda-form-label">Q1: Which type of organisations do you primarily work with?</label>
+            <select class="rda-form-select" id="rda-orgType" onchange="toggleOrgComment()">
+                <option value="">Select an option...</option>
+                <option value="academic-researchers">Academic Researchers</option>
+                <option value="industry">Industry / Commercial Organisations</option>
+                <option value="Government">Government</option>
+                <option value="Other">Other</option>
+                <option value="unable-to-disaggregate">Unable to disaggregate</option>
+            </select>
+            <div class="rda-comment-container" id="rda-orgCommentContainer">
+                <textarea id="rda-orgComment" class="rda-form-textarea" rows="2" placeholder="Please specify if you chose 'Other'; or leave any comments here (e.g. your role, sector)..."></textarea>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="rda-form-group">
+            <label for="rda-purpose" class="rda-form-label">Q2: What is your primary purpose for visiting Research Data Australia today?</label>
+            <select class="rda-form-select" id="rda-purpose" onchange="togglePurposeComment()">
+                <option value="">Select an option...</option>
+                <option value="Find research data">To find research data</option>
+                <option value="Explore ideas / learn">Learn about recent research</option>
+                <option value="Explore RDA information">To explore RDA information about research</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="rda-comment-container" id="rda-purposeCommentContainer">
+                <textarea id="rda-purposeComment" class="rda-form-textarea" rows="2" placeholder="Please specify if you chose 'Other'..."></textarea>
+            </div>
+        </div>
+
+        <div class="rda-button-group">
+            <button class="rda-btn rda-btn-primary" onclick="submitSurvey()">Submit</button>
+            <button class="rda-btn rda-btn-secondary" onclick="dismissSurvey(true)">Dismiss</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Survey functionality - completely isolated
+    window.addEventListener('load', function() {
+        // Check if survey has been dismissed or submitted
+        var dismissed = localStorage.getItem('rdaSurveyDismissed') === 'true';
+        var submitted = localStorage.getItem('rdaSurveySubmitted') === 'true';
+
+        if (!dismissed && !submitted) {
+            setTimeout(function() {
+                showSurvey();
+            }, 2000);
+        }
+    });
+
+    function showSurvey() {
+        var popup = document.getElementById("rda-survey-popup");
+        popup.classList.add('rda-show');
+    }
+
+    function toggleOrgComment() {
+        var value = document.getElementById('rda-orgType').value;
+        var container = document.getElementById('rda-orgCommentContainer');
+        container.style.display = (value === 'Other' || value === 'Non-for-profit' || value === 'Publicly funded research') ? 'block' : 'none';
+    }
+
+    function togglePurposeComment() {
+        var value = document.getElementById('rda-purpose').value;
+        var container = document.getElementById('rda-purposeCommentContainer');
+        container.style.display = value === 'Other' ? 'block' : 'none';
+    }
+
+    function submitSurvey() {
+        var orgType = document.getElementById('rda-orgType').value;
+        var orgComment = document.getElementById('rda-orgComment').value.trim();
+        var purpose = document.getElementById('rda-purpose').value;
+        var purposeComment = document.getElementById('rda-purposeComment').value.trim();
+
+        if (!orgType || !purpose) {
+            alert("Please complete both questions.");
+            return;
+        }
+
+        // Format results to match your existing survey structure
+        var surveyResults = {
+            "orgType": orgType,
+            "orgComment": orgComment,
+            "purpose": purpose,
+            "purposeComment": purposeComment
+        };
+
+        // Get user IP
+        var user_ip = '';
+        $.get('https://www.cloudflare.com/cdn-cgi/trace', function (ipdata) {
+            words = ipdata.split('\n');
+            for (i = 0; i < words.length; i++) {
+                if (words[i].substr(0, 3) == "ip=") {
+                    user_ip = words[i].substr(3);
+                    break;
+                }
+            }
+            console.log(user_ip);
+            // Use jQuery AJAX to store survey data
+            $.ajax({
+            url: '/user_survey_results',
+            type: 'POST',
+            data: {
+                "survey": "rda_user_survey",
+                "results": JSON.stringify(surveyResults),
+                "user_ip": user_ip
+            },
+            success: function (response) {
+                // console.log(response);
+                showThankYou();
+                localStorage.setItem('rdaSurveySubmitted', 'true');
+            },
+            error: function (response) {
+                console.log(response);
+                alert("There was an error submitting your survey. Please try again.");
+            }
+        });
+        });
+    }
+
+    function showThankYou() {
+        var popup = document.getElementById("rda-survey-popup");
+        popup.innerHTML =
+            '<div class="rda-survey-body">' +
+            '<div class="rda-alert rda-alert-success">' +
+            'Thanks for your feedback!' +
+            '</div>' +
+            '</div>';
+
+        setTimeout(function() {
+            hideSurvey();
+        }, 3000);
+    }
+
+    function dismissSurvey(permanent) {
+        if (permanent) {
+            localStorage.setItem('rdaSurveyDismissed', 'true');
+        }
+        hideSurvey();
+    }
+
+    function hideSurvey() {
+        var popup = document.getElementById("rda-survey-popup");
+        popup.classList.add('rda-fadeout');
+
+        setTimeout(function() {
+            popup.style.display = 'none';
+            popup.classList.remove('rda-show', 'rda-fadeout');
+        }, 300);
+    }
+</script>
+            <a href="/page/survey"><button class="yellow_button survey_base_button">RDA Survey </button></a>
+        <button class="yellow_button feedback_button">Feedback</button>
+    <button class="yellow_button help_button" data-toggle="modal" data-target="#help_modal"><i class="fa fa-question-circle"></i> Help</button>
+    <!-- Modal -->
+<div class="modal fade modal-center" id="help_modal" role="dialog" aria-labelledby="Help" aria-hidden="true" style="z-index:9999">
+	<div class="modal-dialog">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+				<h4 class="modal-title" id="myModalLabel">Help</h4>
+			</div>
+
+			<div class="modal-body">
+
+			</div>
+
+			<div class="modal-footer">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+			</div>
+		</div>
+	</div>
+</div>        <div id="content" ng-controller="searchCtrl">
+        	<article ng-controller="viewController">
+
+                <input type="hidden" id="ro_id" value="73097"></input>
+<input type="hidden" id="ro_slug" value="the-big-australian-australian-english"></input>
+<input type="hidden" id="ro_key" value="http://purl.org/au-research/grants/arc/LE100100211"></input>
+<input type="hidden" id="ro_title" value="The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English"></input>
+<input type="hidden" id="ro_group" value="Australian Research Council"></input>
+<input type="hidden" id="ro_class" value="activity"></input>
+
+        		<section class="section swatch-black search-section section-text-shadow section-inner-shadow" style="overflow:visible">
+   <div id="banner-image" class="background-media" style="background-image: url(https://researchdata.edu.au/assets/core/images/activity_banner.jpg); background-size: cover; background-position: 50% 65%; background-repeat: no-repeat;  box-shadow: none;">
+</div>
+<div class="background-overlay grid-overlay-30" style="background-color: rgba(0,0,0,0.1); box-shadow: none;"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 element-medium-top element-short-bottom os-animation animated fadeIn">
+                <div class="col-md-2">
+  <div class="pull-right">
+    </div>
+</div>
+<div class="col-md-8" data-os-animation="fadeInDown" data-os-animation-delay="" ng-cloak>
+    <!-- <form role="search" method="get" action="https://researchdata.edu.au/search"> -->
+    <form role="search" method="get" ng-submit="newSearch(query)" >
+        <span ng-if="filters.class && filters.class!='collection'">
+          <a href="" ng-click="changeFilter('class', 'collection', true)">Search is restricted to [[ filters.class | getLabelFor:class_choices ]] <i class="fa fa-remove"></i></a>
+        </span>
+        <div class="input-group">
+            <span class="input-group-btn">
+              <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false">[[search_type | filter_name]] <span class="caret"></span></button>
+              <ul class="dropdown-menu" role="menu">
+                <li ng-repeat="item in sf.search_types" ng-if="filters.class!='activity'"><a href="" ng-click="setSearchType(item.value)">[[ item.label ]]</a></li>
+                <li ng-repeat="item in sf.search_types_activities" ng-if="filters.class=='activity'"><a href="" ng-click="setSearchType(item.value)">[[ item.label ]]</a></li>
+                <!-- <li><a href="" ng-click="search_type='subject'">Subject</a></li> -->
+              </ul>
+            </span>
+            <input type="text" value="" name="q" class="form-control" placeholder="Search for [[ filters.class | getLabelFor:class_choices ]]" ng-model="query">
+            <span class="input-group-btn">
+              <button class="btn btn-primary" type="button" ng-if="hasFilter() && !isLoading()" ng-click="clearSearch()">
+                <i class='fa fa-remove'></i>
+              </button>
+              <button class="btn btn-primary" type="button" ng-if="isLoading()">
+                <i class='fa fa-refresh fa-spin'></i> Loading...
+              </button>
+              <button class="btn btn-primary" type="submit" value="Search">
+                  <i class="fa fa-search"></i> Search
+              </button>
+            </span>
+        </div>
+        <div class="pull-left" ng-if="filters.class=='collection'">
+          <input type="checkbox" ng-checked="filters.access_rights=='open'" ng-click="toggleAccessRights()"> <a href="" ng-click="toggleAccessRights()" tip="Restrict search to Data that is publicly accessible online">Publicly accessible online</a>
+        </div>
+        <div class="pull-right">
+            <a href="" ng-click="advanced()" style="margin-right:6px">Advanced Search</a>
+            <a href="" ng-click="advanced('spatial')" ng-if="filters.class=='collection' || filters.class == 'service'">Map Search</a>
+        </div>
+    </form>
+</div>
+            </div>
+        </div>
+    </div>
+</section>                <section class="section swatch-gray" style="z-index:1">
+                    <div class="container">
+                        <div class="row element-short-top">
+                            <div class="col-md-9" style="padding-right:0">
+                                <div class="panel panel-primary element-no-top element-short-bottom panel-content">
+                                    <div class="panel-tools">
+                                            <i class="fa fa-flask icon-portal"></i> <small>grant</small>
+                                    </div>
+                                    <div class="panel-body grant">
+                                        <h1 class="hairline bordered-normal" style="line-height:1.1em">The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English                                                                                            [            2010-07-01 - 2015-06-30    ]
+                                                                                    </h1>
+                                        
+                                        
+                                        <div class="clear"></div>
+
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    
+
+                                                            <br/>
+                    <strong>Funded by</strong>
+                    <a href="https://researchdata.edu.au/australian-research-council/518517" class="ro_preview" ro_id="518517">
+                        Australian Research Council                    </a>
+                                                                                                                                                                                                                                                                       
+                                                                                                        <br /><strong>Provided by </strong>&nbsp; <a href="https://researchdata.edu.au/view?key=http://dx.doi.org/10.13039/501100000923"  tip="Record provided by Australian Research Council">Australian Research Council</a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+
+                                   <article class="post">
+	<div class="post-body">
+        <div class="swatch-white">
+	<div class="panel panel-primary element-no-top element-short-bottom panel-content">
+		<!-- <div class="panel-heading"> Descriptions </div> -->
+		<div class="panel-body swatch-white">
+                            <h2 style="display:inline;">Research Grant</h2>
+
+                                                                                                                                <span style="display:inline;padding-left:10px;">[Cite as <a href="https://purl.org/au-research/grants/arc/LE100100211" title="https://purl.org/au-research/grants/arc/LE100100211">https://purl.org/au-research/grants/arc/LE100100211</a>]</span><br/><br/>                                                            
+            			            
+                <p>
+    <strong>Researchers: </strong>
+
+
+        
+                                                        <a href="false"
+                title="Catherine T. Best"
+                class="ro_preview"
+                identifier_relation_id="%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22f081ba36-6f00-4af5-a5f4-3ec2cec71f25%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%220ce27ff3-c12d-4205-9358-5ead353c2a81%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0002-2447-2024%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0002-2447-2024%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22Catherine+T.+Best%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0002-2447-2024%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A24.188Z%22%7D">
+               Catherine T. Best                </a>
+            
+                            (Chief Investigator)
+                                        ,&nbsp;
+            
+        
+                                                        <a href="false"
+                title="David Grayden"
+                class="ro_preview"
+                identifier_relation_id="%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22932791e3-9eea-4994-9ec8-f7cf29e4e297%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22d2c32070-3137-4cb1-add2-b1edc7aa9882%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0002-5497-7234%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0002-5497-7234%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22David+Grayden%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0002-5497-7234%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A23.544Z%22%7D">
+               David Grayden                </a>
+            
+                            (Chief Investigator)
+                                        ,&nbsp;
+            
+        
+                                                        <a href="false"
+                title="Debbie Loakes"
+                class="ro_preview"
+                identifier_relation_id="%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%2257d35dee-edbc-413e-a3c4-d2992a29dd45%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%228cb9c8e3-63cd-40ed-9051-6856f57648d7%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0001-7620-3769%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0001-7620-3769%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22Debbie+Loakes%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0001-7620-3769%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A23.648Z%22%7D">
+               Debbie Loakes                </a>
+            
+                            (Chief Investigator)
+                                        ,&nbsp;
+            
+        
+                                                        <a href="false"
+                title="Dr Dat Tran"
+                class="ro_preview"
+                identifier_relation_id="%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22632b4a71-5a38-49d2-94e2-5a310a93a292%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22fba5a7cd-9aa9-417f-b986-6406719b3998%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%22dr_dat_tran%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%22dr_dat_tran%22%2C%22to_identifier_type%22%3A%22local%22%2C%22to_title%22%3A%22Dr+Dat+Tran%22%2C%22to_type%22%3A%22party%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A20.796Z%22%7D">
+               Dr Dat Tran                </a>
+            
+                            (Chief Investigator)
+                                        ,&nbsp;
+            
+        
+                                                        <a href="false"
+                title="Dr John Ingram"
+                class="ro_preview"
+                identifier_relation_id="%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%229fc568e3-87d7-4592-8ff7-fdc4ec8a92db%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22f78e893e-0bba-4703-986c-d3c6aad7e33a%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%22dr_john_ingram%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%22dr_john_ingram%22%2C%22to_identifier_type%22%3A%22local%22%2C%22to_title%22%3A%22Dr+John+Ingram%22%2C%22to_type%22%3A%22party%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A22.224Z%22%7D">
+               Dr John Ingram                </a>
+            
+                            (Chief Investigator)
+                        
+        
+
+            <br>
+        <a href="https://researchdata.edu.au/search#!/related_activity_id=73097/class=party/nottype=group/sort=score desc/">View all 30 related researchers</a>
+    </p>
+
+																																																																<p><strong>Brief description</strong> The Big Australian Speech Corpus: An audio-visual speech corpus of Australian English. Contemporary speech science and technology are driven by the availability of large speech corpora. While audio databases exist for languages spoken in America, Europe and Japan, there is currently no large auditory-visual database of spoken language, and certainly not one for Australian English. Here we will establish the Big Australian Speech Corpus, which will support a speech science research and development using Australian English and facilitate the development of Australian speech technology applications from automatic speech recognition and text-to-speech synthesis used in taxi and other ordering services, to hearing prostheses and talking head aids for learning-impaired children, and a range of security and forensic applications.
+																																																																		</p>						<p><strong>Funding Amount</strong> $650,000
+																																																																		</p>						<p><strong>Funding Scheme</strong> Linkage Infrastructure, Equipment and Facilities
+																																																				
+																																<p><a href="https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE100100211">View this grant in the ARC Data Portal</a></p>
+					</div>
+	</div>
+</div>
+
+                                                        
+	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	
+        	                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                    
+    <div class="clearfix"></div>
+    <div class="panel panel-primary element-no-top element-short-bottom panel-content">
+
+        <div class="swatch-white" style="position:relative;">
+            <div id="visualisation-overlay" class="visualisation-overlay"></div>
+            <div id="visualisation-notice" class="visualisation-overlay">Click to explore relationships graph</div>
+            <div class="visualisation-toolbar">
+                <a href="javascript:;" id="zoom_in" tip="Zoom In" my="left middle" at="right middle"><i class="fa fa-plus"></i></a>
+                <a href="javascript:;" id="zoom_out" tip="Zoom Out" my="left middle" at="right middle"><i class="fa fa-minus"></i></a>
+                <a href="javascript:;" id="zoom_fit" tip="Fit to window" my="left middle" at="right middle"><i class="fa fa-bullseye"></i></a>
+                <a href="javascript:;" id="reset" tip="Reset" my="left middle" at="right middle"><i class="fa fa-refresh"></i></a>
+                <a href="javascript:;" title="Help" tip="Help" my="left middle" at="right middle" class="open_rda_help_modal"
+                   data-help-tab="graphview" data-toggle="modal" data-target="#help_modal">
+                    <i class="fa fa-question-circle"></i> Help
+                </a>
+            </div>
+            <div id="graph-viz"></div>
+            <a href="" id="toggle-visualisation"><i class="fa fa-sort"></i></a>
+        </div>
+        <div class="panel-body swatch-white" style="padding-top:0;">
+
+                                        <div class="related-publications">
+    <h4>Related Publications</h4>
+        <ul class="list-unstyled">
+
+                                                                    <li>
+                                    <i class="fa fa-book icon-portal"></i>
+                <small>Associated with</small>
+
+                                                             A machine hearing system for binaural sound localization based on instantaneous correlation                                          <br/>
+
+
+                                 <b>handle</b> :
+                                    <a href="http://handle.westernsydney.edu.au:8081/1959.7/uws:47070"
+                       >
+                        1959.7/uws:47070                    </a>
+                                <br/>
+
+                                
+            </li>
+                                                                                <li>
+                                    <i class="fa fa-book icon-portal"></i>
+                <small>Associated with</small>
+
+                                                             AusTalk:an audio-visual corpus of Australian English                                          <br/>
+
+
+                                 <b>url</b> :
+                                    <a href="https://researchers.mq.edu.au/en/publications/b67c0ec8-d68a-42da-b1f1-184b75cc92ac"
+                       >
+                        researchers.mq.edu.au/en/publications/b67c0ec8-d68a-42da-b1f1-184b75cc92ac                    </a>
+                                <br/>
+
+                                
+            </li>
+                            <a href="" class="showLessPublications showPublications" style="display:none">Show less related publications</a>
+                        </ul>
+</div>
+
+            
+            
+            
+                            <div class="related-organisations">
+    <h4>Related Organisations</h4>
+
+    <ul class="list-unstyled">
+        <? $relation_to_title = [];
+        $dupes = 0;?>
+                                            <li>
+                <i class="fa fa-group icon-portal"></i>
+                <small>Funded by</small>
+                                   <a href="https://researchdata.edu.au/australian-research-council/518517"
+                    title="Australian Research Council"
+                    class="ro_preview"
+                    ro_id="518517">
+                       Australian Research Council                                   </a>
+
+                            </li>
+            
+
+                    </ul>
+</div>            
+                            <div class="related-researchers">
+    <h4>Related People</h4>
+
+    <ul class="list-unstyled">
+                                                                                                                                                                            
+            
+                                      <li>
+                <i class="fa fa-user icon-portal"></i>
+                <small>Chief Investigator</small>
+                               <a href="https://orcid.org/0000-0002-2447-2024"
+                   title="Catherine T. Best"
+                   class="ro_preview"
+                   tip="Catherine T. Best"
+                   
+                                                identifier_relation_id = "%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22f081ba36-6f00-4af5-a5f4-3ec2cec71f25%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%220ce27ff3-c12d-4205-9358-5ead353c2a81%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0002-2447-2024%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0002-2447-2024%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22Catherine+T.+Best%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0002-2447-2024%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A24.188Z%22%7D"
+                    >
+                     Catherine T. Best</a>
+            </li>
+                        
+                                      <li>
+                <i class="fa fa-user icon-portal"></i>
+                <small>Chief Investigator</small>
+                               <a href="https://orcid.org/0000-0002-5497-7234"
+                   title="David Grayden"
+                   class="ro_preview"
+                   tip="David Grayden"
+                   
+                                                identifier_relation_id = "%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22932791e3-9eea-4994-9ec8-f7cf29e4e297%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22d2c32070-3137-4cb1-add2-b1edc7aa9882%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0002-5497-7234%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0002-5497-7234%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22David+Grayden%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0002-5497-7234%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A23.544Z%22%7D"
+                    >
+                     David Grayden</a>
+            </li>
+                        
+                                      <li>
+                <i class="fa fa-user icon-portal"></i>
+                <small>Chief Investigator</small>
+                               <a href="https://orcid.org/0000-0001-7620-3769"
+                   title="Debbie Loakes"
+                   class="ro_preview"
+                   tip="Debbie Loakes"
+                   
+                                                identifier_relation_id = "%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%2257d35dee-edbc-413e-a3c4-d2992a29dd45%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%228cb9c8e3-63cd-40ed-9051-6856f57648d7%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%220000-0001-7620-3769%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%220000-0001-7620-3769%22%2C%22to_identifier_type%22%3A%22orcid%22%2C%22to_title%22%3A%22Debbie+Loakes%22%2C%22to_type%22%3A%22party%22%2C%22to_url%22%3A%22https%3A%5C%2F%5C%2Forcid.org%5C%2F0000-0001-7620-3769%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A23.648Z%22%7D"
+                    >
+                     Debbie Loakes</a>
+            </li>
+                        
+                                      <li>
+                <i class="fa fa-user icon-portal"></i>
+                <small>Chief Investigator</small>
+                               <a href=""
+                   title="Dr Dat Tran"
+                   class="ro_preview"
+                   tip="Dr Dat Tran"
+                   
+                                                identifier_relation_id = "%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%22632b4a71-5a38-49d2-94e2-5a310a93a292%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22fba5a7cd-9aa9-417f-b986-6406719b3998%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%22dr_dat_tran%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%22dr_dat_tran%22%2C%22to_identifier_type%22%3A%22local%22%2C%22to_title%22%3A%22Dr+Dat+Tran%22%2C%22to_type%22%3A%22party%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A20.796Z%22%2C%22to_url%22%3A%22%22%7D"
+                    >
+                     Dr Dat Tran</a>
+            </li>
+                        
+                                      <li>
+                <i class="fa fa-user icon-portal"></i>
+                <small>Chief Investigator</small>
+                               <a href=""
+                   title="Dr John Ingram"
+                   class="ro_preview"
+                   tip="Dr John Ingram"
+                   
+                                                identifier_relation_id = "%7B%22from_class%22%3A%22activity%22%2C%22from_data_source_id%22%3A%2220%22%2C%22from_group%22%3A%22Australian+Research+Council%22%2C%22from_id%22%3A%2273097%22%2C%22from_key%22%3A%22http%3A%5C%2F%5C%2Fpurl.org%5C%2Fau-research%5C%2Fgrants%5C%2Farc%5C%2FLE100100211%22%2C%22from_list_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22from_title%22%3A%22The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English%22%2C%22from_type%22%3A%22grant%22%2C%22from_url%22%3A%22https%3A%5C%2F%5C%2Fresearchdata.edu.au%5C%2Fthe-big-australian-australian-english%5C%2F73097%22%2C%22id%22%3A%229fc568e3-87d7-4592-8ff7-fdc4ec8a92db%22%2C%22relations%22%3A%5B%7B%22from_data_source_id%22%3A%2220%22%2C%22from_id%22%3A%2273097%22%2C%22from_status%22%3A%22PUBLISHED%22%2C%22id%22%3A%22f78e893e-0bba-4703-986c-d3c6aad7e33a%22%2C%22relation_internal%22%3Atrue%2C%22relation_origin%22%3A%22RelatedInfo%22%2C%22relation_reverse%22%3Afalse%2C%22relation_source_id%22%3A%2273097%22%2C%22relation_type%22%3A%22Chief+Investigator%22%2C%22relation_type_text%22%3A%22Chief+Investigator%22%2C%22to_identifier%22%3A%22dr_john_ingram%22%2C%22type%22%3A%22edge%22%7D%5D%2C%22score%22%3A%222.511664%22%2C%22to_class%22%3A%22party%22%2C%22to_identifier%22%3A%22dr_john_ingram%22%2C%22to_identifier_type%22%3A%22local%22%2C%22to_title%22%3A%22Dr+John+Ingram%22%2C%22to_type%22%3A%22party%22%2C%22type%22%3A%22relationship%22%2C%22updated_at%22%3A%222026-12-18T19%3A22%3A22.224Z%22%2C%22to_url%22%3A%22%22%7D"
+                    >
+                     Dr John Ingram</a>
+            </li>
+                                                    <li><a href="https://researchdata.edu.au/search#!/related_activity_id=73097/class=party/nottype=group/sort=score desc/">View all 30 related people</a></li>
+                        </ul>
+</div>            
+            
+            
+            
+            
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function init() {
+            var roID = $('#ro_id')[0].value;
+//            console.log(base_url + 'registry_object/graph/' + roID)
+            window.neo4jd3 = new Neo4jd3('#graph-viz', {
+                icons: {
+                    'collection': 'folder-open',
+                    'activity' : 'flask',
+                    'party' : 'user',
+                    'service': 'wrench',
+                    'publication': 'book',
+                    'website': 'globe'
+                },
+                minCollision: 60,
+                neo4jDataUrl: api_url + 'registry/records/' + roID + '/graph',
+                nodeRadius: 25,
+                zoomFit: false,
+                infoPanel: false,
+                showCount: true,
+                highlight: [{
+                    'class': 'RegistryObject',
+                    'property':'roId',
+                    'value': roID
+                }],
+                onNodeDoubleClick: function(node) {
+                    // open in a new tab the url if there's one available, if not, attempt to expand the roID graph
+                    if (node.labels.includes('cluster')) {
+                        window.open(node.properties.url, '_blank');
+                    } else if (node.labels.includes('RegistryObject')){
+                        var url = api_url + 'registry/records/' + node.properties.roId + '/graph';
+                        neo4jd3.setNodeLoading(node, true);
+                        $.getJSON(url, function(data) {
+                            var graph = neo4jd3.neo4jDataToD3Data(data);
+                            neo4jd3.updateWithD3Data(graph);
+                            neo4jd3.setNodeLoading(node, false);
+                        });
+                    } else if (node.labels.includes('Identifier')){
+                        // add special graph resolver url for non RegistryObject Nodes
+                        var url = api_url + 'registry/records/by_identifier/graph?identifier='
+                            + node.properties.identifier + '&identifier_type='
+                            + node.properties.identifier_type + '&class='
+                            + node.properties.class;
+                        neo4jd3.setNodeLoading(node, true);
+                        $.getJSON(url, function(data) {
+                            var graph = neo4jd3.neo4jDataToD3Data(data);
+                            neo4jd3.updateWithD3Data(graph);
+                            neo4jd3.setNodeLoading(node, false);
+                        });
+                    }
+                },
+                onLoading: function() {
+                    $('#toggle-visualisation i').removeClass('fa-sort').addClass('fa-spin').addClass('fa-spinner');
+                },
+                onLoadComplete: function(data) {
+                    $('#toggle-visualisation i').removeClass('fa-spin').removeClass('fa-spinner').addClass('fa-sort');
+                }
+            });
+        };
+
+        window.onload = init;
+    </script>
+                                                                                                        <div class="swatch-white">
+        <div class="panel element-no-top element-short-bottom">
+            <div class="panel-heading"> Subjects </div>
+            <div class="panel-body swatch-white">
+                                                                                                        <a href="https://researchdata.edu.au/search/#!/subject_value_resolved=700399/class=activity" >700399</a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/subject_value_resolved=751005/class=activity" >751005</a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/subject_value_resolved=780108/class=activity" >780108</a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=1702/class=activity">
+                                Cognitive Science                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=080602/class=activity">
+                                Computer-Human Interaction                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=08/class=activity">
+                                Information and Computing Sciences                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=0806/class=activity">
+                                Information Systems                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=20/class=activity">
+                                Language, Communication and Culture                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=2004/class=activity">
+                                Linguistics                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=200404/class=activity">
+                                Laboratory Phonetics and Speech Science                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=170204/class=activity">
+                                Linguistic Processes (Incl. Speech Production and Comprehension)                            </a> |
+                                                                                                                                    <a href="https://researchdata.edu.au/search/#!/anzsrc-for=17/class=activity">
+                                Psychology and Cognitive Sciences                            </a> |
+                                                                        </div>
+                    </div>
+    </div>
+                                                    
+                                                <div class="swatch-white">
+    <div class="panel element-no-top element-short-bottom">
+        <div class="panel-heading"> Identifiers </div>
+        <div class="panel-body swatch-white">
+            <ul class="list-unstyled">
+                                                                                                                                            <li>ARC : LE100100211                                        </li>                                                                                                                                                                                    <li>PURL : <a href="https://purl.org/au-research/grants/arc/LE100100211"  title="Resolve this PURL">https://purl.org/au-research/grants/arc/LE100100211</a>                                            <img class="identifier_logo" src= https://researchdata.edu.au/assets/core/images/icons/external_link.png alt="External Link"/>                                        </li>                                </ul>
+        </div>
+    </div>
+</div>
+                    	</div>
+</article>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="panel panel-primary swatch-white">
+    <div class="panel-body">
+        <div class="center-block" style="text-align:center">
+            <div ng-if="ro.stat">
+                <span style="padding-right:4px;" tip="This page has been viewed [[ro.stat.viewed]] times.<br/><span style='font-size:0.8em'>Statistics collected since April 2015</span>"><small>Viewed: </small>[[ro.stat.viewed]]</span>
+               <!-- <a href="#" style="padding-right:4px;"><small>Accessed: </small>[[ro.stat.accessed]]</a> -->
+            </div>
+        </div>
+                    <div class="btn-group btn-group-justified element element-short-bottom element-short-top" role="group" aria-label="...">
+                <!--<a class="btn btn-sm btn-default"><i class="fa fa-edit"></i> Cite</a>
+                <a class="btn btn-sm btn-default"><i class="fa fa-cloud-download"></i> Export</a> -->
+                <a class="btn btn-sm btn-default" ng-click="bookmark()" ng-if="ro.bookmarked"><i class="fa fa-bookmark"></i> Saved to MyRDA</a>
+                <a class="btn btn-sm btn-default" ng-click="bookmark()" ng-if="!ro.bookmarked"><i class="fa fa-bookmark-o"></i> Save to MyRDA</a>
+               <!-- <a class="btn btn-sm btn-default"><i class="fa fa-print"></i> Print</a> -->
+            </div>
+                <div>
+                        
+                        <span></span>
+            
+                    </div>
+
+        
+        
+    
+                
+
+                
+    
+                                                                                                                                                    <div class="panel-tools">
+            <div class="center-block social-sharing" style="text-align:center">
+    <a href="javascript:;" onclick="window.print();"><i class="fa fa-print" style="padding-right:4px"></i></a>
+    <a href="https://researchdata.edu.au/page/share/facebook/?url=https%3A%2F%2Fresearchdata.edu.au%2Fthe-big-australian-australian-english%2F73097&title=The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English&id=73097"><i class="fa fa-facebook" style="padding-right:4px"></i></a>
+    <a href="https://researchdata.edu.au/page/share/twitter/?url=https%3A%2F%2Fresearchdata.edu.au%2Fthe-big-australian-australian-english%2F73097&title=The+Big+Australian+Speech+Corpus%3A+An+audio-visual+speech+corpus+of+Australian+English&id=73097"><i class="fa fa-twitter" style="padding-right:4px"></i></a>
+</div>        </div>
+        
+    </div>
+</div>                                                                </div>
+
+                        </div>
+                    </div>
+                </section>
+        	</article>
+            <div class="modal advanced-search-modal fade" id="advanced_search" role="dialog" aria-labelledby="Advanced Search" aria-hidden="true" style="z-index:9999">
+	<div class="modal-dialog">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+				<h4 class="modal-title" id="myModalLabel">Advanced Search</h4>
+			</div>
+
+			<div class="modal-body">
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-xs-12 col-md-2" id="advaside">
+
+							<nav class="navbar navbar-default" role="navigation">
+								 <div class="navbar-header">
+										<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#advmenu">
+											 <span class="icon-bar"></span>
+											<span class="icon-bar"></span>
+											<span class="icon-bar"></span>
+										</button>
+										<a class="navbar-brand" href="#">Filters</a>
+								 </div>
+								 <div class="clearfix"></div>
+								 <div class="collapse navbar-collapse" id="advmenu">
+									<ul class="nav nav-pills nav-stacked">
+										<li ng-repeat="field in advanced_fields" ng-class="{'active':field.active==true}">
+											<a href="" ng-click="selectAdvancedField(field.name)">
+												<span ng-bind-html="field.display"></span> <i class="fa fa-check" ng-show="sizeofField(field.name) > 0"></i>
+											</a>
+										</li>
+									</ul>
+								 </div>
+							</nav>
+
+						</div>
+						<div class="col-xs-12 col-md-10 swatch-white" id="advbody">
+							<div ng-show="isAdvancedSearchActive('terms')">
+								<i class="fa fa-info" tip='
+								<ul>
+									<li>Use the ? symbol to perform a single character wildcard search. E.g. Organi?ations.</li>
+									<li>Use the <star> symbol to perform multiple character wildcard search. E.g. Extend* </li>
+									<li> Use quotes " " to perform an exact phrase search. E.g. "ice sheets"</li>
+								</ul>
+								'></i>
+								<div ng-controller="QueryBuilderCtrl">
+									<div class="alert alert-info">
+										<strong>Query Construction</strong><br>
+										<span ng-bind-html="output"></span>
+									</div>
+									<query-builder group="filter.group"></query-builder>
+								</div>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive(facet.name)" ng-repeat="facet in prefacets2">
+								<ul class="list-unstyled" ng-if="facet.name!='subject'">
+									<li ng-repeat="item in facet.value | orderObjectBy:'name'" ng-if="facet.name!='access_rights' && facet.name!='license_class'">
+										<input type="checkbox" ng-checked="isPrefilterFacet(facet.name, item.name)" ng-click="togglePreFilter(facet.name, item.name, false)">
+                                            <a href="" ng-click="togglePreFilter(facet.name, item.name, false)" ng-if="facet.name!='group' && facet.name!='administering_institution' && facet.name!='funders' && facet.name!='funding_scheme'">[[item.name | formatFacet ]] ([[item.value]])</a>
+                                            <a href="" ng-click="togglePreFilter(facet.name, item.name, false)" ng-if="facet.name=='group' || facet.name=='administering_institution' || facet.name=='funders' || facet.name=='funding_scheme'">[[item.name]] ([[item.value]])</a>
+										<span facetinfo infotype="facet.name" infovalue="item.name"></span>
+									</li>
+                                    <li ng-repeat="item in facet.value | sortObjectBy:'name'" ng-if="facet.name=='access_rights' || facet.name=='license_class'">
+                                        <input type="checkbox" ng-checked="isPrefilterFacet(facet.name, item.name)" ng-click="togglePreFilter(facet.name, item.name, false)">
+                                        <a href="" ng-click="togglePreFilter(facet.name, item.name, false)">[[item.name | formatFacet]] ([[item.value]])</a>
+                                        <span facetinfo infotype="facet.name" infovalue="item.name"></span>
+                                    </li>
+								</ul>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('temporal')">
+								<div class="alert alert-info" ng-if="earliest_year && latest_year">
+									To filter your results by a time period enter a year range between [[ earliest_year ]] and [[ latest_year ]] inclusive. Open ranges can be specified by leaving one of the fields blank. Please note that adding a time period filter to your search will restrict your search to only those records in Research Data Australia which contain temporal information.
+								</div>
+								<div class="alert alert-info" ng-if="!earliest_year && !latest_year">
+									Search results contain no time period information.
+								</div>
+								<label for="">From Year</label>
+								<input type="text" class="form-control" ng-model="prefilters.year_from" placeholder="From Year. eg [[earliest_year]]">
+								<label for="">To Year</label>
+								<input type="text" class="form-control" ng-model="prefilters.year_to" placeholder="To Year. eg [[latest_year]]">
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('date_range')">
+								<h3>Commencement Date Range</h3>
+								<select ng-model="prefilters.commence_from" ng-options="year_from as year_from for year_from in temporal_range" class="form-control">
+									<option value="" style="display:none">From Year</option>
+								</select>
+								<select ng-model="prefilters.commence_to" ng-options="year_to as year_to for year_to in temporal_range | orderBy:year_to:true" class="form-control">
+									<option value="" style="display:none">To Year</option>
+								</select>
+								<div class="alert alert-info">Please note that adding this filter will restrict your search to only those activity records in Research Data Australia which have a start date recorded</div>
+								<h3>Completion Date Range</h3>
+								<select ng-model="prefilters.completion_from" ng-options="year_from as year_from for year_from in temporal_range" class="form-control">
+									<option value="" style="display:none">From Year</option>
+								</select>
+								<select ng-model="prefilters.completion_to" ng-options="year_to as year_to for year_to in temporal_range | orderBy:year_to:true" class="form-control">
+									<option value="" style="display:none">To Year</option>
+								</select>
+								<div class="alert alert-info">Please note that adding this filter will restrict your search to only those activity records in Research Data Australia which have an end date recorded</div>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('funding_amount')">
+								<h4>Funding Amount <i class="fa fa-info" tip="Funding amount should be entered in whole dollars with no comma or $ sign"></i></h4>
+								<label for="">Funding From</label>
+								<input type="text" ng-model="prefilters.funding_from" class="form-control" placeholder="Funding From"/>
+								<label for="">Funding To</label>
+								<input type="text" ng-model="prefilters.funding_to" class="form-control" placeholder="Funding To"/>
+							</div>
+
+
+
+							<div ng-if="isAdvancedSearchActive('subject')">
+								<div>
+									<div class="btn-group pull-left">
+										<button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+											Vocabulary [[ vocab | getLabelFor:vocab_choices ]] <span class="caret"></span>
+										</button>
+										<ul class="dropdown-menu" role="menu">
+											<li ng-repeat="c in vocab_choices"><a href="" ng-click="setVocab(c.value)">[[c.value | getLabelFor:vocab_choices ]]</a></li>
+										</ul>
+										<button type="button" class="btn btn-link" ng-if="loading_subjects"><i class="fa fa-refresh fa-spin"></i></button>
+										<button class="btn btn-link" ng-if="sizeofField('subject') > 0" ng-click="clearSubject()">Clear All <i class="fa fa-remove"></i></button>
+									</div>
+
+									<div class="clearfix"></div>
+									<ul class="tree" ng-if="vocab_tree_tmp" ng-cloak>
+										<li ng-repeat="item in vocab_tree_tmp | orderObjectBy:'prefLabel'">
+                           					<input type="checkbox" ng-checked="isVocabSelected(item, prefilters)" ui-indeterminate="isVocabParentSelected(item)" ng-click="togglePreFilter(vocab, item.notation, false)">
+											<a href="" ng-click="getSubTree(item)" ng-if="item.has_narrower">[[item.prefLabel | toTitleCase]] ([[ item.collectionNum ]])</a> 											<span ng-if="!item.has_narrower">[[item.prefLabel | toTitleCase]] ([[ item.collectionNum ]])</span>
+											<ul ng-if="item.subtree && item.showsubtree">
+												<li ng-repeat="item2 in item.subtree |orderObjectBy:'prefLabel'">
+													<input type="checkbox" ng-checked="isVocabSelected(item2, prefilters)" ui-indeterminate="isVocabParentSelected(item2)" ng-click="togglePreFilter(vocab, item2.notation, false)">
+													<a href="" ng-click="getSubTree(item2)" ng-if="item2.has_narrower">[[item2.prefLabel | toTitleCase]] ([[ item2.collectionNum ]])</a>
+													<span ng-if="!item2.has_narrower">[[item2.prefLabel | toTitleCase]] ([[ item2.collectionNum ]])</span>
+													<ul ng-if="item2.subtree && item2.showsubtree">
+														<li ng-repeat="item3 in item2.subtree |orderObjectBy:'prefLabel'"">
+															<input type="checkbox" ng-checked="isVocabSelected(item3, prefilters)" ui-indeterminate="isVocabParentSelected(item3)" ng-click="togglePreFilter(vocab, item3.notation, false)">
+															<a href="" ng-click="getSubTree(item3)" ng-if="item3.has_narrower">[[item3.prefLabel | toTitleCase]] ([[ item3.collectionNum ]])</a>
+															<span ng-if="!item3.has_narrower">[[item3.prefLabel | toTitleCase]] ([[ item3.collectionNum ]])</span>
+														</li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+									</ul>
+
+								</div>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('spatial')">
+								<i class="fa fa-info" tip="
+									To define a search region
+									<ul>
+										<li>Select the box tool.</li>
+										<li>Click on the map and drag the mouse to draw a rectangle.</li>
+										<li>Release the mouse to finish.</li>
+									</ul>
+								"></i>
+								<a href="" ng-click="clearMap()" ng-if="searchBox">Clear Map</a>
+								<ui-gmap-google-map class="map-canvas" center="map.center" zoom="map.zoom" draggable="true" options="map.options" events="map.events" bounds="map.bounds" ng-if="map" fit="true" ng-cloak>
+    <ui-gmap-markers models="centres" coords="'self'" icon="'icon'" doRebuildAll="true">
+        <ui-gmap-windows>
+            <div ng-non-bindable>[[title]]</div>
+        </ui-gmap-windows>
+    </ui-gmap-markers>
+</ui-gmap-google-map>								<div class="alert alert-info">
+									Note: Adding a Location filter will restrict your search to only records that have location information described.
+								</div>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('review')">
+								<div class="panel panel-primary" ng-cloak>
+									<div class="panel-heading">Current Search</div>
+									<!-- <div class="panel-body swatch-white">
+											[[filters]]
+									</div> -->
+									<div class="panel-body swatch-white">
+										<div ng-repeat="(name, value) in prefilters" ng-if="showFilter(name, 'advanced')">
+										    <h4 ng-if="(name!='q' && value!='') || (name=='q' && !prefilters.cq) ">[[name | filter_name]]</h4>
+										    <h4 ng-if="name=='q' && prefilters.cq">Search Terms</h4>
+										    <ul class="listy no-bottom" ng-show="isArray(value) && (name!='anzsrc-for' && name!='anzsrc-seo' && name!='anzsrc-for-2020' && name!='anzsrc-seo-2020')">
+										        <li ng-repeat="v in value track by $index">
+										            <a href="" ng-click="togglePreFilter(name, v, true)">[[ v | truncate:30 ]]<small><i class="fa fa-remove" tip="Remove Item"></i></small> </a>
+										        </li>
+										    </ul>
+										    <ul class="listy no-bottom" ng-show="isArray(value)===false && (name!='anzsrc-for' && name!='anzsrc-seo'  && name!='anzsrc-for-2020' && name!='anzsrc-seo-2020') && value!=''">
+										        <li>
+										            <a href="" ng-click="togglePreFilter(name, value, true)">
+														<span ng-if="name!='related_party_one_id'">[[ value |  formatFacet | truncate:30 ]]</span>
+										                <span ng-if="name=='related_party_one_id'" resolve-ro roid="value">[[value]]</span>
+										                <small><i class="fa fa-remove" tip="Remove Item"></i></small>
+										            </a>
+										        </li>
+										    </ul>
+										    <div resolve ng-if="name=='anzsrc-for'" subjects="value" vocab="'anzsrc-for'" prefilter="true"></div>
+											<div resolve ng-if="name=='anzsrc-for-2020'" subjects="value" vocab="'anzsrc-for-2020'" prefilter="true"></div>
+										    <div resolve ng-if="name=='anzsrc-seo'" subjects="value" vocab="'anzsrc-seo'" prefilter="true"></div>
+											<div resolve ng-if="name=='anzsrc-seo-2020'" subjects="value" vocab="'anzsrc-seo-2020'" prefilter="true"></div>
+										</div>
+										<div class="panel-body swatch-white">
+											<a href="" class="btn btn-primary" ng-click="advancedSearch();"><i class="fa fa-search"></i> Search</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+								<div class="well">
+									<b>[[ preresult.response.numFound ]]</b> result(s) found with these filters. Hit <a href="" ng-click="advancedSearch();">Search</a>
+								</div>
+							</div>
+
+							<div ng-if="isAdvancedSearchActive('help')">
+								<!--
+section links removed as the anchor tags do not work within the modal
+Need to set page up as html and open in a new window or use an iframe
+<ul style="list-style-type: none;">
+
+    <li><a href="#review_your_adv_search" >Reviewing your Advanced Search</a></li>
+    <li><a href="#search_term_query_constructor">Search Terms Query Constructor</a></li>
+    <li><a href="#subject_filer">Subject Filter</a></li>
+    <li><a href="#data_providerz_filer">Data Provider Filter</a></li>
+    <li><a href="#access_filer">Access Filter</a></li>
+    <li><a href="#licence_filter">Licence Filter</a></li>
+    <li><a href="#time_period_filter">Time Period Filter</a></li>
+    <li><a href="#location_filter">Location Filter</a></li>
+
+</ul>
+-->
+<img style="width:460px; display:block; margin-left:auto; margin-right:auto"  src="https://researchdata.edu.au/assets/core/images/help/AdvancedSearch.png" alt="Advanced Search"/>
+<p>The Advanced Search popout allows you to build/refine complex queries all in a single tabbed popout. From within the Advanced Search you can construct boolean searches and apply one or more filter categories to your search.
+</p>
+<p>Note that there is no defined order to the tabs in the Advanced Search and you can apply the filters in any order you choose. Where there are multiple options for a filter category e.g. (Subjects) the options & record counts displayed are based on your query. Each time you switch tabs the available filter options and record counts are updated to reflect any changes on the previous tab.</p>
+
+<h3 id="review_your_adv_search">Reviewing your Advanced Search</h3>
+<p>As you build/refine your search in the Advanced Search popout, you can review the entire search and the number of results which will be returned by selecting the ‘Review’ tab. The tab also allows you to modify your search by removing filters.</p>
+<img style="width:460px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/AdvReview.png" alt="Advanced Search Review"/>
+<h3 id="search_term_query_constructor">Search Terms Query Constructor</h3>
+<p>The Query Constructor provides a way of searching for records using multiple search term combinations and Boolean operators. </p>
+<img style="width:360px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/QueryConstructor.png" alt="Advanced Search Query Constructor"/>
+<h5>Query Rows</h5>
+<p>The advanced queries created using the Query Constructor are comprised of Rows. Each Row consists of a Field, Condition Operator and a Value. The Value tells the search what to look for, the Field tells the search where to look, and the Condition Operator tells the search whether a record should ‘Contain’ or ‘Exclude’ the Value.
+</p>
+<ul>
+	<li>Multiple search terms entered into a single Condition Value are treated by the search as being separated by the Boolean operator AND.</li>
+	<li>The search terms are treated as case insensitive E.g. ‘Rain’ is the same as ‘rain’.</li>
+	<li>Exact phrases can also be entered into Condition Values by using quotes " " E.g. "ice sheets"</li>
+	<li>The ? symbol can be used to perform a single character wildcard search. E.g. Organi?ations.</li>
+	<li>The * symbol can be used to perform multiple character wildcard search. E.g. Extend*</li>
+</ul>
+<p class="small muted">Note: Wildcard characters can be applied to single search terms, but not to search phrases.</p>
+<h4>Boolean Operators</h4>
+<p>The Query Constructor supports the use of the Boolean operators ‘AND’ & ‘OR’ between Query Rows. The operators are applied at the search level, meaning all Query Rows are separated by the same Boolean value. Changing the Boolean value between two Query Rows will change the value between all Query Rows.
+</p>
+<h4>Example - Constructing an Advanced Query</h4>
+<p>Here we will step through constructing an advanced query where we would like to find all the records which contain ‘Rain’ in the title, and ‘flood’ and ‘weather’ in the description.</p>
+<ol>
+	<li>Ensure you are starting with a fresh search by clearing any previous searches. </li>
+	<li>Open the Advanced Search popout and ensure you are on the ‘Search Terms’ tab. Two Query Rows should be displayed by default.</li>
+	<li>From the Field drop down in the 1st Query Row select ‘Title’.</li>
+	<li>In the empty value field in the 1st Query Row enter the search term ‘Rain’.</li>
+	<li>From the Field drop down in the 2nd Query Row select ‘Description’.</li>
+	<li>In the empty value field in the 2nd Query Row enter the search term ‘flood’.</li>
+	<li>Click the ‘Add Row’ button to add a 3rd Query Row.</li>
+	<li>From the Field drop down in the 3rd Query Row select ‘Description’.</li>
+	<li>In the empty value field in the 3rd Query Row enter the search term ‘weather’.</li>
+	<li>Click the ‘Search’ button to execute the search.</li>
+</ol>
+
+<h3 id="subject_filer">Subject Filter</h3>
+<p>The Subject tab allows you to refine your search by selecting subjects which have been used to describe data records. The default subject vocabulary in Research Data Australia, and the one which is used consistently by data providers, is the ANZSRC Field of Research. Other supported subject vocabularies are also available and can be selected by using the drop down displayed at the top of the tab (note that these can take a little while to load).
+</p>
+<img style="width:360px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/Subjects.png" alt="Advanced Search Subjects Filter"/>
+<p>Subject vocabularies are displayed as browsable hierarchical trees. Subject literals displayed as green links can be clicked to display or hide child subjects. </p>
+<p>Subjects can be added or removed from your search by using the checkbox displayed with each subject literal. Multiple subjects can be selected within a single subject vocabulary and also across vocabularies.
+</p>
+<p>The number of records with a subject will be displayed at the end of each subject literal E.g ‘Economics (30)’. Note that because the relationships between records and subjects are many to many, the counts displayed with the subjects will not necessarily match the count of records returned by your search. For example you may see 3 subjects all showing a (1) beside them. This could resolve to a single record containing all 3 of the subjects. Where no records exist with a subject value a (0) will be displayed with the literal. </p>
+
+<h3 id="data_providerz_filer">Data Provider Filter</h3>
+<p>The Data Provider tab allows you to limit your search to records published to Research Data Australia by specific providers.The number of records available from providers will be displayed at the end of each provider literal E.g ‘Bond University (25)’.</p>
+<p>Data providers can be added or removed from your search by using the checkbox displayed with each data provider literal.</p>
+<img style="width:360px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/DataProvider.png" alt="Advanced Search Data Provider Filter"/>
+
+<h3 id="access_filer">Access Filter</h3>
+<p>The Access tab allows you to limit your search to records with specific access types. Data records in Research Data Australia fall into one of four access types:</p>
+<dl>
+<dt>Open</dt><dd>Data that is readily accessible and reusable.</dd>
+<dt>Conditional</dt><dd>Data that is accessible and reusable, providing certain conditions are met (e.g. free registration is required)</dd>
+<dt>Restricted</dt><dd>Data access is limited in some way (e.g. only available to a particular group of users or at a specific physical location)</dd>
+<dt>Other</dt>
+<dd>&lt;no value&gt; or &lt;user defined custom value&gt;</dd></dl>
+<p>The number of records available in each access type will be displayed at the end of the access literal E.g ‘Open(23)’.</p>
+<p>Access types can be added or removed from your search by using the checkbox displayed with each access literal. </p>
+
+<h3 id="licence_filter" class="setheight">Licence Filter</h3>
+<table cellpadding="20" cellspacing="10" border="1px">
+    <tbody>
+    <tr>
+        <th>Licence Filter Group</th>
+        <th>Licence types included</th>
+    </tr>
+    <tr>
+        <td>
+            <strong>Open Licence</strong>: A licence bearing broad permissions that may include
+            a requirement to attribute the source, or share-alike (or both), requiring a
+            derivative work to be licensed on the same or similar terms as the reused material. </td>
+        <td>
+            <p>CC-BY</p>
+            <p>CC-BY-SA</p>
+            <p>PL</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>Non-Commercial licence</strong> : As for the Open Licence but also
+            restricting reuse only for non-commercial purposes. </td>
+        <td>
+            <p>CC-BY-NC</p>
+            <p>CC BY-NC-SA</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>Non-Derivative licence</strong>
+                <span>: As for the Open Licence but also prohibits adaptation of the material, and
+                    in the second case also restricts reuse only for non-commercial purposes.</span>
+
+        </td>
+        <td>
+            <p>CC BY-ND<</p>
+            <p>CC-BY-NC-ND</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>Restrictive Licence</strong>
+            : A licence preventing reuse of material unless certain restrictive
+            conditions are satisfied. Note licence restrictions, and contact rights
+            holder for permissions beyond the terms of the licence.
+        </td>
+        <td>
+            AusGOALRestrictive
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>No Licence</strong>
+            : All rights to reuse, communicate, publish or reproduce the material are
+            reserved, with the exception of specific rights contained within the
+            Copyright Act 1968 or similar laws. Contact the copyright holder for
+            permission to reuse this material.
+        </td>
+        <td>
+            NoLicense
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Other</strong>
+        </td>
+        <td>&lt;no value&gt; or &lt;user defined custom
+            value&gt;
+        </td>
+    </tr>
+    </tbody>
+</table>
+<p>The number of records available in each licence filter group will be displayed at the end of the licence literal E.g ‘No Licence(57)’.</p>
+<p>Licence groups can be added or removed from your search by using the checkbox displayed with each licence literal.</p>
+
+<h3 id="time_period_filter">Time Period Filter</h3>
+<p>The Time Period tab allows you to restrict your search to only records which contain Temporal Coverage* information which falls within a specific year range. The filter has been implemented as a pair of text fields which allow you to enter a ‘From Year
+and ‘To Year’. The placeholder text shown in the text fields indicates the available Temporal range you can search within.</p>
+<img style="width:360px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/TimePeriod.png" alt="Advanced Search Time Period Filter"/>
+
+<p>To filter your results by a time period:
+Open the Advanced Search popout and ensure you are on the ‘Time Period’ tab.
+Enter a time period range by using the From Year and To Year Fields.
+Click the ‘Search’ button to execute the search.</p>
+<p><i>*Temporal Coverage = Time period during which data was collected or observations made</i></p>
+<p><i>Note: Where the records in your search contain no temporal information the following message will be displayed on the tab:
+"Search results contain no time period information."</i></p>
+
+<h3 id="location_filter">Location Filter</h3>
+<p>The Location tab will allow you to filter your search results to only records that have mappable location information described, which falls within a specified region.</p>
+
+<img style="width:460px; display:block; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/Map.png" alt="Advanced Search Spatial Filter"/>
+
+
+To draw a region on the map:
+<ol>
+    <li>pen the Advanced Search popout and ensure you are on the ‘Location’ tab.</li>
+    <li>Use the map navigation tools on the left hand side of the map until you have the required map view.</li>
+    <li>Select the box tool (<img style="width:22px; margin-left:auto; margin-right:auto" src="https://researchdata.edu.au/assets/core/images/help/BoxTool.png" alt="Box Tool"/>).</li>
+    <li>Click on the map and drag the mouse to draw a rectangle.</li>
+    <li>Release the mouse to finish. If there are records with location information available for your selection a red marker will be displayed for the first 15 records.</li>
+    <li>Click the ‘Search’ button to execute the search.</li>
+    </ol>
+
+<p><i>Note to change or redraw a region simply carry out the above steps again.</i></p>
+
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer swatch-white">
+                <div class=" pull-left" style="vertical-align:bottom;padding-right:5px;padding-top:5px"><h4> Search for </h4></div>
+                <div class="btn-group pull-left">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                        <span classicon fclass="filters.class"></span> [[ prefilters.class | getLabelFor:class_choices ]] <span class="caret"></span>
+                    </button>
+					<ul class="dropdown-menu" role="menu">
+						<li ng-repeat="c in class_choices"><a href="" ng-click="prefilters.class=c.value"><span classicon fclass="c.value"></span> [[c.value | getLabelFor:class_choices ]]</a></li>
+					</ul>
+				</div>
+				<button type="button" class="btn btn-link" ng-click="advanced('close');">Cancel</button>
+				<button type="button" class="btn btn-primary" ng-click="advancedSearch();">Search</button>
+			</div>
+		</div>
+	</div>
+</div>
+            <!-- Modal -->
+<div class="modal advanced-search-modal fade" id="my-rda-saved_search-modal" role="dialog" aria-labelledby="My RDA" aria-hidden="true" style="z-index:999999">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="save_search('discard')"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="myModalLabel">Query Title:</h4>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <input type="text" ng-model="query_title"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="save_search('save')">Save Search</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal advanced-search-modal fade" id="my-rda-saved_record-modal" role="dialog" aria-labelledby="My RDA" aria-hidden="true" style="z-index:999999">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="save_records('discard')"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="myModalLabel">Folder Name:</h4>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <input type="text" ng-model="saved_records_folder"/>
+                    <div class="btn-group">
+                        <button type="button" ng-model="saved_records_folder" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="true"><span class="caret"></span></button>
+                        <ul class="dropdown-menu" role="menu">
+                            <li ng-repeat="(key,value) in folders"><a href="" ng-click="updateFolder(key)">[[key]] ([[value]])</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="save_records('save')">Save Records</button>
+            </div>
+        </div>
+    </div>
+</div>        </div>
+
+        <script src="https://ardc.edu.au/wp-content/plugins/ardc-custom-web-components/dist/loaders/footer.min.js" defer
+    data-no-optimize></script>
+
+<ardc-footer class="ardc-footer ardc-custom-component" data-content-width="wide" style="opacity: 0;">
+    <ul id="quick-links">
+        <li><a href="https://researchdata.edu.au/page/about">About Us</a></li>
+        <li><a href="https://researchdata.edu.au/profile">My RDA</a></li>
+        <li class="myCustomTrigger"><a href="" href="/contact">Contact Us</a></li>
+        <li><a href="https://researchdata.edu.au/page/disclaimer">Disclaimer</a></li>
+        <li><a href="https://documentation.ardc.edu.au/display/DOC">For Developers</a></li>
+        <li><a href="https://researchdata.edu.au/registry">ARDC Online Services</a></li>
+                    <li><a href="https://researchdata.edu.au/registry/registry_object/view/73097">Registry View</a></li>
+            </ul>
+    <ul id="legal-links">
+        <li><a href="https://ardc.edu.au/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        <li><a href="https://ardc.edu.au/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="https://ardc.edu.au/accessibility-statement-for-ardc/">Accessibility Statement</a></li>
+    </ul>
+    <a href="https://www.acnc.gov.au/charity/charities/eca273f3-f5be-e911-a98a-000d3ad02a61/profile"
+        id="ardc-footer-acn">ACN 633 798 857</a>
+</ardc-footer>
+    </body>
+</html>

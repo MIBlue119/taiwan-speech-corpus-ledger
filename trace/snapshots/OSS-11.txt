@@ -1,0 +1,619 @@
+DOI: 10.20507/MAIJournal.2022.11.1.4
+
+
+
+
+                     HE REO TUKU IHO, HE REO ORA
+
+                    Living language transmitted intergenerationally
+
+                                     Te Reo Irirangi o Te Hiku o Te Ika*
+
+
+
+                                              Abstract
+In the modern age of technology in Aotearoa, mana Māori motuhake, kaitiakitanga and data sover-
+eignty are all interconnected. Each provides distinct insight into how Māori people and organisations
+(as well as other Indigenous peoples) can ensure the protection of knowledge and data. This article
+discusses these concepts before illustrating what they look like on a practical level by exploring the
+narrative of Te Reo Irirangi o Te Hiku o Te Ika (Te Hiku Media). Since its inception over 30 years ago,
+Te Hiku Media has embarked on a range of projects to support the use of Māori and other Indigenous
+languages in a range of domains, in particular, in the digital world.
+
+
+                                               Keywords
+               data sovereignty, iwi radio, mana motuhake, Māori media, Te Hiku o Te Ika
+
+Introduction                                                         introduces Te Reo Irirangi o Te Hiku o Te Ika
+Everyday tasks can be completed using your                           (Te Hiku Media) and discusses how an organi-
+voice and speaking to your devices, but due to                       sation can develop innovative and Indigenous
+the absence of the large data sets required for                      solutions for the continually evolving issues peo-
+machine learning, speakers of many Indigenous                        ple are facing in the technology space.
+languages cannot engage with this technology.
+Indigenous communities are also understandably                       Mana Māori motuhake
+cautious when engaging with technology because                       A fundamental issue that often surfaces when
+of the ongoing exploitation of Indigenous                            writing about Indigenous content in English is
+knowledge and data, often without consent,                           translating cultural concepts into another language
+compensation or recognition for iwi, hapū and                        (Mutu & Rikys, 1993). Often pigeonholed as
+whānau. This article explores mana Māori motu-                       sovereignty, mana Māori motuhake has many
+hake, not as a system of rules or legal clauses,                     interpretations. Hal Levine and Manuka Henare
+nor as a series of principles and guidelines to                      (1994) define mana Māori motuhake as “the Maori
+follow, but rather as a way of life informed by                      concept of self-reliance and self-determination”
+tikanga Māori. It discusses the importance of                        (p. 193) and highlight the significance of iwi-
+kaitiakitanga and data sovereignty in the rapidly                    based organisations providing an economic
+changing world of digital technology and how                         base for Māori people that control their own
+these concepts can positively impact Indigenous                      resources. Ahorangi Makere Mutu discusses the
+communities in this domain. To demonstrate                           differences between Māori and English versions
+how this looks in a real-life example, the article                   of sovereignty:
+
+
+*   Ngāti Kuri, Te Aupōuri, Ngai Takoto, Te Rarawa and Ngāti Kahu. Email: info@tehiku.co.nz
+                                    HE REO TUKU IHO, HE REO ORA                                                        41
+
+
+   Sovereignty is a cultural construct that develops      Kaitiakitanga
+   from the value systems of the society and culture in   As a result of the Resource Management Act 1991,
+   which it is embedded, thus Māori sovereignty and       kaitiakitanga is often interpreted in relation to the
+   English sovereignty are very different. Māori values
+                                                          sustainability of environmental resources and con-
+   are concerned with community well-being along
+                                                          servation. However, like mana Māori motuhake,
+   with balance and harmony between people and the
+                                                          a term such as kaitiakitanga cannot be confined
+   natural elements of the world. Māori sovereignty
+                                                          to a single definition, word or context. Merata
+   is referred to as mana and (tino) rangatiratanga or
+                                                          Kawharu (2000) breaks down the meaning of
+   in more general and overarching terms, as mana
+   Māori motuhake. (Mutu, 2020, p. 280)
+                                                          the term:
+
+    There are multiple ways in which Māori enact             Literal interpretations stem from the core word
+mana Māori motuhake on a daily basis (Walker,                tiaki meaning “to care for, guard, protect, to keep
+1990). One of the most renowned instances was                watch over and shelter” (Marsden and Henare
+the hīkoi in 1975 from Te Hāpua in the Far North             1992), hence kaitiakitanga meaning trusteeship
+of Aotearoa New Zealand to Wellington, led by                and guardianship. Kai is a generic term and when
+Dame Whina Cooper (Te Rarawa). It highlighted                applied to tiaki as a prefix, it has a literal transla-
+the continued alienation of Māori land, culture              tion meaning “caretaker, guardian, conservator, or
+and language and eventuated in 5,000 people                  trustee”. The Williams Maori Dictionary does not
+marching onto Parliament grounds to present a                mention the word kaitiakitanga but defines tiaki
+petition signed by 60,000 people. Another promi-             as “to guard, keep” and tiakanga as “circumstance
+nent example of mana Māori motuhake was the                  of watching or guarding” (Williams 1957:414).
+formation of Ngā Tamatoa, who challenged the                 (Kawharu, 2000, p. 350)
+government regarding injustices against Māori in
+relation to education, employment and other social           Kawharu (2000) expands on her definitions
+issues. In particular, Ngā Tamatoa promoted the           of kaitiakitanga above by discussing different
+permanence of the Māori language and culture              contexts in which kaitiakitanga is used, and some
+(Harris, 2004; Metge, 1976).                              of the deeper meanings it holds. For example,
+    Iwi radio continued the push for mana Māori           when using kaitiakitanga in relation to sustain-
+motuhake in the 1980s and 1990s by raising                able manage­ment, Māori consider this beyond
+awareness of “the struggles for Māori rights,             the present and the now, and instead think about
+lands and language and challenged the inabil-
+ity of mainstream New Zealand to provide for                 resource use, development or protection in context
+Māori” (Mane, 2014, p. 319). The 1986 report of              within an historical framework of how rights to
+the Waitangi Tribunal on WAI 11, Te Reo Māori                exercise kaitiakitanga are justified. This means,
+claim, and the outcome of the 1994 Privy Council             for example, considering the relevance of ancestral
+case regarding the sale of state-owned broadcast-            association with lands and resources, and thus the
+ing assets have had far-reaching consequences for            rights and responsibilities descendants today now
+the Māori language in broadcasting (Matamua,                 find themselves upholding. That is, kaitiakitanga is
+2014). They have allowed the Māori language                  equally about the past and managing sets of rela-
+to be ubiquitous and ensured that Māori “are                 tionships that transcend time and space: between
+able to share and discuss matters of both critical           atua “gods, spiritual beings” and ancestors on
+and ordinary importance through the medium of                one hand, and their living kaitiaki on the other.
+radio” (Mane, 2014, p. 319). They also initiated             (Kawharu, 2000, p. 352)
+an opportunity to express mana motuhake with
+the establishment of iwi radio stations around the           Kaitiakitanga relates to more than one context
+country. In 2021, there were 21 iwi radio stations        and, of particular importance to this article, the
+in operation (McEwan, 2019), which continue to            use of data. Although data is often associated with
+push the boundaries in order to provide an impor-         facts and statistics that have been collected, it also
+tant service for their people. Iwi radio and media        includes information and Indigenous knowledge
+have made significant strides in asserting mana           shared by its people. Both of these types of data
+Māori motuhake and sovereignty (McLachlan,                are in need of protection for Indigenous peoples.
+2016). However, adjusting to new technologies                Before contact with foreigners and colonisation,
+in all aspects of the Māori world and working             Indigenous peoples had many ways of storing data,
+to protect the knowledge and interests of Māori           through a range of art forms such as cave paint-
+create their own challenges.                              ings, wood carvings, tattooing and many others.
+
+
+
+                              MAI JOURNAL             VOLUME 11, ISSUE 1, 2022
+42                                    TE REO IRIRANGI O TE HIKU O TE IKA
+
+
+     For Māori specifically, “Whakapapa (systematic            collection activities. It leads to the concept of data
+     information on genealogies) is an emblematic              sovereignty.
+     Aotearoa example of a culturally embedded data
+     source” (Pool, 2016, p. 58). During this time,            Data sovereignty
+     kaitiakitanga and sovereignty were not explicitly
+     needed to protect this information. The storage              Data sovereignty means managing information in a
+     of this knowledge and data was so it could be                way that is consistent with the laws, practices and
+     passed on from one generation to the next. More              customs of the nation-state in which it is located.
+     recently, this knowledge and data has been stored            (Snipp, 2016, p. 39)
+     in the form of oral and written archives. Archives
+     are significant for Māori and Indigenous peo-             While data sovereignty is a global issue and relates
+     ple, as they connect us with the past and contain         to a number of platforms, it is particularly signifi-
+     tribal knowledge and histories in a way that art          cant for Indigenous peoples under threat of digital
+     forms cannot. This has led to a need to enact             colonisation. It aims to protect Indigenous peoples
+     kaitiakitanga over this knowledge in the pursuit          from the issues mentioned above, as well as provid-
+     of sovereignty.                                           ing further protection from the unknown. Ongoing
+         The Western understanding of owning data              issues have caused many groups to consider what
+     compared with the Indigenous concept of guard-            data sovereignty looks like for Indigenous peoples.
+     ianship discussed above has caused issues for             Article 31 from the United Nations Declaration
+     Indigenous people. They include “legal and ethi-          on the Rights of Indigenous Peoples (UNDRIP)
+     cal dimensions around data storage, ownership,            (United Nations, 2007) features important discus-
+     access and consent, to intellectual property rights       sion regarding Indigenous intellectual property
+     and practical considerations about how data are           and, essentially, kaitiakitanga and sovereignty of
+     used in the context of research, policy and prac-         data and information:
+     tice” (Kukutai & Taylor, 2016, p. 2). An issue that
+     corresponds with the concept of owning data is the           Indigenous peoples have the right to maintain,
+     idea that the data must be protected to the point            control, protect and develop their cultural heri-
+     where it is not shared. This is perpetuated by the           tage, traditional knowledge and traditional cultural
+     fact that Indigenous knowledge has been exploited            expressions, as well as the manifestations of their
+     for centuries, often with no consent, compensation           sciences, technologies and cultures, including
+     or recognition (Kovach, 2009). For iwi, hapū and             human and genetic resources, seeds, medicines,
+     whānau, it can be disconcerting when considering             knowledge of the properties of fauna and flora,
+     sharing sacred knowledge and information:                    oral traditions, literatures, designs, sports and
+                                                                  traditional games and visual and performing arts.
+        In the case of indigenous communities, [private           They also have the right to maintain, control,
+        information] may involve other sorts of activities        protect and develop their intellectual property over
+        such as participation in religious and other cere-        such cultural heritage, traditional knowledge, and
+        monies, hunting and gathering practices or support        traditional cultural expressions. (p. 11)
+        for community development projects. While this
+        information might be invaluable for tribal leaders,        Although UNDRIP promotes the protection
+        academics and others lacking a vested interest in      for all Indigenous peoples, the histories and con-
+        these activities, collecting this information may be   texts of these groups around the world mean that
+        viewed as intrusive at a minimum or even threaten-     individual peoples need to find solutions. Te Mana
+        ing and potentially harmful. (Snipp, 2016, p. 48)      Raraunga (n.d.) understands these issues and has
+                                                               created a charter that ensures Māori rights and
+         As a result of these fears, Indigenous data,          interests in data are protected and that “data is a
+     information and knowledge is often withheld from          living taonga” (para. 2). Tahu Kukutai and John
+     the public and from researchers to safeguard it           Taylor (2016) have summarised six key points
+     and ensure it cannot be exploited. Most notably,          from the charter:
+     it may be kept from its own people, which halts
+     the process of transmission. This highlights the             1. Asserting Māori rights and interests in relation
+     importance of understanding the significance of                 to data
+     the data and information that is being shared,               2. Ensuring data for and about Māori can be
+     and how it is disseminated or used beyond the                   safeguarded and protected
+
+
+
+
+                                   MAI JOURNAL             VOLUME 11, ISSUE 1, 2022
+                                   HE REO TUKU IHO, HE REO ORA                                                   43
+
+
+   3. Requiring the quality and integrity of Māori      and te reo Māori. To provide opportunities for
+      data and their collection                         Indigenous peoples to engage with the digital
+   4. Advocating for Māori involvement in the gov-      world while also protecting Indigenous knowledge
+      ernance of data repositories                      and ensuring data sovereignty, Te Hiku Media
+   5. Supporting the development of Māori data          has been developing innovative and Indigenous
+      infrastructure and security systems               solutions to these issues.
+   6. Supporting the development of sustainable
+      Māori digital businesses and innovations. (pp.    Mana Māori motuhake
+      15–16)                                            Te Reo Irirangi o Te Hiku o Te Ika is one of
+                                                        many iwi radio stations that have continuously
+    In the fast-changing world of technology,           expressed mana Māori motuhake by broadcasting
+data sovereignty and protecting Indigenous data         daily in te reo Māori. This is further demonstrated
+has become more important. It is also a double-         in the range of kaupapa the station has executed
+edged sword. Technology and the internet have the       that have targeted te reo Māori specific to the Far
+power to increase connectivity between Indigenous       North region and the diverse communities within
+communities and their people around the world           it. An example of this was a show, Te Hāora o
+(Snipp, 2016). Social networking platforms allow        te Reo, hosted primarily by Tūnganekore (Cissy)
+radio and television broadcasters to connect with       Midtgard. Cissy would conduct interviews with
+audiences and endorse their shows (Mane, 2014).         native-speaking kaumātua throughout Te Hiku o
+However, there is a growing awareness of the data       Te Ika. While the topics covered during the inter-
+that is being collected by web pages and social         views were varied and of interest in their own right,
+media platforms and that the ongoing use of these       the primary focus was sharing the language spoken
+platforms is a form of globalisation.                   by the kaumātua in the hopes of revitalising te reo
+    A range of issues arise when using and input-       o te kāinga. Being able to listen to topics in the
+ting data into these platforms. For example, when       Māori language, and specifically te reo o te kāinga,
+data is uploaded into Google’s services, Google is      acts as a “form of anti-imperial activity. . . . Media
+assigned the right to create derivative works from      made by and for Māori goes against the imperial
+that content (Google, 2021). This may include, for      grain and opens up new ways of hearing (and
+example, training machine learning algorithms           seeing) which link to other postcolonial societies
+using data that Google then sells as a service          and indigenous people who are also dealing with
+through its Google Cloud platform. The Facebook         the all too often fatal consequences of imperial
+Data Policy provides an explanation of the data it      conquest” (Hoar, 2019, p. 13).
+collects from its users, how it is shared and how           Another representation of mana Māori motu-
+it is used (Meta, n.d.). However, many users do         hake was the use of tape recorders, and later on
+not consider the data surveillance of information       video cameras, that were set up at important com-
+they share or how Facebook uses data to predict         munity meetings or events. This process allowed Te
+user behaviour, and do not adjust their settings to     Reo Irirangi o Te Hiku o Te Ika to maintain con-
+protect their data (van der Schyff et al., 2020). In    trol of their own resources as described by Levine
+essence, when uploading Indigenous data to these        and Henare (1994). The recordings included the
+platforms, Indigenous peoples are ceding their          opening of whare tupuna, discussions about the
+rights to their data. This breaches data sovereignty.   establishment of kura kaupapa Māori or wānanga
+                                                        hosted by notable kaumātua, such as Pā Henare
+Te Hiku Media                                           Tate, as well as many others. These activities were
+This section explores how mana Māori motu-              an important form of chronicling knowledge and
+hake, kaitiakitanga and data sovereignty can be         information that could be then disseminated
+manifested inside an Indigenous organisation and        appropriately.
+provide working responses to issues that have               Over the past 10 years, as technology devel-
+emerged in the data science domain. Established         oped, it became more apparent that the radio
+on 10 December 1990, Te Reo Irirangi Māori o            station needed to adapt in order to stay current
+Te Hiku o Te Ika, based in Kaitaia, New Zealand,        and contemporary (McEwan, 2019). This initiated
+collectively belongs to the Far North iwi of Ngāti      the transformation of Te Reo Irirangi o Te Hiku
+Kurī, Te Aupōuri, Ngāi Takoto, Te Rarawa                o Te Ika to an iwi media hub. On Thursday, 30
+and Ngāti Kahu. It is an iwi media hub for iwi          May 2013, a meeting was held with kaumātua
+radio, online TV and technology development             and other native speakers of te reo Māori at
+that is committed to the revitalisation of tikanga      Mahimaru Marae (Ngāi Takoto). At this hui, two
+
+
+
+                             MAI JOURNAL            VOLUME 11, ISSUE 1, 2022
+44                                   TE REO IRIRANGI O TE HIKU O TE IKA
+
+
+     resolutions were passed that set Te Hiku Media on        This includes live streaming kapa haka and manu
+     the pathway of digital innovation, and the ongo-         kōrero competitions, sports games and significant
+     ing kaupapa and purpose were confirmed by the            events happening in the area, such as the inves-
+     kaumātua. These are best articulated in the vision       titure of Sir Hekenukumai Pūhipi and a visit by
+     and mission statements:                                  Prince Charles (Te Hiku Media, 2021a).
+                                                                  As Te Hiku Media continued to grow capabil-
+        Vision: He reo tuku iho, he reo ora—living lan-       ity in digital media, opportunities were sought to
+        guage transmitted intergenerationally                 innovate the Māori language data held within the
+                                                              archives. In 2017, following a project to digitise
+        Mission: Whakatōkia, poipoia kia matomato te reo      the thousands of hours of archived audio, Te Hiku
+        Māori o ngā haukāinga o Te Hiku o Te Ika—Instil,      Media developed Te Reo o Te Kāinga. This seem-
+        nurture and proliferate the Māori language unique     ingly small project sought to transcribe and present
+        to the homelands of Te Hiku o Te Ika. (Jones,         video interviews in te reo Māori with kaumātua,
+        2018, p. 2)                                           tagging phrases unique to the region to share with
+                                                              the audience. The material was enriched through
+         The vision and mission statements reconfirm Te       the use of descriptions and hyperlinks explaining
+     Hiku Media’s pledge to te reo Māori and further          the local Māori language idiomatic expressions.
+     demonstrates their aspiration for maintaining            The subsequent resources were more valuable
+     mana Māori motuhake by considering the com-              and more readily available online to iwi members
+     munity well-being in line with Māori values.             (Te Hiku Media, n.d.).
+         While radio was, and is still, broadcasted               Throughout the work completed for Te Reo
+     on analogue frequencies, a transformation was            o Te Kāinga, it became evident that the process
+     needed to ensure the survival of Te Reo Irirangi o       of transcribing te reo Māori from native speakers
+     Te Hiku o Te Ika. In 2013, Te Hiku TV (originally        was laborious. A solution was required if the large
+     established in 2010) was also forced to go 100%          audio archive was going to be transcribed. Te Hiku
+     digital. This shift was significant in that it allowed   Media successfully received funding from the Ka
+     the radio station to continue to provide for its         Hao Fund in 2018 (Te Puni Kōkiri, 2020). Initially
+     people independently and therefore maintain that         started as the Kōrero Māori project, the aim was
+     sense of self-reliance and self-determination.           to teach computers te reo Māori. The Kōrero
+                                                              Māori program of work led to the development of
+     Data sovereignty                                         an automatic transcription tool, kaituhi.nz, using
+     The radio station began collecting and archiving         speech recognition, and the first-ever synthesised
+     the recordings of Māori language speakers who            Māori voice (Papa Reo, n.d.). This provided a new
+     appeared on different shows. With a focus on             opportunity for Te Hiku Media to enact mana
+     highly proficient speakers of Māori, it became           Māori motuhake and data sovereignty over its
+     evident that a storage facility was needed that          content. It meant that they no longer had to rely
+     could be maintained and protected by Te Hiku             on other programs to work with and manage data.
+     Media and would allow iwi members access to              Kaituhi is an example of an Indigenous group find-
+     local Māori language content. This is significant as     ing their own solution to providing the protection
+     84% of iwi members do not reside in the Far North        that UNDRIP promotes.
+     (Stats NZ, personal communication, May 24,                   These instances were all significant milestones
+     2021), and it therefore allows a wider reach in the      in ensuring sovereignty over content and data
+     transmission of knowledge. In 2014, Te Whare             that were driven by people of Te Hiku and for
+     Kōrero, tehiku.nz, was launched as an online             people of Te Hiku. Much like other Indigenous
+     platform that became the repository for all Te           peoples, the members of the various hapū
+     Hiku Media content. Another key moment in 2014           and iwi were cautious due to the potential for
+     was when the late Sir Hekenukumai Pūhipi, the            exploitation of data when considering how tech-
+     master navigator and waka builder, called upon           nology has transformed so quickly with the rapid
+     Te Hiku Media to deliver the organisation’s first        emergence of machine learning and artificial
+     live streamed event, the return of the voyaging          intelligence. Any fear that the knowledge and
+     canoe Hōkūle‘a to Aotearoa. Te Hiku Media then           information would be controlled by non-Te Hiku
+     went on to pioneer live streaming at Waitangi Day        hapū or iwi members could be alleviated by the
+     celebrations in 2015 (Te Hiku Media, 2015) and           fact that all data was protected by their own peo-
+     have built a reputation as the premier provider of       ple. The data is also managed in a manner that
+     live streaming in Northland (Matamua, 2006).             adheres to the practices and customs of iwi and
+
+
+
+                                   MAI JOURNAL            VOLUME 11, ISSUE 1, 2022
+                                      HE REO TUKU IHO, HE REO ORA                                                     45
+
+
+hapū of Te Hiku of Te Ika, a key aspect of data              made about the use of that data respect its mana
+sovereignty discussed by Snipp (2016).                       and that of the people from whom it descends.
+                                                                 More recently, the principles of kaitiakitanga
+Kaitiakitanga                                                have been particularly influential in the work
+One of the reasons Te Hiku Media has been so                 undertaken in the Papa Reo project. In 2019, Te
+successful in gathering Māori language data is the           Hiku Media successfully applied for Data Science
+trust built with Māori communities in exhibiting             Platform Funding for Papa Reo (Ministry for
+kaitiakitanga. This includes work as an iwi radio            Business, Innovation and Employment, n.d.) and
+station and as a Māori media platform for iwi.               was the only non-university, community-led and
+Furthermore, the data Te Hiku Media uses and                 Māori-led project to be funded, a significant shift
+stores as a resource is considered in its entirety.          for this type of funding This project aligns with
+This includes the people that have been recorded,            the objectives and mission of Te Hiku Media in
+their whakapapa and their relationships with                 maintaining mana Māori motuhake and sover-
+Te Hiku Media. A further layer is ensuring that              eignty of knowledge, language and data distinct to
+those dealing with the data are cognisant of the             Māori, but in particular, to the hapū and iwi of Te
+layers of relationships involved when managing               Hiku o Te Ika. For example, Māori data will not
+and using the data. These three aspects link to              be openly released, but requests for access to the
+Kawharu’s (2000) discussion regarding kaitiaki-              data, or for the use of the tools developed under
+tanga and how it transcends time and space. Every            the platform, will be managed using tikanga Māori
+layer is significant in the kaitiakitanga of the data.       (Papa Reo, n.d.).
+    Te Hiku Media are not the owners of data
+that has been collected or trusted in their posses-          Conclusion
+sion; rather, Te Hiku Media are kaitiaki and, as             Like many concepts in the Māori world, it is difficult
+such, have developed a kaitiakitanga licence. This           to separate the concepts of mana Māori motuhake,
+licence states that data and tools created from the          kaitiakitanga and data sovereignty in the Māori
+data will be managed under tikanga Māori and                 and Indigenous data science space. They are all
+will be held under the principle of kaitiakitanga            significant in ensuring that Indigenous peoples are
+rather than ownership. The use of data will respect          empowered in the pursuit of providing safe and
+the mana of the people from whom it originates,              meaningful access to Indigenous knowledge.
+and any benefit derived from data flows to the                   Te Hiku Media’s narrative provides several
+source of the data and is reinvested into further            examples of mana Māori motuhake, data sover-
+realising the vision and mission:                            eignty and kaitiakitanga. First, the following quote
+                                                             from Mutu (2020) directly coincides with the work
+   While we recognize the importance of open source          and aspirations of Te Hiku Media:
+   technology, we’re mindful that the majority of
+   tangata whenua and other indigenous peoples may              Mana and rangatiratanga imply the independence
+   not have access to the resources that enable them to         to exist and be who we are without interference
+   benefit from open source technologies. As tangata            from outsiders as well as the inalienable right to
+   whenua, our ability to grow, develop, and innovate           make our decisions about our lives and resources
+   has been stymied through colonization. We must               and to live in accordance with the laws our ances-
+   protect our ability to grow as tangata whenua. By            tors handed down to us. (p. 269)
+   simply open sourcing our data and knowledge, we
+   further allow ourselves to be colonised digitally in          Every single piece of work that Te Hiku
+   the modern world.                                         Media has done, and continues to do, has the
+                                                             aspirations of Māori and the people of Te Hiku
+   The Kaitiakitanga License is a work in progress. It’s     o Te Ika at the heart of it. Their purpose cor-
+   a living license. It will evolve as we see fit. We hope   responds with the anti-imperial, pro-Indigenous
+   to develop a license that is an international example     ideas of Jo Mane (2014) and Peter Hoar (2019)
+   for indigenous people’s retention of mana over            in the proliferation of te reo me ngā tikanga o
+   data and other intellectual property in a Western         te haukāinga through iwi media and iwi radio,
+   construct. (Te Hiku Media, 2021b, paras. 2-3)             innovation and development. The iwi media hub
+                                                             functions to revitalise te reo Māori and, as an
+   Kaitiakitanga is a principle that expresses               entity, serve the needs of the haukāinga commu-
+guardianship rather than ownership of data, and              nities, marae, whānau, hapū and iwi.
+Te Hiku Media are merely caretakers. All decisions               The initiatives described in this article
+
+
+
+                                MAI JOURNAL              VOLUME 11, ISSUE 1, 2022
+46                                   TE REO IRIRANGI O TE HIKU O TE IKA
+
+
+     demonstrate that Te Hiku Media have been seeking         will continue to innovate, challenge and explore
+     effective methods of kaitiakitanga and assertions        opportunities, guided by its vision “He reo tuku
+     of mana Māori motuhake for some time. Te Hiku            iho, he reo ora—a living language transmitted
+     Media agrees with Te Mana Raraunga (n.d.) that           intergenerationally” as the ultimate expression of
+     “data is a living taonga” (para. 2). Data cannot be      mana Māori motuhake (Matamua, 2006).
+     kept as a relic in a museum and should be used in
+     appropriate ways where applicable. Diane Smith           Acknowledgements
+     (2016) suggests that Indigenous people need to           Kūī, kūī! Whitiwhiti ora! Ki ngā mana, ki ngā
+     do this themselves in order to protect this data         reo, ki ngā karangatanga maha o te iwi whānui,
+     and information. Platforms such as Facebook              tēnā koutou i raro i te manaakitanga o te Wāhi
+     and YouTube also inhibit mana Māori motuhake             Ngaro. Tēnā koutou e ngā mātua, e ngā whaea, e
+     by using algorithms to determine, for example,           rau rangatira mā, e noho mai nā i ō koutou kāinga
+     when a person has the right to stream content.           maha, huri noa, huri noa i te ao. E ngā kaitautoko
+     If copyrighted music or content that is classified as    o Te Reo Irirangi o Te Hiku o Te Ika, e mea ana
+     breaching terms and conditions of these platforms        te kōrero, ka tika a muri, ka tika a mua, nā reira,
+     is streamed, the platform has the right to terminate     kia utaina katoatia ngā kupu whakamihi ki runga
+     the stream (Meta, 2021). While this is practical         i a koutou.
+     for harmful instances such as white supremacists             Ka poroporoaki ki a rātou kua whetūrangitia,
+     streaming mass killings (Rosen, 2019), it fails          nā reira, e ngā mate, haere, haere, haere atu rā. Ka
+     when iwi radio tries to reach its people but plays       hoki ngā mahara ki ngā nohonga tahitanga, ki ngā
+     copyrighted music for which it has a licence to          katanga tahitanga, ki ngā tautohenga tahitanga,
+     stream digitally.                                        ki ngā matapakinga tahitanga, ki ngā whaka-
+          This has been one of the significant reasons that   taunga tahitanga. Koia rā ka pupū ake te aroha,
+     Te Hiku Media created its own tools and platforms        i te hokinga o ngā rau mahara ki ngā mārohirohi
+     to have sovereignty over the technology or plat-         i kawea ai ngā moemoeā o te iwi i roto i ngā tau
+     forms that host, store and stream content. In 2021,      maha kua pahika, mō te oranga o te reo Māori me
+     Te Hiku Media released the Whare Kōrero applica-         ngā tikanga Māori te take. He whakamaharatanga
+     tion (“Te Whakaruruhau Launches Whare Kōrero             hoki tēnei ki te hunga i kawea ai tēnei kaupapa hei
+     App”, 2018). It provides access to every iwi media       oranga mō ngā iwi e rima o Te Hiku o Te Ika i roto
+     hub across the country in one place. This includes       i ngā tau maha. Āpiti hono tātai hono, te hunga
+     live access to radio stations, on-demand content         mate ki te hunga mate, āpiti hono tātai hono, te
+     and live streaming of significant events. Each iwi       hunga ora ki te hunga ora.
+     media hub maintains sovereignty over their data              Ka whakaaro ki ngā mahi kua tutuki i raro
+     and has total control of what is accessed and            i ngā whakahaeretanga o ngā kaiwhakahaere,
+     how it is accessed. Iwi media hubs can then reach        ka whakaaro hoki ki ngā kaitiaki o te Tarahiti
+     their communities on those popular social media          o Te Reo Irirangi o Te Hiku o Te Ika, nā rātou i
+     platforms and direct them to a digital space that        tautoko ngā kaimahi ki te hāpai i ngā mahi. Kei
+     is the embodiment of kaitiakitanga and mana              reira anō te hunga kaumātua, nā rātou te hunga
+     Māori motuhake.                                          kaimahi i whakatenatena kia anga whakamua, kia
+          Te Hiku Media has a long, rich whakapapa that       kaua rawa e tū, engari kia haere tonu. Ka tukuna
+     recognises and celebrates the work of the many te        te aroha kia puta mō rātou te hunga kaumātua,
+     reo Māori activists and innovators that have con-        nō rātou ngā reo kei ngā piringa kōrero. Ka
+     tributed to the important work of revitalising the       mihi hoki ki te hunga e pupuritia tonutia ana te
+     language. In pursuing opportunities in the televi-       reo o ngā haukāinga, hei reo whakaaro, hei reo
+     sion and data science industries, Te Hiku Media          kōrero. Heoi anō ko te kupu mō ngā mahi kei mua
+     is creating space for other iwi stations, Māori-led      tonu i te aroaro ko tēnei, kia kaha, kia māia, kia
+     organisations and Indigenous groups to become            manawanui.
+     active leaders in predominantly colonial spaces. As          Iaianei kei tēnei reanga o ēnei rā te mahi nui
+     an entity guided by hapū and iwi, this ensures that      kia hīkina te mānuka, kia haere tonu ngā mahi,
+     Te Hiku Media maintains mana Māori motuhake.             kia puta tonu ngā hua, hei oranga mō te reo Māori
+     The creation of tools such as Kaituhi, applications      me ngā tikanga Māori.
+     such as the Whare Kōrero and the work being                  I hapaingia tēnei kaupapa ki ngā mahi nūnui,
+     completed in the Papa Reo project will continue          kia kaha ai te iwi, ki te rapu i ngā tikanga e tupu
+     to provide opportunities for Indigenous peoples          pai ai ō tātou uri whakatupu. Kia kaha e te iwi
+     to engage with the digital world. Te Hiku Media          ki te whakahaere tikanga pai hei oranga mō ngā
+
+
+
+                                   MAI JOURNAL            VOLUME 11, ISSUE 1, 2022
+                                    HE REO TUKU IHO, HE REO ORA                                            47
+
+
+whānau i roto i te hiahia kia ora tonu te reo Māori     kai-                   prefix added to verbs
+hei reo kōrero, ahakoa noho ngā uri ki hea, he                                 which express some kind
+                                                                               of action to form nouns
+nui te hiakai o ngā uri ki ngā reo nō ngā kāinga.
+                                                                               denoting a human agent
+    Tērā noa atu ngā kupu waiho ake a ō tātou
+wheinga kua nunumi ki te pō. Amuamu ana ngā             kaitiaki               guardian
+uri kei hea rānei ngā tātai kōrero, kei hea rānei       kaitiakitanga          guardianship
+ngā kupu ake, me ngā rerenga ake o Te Hiku o            Kaituhi                a web-based
+Te Ika. Heoi, kei ngā arero o te hunga kōrero i te                             transcription tool that
+reo o ngā kāinga. Ka mutu, he kaupapa wānanga,                                 automatically transcribes
+he kaupapa āwhina te kaupapa o Te Hiku o Te                                    Māori language audio
+                                                                               and video files
+Ika i te hunga e rapu nei i ō tātou pānga reo, e
+mau tonu ai te mana o te kōrero me te mana o te         kapa haka              Māori performing arts
+tangata hoki.                                           kaumātua               elders
+    Ka mihi hoki ki ngā hunga nā rātou te pūtea         kaupapa                projects
+tautoko, ko Te Puni Kōkiri me te Ka Hao Fund            Kōrero Māori           an opensource app
+ērā, ko Hīkina Whakatutuki me te Data Science                                  designed to collect vocal
+Platform Funding ērā. Ka mihi hoki ki ngā karan-                               recordings
+gatanga o Ngāti Kurī, Te Aupōuri, Ngāi Takoto,          kura kaupapa Māori     primary school
+Te Rarawa me Ngāti Kahu.                                                       operating under Māori
+                                                                               custom and using
+Te Reo Irirangi o Te Hiku o Te Ika is the manifesta-                           Māori as the medium of
+tion of the dreams and aspirations of the five tribes                          instruction
+of the Far North for the survival of our language,      mana                   authority
+values and practises.                                   mana Māori Motuhake    Māori autonomy,
+    Our thoughts always return to the elders that                              sovereignty,
+have generously contributed their support, voices                              self-determination
+and thoughts to this project of self-determination      mana motuhake          autonomy, sovereignty,
+and revitalisation. Many of them have passed                                   self-determination
+beyond the veil but continue through their con-         mana raraunga          data sovereignty
+tributions to influence and guide us.                   manu kōrero            Māori speech
+    We acknowledge the continuing support from                                 competition
+the five tribes, the trustees that represent them and   marae                  courtyard in front of
+the many community members that contribute to                                  meeting house; complex
+our work.                                                                      of communal buildings
+    We also acknowledge the support from Te Puni                               and grounds
+Kōkiri through the Ka Hao Fund and the Ministry         Ngā Tamatoa            a Māori activist group
+for Business, Innovation and Employment through         Ngāi Takoto            one of the Far North
+the Strategic Science Investment Fund.                                         tribes of New Zealand
+                                                        Ngāti Kahu             one of the Far North
+Nō reira, tēnā koutou, tēnā koutou, tēnā koutou                                tribes of New Zealand
+katoa.                                                  Ngāti Kuri             one of the Far North
+                                                                               tribes of New Zealand
+                                                        Papa Reo               a multilingual language
+Glossary
+                                                                               platform grounded in
+Māori language                                                                 indigenous knowledge
+Aotearoa                  New Zealand                                          and ways of thinking
+hapū                      kinship group, clan                                  and powered by cutting
+                                                                               edge data science
+haukāinga                 local people
+                                                        tangata whenua         Indigenous people of the
+hīkoi                     march, walk
+                                                                               land, first people of the
+hui                       meeting                                              land
+iwi                       extended kinship group,       Te Aupōuri             one of the Far North
+                          tribe, people,                                       tribes of New Zealand
+
+
+
+
+                             MAI JOURNAL            VOLUME 11, ISSUE 1, 2022
+48                                     TE REO IRIRANGI O TE HIKU O TE IKA
+
+     Te Hāora o Te Reo         a Māori language radio         References
+                               programme featuring
+                                                              Te Whakaruruhau launches Whare Kōrero app. (2021,
+                               interviews with elders
+                                                                  May 28). Scoop. https://www.scoop.co.nz/stories/
+     Te Hiku o Te Ika; Te      the Far North of New               BU2105/S00506/te-whakaruruhau-launches-
+     Hiku                      Zealand                            whare-korero-app.htm
+     Te Mana Raraunga          the Māori Sovereignty          Google. (2020, March 31). Terms of service. https://
+                               Network                            policies.google.com/terms?hl=en
+                                                              Harris, A. (2004). Hīkoi: Forty years of Māori protest.
+     Te Rarawa                 one of the Far North
+                                                                  Huia Publishers.
+                               tribes of New Zealand
+                                                              Hoar, P. (2019). Jamming imperialism: Māori radio
+     Te Reo Irirangi o Te      an iwi radio station               and postcolonial New Zealand. Tijdschrift voor
+     Hiku o Te Ika             based in the Far North             Mediageschiedenis, 22(2), 1–18. https://publica-
+                               of New Zealand                     tions.beeldengeluid.nl/pub/1477
+     te reo Māori              the Māori language             Jones, P.-L. (2018). Te Hiku Media Māori Language
+                                                                  Plan 2018. Unpublished strategic document.
+     te reo me ngā tikanga o   language and customs of
+                                                              Kawharu, M. (2000). Kaitiakitanga: A Maori
+     te haukāinga              the local people
+                                                                  anthropological perspective of the Maori socio-
+     te reo o te kāinga        the language of home               environmental ethic of resource management.
+     Te Reo o Te Kāinga        a programme that                   Journal of the Polynesian Society, 109(4), 349–370.
+                               transcribed and                Kovach, M. (2009). Indigenous methodologies:
+                               presented video                    Characteristics, conversations and contexts.
+                               interviews in the Māori            University of Toronto Press.
+                               language with elders           Kukutai, T., & Taylor, J. (2016). Data sovereignty for
+                                                                  Indigenous peoples: Current practice and future
+     Te Whare Kōrero           online repository for Te
+                                                                  needs. In T. Kukutai & J. Taylor (Eds.), Indigenous
+                               Hiku Media content
+                                                                  data sovereignty: Toward an agenda (pp. 2–24).
+     tiaki                     to care for, guard, keep           Australian National University Press. https://doi.
+     tiakanga                  circumstances of                   org/gmh4nm
+                               watching or guarding           Levine, H., & Henare, M. (1994). Mana Maori motu-
+     tikanga Māori             Māori customs, Māori               hake: Maori self-determination. Pacific Viewpoint,
+                               practices                          35(2), 193–210. https://doi.org/gjt45r
+                                                              Mane, J. (2014). He reo tautoko: A history of iwi radio
+     tino rangatiratanga       self-governing; having             broadcasting. In R. Higgins, P. Rewi, & V. Olsen-
+                               absolute independence              Reeder (Eds.), The value of the Māori language: Te
+                               and autonomy                       hua o te reo Māori (pp. 319–330). Huia Publishers.
+     waka                      canoe                          Matamua, R. (2006). Te reo pāho: Māori radio and lan-
+     wānanga                   tertiary institution that          guage revitalisation [Doctoral dissertation, Massey
+                               caters for Māori learning          University]. Massey Research Online. http://hdl.
+                               needs                              handle.net/10179/1864
+                                                              Matamua, R. (2014). Te reo pāpāho me te reo Māori:
+     whakapapa                 systematic information             Māori broadcasting and te reo Māori. In R. Higgins,
+                               on genealogies, lineage,           P. Rewi, & V. Olsen-Reeder (Eds.), The value of the
+                               genealogy                          Māori Language: Te hua o te reo Māori (Vol. 2, pp.
+     whānau                    family, extended family            331–348). Huia Publishers.
+     Whare Kōrero              a mobile device app and        McEwan, R. (2019). Iwi radio in the era of media
+                               hub for iwi media and              convergence: The opportunities and challenges of
+                               content                            becoming “more than radio”. Pacific Journalism
+                                                                  Review, 25(1&2), 138–157. https://doi.org/h4v9
+     whare tupuna              ancestral house                McLachlan, L. (2016, February 23). Iwi radio told
+                                                                  to get digital. Radio New Zealand. https://
+     Hawaiian language                                            www.rnz.co.nz/news/te-manu-korihi/297185/
+                                                                  iwi-radio-told-to-get-digital
+     Hōkūle‘a                  name of a traditional
+                                                              Meta. (2021, November 25). Dangerous individuals
+                               Hawai‘ian double-hulled
+                                                                  and organisations. https://transparency.fb.com/
+                               voyaging canoe
+                                                                  en-gb/policies/community-standards/dangerous-
+                                                                  individuals-organizations/
+                                                              Meta. (n.d.) Privacy policy. Retrieved December 19,
+                                                                  2021, from https://www.facebook.com/privacy/
+                                                                  policy
+                                                              Metge, J. (1976). Rautahi: The Maoris of New Zealand.
+                                                                  Routledge.
+                                                              Ministry for Business, Innovation and Employment.
+
+
+
+
+                                  MAI JOURNAL              VOLUME 11, ISSUE 1, 2022
+                                     HE REO TUKU IHO, HE REO ORA                                                         49
+
+    (n.d.). Te Hiku Media. https://www.mbie.govt.nz/            agenda (pp. 39–56). Australian National University
+    science-and-technology/science-and-innovation/              Press. https://doi.org/h4wg
+    funding-information-and-opportunities/invest-           Te Hiku Media. (n.d.). Te reo o te kāinga. https://tehiku.
+    ment-funds/strategic-science-investment-fund/               nz/te-reo/te-reo-o-te-kainga/
+    ssif-funded-programmes/te-hiku-media/                   Te Hiku Media. (2015). Waitangi 175. https://tehiku.nz/
+Mutu, M. (2020). Mana Māori motuhake: Māori con-                te-hiku-tv/waitangi-175/
+    cepts and practices of sovereignty. In B. Hokowhitu,    Te Hiku Media. (2021a). Te Hiku TV. https://tehiku.
+    A. Moreton-Robinson, L. Tuhiwai-Smith, C.                   nz/te-hiku-tv/
+    Andersen, & S. Larkin (Eds.), Routledge handbook        Te Hiku Media. (2021b). Kaitiakitanga License. https://
+    of critical indigenous studies (pp. 269–282). Taylor        github.com/TeHikuMedia/Kaitiakitanga-License
+    and Francis. https://doi.org/h4wb                       Te Mana Raraunga. (n.d.). Charter. https://www.
+Mutu, M., & Rikys, P. (1993). Statutory Resource Manage­        temanararaunga.maori.nz/tutohinga
+    ment and Indigenous Property Rights. A report           Te Puni Kōkiri. (2020). Investment Recipients 2019/20.
+    prepared for the Ministry for the Environment.              https://www.tpk.govt.nz/documents/download/
+    Uni­services.                                               documents-1410-A/TPK%20Investment%20
+Papa Reo. (n.d.). Papa Reo. https://papareo.nz/                 Recipients%202019-20.pdf
+Pool, I. (2016). Colonialism’s and postcolonialism’s fel-   United Nations. (2007). United Nations Declaration
+    low traveller: The collection, use and misuse of data       on the Rights of Indigenous Peoples. https://www.
+    on Indigenous people. In T. Kukutai & J. Taylor             un.org/esa/socdev/unpfii/documents/DRIPS_en.pdf
+    (Eds.), Indigenous data sovereignty: Toward an          van der Schyff, K., Flowerday, S., & Furnell, S. (2020).
+    agenda (pp. 57–78). Australian National University          Duplicitous social media and data surveillance: An
+    Press. https://doi.org/h4wc                                 evaluation of privacy risk. Computers & Security,
+Rosen, G. (2019, May 14). Protecting Facebook Live              94, 1–17. https://doi.org/h4wh
+    from abuse and investing in manipulated media           Waitangi Tribunal. (1986). Report of the Waitangi
+    research. https://about.fb.com/news/2019/05/                Tribunal on the Te Reo Maori claim (WAI 11).
+    protecting-live-from-abuse/                                 GP Publications/Waitangi Tribunal. https://forms.
+Smith, D. (2016). Governing data and data for gov-              justice.govt.nz/search/Documents/WT/wt_DOC_
+    ernance: The everyday practice of Indigenous                68482156/Report%20on%20the%20Te%20
+    sovereignty. In T. Kukutai & J. Taylor (Eds.),              Reo%20Maori%20Claim%20W.pdf
+    Indigenous data sovereignty: Toward an agenda           Walker, R. (1990). Ka whawhai tonu mātou: Struggle
+    (pp. 117–138). Australian National University               without end. Penguin Books.
+    Press. https://doi.org/h4wd
+Snipp, M. (2016). What does data sovereignty imply:
+    What does it look like? In T. Kukutai & J. Taylor
+    (Eds.), Indigenous data sovereignty: Toward an
+
+
+
+
+                                MAI JOURNAL             VOLUME 11, ISSUE 1, 2022
+

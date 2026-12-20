@@ -1,0 +1,390 @@
+                                                SDS-200: A Swiss German Speech to Standard German Text Corpus
+
+                                             Michel Plüssa , Manuela Hürlimannb , Marc Cunyc , Alla Stöcklic , Nikolaos Kapotisb ,
+                                             Julia Hartmanna , Malgorzata Anna Ulasikb , Christian Schellera , Yanick Schranera ,
+                                                           Amit Jain, Jan Deriub , Mark Cieliebakbc , Manfred Vogela
+                                                             a
+                                                                 University of Applied Sciences and Arts Northwestern Switzerland, Windisch
+                                                                             b
+                                                                               Zurich University of Applied Sciences, Winterthur
+                                                                                       c
+                                                                                         SpinningBytes AG, Winterthur
+                                                                                            michel.pluess@fhnw.ch
+                                                                                                   Abstract
+                                         We present SDS-200, a corpus of Swiss German dialectal speech with Standard German text translations, annotated with
+                                         dialect, age, and gender information of the speakers. The dataset allows for training speech translation, dialect recognition,
+                                         and speech synthesis systems, among others. The data was collected using a web recording tool that is open to the public.
+                                         Each participant was given a text in Standard German and asked to translate it to their Swiss German dialect before recording
+
+
+
+
+arXiv:2205.09501v1 [cs.CL] 19 May 2022
+                                         it. To increase the corpus quality, recordings were validated by other participants. The data consists of 200 hours of speech by
+                                         around 4000 different speakers and covers a large part of the Swiss German dialect landscape. We release SDS-200 alongside
+                                         a baseline speech translation model, which achieves a word error rate (WER) of 30.3 and a BLEU score of 53.1 on the
+                                         SDS-200 test set. Furthermore, we use SDS-200 to fine-tune a pre-trained XLS-R model, achieving 21.6 WER and 64.0
+                                         BLEU.
+
+                                         Keywords: Corpus, Less-Resourced/Endangered Languages, Speech Recognition/Understanding, Speech Resource/Database,
+                                         Statistical and Machine Learning Methods
+
+
+                                                           1.      Introduction                            al., 2021), is limited to the Bernese dialect. How-
+                                         We present Schweizer Dialektsammlung (SDS-200), a                 ever, there are many different dialects in Switzerland,
+                                         corpus of Swiss German dialectal speech with the cor-             some of which differ substantially from Bernese be-
+                                         responding Standard German text. The data consists                cause the difference between dialects can be signifi-
+                                         of 200 hours of speech. We make the corpus publicly               cant, especially regarding vocabulary and pronuncia-
+                                         available 1 .                                                     tion; as many dialects as possible should be part of the
+                                         Swiss German is a family of German dialects spoken                training data.
+                                         by around five million people in Switzerland. It differs          For SDS-200, we created a web recording tool2 which
+                                         from Standard German regarding phonetics, vocabu-                 is open to the public. The idea is that the public
+                                         lary, morphology, and syntax and is primarily a spoken            can record Standard German sentences in their Swiss
+                                         language. While it is also used in writing, particularly          German dialect. Other participants then validate the
+                                         in informal text messages, it lacks a standardized or-            recordings. Almost 4000 different participants from all
+                                         thography. This leads to difficulties for automated text          over Switzerland helped create a high-quality corpus
+                                         processing due to spelling ambiguities and huge vo-               covering a large part of the Swiss German dialect land-
+                                         cabulary size. Therefore, it is often preferable to work          scape. To cover a wide range of topics and increase
+                                         with Standard German text, for which automated pro-               vocabulary diversity, we used texts from Swiss news-
+                                         cessing tools exist in abundance. The main challenge              papers and the German Common Voice corpus. The
+                                         is that Swiss German is not a unified language but a              code of the tool is open source3 .
+                                         collection of dialects, which sometimes differ signif-            The remainder of this paper is structured as follows:
+                                         icantly in phonetics, grammar, and vocabulary. The                Related work is discussed in section 2. The data collec-
+                                         immense vocabulary makes it hard to create a Swiss                tion process is described in section 3. Corpus prepara-
+                                         German Automatic Speech Recognition (ASR) system.                 tion and statistics can be found in section 4. In section
+                                         Due to these reasons, Swiss German is a low-resource              5, we describe a baseline model trained on the corpus.
+                                         language. One way to tackle Swiss German ASR is an                Section 6 wraps up the paper and gives directions for
+                                         end-to-end Swiss German speech to Standard German                 future work.
+                                         text approach. This can be viewed as a speech transla-                              2.    Related Work
+                                         tion (ST) task with similar source and target languages.
+                                                                                                           End-to-end approaches are widely used in deep learn-
+                                         Training a model for this task requires a substantial
+                                                                                                           ing, especially natural language processing (NLP). In
+                                         amount of data. Unfortunately, not enough public data
+                                                                                                           the domain of speech translation, suitable corpora are
+                                         is available for Swiss German. The largest available
+                                         corpus, the Swiss Parliaments Corpus (SPC) (Plüss et                2
+                                                                                                              https://dialektsammlung.ch/de
+                                                                                                              3
+                                                                                                              https://github.com/stt4sg/
+                                            1
+                                                https://swissnlp.org/datasets/                             dialektsammlung-public
+scarce. The MuST-C dataset (Di Gangi et al., 2019)         from the German Common Voice corpus to the partici-
+provides 400 h of English speech data with sentence-       pants. They were then asked to translate each sentence
+aligned text for eight different languages (German,        into their Swiss German dialect and record it. For the
+French, Spanish, Italian, Dutch, Portuguese, Roma-         validation step, the participants were presented with
+nian, and Russian). The MuST-C data is collected from      a sentence-recording pair and asked if the recording
+TED talks, providing a variety of topics and speakers      contained an accurate Swiss German translation of the
+(male/female, native/non-native speakers). TED talks       Standard German sentence.
+are manually transcribed and translated, providing a       The goal was to create a corpus with as many hours
+high-quality data source.                                  and as much dialect and topic diversity as possible. We
+Europarl (Iranzo-Sánchez et al., 2020) is another ST      worked extensively with the Swiss media to reach as
+corpus with speech and sentence-aligned text for 6 Eu-     many people as possible. To enhance the engagement,
+ropean languages (English, German, French, Spanish,        we organized two contests on our platform. The leader-
+Italian, and Portuguese) containing between 20 and 89      board contest awarded prices to the participants with
+hours of audio for 30 pairs. The sentence alignment is     the most recordings, factoring in the quality of their
+done automatically. Due to the automatic alignment,        translations. The Clash of Cantons contest was a com-
+audio data with low alignment confidence is discarded,     petition between the 26 Swiss cantons.
+and the data quality is lower than manual text align-
+ment. Europarl contains speeches held in the European      3.1.   Sentence Selection
+Parliament.                                                The sentences used for the recordings were derived
+Four public datasets contain Swiss German audio with       from Swiss newspapers and the German dataset of
+transcripts. SPC (Plüss et al., 2021) is the largest      Common Voice. We used newspaper articles from all
+corpus with 293 hours of data in the Bernese dialect       categories from the past five years. As the speakers’
+recorded in the Bernese cantonal parliament. The text      task consisted of translating the sentences from Stan-
+and audio are automatically aligned by using com-          dard German to Swiss German, not just reading them,
+mercial Standard German ASR systems, followed by           we expected the speakers’ cognitive effort to be larger,
+a forced sentence alignment using the Needleman-           hence the error probability to be higher. Keeping this in
+Wunsch algorithm (Needleman and Wunsch, 1970).             mind, we carefully selected sentences to ensure lexical
+The ArchiMob dataset (Scherrer et al., 2019) includes      diversity and reduce sentence complexity. To this end,
+69 hours of Swiss German speech and Swiss German           we selected only sentences between 5 and 12 tokens
+transcript. There are no Standard German transcripts       long. We applied the following filtering criteria:
+available. The Radio Rottu Oberwallis dataset (Gar-          • Exclude sentences containing tokens that occur
+ner et al., 2014) includes 8 hours of speech, 2 of which       less than 1000 times per billion words. We use the
+are provided with Standard German transcripts. Swiss-          Exquisite Corpus4 to compute the word frequen-
+Dial (Dogan-Schönberger et al., 2021) is a high-quality       cies.
+dataset including eight different Swiss German dialects
+                                                             • Exclude sentences with a large number of rare
+with roughly 3 hours of audio data per dialect. The
+                                                               words having an average word frequency below
+sentences are crawled from newspapers and Wikipedia
+                                                               10’000 per billion words.
+and then manually translated into the selected eight
+Swiss German dialects. The translated sentences are          • We removed sentences with dates and numbers
+then recorded sentence by sentence in a studio setting.        with more than three digits. This is to reduce in-
+SDS-200 combines the strengths of the existing cor-            consistencies in how speakers read or translate the
+pora in Swiss German ASR with a large size of 200              prompts.
+hours, Standard German transcripts, and perfect align-       • Sentences containing citations, e-mail addresses,
+ment. What makes it unique is the coverage of a large          hashtags, and phrases in brackets are also re-
+part of the Swiss German dialect landscape and that al-        moved.
+most 4000 different speakers made the recordings. We         • We kept only complete sentences. We used simple
+now describe the components in more detail.                    heuristics to remove incomplete sentences. For
+                                                               instance, each sentence begins with an uppercase
+               3.   Data Collection                            letter or a digit, and a sentence should contain at
+Our data collection tool is based on the Common Voice          least one noun, pronoun, or proper noun and one
+platform (Ardila et al., 2020). We adapted the an-             verb.
+notation guidelines to the special case of Swiss Ger-      The final set of prompts contains 1’267’195 sentences.
+man. We use the two-step annotation process of the         Our tool samples newspaper sentences in 80% of cases,
+original platform consisting of a recording step and       and in 20% of cases, it samples from the German Com-
+a validation step (see Figures 1 and 2). For the           mon Voice pool.
+recording step, we presented Standard German sen-
+tences from Swiss newspapers, covering diverse top-          4
+                                                               https://github.com/LuminosoInsight/
+ics and Switzerland-specific named entities, and texts     exquisite-corpus
+Figure 1: Recording step in our tool. ”Die übrigen Beach Boys gingen auf Tournee.” is the sentence to be recorded.
+
+
+
+
+Figure 2: Validation step in our tool. ”Einen Ausblick wage ich nicht.” is the Standard German sentence. The
+recording must be played and then judged as correct (”Korrekt”) or wrong / inaccurate (”Falsch”).
+
+
+
+3.2.   Recording Tool                                            dialects in different granularity levels: coarse dialect
+We made two adaptions to the original Common Voice               regions, cantons, fine-grained dialect regions, and even
+(Ardila et al., 2020) platform. First, we added the pos-         individual municipalities. Additional demographic in-
+sibility for the participants to specify the zip code of         formation such as age and gender selection is already
+origin of their dialect5 . This allows us to investigate
+                                                                 The specified zip code is not to be confused with the current
+   5
+    The origin of a participant’s dialect could for example be   place of residence, which would not allow reliable inference
+the place where he or she grew up and / or went to school.       of a participant’s dialect.
+  Split              Hours    Sentences      Speakers        contests, the leaderboard contest and the Clash of Can-
+                                                             tons.
+  train (raw)        188.9       1440 468         3428
+                                                             Leaderboard. The leaderboard contest was a compe-
+  train (filtered)   178.3       1350 271         3247
+                                                             tition between all registered participants. For each par-
+  validation           5.2          3638           288
+                                                             ticipant, we computed a score based on the number of
+  test                 5.4          3636           281
+                                                             recordings, the number of validations given, and the
+                                                             number of positive validations received. The top ten of
+ Table 1: Data splits of the Dialektsammlung corpus.
+                                                             the leaderboard were awarded attractive Switzerland-
+                                                             themed prizes. Furthermore, the participant with the
+available in Common Voice. Second, we adapt the an-          highest recording quality (lowest rejection rate) was
+notation guidelines to cover the special case of Swiss       awarded a special prize.
+German. The annotation is performed in two steps: a          Clash of Cantons. The Clash of Cantons was a com-
+recording step and a validation step.                        petition between the 26 Swiss cantons. The idea was
+Step 1: Recording. During the recording step, de-            to spark a competition between the cantons and for
+picted in Figure 1, the participant is shown a Standard      participants to ”fight” for their respective canton. The
+German sentence and asked to translate it to Swiss Ger-      winning canton was picked according to its number of
+man speech. Sentences are recorded in packages of 5          recordings, weighted by their average quality, normal-
+and can be skipped or reported if necessary. One cru-        ized by the population of the canton.
+cial point for our Swiss German speech to Standard           The data of the corpus described here was collected
+German text use case is the inherent translation step the    over seven months, with 58 % of recordings made dur-
+participant has to do before recording. As an example,       ing the 38 days where the two contests were held. The
+the participant is presented with the following Standard     current version contains 200 hours of raw speech data
+German sentence: ”Robben verstand dies wie viele an-         in MP3 format with a sampling rate of 32 kHz.
+dere Spieler nicht.”. The participant should then think
+about how he or she would formulate this sentence in                4.   Corpus Preparation and Data
+his or her Swiss German dialect, e.g. ”De Robben het                              Statistics
+das wie vieli anderi Spieler nid verstande.”, before ac-     4.1.    Data filtering
+tually recording the Swiss German version. This can
+include vocabulary as well as grammar changes, such          Crowd-sourced data needs filtering to ensure high data
+as changing the past tense from Standard German ”ver-        quality. We used the public validation process to filter
+stand” to Swiss German ”het (...) verstande”, which is       bad samples such as empty, truncated, or silent record-
+necessary because the imperfect tense does not exist in      ings and wrong translations.
+Swiss German, where the perfect tense is used instead.       Of all recorded data, 33% have been validated, and of
+We display an explanation popup with examples before         these samples, 88% have been accepted. To also use a
+the first recording to make this clear to participants. We   large amount of unvalidated samples, we allow unvali-
+also display a short explanation below the sentence to       dated samples as well under the following conditions:
+be recorded (see Figure 1).
+                                                                • The speaker has some validated recordings and
+Step 2: Validation. Figure 2 depicts the valida-
+                                                                  more than 80% of the validated clips are accepted.
+tion function. Participants are asked to listen to other
+recordings and judge whether the recording contains an          • The speaker has no validated recordings and the
+accurate Swiss German translation of the Standard Ger-            duration is within 2 to 12 seconds.
+man sentence. Recordings are again validated in pack-
+ages of 5 and can be reported or skipped if necessary.       We found that we were able to filter out many clips
+Similar to the recording function, we display a detailed     with recording problems (e.g., empty recordings) with
+explanation with examples of wrong (e.g. recording is        the second rule. Since the added unvalidated data likely
+in Standard German rather than Swiss German) or in-          contains some invalid samples, they will need to be fil-
+accurate (e.g. wrong tense) translations when a partici-     tered further as more clips are validated. We also pro-
+pant visits the validation page for the first time.          vide the unfiltered train data so that corpus users can
+                                                             compile their own filter rules.
+3.3.   Collection Process
+To reach as many people as possible, we collaborated         4.2.    Corpus Structure
+with a range of national and local newspapers, tele-         We provide randomly generated train, validation, and
+vision networks, and radio stations. In addition, four       test splits, ensuring that each speaker is part of only one
+well-known Swiss comedians agreed to record a short          split. The target size of the validation and test splits is
+video supporting the project and share it on their so-       5.3 hours each. Table 1 shows the number of hours,
+cial media accounts, some of them reaching more than         sentences, and speakers of each split. To ensure opti-
+100’000 followers.                                           mal quality, validation and test splits only contain val-
+To keep the participants motivated, we organized two         idated samples. Furthermore, to obtain balanced sets
+                                                                                        $ J H  D Q G  J H Q G H U  G L V W U L E X W L R Q
+                                                                                                                                                                                                                                                               ' L V W U L E X W L R Q  R I  X W W H U D Q F H  O H Q J W K
+                                                                                                                                              * H Q G H U
+                                                                                                                                                                   I H P D O H
+                                                                                                                                                                                                                                            
+                                                                                                                                                                        P D O H
+                                                                                                                                                                        Q R Q  E L Q D U \
+
+
+
+  U H F R U G L Q J  F R X Q W
+                                                                                                                                                                                                                                            
+                                       
+
+
+                                                                                                                                                                                                       U H F R U G L Q J  F R X Q W
+                                                                                                                                                                                                                                             
+                                       
+                                                                                                                                                                                                                                             
+
+                                                                                                                                                                                                                                         
+
+                                                                                                                                                                                                                                            
+
+                                                  W H H Q V                                     W K L U W L H V                             I L I W L H V    V L [ W L H V
+                                                                     W Z H Q W L H V                                     I R X U W L H V
+                                                                                                                                                                                  V H Y H Q W L H V
+                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                        G X U D W L R Q   L Q  V H F R Q G V 
+                                                                                                                         D J H
+                                                                                                                                                                                                      Figure 5: Distribution of utterance lengths in the SDS-
+ Figure 3: Number of utterances per speaker’s age group                                                                                                                                               200.
+ and gender.
+                                                                                                                                                                                                      Figure 3 we display the age and gender distribution
+                                                            ' L D O H F W  D Q G  S R S X O D W L R Q  G L V W U L E X W L R Q  R Y H U  F D Q W R Q V                                           over the recorded utterances. In Figure 4 we show
+                               
+                                                  G L V W U L E X W L R Q                                                                                                                             the distribution over the number of recordings for each
+                                                   G L D O H N W V D P P O X Q J
+                                                S R S X O D W L R Q                                                                                                                                canton and compare them with the population of the re-
+                                                   S D U W L F L S D Q W V                                                                                                                            spective cantons6 and the proportion of unique speak-
+
+ S U R S R U W L R Q
+                                                                                                                                                                                                   ers. The collected dialects follow the dialect distribu-
+                                                                                                                                                                                                      tion in Switzerland closely, with some exceptions. For
+                                                                                                                                                                                                   Appenzell Innerrhoden, we have four times more utter-
+                                                                                                                                                                                                      ances than the relative population. Wallis and Zürich
+                                                                                                                                                                                                   have almost twice as many utterances. In the can-
+                                        $ *  $ ,  $ 5  % (  % /  % 6  ) 5  * / * 5  - 8  / 8 1 : 2 : 6 * 6 + 6 2  6 =  7 * 8 5  9 6  = *  = +
+                                                                                                                   F D Q W R Q                                                                        ton Wallis, one speaker recorded 10’368 out of 11’739
+                                                                                                                                                                                                      samples. The cantons Baselland, Glarus, Jura, Luzern,
+                                                                                                                                                                                                      Nidwalden, Uri, and Zug are underrepresented in the
+ Figure 4: Canton distribution in the dataset compared
+                                                                                                                                                                                                      SDS-200.
+ with the relative population and the relative number of
+ unique speakers per respective canton. Only cantons                                                                                                                                                                                                          5.                Baseline
+ where Swiss German is spoken are shown.                                                                                                                                                              We conducted experiments to demonstrate the use of
+                                                                                                                                                                                                      the SDS-200 corpus for speech translation. We fur-
+                                                                                                                                                                                                      ther evaluated how the corpus can be combined with
+ and a larger variety of speakers, we only allow speak-
+                                                                                                                                                                                                      the SPC (Plüss et al., 2021). Finally, we assessed
+ ers with 5 to 200 recorded sentences to be part of either
+                                                                                                                                                                                                      how large-scale pre-training on unlabeled speech data
+ validation or test splits.
+                                                                                                                                                                                                      can improve the performance by finetuning XLS-R
+ 4.3.                                    Data Statistics                                                                                                                                              Wav2vec models (Babu et al., 2021) on the SDS-
+                                                                                                                                                                                                      200 train set.
+ On average, an utterance is 4.8 seconds long with a                                                                                                                                                  Transformer Baseline.          We employed Trans-
+ standard deviation of 1.3 seconds. The shortest and                                                                                                                                                  former (Vaswani et al., 2017) based models imple-
+ longest utterances are 2 and 11.2 seconds long, respec-                                                                                                                                              mented in the FAIRSEQ S2T library (Ott et al., 2019;
+ tively. In Figure 5 we display the utterance length dis-                                                                                                                                             Wang et al., 2020) as our baselines. These models con-
+ tribution.                                                                                                                                                                                           sist of a two-layer convolutional subsampler followed
+ By crowdsourcing the data, we obtain a diverse set of                                                                                                                                                by a Transformer network with 12 encoder layers and
+ speakers regarding age, gender, and dialect. In total,                                                                                                                                               six decoder layers. For the Transformer network, we
+ the filtered SDS-200 contains 142’545 utterances with                                                                                                                                                employed eight attention heads, an embedding dimen-
+ 138’553 unique sentences. The vocabulary consists of                                                                                                                                                 sion size of 512, and a dropout rate of 0.15. We used
+ 41’289 German words. Out of 3816 speakers, 8% are                                                                                                                                                    the default model hyper-parameters and learning rate
+ male, 6% are female, 86% did not reveal their gender,                                                                                                                                                schedules provided by the library without any task-
+ and 4 participants are non-binary. In terms of utter-                                                                                                                                                specific tuning. We evaluated the model performance
+ ances, 19% of utterances are voiced by females, 46%                                                                                                                                                  when training on SDS-200 alone as well as the com-
+ by males, and 35% of unknown gender. On average,                                                                                                                                                     bination of SDS-200 and the SPC. After training, we
+ each participant recorded 37 utterances with a standard
+ deviation of 364 utterances. The participant with the                                                                                                                                                    6
+                                                                                                                                                                                                            We use the canton information as an indicator for the
+ most speech donations recorded 13’333 utterances. In                                                                                                                                                 dialect.
+                                                         Model              WER            BLEU
+                  Model               Train data       parameters       valid test      valid test
+                  Transformer         SDS-200                72M        31.3    30.3     52.1    53.1
+                  Transformer       SDS-200+SPC              72M        24.9    24.7     60.9    61.0
+                  XLS-R (0.3B)         SDS-200               317M       27.2    26.9     54.9    54.6
+                  XLS-R (1B)           SDS-200               965M       21.7    21.6     63.9    64.0
+
+Table 2: Performance of the Transformer Baseline and XLS-R Wav2Vec models finetuned on the SDS-200 train
+set. We report Word Error Rate (WER) and BLEU scores obtained from evaluating on the SDS-200 valid and test
+splits.
+
+
+averaged the weights of the ten checkpoints with the                       7.    Acknowledgements
+lowest validation loss to obtain the final model.              First and foremost, we would like to thank all partic-
+XLS-R fine-tuning. For the Wav2vec experiments,                ipants for their contribution to this corpus. Further-
+we employed XLS-R models (Babu et al., 2021) that              more, we thank Tamedia for providing the newspaper
+were pre-trained on 436K hours of unlabeled speech             texts. We also thank Claudio Zuccolini, Frölein da
+data covering more than 128 languages and are pub-             Capo, Mike Müller, Renato Kaiser, Simon Enzler, and
+licly available7 . Importantly, Swiss German was not           Sina for their public relations efforts.
+part of the training data. Of the available pre-trained
+models, we evaluated XLS-R (0.3B) and XLS-R (1B),                     8.    Bibliographical References
+whereas the number in braces denotes the number of
+model parameters. XLS-R Wav2vec models consist of              Ardila, R., Branson, M., Davis, K., Henretty, M.,
+a convolutional feature encoder, followed by a stack of           Kohler, M., Meyer, J., Morais, R., Saunders, L., Ty-
+transformer blocks. Details of the architecture configu-          ers, F. M., and Weber, G. (2020). Common Voice: A
+rations can be found in (Babu et al., 2021). For the fine-        Massively-Multilingual Speech Corpus. In Proceed-
+tuning on the SDS-200 corpus, we followed the proce-              ings of the 12th Conference on Language Resources
+dure and hyper-parameters described by the authors.               and Evaluation (LREC 2020), pages 4211–4215.
+Results. The results of our experiments are shown              Babu, A., Wang, C., Tjandra, A., Lakhotia, K., Xu, Q.,
+in Table 2. Both additional labeled training data and             Goyal, N., Singh, K., von Platen, P., Saraf, Y., Pino,
+large-scale self-supervised pre-training on unlabeled             J., Baevski, A., Conneau, A., and Auli, M. (2021).
+speech data lead to performance improvements. The                 Xls-r: Self-supervised cross-lingual speech repre-
+strong performance of XLS-R (0.3B) highlights the                 sentation learning at scale. arXiv, abs/2111.09296.
+benefits of latter in low-resource settings, even if the       Di Gangi, M. A., Cattoni, R., Bentivogli, L., Negri,
+target language was not available during pre-training.            M., and Turchi, M. (2019). MuST-C: a Multilingual
+Notably, for all our experiments, we did not use any              Speech Translation Corpus. In Proceedings of the
+external language model.                                          2019 Conference of the North American Chapter of
+                                                                  the Association for Computational Linguistics: Hu-
+                                                                  man Language Technologies, Volume 1 (Long and
+                  6.    Conclusion                                Short Papers), pages 2012–2017, Minneapolis, Min-
+In this work, we presented SDS-200, a speech trans-               nesota, June. Association for Computational Lin-
+lation dataset for Swiss German speech to Standard                guistics.
+German text. The main characteristics of this corpus           Dogan-Schönberger, P., Mäder, J., and Hofmann, T.
+are the large variety of Swiss German dialects that are           (2021). SwissDial: Parallel Multidialectal Corpus of
+covered and the large number of speakers that con-                Spoken Swiss German.
+tributed to the data collection. The baseline achieved         Garner, P. N., Imseng, D., and Meyer, T. (2014). Auto-
+30.3 WER score, and 53.1 BLEU score on the SDS-                   matic Speech Recognition and Translation of a Swiss
+200 test set. The current version contains around 200             German Dialect: Walliserdeutsch. In Proceedings of
+hours of speech.                                                  Interspeech, Singapore, September.
+Our goal is to increase the size of the corpus in the          Iranzo-Sánchez, J., Silvestre-Cerdà, J. A., Jorge, J.,
+future, which will allow for even better performance.             Roselló, N., Giménez, A., Sanchis, A., Civera, J.,
+We plan to find new ways to engage the public, for in-            and Juan, A. (2020). Europarl-ST: A Multilingual
+stance, by adding gamification components to keep the             Corpus for Speech Translation of Parliamentary De-
+engagement high. The current version is publicly avail-           bates. In ICASSP 2020 - 2020 IEEE International
+able.                                                             Conference on Acoustics, Speech and Signal Pro-
+                                                                  cessing (ICASSP), pages 8229–8233.
+  7                                                            Needleman, S. B. and Wunsch, C. D. (1970). A gen-
+    https://github.com/pytorch/fairseq/
+tree/main/examples/wav2vec/xlsr                                   eral method applicable to the search for similarities
+   in the amino acid sequence of two proteins. J. Mol.
+   Biol., 48:443–453.
+Ott, M., Edunov, S., Baevski, A., Fan, A., Gross, S.,
+   Ng, N., Grangier, D., and Auli, M. (2019). fairseq:
+   A Fast, Extensible Toolkit for Sequence Modeling.
+   In Proceedings of NAACL-HLT 2019: Demonstra-
+   tions.
+Plüss, M., Neukom, L., Scheller, C., and Vogel, M.
+   (2021). Swiss Parliaments Corpus, an Automatically
+   Aligned Swiss German Speech to Standard German
+   Text Corpus. In Swiss Text Analytics Conference
+   2021, Proceedings of the Swiss Text Analytics Con-
+   ference 2021.
+Scherrer, Y., Samardžić, T., and Glaser, E. (2019).
+   ArchiMob: Ein multidialektales Korpus schweiz-
+   erdeutscher Spontansprache. Linguistik Online,
+   98(5):425–454, November.
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J.,
+   Jones, L., Gomez, A. N., Kaiser, L. u., and Polo-
+   sukhin, I. (2017). Attention is All you Need. In Ad-
+   vances in Neural Information Processing Systems,
+   volume 30. Curran Associates, Inc.
+Wang, C., Tang, Y., Ma, X., Wu, A., Okhonko, D.,
+   and Pino, J. (2020). fairseq S2T: Fast Speech-to-
+   Text Modeling with fairseq. In Proceedings of the
+   2020 Conference of the Asian Chapter of the Associ-
+   ation for Computational Linguistics (AACL): System
+   Demonstrations.
+

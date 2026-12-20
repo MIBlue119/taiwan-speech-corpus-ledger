@@ -1,0 +1,95 @@
+
+NickWeng/suisiann · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+NickWeng
+/
+suisiann
+Like
+0
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Languages:
+Chinese
+Size:
+1K - 10K
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+License:
+unknown
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+Access requires agreeing to non-commercial research use only.</p>\n","classNames":"hf-sanitized hf-sanitized-8k7lxNs0yK6TL2SXwxm1P"},"gated":"manual","profileSharing":{"username":true,"email":true},"isLoggedIn":false,"repoId":"NickWeng/suisiann","repoType":"dataset","requiresPaidPlan":false}">
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Access requires agreeing to non-commercial research use only.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+README.md exists but content is empty. 
+ Copy to bucket
+More actions
+Downloads last month
+60
+Total file size:
+652 MB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

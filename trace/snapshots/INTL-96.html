@@ -1,0 +1,458 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+
+
+
+<html lang="en">
+    <head>
+        
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ISLRN</title>
+
+<!-- Favicon -->
+<link rel="shortcut icon" href="/static/img/favicon.ico"/>
+
+
+<!-- CSS -->
+<link rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="/static/css/color_palette.css">
+<link rel="stylesheet" href="/static/css/navbar.css">
+<link rel="stylesheet" href="/static/css/footer.css">
+<link rel="stylesheet" href="/static/css/misc.css">
+<link rel="stylesheet" href="/static/css/media.css">
+<link rel="stylesheet" href="/static/flags/sprite.css">
+<link rel="stylesheet" href="/static/flags/sprite-hq.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/css/select2.min.css" type="text/css" media="screen" rel="stylesheet">
+<link href="/static/django_select2/django_select2.css" type="text/css" media="screen" rel="stylesheet">
+
+<!-- JS -->
+<script type="application/javascript"
+        src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script type="application/javascript"
+        src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script type="application/javascript"
+        src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script type="application/javascript"
+        src="/static/javascript/clipboard.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.12/js/select2.min.js"></script>
+<script src="/static/django_select2/django_select2.js"></script>
+
+        
+        
+    </head>
+
+    <body>
+        <div class="page-container">
+            
+<nav class="w-100 theme-primary text-center banner">
+    <a href="/">
+        <img class="banner-img" src="/static/img/banner.png">
+    </a>
+</nav>
+
+<nav class="w-100 theme-primary text-center no-display logo">
+    <a href="/">
+        <img class="logo-img" src="/static/img/logo.png">
+    </a>
+</nav>
+
+<nav class="navbar navbar-expand-md theme-primary font-weight-bolder">
+    <div class="collapse navbar-collapse" id="navbarText">
+
+        <!-- Search bar -->
+        <form class="form-inline my-2 justify-content-between" method="post"
+              action="/search/">
+            <input type="hidden" name="csrfmiddlewaretoken" value="GSHU0P6plx9Opw12KNN2ZSPc8tHmJSaKKqNsBx6xAWmeY6FLLCntY8Nvsj8kieGh">
+            <div class="row mx-0 mr-n3">
+                <div class="col-10 no-gutters form-row p-0 border-0 align-items-center font-weight-normal"
+                     style="width: 360px;">
+                    <select name="resource" lang="None" data-minimum-input-length="2" data-allow-clear="false" data-ajax--url="/select2/fields/auto.json" data-ajax--cache="true" data-ajax--type="GET" data-placeholder="Search resource by ISLRN or name…" style="width: 299.5px" data-token-separators="[&quot;,&quot;]" class="d-none django-select2 django-select2-heavy" required id="id_resource" data-field_id="ImNjODg0ZjU0LWQzNWItNGY2Mi05ZmYyLTZjZTI2Y2JiMzllYyI:1xecUv:wyAZVBu0CWONpcqDJiXNLMWE4riWCZZBpPCklXQZbOk">
+</select>
+                </div>
+                <div class="col-2 no-gutters px-0">
+                    <button type="submit" style="width:32px;height: 30px;"
+                            class="btn theme-secondary p-0">
+                        <img src="https://icongr.am/fontawesome/search.svg?size=20&amp;color=f8f8f8">
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="navbar-nav flex-row justify-content-between w-100">
+
+            <!-- Text link -->
+            <ul class="navbar-nav align-items-center">
+
+                <!-- Know more extended on large screen -->
+                <li class="nav-item know-more-extended ">
+                    <a class="nav-link" href="/about/">About</a>
+                </li>
+                <li class="nav-item know-more-extended ">
+                    <a class="nav-link" href="/faq/">FAQ</a>
+                </li>
+                <li class="nav-item know-more-extended ">
+                    <a class="nav-link" href="/basic_metadata/">
+                        Basic Metadata
+                    </a>
+                </li>
+                <li class="nav-item know-more-extended ">
+                    <a class="nav-link" href="/legal/">
+                        Privacy Policy
+                    </a>
+                </li>
+
+                <!-- Know more dropdown on large screen -->
+                <li class="nav-item dropdown no-display know-more-dropdown  ">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarKnowMore" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Know More
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarKnowMore">
+                        <a class="nav-link text-on-default"
+                           href="/about/">About</a>
+                        <a class="nav-link text-on-default" href="/faq/">FAQ</a>
+                        <a class="nav-link text-on-default"
+                           href="/basic_metadata/">Basic
+                            Metadata
+                        </a>
+                        <a class="nav-link text-on-default"
+                           href="/legal/">
+                            Legal Information
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Button link -->
+            
+                <ul class="navbar-nav align-items-center">
+                    <!-- Message -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="mailto:admin@islrn.org">
+                            <img class="mb-1"
+                                 src="https://icongr.am/fontawesome/envelope.svg?size=25&color=ffffff"
+                                 alt="envelope"/>
+                            Contact
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/accounts/login/">
+                            <img src="https://icongr.am/fontawesome/sign-in.svg?size=25&color=ffffff"
+                                 alt="sign-in">
+                            Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/accounts/signup/">
+                            <img src="https://icongr.am/fontawesome/user-plus.svg?size=25&color=ffffff"
+                                 alt="user-plus">
+                            Sign-up
+                        </a>
+                    </li>
+                </ul>
+            
+        </div>
+    </div>
+    <button class="navbar-toggler pl-4" type="button" data-toggle="collapse"
+            data-target="#navbarText" aria-controls="navbarText"
+            aria-expanded="false" aria-label="Toggle navigation">
+        <img src="https://icongr.am/fontawesome/align-justify.svg?size=50&color=ffffff"
+             alt="stack">
+    </button>
+</nav>
+
+<div class="modal fade" id="certifiedModal" tabindex="-1" role="dialog"
+     aria-labelledby="certifiedModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"
+         role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <img src="https://icongr.am/material/certificate.svg?size=40&color=4B75A4"/>
+                    Apply to become a certified provider
+                </h5>
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>
+                    By becoming a certified provider, you will be able to
+                    directly import your language resource descriptions in
+                    the ISLRN.
+                    Whether your descriptions are in ISRLN, META-SHARE or
+                    OLAC format, you will be able to import them and request
+                    an ISLRN by just clicking a button.
+                </p>
+                <p>
+                    A moderator will handle your request and possibly
+                    contact you, if more information is needed.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn theme-secondary"
+                   href="/accounts/certification_request/">
+                    Apply
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="content container-lg mt-5 pb-5">
+                
+
+
+                
+    
+
+
+<div class="row">
+
+    <!-- Title & Description -->
+    <div class="col-8">
+        <div class="resource-block-title">
+            <h3 class="resource-title">
+                TIMIT Acoustic-Phonetic Continuous Speech Corpus
+            </h3>
+            <div class="font-italic font-weight-bold mb-2">
+                Full Official Name: TIMIT Acoustic-Phonetic Continuous Speech Corpus
+            </div>
+            <div class="font-italic mb-2">
+                Submission date: Jan. 24, 2014, 4:31 p.m.
+            </div>
+        </div>
+        <p class="resource-description text-justify">OLAC identifier: oai:www.ldc.upenn.edu:LDC93S1 Release type: General Non-member fee: 250.00 USD Reduced-license fee: 150.00 USD Extra-copy fee: 150.00 USD Online documentation: <a href="http://catalog.ldc.upenn.edu/docs/LDC93S1" rel="nofollow">http://catalog.ldc.upenn.edu/docs/LDC93S1</a> Application: speech recognition Membership year: 1993 Data source: microphone speech </p>
+
+        <!-- Entities -->
+        <div class="flex-column entity-separator">
+
+            <!-- Creators -->
+            <div class="entity-section">
+                <div class="resource-section-title">
+                    Creator(s)
+                </div>
+                
+                    <div class="entity-section-tag">
+    
+        <img class="mr-2"
+             src="https://icongr.am/fontawesome/building.svg?size=32&color=5AAA95">
+    
+    John S. Garofolo, Lori F. Lamel, William M. Fisher, Jonathan G. Fiscus, David S. Pallett, Nancy L. Dahlgren, and Victor Zue <i class="ml-2 "></i>
+</div>
+
+                
+            </div>
+
+            <!-- Distributors -->
+            <div class="entity-section">
+                <div class="resource-section-title">
+                    Distributor(s)
+                </div>
+                
+                    <div class="entity-section-tag">
+    
+        <img class="mr-2"
+             src="https://icongr.am/fontawesome/building.svg?size=32&color=5AAA95">
+    
+    Linguistic Data Consortium <i class="ml-2 "></i>
+</div>
+
+                
+            </div>
+
+            <!-- Right Holders -->
+            <div class="entity-section">
+                <div class="resource-section-title">
+                    Right Holder(s)
+                </div>
+                
+                    <div class="entity-section-tag">
+                        -
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4 flex-column">
+
+        <!-- Status -->
+        
+            <div class="metadata-section">
+                <div class="resource-section-title">
+                    Status :
+                    <span class="text-success">
+                            Accepted
+                        </span>
+                </div>
+            </div>
+            <div class="metadata-section">
+                <div class="resource-section-title">
+                    ISLRN :
+                    
+                    <div class="text-on-default">
+                        <a class="mt-2" href="https://www.islrn.org/resources/664-033-662-630-6/">
+                            664-033-662-630-6
+                        </a>
+                        <button id="copyIslrn"
+                                class="btn ml-2 p-1 theme-secondary"
+                                data-clipboard-text="664-033-662-630-6">
+                            Copy ISLRN ID
+                            <img src="https://icongr.am/material/content-copy.svg?size=16&color=ffffff"
+                                 alt="Copy to clipboard">
+                        </button>
+                    </div>
+                    <svg width="49.2mm" height="49.2mm" viewBox="0 0 49.2 49.2" class="segno"><path transform="scale(1.2)" class="qrline" stroke="#000" d="M4 4.5h7m1 0h3m1 0h1m3 0h1m1 0h2m1 0h3m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h2m3 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m4 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h8m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m6 0h5m2 0h3m-25 1h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h5m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m-33 1h1m4 0h1m2 0h2m3 0h2m1 0h2m1 0h3m1 0h1m2 0h2m1 0h4m-31 1h1m2 0h2m3 0h2m1 0h1m4 0h1m1 0h2m1 0h1m2 0h4m2 0h1m-32 1h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h3m5 0h2m1 0h2m1 0h1m1 0h2m-33 1h1m1 0h2m2 0h4m1 0h1m2 0h3m6 0h2m3 0h2m1 0h1m-30 1h1m2 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h3m8 0h1m-32 1h1m2 0h2m1 0h3m2 0h1m2 0h1m2 0h1m1 0h1m6 0h2m2 0h1m-31 1h6m2 0h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h5m2 0h1m-28 1h4m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h1m-31 1h1m1 0h3m3 0h1m2 0h3m1 0h1m4 0h1m2 0h1m2 0h1m1 0h2m2 0h1m-32 1h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m-29 1h2m3 0h4m1 0h1m3 0h4m4 0h3m1 0h1m2 0h1m-30 1h5m1 0h2m1 0h4m1 0h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m3 0h3m1 0h2m1 0h2m4 0h1m1 0h5m1 0h2m1 0h1m-30 1h9m1 0h3m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h2m-32 1h4m3 0h1m3 0h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m-33 1h1m2 0h9m1 0h1m2 0h2m1 0h1m2 0h1m1 0h5m-21 1h4m3 0h2m1 0h2m1 0h1m2 0h1m3 0h2m-30 1h7m1 0h2m1 0h2m1 0h1m2 0h3m3 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h2m2 0h3m1 0h9m3 0h5m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h7m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m4 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h4m3 0h6m1 0h2m-31 1h1m5 0h1m4 0h2m4 0h3m4 0h6m2 0h1m-33 1h7m1 0h2m4 0h1m1 0h4m1 0h2m2 0h2m1 0h3"/></svg>
+                </div>
+            </div>
+        
+
+        <!-- Version -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Version
+            </div>
+            <div class="metadata-section-tag">
+                <span class="metadata-section-label">
+                    1.0
+                </span>
+            </div>
+        </div>
+
+        <!-- Source -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Source
+            </div>
+            
+                <div class="metadata-section-tag">
+                    <span class="metadata-section-label">
+                        -
+                    </span>
+                </div>
+            
+        </div>
+
+        <!-- Resource Type -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Resource Type
+            </div>
+            <div class="metadata-section-tag">
+                        <span class="metadata-section-label">
+                            Primary Text
+                        </span>
+            </div>
+        </div>
+
+        <!-- Media Type -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Media Type
+            </div>
+            
+                <div class="metadata-section-tag">
+                            <span class="metadata-section-label">
+                                Audio
+                            </span>
+                </div>
+            
+        </div>
+
+        <!-- Languages -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Language(s)
+            </div>
+            
+                <div class="metadata-section-tag">
+                    <span class="metadata-section-label ">
+                        English
+                    </span>
+                </div>
+            
+        </div>
+
+        <!-- Mediums -->
+        <div class="metadata-section">
+            <div class="resource-section-title">
+                Access Medium
+            </div>
+            
+                <div class="metadata-section-tag">
+                            <span class="metadata-section-label">
+                                Distribution: Web Download, Distribution: 1 Cd
+                            </span>
+                </div>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#copyIslrn').tooltip({
+        trigger: 'click',
+        placement: 'bottom'
+    });
+
+
+    function setTooltip(btn, message) {
+        $(btn).tooltip('hide')
+            .attr('data-original-title', message)
+            .tooltip('show');
+    }
+
+
+    function hideTooltip(btn) {
+        setTimeout(function () {
+            $(btn).tooltip('hide');
+        }, 1000);
+    }
+
+
+    let clipboard = new ClipboardJS('#copyIslrn');
+    clipboard.on('success', function (e) {
+        setTooltip(e.trigger, 'Copied!');
+        hideTooltip(e.trigger);
+    });
+    clipboard.on('error', function (e) {
+        setTooltip(e.trigger, 'Failed!');
+        hideTooltip(e.trigger);
+    });
+</script>
+
+
+            </div>
+            <footer class="footer">
+                <div class="w-100 theme-primary text-center">
+    Powered by ELRA / LDC / O-Cocosda / FNLP
+</div>
+
+            </footer>
+        </div>
+    </body>
+
+    
+<script type="text/javascript">
+  var _paq = _paq || [];
+  
+  
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//piwik.example.com/";
+    _paq.push(['setTrackerUrl', u+'piwik.php']);
+    _paq.push(['setSiteId', 1]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="//piwik.example.com/piwik.php?idsite=1" style="border:0;" alt="" /></p></noscript>
+
+
+</html>

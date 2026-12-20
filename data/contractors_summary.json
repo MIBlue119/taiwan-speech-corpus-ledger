@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-20T03:12:40+00:00",
+  "main_total_twd": 300684017,
+  "contract_count": 27,
+  "unknown": {
+    "contract_count": 0,
+    "total_twd": 0,
+    "share_of_main_total": 0
+  },
+  "by_type": [
+    {
+      "contractor_type": "大學",
+      "contractor_count": 3,
+      "contract_count": 3,
+      "total_twd": 83245966,
+      "share_of_main_total": 0.2769
+    },
+    {
+      "contractor_type": "公司",
+      "contractor_count": 7,
+      "contract_count": 17,
+      "total_twd": 209193147,
+      "share_of_main_total": 0.6957
+    },
+    {
+      "contractor_type": "法人",
+      "contractor_count": 1,
+      "contract_count": 7,
+      "total_twd": 8244904,
+      "share_of_main_total": 0.0274
+    }
+  ],
+  "cross_agency": [
+    {
+      "contractor": "哈瑪星科技股份有限公司",
+      "agencies": [
+        "原語會",
+        "文化部"
+      ],
+      "awarding_units": [
+        "文化部",
+        "財團法人原住民族語言研究發展基金會"
+      ],
+      "contracts": [
+        "C19",
+        "C22",
+        "C23",
+        "C24"
+      ],
+      "total_twd": 33096800
+    }
+  ],
+  "top_n_share": {
+    "top1": 0.3838,
+    "top3": 0.74,
+    "top5": 0.8856
+  },
+  "warnings": [
+    "contracts C01: 缺 award_ref（決標公告來源）",
+    "contracts C02: 缺 award_ref（決標公告來源）",
+    "contracts C03: 缺 award_ref（決標公告來源）",
+    "contracts C04: 缺 award_ref（決標公告來源）",
+    "contracts C05: 缺 award_ref（決標公告來源）",
+    "contracts C06: 缺 award_ref（決標公告來源）",
+    "contracts C07: 缺 award_ref（決標公告來源）",
+    "contracts C08: 缺 award_ref（決標公告來源）",
+    "contracts C09: 缺 award_ref（決標公告來源）",
+    "contracts C10: 缺 award_ref（決標公告來源）",
+    "contracts C11: 缺 award_ref（決標公告來源）",
+    "contracts C12: 缺 award_ref（決標公告來源）",
+    "contracts C13: 缺 award_ref（決標公告來源）",
+    "contracts C14: 缺 award_ref（決標公告來源）",
+    "contracts C15: 缺 award_ref（決標公告來源）",
+    "contracts C16: 缺 award_ref（決標公告來源）",
+    "contracts C17: 缺 award_ref（決標公告來源）",
+    "contracts C18: 缺 award_ref（決標公告來源）",
+    "contracts C19: 缺 award_ref（決標公告來源）",
+    "contracts C20: 缺 award_ref（決標公告來源）",
+    "contracts C21: 缺 award_ref（決標公告來源）",
+    "contracts C22: 缺 award_ref（決標公告來源）",
+    "contracts C23: 缺 award_ref（決標公告來源）",
+    "contracts C24: 缺 award_ref（決標公告來源）",
+    "contracts C25: 缺 award_ref（決標公告來源）",
+    "contracts C26: 缺 award_ref（決標公告來源）",
+    "contracts C27: 缺 award_ref（決標公告來源）"
+  ]
+}

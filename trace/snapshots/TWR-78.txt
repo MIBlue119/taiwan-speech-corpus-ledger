@@ -1,0 +1,243 @@
+
+formospeech/klokah · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+formospeech
+/
+klokah
+Like
+0
+Follow
+FormoSpeech
+61
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Size:
+100K - 1M
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+1
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+		Dataset Information
+Corpus
+: 
+klokah
+Status
+: 
+Public (Gated)
+Subset Stats
+Subset
+Train (Samples / Hours)
+Eval (Samples / Hours)
+ami-x-frng
+9,428 / 11.11
+870 / 1.65
+ami-x-iams
+9,022 / 10.58
+827 / 1.44
+ami-x-pld
+8,482 / 9.65
+821 / 1.59
+ami-x-pswl
+10,527 / 14.02
+1,477 / 2.78
+ami-x-skl
+9,524 / 10.71
+891 / 1.73
+bnn-x-bkh
+7,927 / 8.14
+857 / 1.27
+bnn-x-bnz
+7,689 / 8.19
+872 / 1.38
+bnn-x-isbk
+14,079 / 18.83
+1,458 / 2.97
+bnn-x-td
+8,939 / 10.01
+829 / 1.51
+bnn-x-vtn
+8,576 / 9.17
+857 / 1.41
+ckv
+12,035 / 14.33
+1,541 / 2.74
+dru-x-kgdv
+8,277 / 8.65
+863 / 1.54
+dru-x-lbw
+9,312 / 10.16
+879 / 1.58
+dru-x-ngdr
+11,502 / 15.93
+1,538 / 3.26
+dru-x-opnh
+8,598 / 8.62
+904 / 1.45
+dru-x-tldr
+7,562 / 7.44
+860 / 1.42
+dru-x-trmk
+8,946 / 10.12
+856 / 1.73
+pwn-x-kcdsn
+8,850 / 9.59
+885 / 1.60
+pwn-x-pnvn
+8,775 / 10.07
+924 / 1.67
+pwn-x-vnrn
+14,227 / 16.58
+1,587 / 2.81
+pwn-x-ynvl
+9,071 / 10.81
+973 / 1.90
+pyu-x-ksvk
+8,919 / 9.77
+888 / 1.61
+pyu-x-ktrp
+9,848 / 10.91
+887 / 1.79
+pyu-x-mkzy
+8,415 / 10.07
+878 / 1.72
+pyu-x-pym
+13,529 / 18.36
+1,551 / 3.34
+ssf
+9,832 / 10.94
+1,478 / 2.40
+sxr
+12,026 / 16.61
+1,430 / 3.05
+szy
+12,695 / 16.02
+1,549 / 2.96
+tao
+11,683 / 14.40
+1,580 / 2.86
+tay-x-cql
+8,837 / 9.37
+919 / 1.66
+tay-x-kls
+9,605 / 10.01
+877 / 1.53
+tay-x-mtuw
+8,056 / 9.68
+825 / 1.60
+tay-x-plngw
+8,983 / 8.30
+819 / 1.24
+tay-x-sql
+13,410 / 16.30
+1,524 / 2.64
+tay-x-sul
+8,345 / 8.91
+840 / 1.52
+trv-x-td
+8,924 / 9.20
+840 / 1.57
+trv-x-tgdy
+11,097 / 12.90
+1,538 / 2.62
+trv-x-trk
+9,185 / 10.73
+813 / 1.77
+trv-x-truku
+11,510 / 14.24
+1,532 / 2.82
+tsu
+13,270 / 17.45
+1,555 / 3.07
+xnb
+13,159 / 17.73
+1,544 / 3.26
+xsy
+10,410 / 12.85
+1,515 / 2.55
+Total
+423,086 / 497.46
+46,951 / 87.01
+ Copy to bucket
+More actions
+Downloads last month
+31,907
+Total file size:
+102 GB
+ Models trained or fine-tuned on 
+formospeech/klokah
+ILRDF/nllb-600m-formosan-all-finetune-v3
+Translation
+•
+ 0.6B
+•
+Updated
+Nov 18
+•
+ 433
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

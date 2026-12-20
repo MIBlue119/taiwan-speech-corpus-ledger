@@ -1,0 +1,207 @@
+
+[2510.12781] Cost Analysis of Human-corrected Transcription for Predominately Oral Languages
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+      Press Enter to search · 
+Advanced search
+-->
+Computer Science > Computation and Language
+arXiv:2510.12781
+ (cs)
+  [Submitted on 14 Oct 2025]
+Title:
+Cost Analysis of Human-corrected Transcription for Predominately Oral Languages
+Authors:
+Yacouba Diarra
+, 
+Nouhoum Souleymane Coulibaly
+, 
+Michael Leventhal
+View a PDF of the paper titled Cost Analysis of Human-corrected Transcription for Predominately Oral Languages, by Yacouba Diarra and 2 other authors
+View PDF
+HTML (experimental)
+Abstract:
+Creating speech datasets for low-resource languages is a critical yet poorly understood challenge, particularly regarding the actual cost in human labor. This paper investigates the time and complexity required to produce high-quality annotated speech data for a subset of low-resource languages, low literacy Predominately Oral Languages, focusing on Bambara, a Manding language of Mali. Through a one-month field study involving ten transcribers with native proficiency, we analyze the correction of ASR-generated transcriptions of 53 hours of Bambara voice data. We report that it takes, on average, 30 hours of human labor to accurately transcribe one hour of speech data under laboratory conditions and 36 hours under field conditions. The study provides a baseline and practical insights for a large class of languages with comparable profiles undertaking the creation of NLP resources.
+Comments:
+6 pages, 1 figure
+Subjects:
+Computation and Language (cs.CL)
+Cite as:
+arXiv:2510.12781
+ [cs.CL]
+(or 
+arXiv:2510.12781v1
+ [cs.CL]
+ for this version)
+https://doi.org/10.48550/arXiv.2510.12781
+Focus to learn more
+                  arXiv-issued DOI via DataCite
+Submission history
+ From: Michael Leventhal [
+view email
+]      
+[v1]
+        Tue, 14 Oct 2025 17:53:11 UTC (40 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled Cost Analysis of Human-corrected Transcription for Predominately Oral Languages, by Yacouba Diarra and 2 other authors
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Additional Features
+Audio Summary
+Current browse context:
+cs.CL
+< prev
+  |  
+next >
+new
+ | 
+recent
+ | 
+2025-10
+    Change to browse by:
+cs
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by: 
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer
+(
+What is the Explorer?
+)
+Connected Papers Toggle
+Connected Papers
+(
+What is Connected Papers?
+)
+Litmaps Toggle
+Litmaps
+(
+What is Litmaps?
+)
+scite.ai Toggle
+scite Smart Citations
+(
+What are Smart Citations?
+)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv
+(
+What is alphaXiv?
+)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers
+(
+What is CatalyzeX?
+)
+DagsHub Toggle
+DagsHub
+(
+What is DagsHub?
+)
+GotitPub Toggle
+Gotit.pub
+(
+What is GotitPub?
+)
+Huggingface Toggle
+Hugging Face
+(
+What is Huggingface?
+)
+ScienceCast Toggle
+ScienceCast
+(
+What is ScienceCast?
+)
+Demos
+Demos
+Replicate Toggle
+Replicate
+(
+What is Replicate?
+)
+Spaces Toggle
+Hugging Face Spaces
+(
+What is Spaces?
+)
+Spaces Toggle
+TXYZ.AI
+(
+What is TXYZ.AI?
+)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower
+(
+What are Influence Flowers?
+)
+Core recommender toggle
+CORE Recommender
+(
+What is CORE?
+)
+Author
+Venue
+Institution
+Topic
+        About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community? 
+Learn more about arXivLabs
+.
+Which authors of this paper are endorsers?
+ |
+Disable MathJax
+ (
+What is MathJax?
+)
+        We gratefully acknowledge support from our 
+major funders
+,
+member institutions
+, 
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+ (opens in new tab)
+Major funding support from
+ (opens in new tab)
+ (opens in new tab)
+ (opens in new tab)

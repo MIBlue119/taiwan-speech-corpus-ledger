@@ -1,0 +1,1451 @@
+      Synthetic Voice Data for Automatic Speech Recognition in African
+                                 Languages
+
+                 Brian DeRenzi1 , Anna Dixon1 , Mohamed Aymane Farhi2 , and Christian Resch* 2
+                                                                      1 Dimagi
+                                                                2 CLEAR Global
+
+
+
+                                                                     July 2025
+
+
+Abstract                                                                              Conventional approaches to creating speech technology rely
+                                                                                   on human data collection in as-yet unsupported languages, in-
+Speech technology remains out of reach for most of the 2300+                       curring substantial costs estimated at more than US$100 to 150
+languages in Africa. We present the first systematic assessment                    per hour, even in the best case1 . As most speech recognition
+of large-scale synthetic voice corpora for African ASR. We ap-                     models need several hundred hours of training data to achieve
+ply a three-step process: LLM-driven text creation, TTS voice                      performance sufficient for practical application, with current
+synthesis, and ASR fine-tuning. Eight out of ten languages                         investments in AI for development, human data collection is
+for which we create synthetic text achieved readability scores                     prohibitively costly to cover the many languages that remain
+above 5 out of 7. We evaluated ASR improvement for three                           unsupported.2 We support further investment in African lan-
+(Hausa, Dholuo, Chichewa) and created more than 2,500 hours                        guage technology, but even if it were to become available, those
+of synthetic voice data at below 1% of the cost of real data.                      investments have opportunity costs, diverting funds that could
+Fine-tuned Wav2Vec-BERT-2.0 models trained on 250h real                            otherwise be spent on other interventions.
+and 250h synthetic Hausa matched a 500h real-data-only base-                          This implies that the available resources are insufficient to
+line, while 579h real and 450h to 993h synthetic data created                      provide functional speech technology for most African lan-
+the best performance. We also present gender-disaggregated                         guages, and even more so if we include other parts of a func-
+ASR performance evaluation. For very low-resource languages,                       tional language AI solution like machine translation or (large)
+gains varied: Chichewa WER improved ∼6.5% relative with a                          language models.
+1:2 real-to-synthetic ratio; a 1:1 ratio for Dholuo showed simi-                      Therefore, we are investigating synthetic voice data as a com-
+lar improvements on some evaluation data, but not on others.                       plementary approach to create and improve automatic speech
+Investigating intercoder reliability, ASR errors and evaluation                    recognition (ASR) in African languages. The principle hy-
+datasets revealed the need for more robust reviewer protocols                      pothesis motivating our work is that we can leverage existing
+and more accurate evaluation data. All data and models are                         capabilities of Large Language Models (LLMs), like recent
+publicly released to invite further work to improve synthetic                      GPT-4o and Claude models, and Text-to-Speech (TTS) models
+data for African languages.                                                        to create synthetic voice data of sufficient quality to improve
+                                                                                   automatic speech recognition models. Our work shows that
+                                                                                   this synthetic voice data can be created for less than 1% of the
+1     Introduction                                                                 cost of collecting real human data3 , while holding potential to
+                                                                                   complement this human data in creating and improving ASR
+Africa is home to over 2,300 languages, the vast majority of                       models for African languages. Conditional on future research,
+which have neither functional automatic speech recognition                         this might make various socially beneficial applications feasible
+to transcribe speech nor speech synthesis to generate it [Orife                        1 The numbers are based on internal estimates by CLEAR Global and part-
+et al., 2020]. Yet speech technology holds great promise in                        ners. The authors of NaijaVoices report that the ‘true cost’ of the whole dataset
+providing a more inclusive digital experience, especially for                      is more than US$600,000. Assuming an equal split across the three languages
+vulnerable groups. Speech technology can open up access to                         in the dataset, this would imply a true cost per hour of Hausa data of US$
+digital services services that already have a substantial impact                   ∼345.42, see https://naijavoices.com/membership.
+                                                                                       2 A collaborative of development funders recently announced an investment
+in everyday life and during crises for people globally, but still                  of over US$100 million for AI for development, covering not just language
+remain out of reach for many.                                                      AI but also other relevant applications like AI for remote sensing and earth
+                                                                                   observation, see https://www.ai4d-collaborative.org/.
+    * Authors are listed in alphabetical order. Corresponding author: chris-           3 This is excluding fixed costs in both cases, like setting up data collection
+
+tian.resch@clearglobal.org                                                         platforms for real data or TTS model development.
+
+
+                                                                               1
+that face data collection costs as insurmountable obstacles.             thetic data for low-resource languages, but African languages
+   To investigate this hypothesis, we present methods for the            have been rarely covered. There are notable exceptions for
+creation and human evaluation of synthetic text (as an interme-          synthetic text: Abdulmumin et al. [2022] and Kreutzer et al.
+diate output) and synthetic voice data, as well as analyses of the       [2022] investigate the quality and utility of auto-aligned and
+potential of synthetic voice data to improve ASR for African             back-translated machine translation data for African languages.
+languages. In the following sections, we provide an overview             Ajuzieogu [2023] provides a linguistically informed data aug-
+of existing research on synthetic data, present our methods for          mentation and synthetic data framework. Quinjica and Adelani
+creating and evaluating synthetic data, our results, and their           [2024] create synthetic data to train language models in An-
+discussion. We close with an overview of directions for future           golan languages, following the process described by Adelani
+research based on existing research and our results.                     et al. [2024], who show that leveraging synthetic data for very
+                                                                         low-resource languages can improve topic classification perfor-
+                                                                         mance.
+2     Synthetic Data: Risks and Rewards                                         This literature also shows that synthetic data is itself a broad
+                                                                             field, covering topics from data augmentation techniques, (back-
+Synthetic data—machine-generated text or speech—has be- )translation, and speech synthesis up to the complete generation
+come a well-researched topic in major languages like English of synthetic data with LLMs. We applied a combination of
+in recent years (for an overview, see Liu et al. [2024]). Much of these techniques (synthetic text generation through LLMs and
+this research is motivated by concerns that all readily available speech synthesis) to improve speech recognition, with potential
+data for the development of AI models have been leveraged to also train small language models on the synthetic text (i.e.
+[Villalobos et al., 2024], and therefore further advancements distillation, see Xu et al. [2024]) which we did not investigate.
+spurred by data scaling will require new approaches to create
+                                                                                While previous research shows the potential of synthetic
+data. Other concerns like privacy [Abay et al., 2018] or costs
+                                                                             data to complement human data in the data-scarce situation
+[Gilardi et al., 2023] also prompted research on synthetic data.
+                                                                             that we face in many African languages, the research also
+   While our motivation stems in contrast from the scarcity of
+                                                                             highlights limitations and risks. Most limitations stem from the
+readily available human data for many African languages (see
+                                                                             gap between real and synthetic data [Hu et al., 2021], as well
+Joshi et al. [2021] and Orife et al. [2020]), existing research on
+                                                                             as from synthetic data inheriting the same biases as the models
+synthetic data in major languages offers key insights into its
+                                                                             used to create it, with potential for such biases to become
+potential and limitations. Additionally, there is a growing body
+                                                                             amplified through the use of synthetic data [Wyllie et al., 2024,
+of research into synthetic data in low-resource languages which,
+                                                                             Wang et al., 2025]. For example, there are differences in tone
+save for several notable exceptions, so far only offers limited
+                                                                             and noise that are typically present in real-world data but are
+evidence for African languages. We discuss this research in
+                                                                             often missing from synthetic data (see Xue et al. [2022] and
+more detail below.
+                                                                             Hu et al. [2021] for examples). Sometimes limitations are as
+   While data augmentation (e.g. expanding a speech dataset simple as a TTS model that was trained only on male voices,
+by modifying existing recordings with added noise) is common resulting in gender bias in the data and potentially downstream
+in research and practical application, current research also gen- model performance. If a model is trained on too much synthetic
+erally accepts completely synthetic data as a tool to support the data, the effect of these biases and differences accumulates,
+development and scaling of AI models in various domains. For degrading the model’s usefulness or even rendering it risky for
+automatic speech recognition, Huang et al. [2023] have shown application. This has been referred to as model collapse (see
+that for English, synthetic data generation using large-scale Shumailov et al. [2024], also Seddik et al. [2024]).
+pre-trained neural networks in combination with TTS models,
+a process similar to ours, can reduce word error rate (WER)                     In general, many commonly used LLMs have been shown to
+by between 9 and 15%. Moslem [2024] and Hu et al. [2021]                     exhibit  a bias towards Western, industrialized cultural norms
+show similar results. For Turkish, Gokay and Yalcin [2019]                   and  a  lack of cultural understanding in other contexts [Rao
+report reductions of around 15% in WER. Wang et al. [2020]                   et al., 2023].   In the case of text generation, large language
+also demonstrated that a rough 50/50 combination of human models fail to explain cultural expressions like proverbs (see
+and synthetic data performed comparably to the same amount Magdy et al. [2025] for Arabic), struggle with cultural accuracy
+of human data alone. In a very successful application, Xu et al. when creating short stories (see Pranida et al. [2025] for Sun-
+[2020] achieve 17% WER for Lithuanian using only 1.3 hours danese and Indonesian) and do not capture the cultural depth
+of labeled and 12 hours of unlabeled data.4                                  of humans (see Putri et al. [2024] for Sundanese and Indone-
+   As this research shows, there is a body of research on syn- sian), indicating missing cultural representation of cultures of
+                                                                             low-resource language speakers. Research has also shown that
+   4We recommend not to compare WER between languages because of sub- common benchmarks like MMLU are heavily biased towards
+
+stantial morphological differences, i.e. depending on the language a single Western-centric concepts and therefore do not evaluate cultural
+word might carry different semantic meaning while it is always counted indi-
+vidually in the WER. Furthermore, evaluation datasets such as FLORES and,
+                                                                             proficiency for other contexts [Singh et al., 2025]. Creating
+by extension, FLEURS have known shortcomings which differ by language, synthetic text will likely aggravate this missing representation,
+see Abdulmumin et al. [2024] for an investigation for African languages.     especially for semantically meaningful tasks such as machine
+translation.                                                    rely on automated approaches. As such, for each language we
+                                                                generated 1,200 randomly shuffled sentences over two rounds
+                                                                for a few different configurations (usually three LLMs) for eval-
+3 Methodology                                                   uation by linguists on the Translators without Borders (TWB)
+                                                                platform6 . Linguists for this project are sourced from this com-
+Our process of creating and evaluating synthetic voice data has munity according to their native language and experience de-
+three key steps (see also Figure 1):                            livering linguistic tasks, both with TWB and externally. TWB
+  1. Generate and evaluate synthetic text using an LLM          reviewers rate each sentence on five key metrics meant to cap-
+                                                                ture the quality of the sentence in the target language and un-
+  2. Generate and evaluate synthetic voice data with a Text-to- derstanding:
+     Speech (TTS) model based on the synthetic text
+                                                                   • Readability and Naturalness - Evaluates how natural and
+  3. Fine-tune an automatic speech recognition (ASR) model            culturally appropriate the sentence is in the target lan-
+     with different ratios of human and synthetic voice data          guage, rated on a scale of [1–7].
+     and evaluate performance differences
+                                                                   • Grammatical Correctness - Determines whether the sen-
+We describe our methods and details for those steps separately:       tence is grammatically correct in the target language
+                                                                      (Yes/No).
+3.1 Step 1: Synthetic Text Generation and Eval-
+                                                                        • Real Words - Assesses whether all words used in the sen-
+    uation                                                                tence are valid in the target language (Yes/No).
+We created and evaluated synthetic text for the following 10
+                                                                        • Notable Error - Identifies the presence of any significant
+African languages: Hausa, Northern Somali, Yoruba, Wolof,
+                                                                          errors in translation between the English and the target
+Dholuo, Kanuri, Chichewa, Twi, Kinande, and Bambara. Ad-
+                                                                          sentence (Yes/No).
+ditionally, we included small-scale generations and evalua-
+tions for two further languages: Yemba and Ewondo. Our                  • Adequacy and Accuracy - Measures how well the English
+language selection criteria aimed to select languages that repre-         translation preserves the meaning of the original (target
+sent African language diversity through the representation of             language) sentence, rated on a scale of [1–7].
+different regions, language families, and speaker populations
+(Table 1). Beyond linguistic diversity, we also considered prac-        Finally, we analyzed the human evaluation of the synthetic
+tical factors, such as the capacity of the Translators Without       text generation to determine the optimal synthetic text genera-
+Borders (TWB) linguist community for text evaluation and the         tion configuration. In this work, we selected the configuration
+availability of key publicly available datasets (e.g., open.bible,   (LLM) with the highest mean Readability and Naturalness to
+FLEURS, Common Voice) necessary for subsequent steps.                optimize language quality in our target language. Intuitively,
+   For scalable and repeatable synthetic text generation, we de-     we found that a readability and naturalness mean rating greater
+veloped a command-line interface tool for automated sentence         than 5.0 yields adequate results and probable success for use
+generation in any target language using commercial LLM chat          in ASR fine-tuning. The following example demonstrates how
+completion endpoints. The system prompt (Figure 2) instructs         readability and naturalness might be rated for an English sen-
+the LLM to generate simple short sentences and questions di-         tence conveying the message ‘Many foods in our community
+rectly in the target language, as well as to return English trans-   can help our health.’:
+lations so that we can further evaluate language understanding.
+We incorporated two-shot prompting for contextual guidance              • 1 - Foods community our health help many can.
+and instructions to return text as standardized JSON output for
+                                                                        • 3 - Our community many foods help health can.
+efficient data extraction. The topic of synthetic text generation
+can be configured in the prompt. Our experiments sampled                • 5 - Many foods from community can help us health-wise.
+equally from 34 distinct themes with 17 themes covering the
+UN Sustainable Development Goals and 17 themes covering                 • 7 - Many foods in our community can help our health.
+the most common topics covered in the FLORES/FLEURS
+dataset extracted through language topic modeling. Finally,            For most experiments, we opted for a two-round sentence
+our tool used the LiteLLM package5 , allowing us to efficiently      generation and evaluation approach, in which we first compared
+leverage multiple LLM chat endpoints, including the Claude           the readability and naturalness of 600 sentences generated by
+and OpenAI models.                                                   3-4 LLMs and subsequently generated another 600 sentences
+   We consider human evaluation of synthetic text generation,        using the best model to analyze the impact of theme. After
+especially text generated for low-resource languages by closed-          6 Through initiatives like TWB, CLEAR Global mobilizes a global commu-
+
+source models, to be the only feasible approach as we could not      nity of over 100,000 volunteer linguists to provide language services, develop
+                                                                     language technology solutions, and conduct research aimed at breaking down
+  5 https://docs.litellm.ai/                                         communication barriers worldwide.
+        Figure 1: Overview of process to create synthetic voice data, including three key steps and human evaluation.
+
+        Language            Estimated L1 Speaker Population            Language Family                 Region
+        Hausa                           50,000,000                          Chadic                  West Africa
+        Northern Somali                 22,000,000                         Cushitic                 East Africa
+        Yoruba                          54,000,000                 Niger-Congo (Volta-Niger)        West Africa
+        Wolof                           5,500,000                   Niger-Congo (Atlantic)          West Africa
+        Chichewa                         9,700,000                          Bantu                 Southern Africa
+        Dholuo                           5,000,000                          Nilotic                 East Africa
+        Kanuri                           9,600,000                         Saharan               West-Central Africa
+        Twi                              9,000,000                           Kwa                    West Africa
+        Kinande                         10,000,000                          Bantu                  Central Africa
+        Bambara                         10,000,000                   Niger-Congo (Mande)            West Africa
+
+Table 1: Estimated first language (L1) speaker populations, language family, and regions for African languages for which we
+created and evaluated synthetic text data.
+
+
+                                                                discovering that our experiments were frequently not yield-
+                                                                ing significant differences between themes, we opted for more
+                                                                equal sampling among different LLMs. For the subset of lan-
+                                                                guages selected for subsequent synthetic voice generation and
+                                                                ASR fine-tuning, we generated a large corpora from the best
+                                                                performing LLM (see Table 2 for details).
+
+                                                                3.2 Step 2: Synthetic Voice Data Generation and
+                                                                    Evaluation
+                                                              Based on the results of the evaluation of the synthetic text gen-
+                                                              eration in Step 1, we selected three languages for the creation
+                                                              and evaluation of synthetic voice data: Hausa, Dholuo and
+                                                              Chichewa.
+                                                                 Starting from an assumption that we would work with three
+                                                              languages, our selection was guided by various criteria. As
+                                                              necessary conditions, we required languages where at least
+Figure 2: Synthetic text generation prompt to generate simple one LLM was capable of generating synthetic text of sufficient
+sentences in target language and English translations         quality. Due to limitations in time and resources, we also
+                                                              required that at least two of the three languages have available
+data for fine-tuning or training TTS models, as well as available                 After training a total of ten TTS models across all three
+evaluation data to track the performance of the ASR models                     languages, we evaluated 337 synthetic audio samples per model
+we fine-tune with synthetic data (we present the evaluation data               with the help of two native speakers from the TWB Community
+used in step 3 below).                                                         per language. As commonly applied, our evaluation included
+   Beyond those necessary conditions, our goal was to maxi-                    intelligibility and naturalness on five-point scales.
+mize the variance of the speaker populations, available ASR                       We then selected YourTTS, the best-performing TTS model
+training data, language families, and geography (see Table 1 for               across all three languages, to create synthetic voice data corpora
+an overview of the languages and Table 2 on available training                 of around 500 hours each (see Table 3 for details). For Hausa,
+data).                                                                         we also created synthetic with XTTS, the only transformer-
+   We used the open.bible corpus [Global Bible Initiative, n.d.]               based model. We make these synthetic data corpora openly
+of Bible recordings to fine-tune and evaluate different TTS                    available on CLEAR Global’s Hugging Face page10 .11
+models. As we use the open.bible corpus to fine-tune the TTS                      To improve the robustness of our models to noisy acoustic
+models, we excluded this data from our ASR training data. The                  environments, we augmented the synthetic data by adding noise.
+open.bible corpus only contains recordings of Bible recitations                We mixed the clean synthetic data with noise samples drawn
+by male speakers, and given the training data which we used,                   from the Room Impulse Response and Noise Database12 . For
+our synthetic voice data is also exclusively male. This raises the             each utterance, we randomly sampled the signal-to-noise ratio
+risk that the resulting ASR models show gendered performance,                  (SNR) from a normal distribution with mean 50dB and standard
+e.g. that they perform worse for female speakers than for male                 deviation 15dB. Similarly, we randomized the audio amplitude
+speakers. To investigate this risk, we also evaluated gender bias              using a normal distribution (µ = −20 dB, σ = 5 dB).
+in the ASR performance where the evaluation data allows this.
+   For each language, we fine-tuned both the XTTS-v2 model
+and VITS or one of its variants, specifically YourTTS, using the               3.3 Step 3: ASR Model Fine-tuning and Evalua-
+Coqui TTS framework, and building on the BibleTTS project                          tion
+[Meyer et al., 2022]. XTTS-v2 is a voice generation and cloning
+model that supports 17 languages [Casanova et al., 2024]. It                   Given the substantial differences in available ASR training data
+does not support any African languages, but has been fine-                     between the three languages for which we created synthetic
+tuned for Wolof.7 YourTTS is a speech synthesis model that                     voice data, we conducted our ASR evaluation based on two
+can also perform voice conversion [Casanova et al., 2023]. We                  scenarios: a medium data scenario with Hausa as the repre-
+used the checkpoint trained on the CML-TTS dataset [Oliveira                   sentative language and a low data scenario with Dholuo and
+et al., 2023] that supports eight languages. We used the original              Chichewa as the representative languages.
+BibleTTS model for Hausa, but also retrained the model based
+on a revised processing of the open.bible corpus, a different                  3.3.1    Medium Data Scenario: Hausa
+checkpoint and different hyperparameters (“Modified Bible
+TTS” in the results section). For Hausa and Chichewa, we                       Through the NaijaVoices project [Emezue et al., 2025], we had
+also evaluated the available MMS TTS models [Pratap et al.,                    over 500 hours of human Hausa voice data available. Only a
+2023]8 .                                                                       few other African languages like those also covered under the
+   Transformer-based TTS models like XTTS have the problem                     NaijaVoices project (Igbo and Yoruba), and those with larger
+of hallucinating, especially at the end of audio files. To remedy              Common Voice datasets (Swahili, Kinyarwanda, Kabyle, and
+this issue, we re-transcribed the synthetic audio files with an                Luganda), have available datasets of comparable size. Despite
+existing ASR model and then calculated the ratio of the length                 ongoing voice data collection efforts, this amount of data is
+of the transcript and the length of the original synthetic text.               currently out of reach for many African languages. This led us
+This method does not rely on the accuracy of the ASR model                     to investigate whether synthetic voice data can substitute human
+used but assumes a basic performance to ensure that the length                 data at this training corpus size, therefore allowing languages
+of the re-transcription is meaningful. However, in most cases                  with smaller corpora to achieve similar ASR performance. In
+in which this method would be applied, a minimum of real                       this scenario, we keep the total size of the training data corpus
+data to train a basic but not highly capable ASR model should                  constant, but vary the ratio between real and synthetic data.
+be available (e.g. for the complementary human data in later
+ASR training or from the training data of the TTS model). We                   consists of a substantially larger share of questions (∼40%), indicating that
+finally removed outliers of this ratio which indicate that the                 XTTS hallucinates less for questions than for normal sentences. To avoid bias
+                                                                               in our synthetic voice training data, we sampled a subset of these questions
+TTS model had hallucinated additional words not present in the                 to create a dataset with the original share of questions (25%), resulting in a
+original synthetic text or omitted words that were. This process               smaller dataset of 450 hours and removal of ∼42.7% of the original data.
+removed ∼26.9% of the synthetic audio created by xTTS.9                           10 https://huggingface.co/CLEAR-Global
+                                                                                  11We also created a large Chichewa text corpus with Claude 3.7 as part of
+   7 https://huggingface.co/galsenai/xTTS-v2-wolof
+                                                                               our investigation of duplicates. We created the synthetic voice data based on
+   8 The MMS TTS model language coverage is available at https://dl.f          the Claude 3.5 corpus which we had evaluated before but also make the Claude
+baipublicfiles.com/mms/misc/language_coverage_mms.html                         3.7 text corpus available on CLEAR Global’s HuggingFace page.
+   9 After filtering the synthetic voice data, the dataset created with XTTS      12 https://www.openslr.org/28/
+                  Language      NaijaVoices      Common Voice         FLEURS       Zambezi Voice            Total
+                  Hausa           579 hours                                                            579 hours
+                  Dholuo                             10 hours         9 hours                           19 hours
+                  Chichewa                                            10 hours         24 hours         34 hours
+
+Table 2: Available hours of speech data per language and dataset after processing. Sources: NaijaVoices Emezue et al. [2025],
+Common Voice Mozilla Foundation [2025], Ardila et al. [2020], FLEURS Conneau et al. [2022], Zambezi Voice Sikasote et al.
+[2023].
+
+ Language        Synthetic text corpus          LLM used for text           Synthetic voice corpus         TTS model used for
+                                                  generation                                              voice data generation
+ Hausa             674,000 sentences                  GPT-4o                    574.39 hours                XTTS (fine-tuned)
+                                                                            (450 hours with original
+                                                                               share of questions)
+ Hausa             674,000 sentences                GPT-4o                         993 hours               YourTTS (fine-tuned)
+ Dholuo            666,000 sentences            Claude 3.7 Sonnet                  775 hours               YourTTS (fine-tuned)
+ Chichewa          650,000 sentences            Claude 3.5 Sonnet                  550 hours               YourTTS (fine-tuned)
+
+         Table 3: Overview of models used for synthetic data generation and resulting synthetic datasets per language.
+
+
+   As a result, we investigated ASR performance for training        Although this is generally insufficient data to train general pur-
+with 500h of real data, a 1:1 ratio of 250 h of real and 250h of    pose ASR ready for practical application, this is representative
+synthetic data, and a 1:4 ratio of 100h of real data and 400h of    of many African languages. As the human data available is
+synthetic data. With 100h and 250h of real data, this also covers   itself insufficient, we kept the total amount of human data con-
+scenarios that, while not currently the case, are realistically     stant in this scenario and added increasing amounts of synthetic
+achievable for many African languages. We trained models for        data to the training corpus. The total size of the training corpus
+all data ratios with synthetic data created with YourTTS and        consequently increases in this scenario.
+XTTS separately.                                                       For both languages, we trained ASR models on just the
+   We also needed to rule out the case that ASR models might        human data available, and 1:1, 1:2, and 1:4 ratios of human
+saturate at a given amount of human training data of one sin-       and synthetic data. Given some indications of improvement
+gle source, meaning that comparable performance at different        for Chichewa, we also trained a 1:9 ratio of 34h of human and
+ratios between real and synthetic stems from the model being        307h of synthetic data.
+saturated (i.e. showing no or only very low marginal improve-          We evaluated the Dholuo ASR models on the FLEURS test
+ments beyond 100h of real data). We therefore also trained the      set [Conneau et al., 2022] and the Common Voice test set
+same models on only 100 and 250h of real data.                      [Mozilla Foundation, 2024b] and the Chichewa ASR models
+   Finally, we trained an ASR models on all data available to       on the FLEURS test set and the Zambezi Voice test set [Sikasote
+us: one model on 579h of real human data mixed with 993h            et al., 2023].
+of synthetic data created with YourTTS and one model with
+579h of real data mixed with 450h of synthetic data created
+with XTTS.                                                          3.3.3   ASR Model Selection and Evaluation
+   We evaluated the ASR performance on our NaijaVoices test To allow fast iteration, we first fine-tuned the MMS-1B model
+set split, the FLEURS test set [Conneau et al., 2022], and the
+                                                            [Pratap et al., 2023] on the Hausa subset of the NaijaVoices
+Common Voice test set [Mozilla Foundation, 2024a]. Since    dataset using adapters. We found that the model’s performance
+the NaijaVoices dataset does not provide splits, we performed
+                                                            doesn’t improve or only improves marginally by adding real
+a split to generate train, validation, and test sets that contain
+                                                            data beyond 50 hours, and the addition of synthetic data con-
+579.1, 3.6, and 3.4 hours of data, respectively. We ensured sistently degrades performance (see Appendix F for results).
+the per-split sets of speakers and transcriptions are mutually
+                                                            This aligns with research by Nabende et al. (unpublished) who
+exclusive.                                                  compare different ASR architectures for African languages and
+                                                            their data scaling behavior.
+3.3.2 Low Data Scenario: Dholuo and Chichewa                   Our final results are therefore based on fine-tuning the W2v-
+                                                            BERT 2.0 speech encoder [Communication et al., 2023], for
+In contrast to Hausa, we only had 19 and 34 hours of usable which our results indicated continued improvement for fine-
+human data available for Dholuo and Chichewa respectively. tuning with 100h and 250h of real data. This model was pre-
+trained on 4.5M hours of unlabeled audio data covering more                          results for these approaches are unremarkable; however, we
+than 143 languages. The pre-training crucially includes Hausa                        provide a brief review of the fine-tuning approach for increased
+but not Dholuo and Chichewa. Details on our hyperparameters                          transparency and sharing.
+can be found in Appendix F and on CLEAR Global’s Hugging                                 Similar to the work presented by Dixon [2024], who fine-
+Face page13 .                                                                        tuned GPT-4o for improved performance in Sheng, we applied
+   We estimated the confidence intervals for WER and CER                             instruction fine-tuning to OpenAI GPT-4o, defining a machine
+by performing bootstrap resampling on each evaluation set                            translation task using the FLORES16 [Conneau et al., 2022]
+[Raschka, 2020, Efron, 1992]. For each of 1,000 iterations14 ,                       English-to-Hausa dev dataset. We performed a grid search
+we randomly drew m samples with replacement—where m                                  on key hyperparameters, specifically batch size ([10, 20]) and
+equals the size of the original testset—and computed WER                             number of epochs ([3, 4]), and validated using spBLEU scores
+and CER of each resampled set. Sampling with replacement                             on the dev-test FLORES English-to-Hausa text pairs. We iden-
+selects each
+          (︁ item)︁mindependently. Therefore, a given example                        tified a batch size of 10 and 3 epochs as optimal settings. Fol-
+has a 1 − 1 − m1 ≈ 0.632 chance of appearing at least once                           lowing this, we generated sentence pairs in Hausa and English
+in a bootstrap sample [Raschka, 2020], and each re-sample                            using our original approach with GPT-4o and then translated the
+contains about 63.2% of the unique examples on average. We                           English sentences using the fine-tuned model to Hausa again.
+then calculated the mean and standard deviation of WER and                           We used this sequential approach of first generating Hausa text
+CER across all bootstrapped samples.                                                 and its English translation and then translating the English back
+                                                                                     to Hausa because we hypothesized that GPT-4o would tend
+                                                                                     to generate Hausa sentences similar to those it encountered
+4       Results and Discussion                                                       during pre-training (making them more accurate). Thus the
+                                                                                     fine-tuned machine translation model could further refine these
+4.1       Synthetic Text Generation                                                  sentences by retranslating the corresponding English output
+                                                                                     back into Hausa. A reviewer evaluated a randomly shuffled
+The key results of this work include the evaluation of the lan-                      mixture of 200 sentences generated by the fine-tuned model
+guage quality output for 10 African languages (see Table 1                           and 200 sentences from the standard GPT-4o model, reporting
+above). For 8 of 10 languages, at least one LLM generated sen-                       similar performance with a mean readability of 6.00 ± 0.78 for
+tences with a readability and naturalness rating mean greater                        the fine-tuned model compared to 5.98 ± 0.72 for GPT-4o.
+than 5.0 on a seven-point scale (see Figure 3). The best-
+                                                                                         Similarly, we applied the same fine-tuning methodology to
+performing LLM in a target language cannot be known be-
+                                                                                     Kanuri, using 5,000 Kanuri-English sentence pairs from the
+forehand, making the evaluation and comparison step critical
+                                                                                     Gamayun dataset17 , maintaining default OpenAI hyperparame-
+to the process. However, in general, we found that Claude
+                                                                                     ters for fine-tuning. As before, we generated 200 sentences with
+3.5 Sonnet performed the best for the languages studied here,
+                                                                                     both the standard and the fine-tuned GPT-4o models. However,
+outperforming OpenAI’s GPT-4o and o1 models for 8 of 10
+                                                                                     the reviewers’ evaluation revealed that the fine-tuned model
+languages. Summary statistics aggregated by language and
+                                                                                     performed worse, achieving a mean readability score of 1.18 ±
+LLM for all metrics examined are provided in Appendix A.
+                                                                                     0.57 compared to 1.55 ± 0.70 for the standard GPT-4o.
+   Of the languages studied here, Kanuri and Kinande are clas-
+sified as category 0 (lowest resource, "The Left-Behinds") ac-
+cording to the taxonomy established by Joshi et al. [2021],                          4.1.1    Inter-coder Reliability Investigation
+reflecting their scarcity of linguistic data.15 This data scarcity
+                                                                                     A persistent challenge in low-resource language evaluation is
+directly impacts the effectiveness of LLMs in these languages,
+                                                                                     the limited availability of expert linguist reviewers, a constraint
+as evidenced by our findings: Synthetic text generation in these
+                                                                                     that significantly impacts the reliability of assessments. This
+languages consistently demonstrates the poorest performance,
+                                                                                     study was no exception, with most text samples being evaluated
+with mean readability and naturalness ratings falling below
+                                                                                     by two to three linguists per language. To quantify the influ-
+4.0 on a seven-point scale. In response, we explored two ap-
+                                                                                     ence of both the language model and the individual linguist
+proaches to improve the generation of synthetic text corpora in
+                                                                                     on readability and naturalness ratings, we performed a two-
+very low-resource languages: (1) fine-tuning GPT-4o for im-
+                                                                                     way analysis of variance (ANOVA), with LLM and Linguist
+proved sentence generation and (2) training a separate language
+                                                                                     ID as categorical factors18 . Our analysis demonstrates that
+quality classifier to identify and retain only high-quality output.
+                                                                                     both model choice and linguist identity significantly affected
+We tested the fine-tuning approach with Hausa and Kanuri. Our
+                                                                                     readability ratings (p < 0.05). Notably, for four languages
+    13 https://huggingface.co/collections/CLEAR-Global/                              (Chichewa, Kanuri, Northern Somali, and Wolof), the sum of
+    14 This is five times more than the usual number of iterations between 50 and
+                                                                                        16 https://huggingface.co/datasets/openlanguagedata/flore
+200 recommended by Efron and Tibshirani [1994] and in line with what Koehn
+[2004] proposes for similar applications in machine translation.                     s_plus
+   15While this categorization is partially outdated, only limited data collection      17 https://huggingface.co/datasets/CLEAR-Global/Gamayun-k
+
+has taken place in those low-resourced languages. Of the languages we stud-          its
+ied, Dholuo was not classified by Joshi et al. [2021], but would probably be            18We exclude Hausa from this analysis due to the study only engaging one
+
+classified as category 0 or 1.                                                       linguist reviewer.
+  Figure 3: Comparison of readability [1..7] scores for synthetic text generated by various LLMs for 10 African languages.
+
+
+squares for Linguist ID exceeded that of the model, indicating
+that inter-linguist variability accounted for a greater proportion
+of the variance in readability scores than differences between
+model outputs.
+   These findings prompted a supplementary investigation to de-
+termine the minimum number of linguists required for reliable
+evaluations of synthetically generated Kanuri text. In this sup-
+plementary study, ten native-speaking linguists independently
+rated the same 400 randomly shuffled Kanuri sentences—100
+generated by each of Claude 3.5 Sonnet, Claude 3.7 Sonnet,
+GPT-4o, and GPT-4.5. To assess rating stability, we performed
+a bootstrap analysis, resampling raters with replacement and a
+random subset of 50 sentences to empirically estimate the mean
+readability and naturalness ratings with 95% confidence inter-
+vals (Figure 4). The resampling was repeated across varying
+numbers of raters to explore the relationship between the num-
+ber of raters and the stability of evaluation outcomes. Increasing
+the number of raters consistently narrowed the 95% confidence
+intervals across all models, indicating improved rating stabil-
+ity. GPT-4o exhibited the highest initial variability, with mean
+readability at 2.61 and a wide 95% confidence interval range of
+5.86 when rated by two linguists; this range decreased notably
+to 3.91 with four raters, reflecting higher inter-rater variability
+for this model compared to the others (see below for further
+investigation into this outlier). In contrast, ratings for Claude
+3.5 Sonnet exhibited relatively stable readability ratings, even
+with few raters, showing a narrower confidence interval range Figure 4: Mean Kanuri readability and naturalness score by
+of 2.60 for two raters, reducing slightly to 2.13 with four raters, rater sample size. The shaded regions represent 95% confidence
+thus demonstrating greater consistency among linguists for the intervals derived from bootstrap analysis.
+Claude 3.5 Sonnet model.
+   A heatmap of the mean readability rating agreement among
+Kanuri raters points to an expected linguist bias and general
+agreement in model ranking, with the notable exception of
+GPT-4o (Figure 5). Specifically, three linguists rated GPT-4o
+highest, with two raters providing mean ratings of 6.6 or higher.
+In contrast, the remaining seven reviewers ranked GPT-4o as
+the lowest-performing model, with mean ratings of 1.4 or lower.
+                                                                       Figure 6: Anthropic Claude unique sentence generation for
+                                                                       large-scale Chichewa synthetic text corpora generation.
+
+
+                                                                       guages for subsequent use in synthetic voice generation and
+                                                                       ASR fine-tuning. The text generation process was identical to
+Figure 5: Heatmap of mean Kanuri readability scores by indi-           that used for text evaluation, except that we utilized a batch
+vidual linguists. Each cell displays the average score assigned        processing API for reduced cost. During this large-scale gen-
+by each linguist rater for sentences generated by different mod-       eration, we observed an unexpected large amount of sentence
+els.                                                                   duplication. Specifically, using Claude 3.5 Sonnet—identified
+                                                                       as the optimal model for Chichewa based on evaluation re-
+In addition, an analysis of inter-rater reliability using intraclass   sults—we generated 700,000 sentences in Chichewa, of which
+correlation coefficient (ICC) demonstrated that Claude achieved        only 37% were unique. In comparison, text generated using
+moderate reliability (ICC > 0.5) with 5-6 linguists rating 35-50       Claude 3.7 Sonnet exhibited significantly less duplication, with
+sentences. In contrast, GPT models showed poor reliability             86% of 530,400 sentences being unique.
+even with 10 linguists, further emphasizing the differences in           To further investigate, we performed a simulation study, sub-
+rater agreement among models (Appendix B). A follow-up                 sampling the batch requests without replacement (n=1000 sub-
+interview with the lead Kanuri reviewer provided qualitative           samples per observation) to assess the rate of unique sentence
+insights into these divergent evaluations:                             generation as a function of batch size (Figure 6). Our analysis
+                                                                       reveals that the rate of unique sentence generation decreases
+   • GPT-4o: The sample text was identified as high-quality            with increased batch size, a finding that, while noteworthy, did
+     Hausa, not Kanuri.                                                not significantly limit our work. The deduplicated Chichewa
+                                                                       corpus generated by Claude 3.5 Sonnet was sufficient to pro-
+   • GPT-4.5: The sample appeared mostly Kanuri but exhib-
+                                                                       duce the required 550 hours of synthetic voice data. Never-
+     ited frequent code-switching with Hausa and potentially
+                                                                       theless, we highlight this duplication issue as an important
+     included words that were neither Kanuri nor Hausa.
+                                                                       consideration for future large-scale text generation, particularly
+   • Claude 3.5: Sentences were mostly in Kanuri, though the           when generating text for low-resource languages.
+     reviewer occasionally encountered unknown words that
+     were neither Kanuri nor Hausa.
+                                                                       4.2    Synthetic Voice Generation
+   The lead reviewer emphasized that, according to the instruc-
+tions provided, the correct rating should have marked GPT-4o   Our findings indicate that the TTS model has a substantial
+as low because the text was not in Kanuri but other regional   impact on synthetic voice data quality, with the best model
+                                                               architectures outperforming the worst by up to 2.03 points for
+languages like Hausa, indicating that the reviewers who rated it
+                                                               intelligibility and 1.72 points for naturalness on a five-point
+highly were incorrect. We believe this is an interesting finding
+and recommend that future work investigate methods for im-     scale. The VITS-based YourTTS models generally performed
+proved rater alignment, including further reviewer training or better than XTTS, although VITS-based MMS performed bet-
+implementing early quality checks on rater consistency, with   ter in naturalness for Chichewa (see Table 4). We prioritized
+adjustments as necessary.                                      intelligibility and therefore used the YourTTS model for our
+                                                               synthetic data creation. Our results also indicate that there is not
+                                                               a clearly superior architecture with XTTS outperforming most
+4.1.2 Duplication Challenges for Large Quantity Syn-
+                                                               VITS-based model in Hausa except YourTTS but performed
+       thetic Text Generation
+                                                               worse than both MMS and YourTTS for Chichewa.
+Following the evaluation of synthetic text generation models,     We find that the quality of the TTS model probably does not
+we generated large-scale synthetic text corpora for three lan- matter beyond a certain threshold for the purpose of generating
+synthetic data. The Hausa ASR models trained on synthetic 4.3.2 Low Data Scenario: Dholuo and Chichewa
+data generated using YourTTS don’t outperform those trained
+on data generated by XTTS, even though the former model Dholuo and Chichewa are representative of the majority of
+outperforms the latter on both intelligibility and naturalness African languages that have the same or less speech data avail-
+(see results below).                                              able. As 19 and 34 hours, respectively, are not sufficient to train
+                                                                  well-functioning ASR models, we added increasing amounts of
+                                                                  synthetic data to increase the total training corpus. Therefore,
+                                                                  we would expect improvements in performance as the training
+4.3 ASR Model Performance with Synthetic corpus size increases.
+        Data                                                         For Dhuluo, the results depended on the test set (see Table 6).
+                                                                  On FLEURS, no amount of synthetic data did improve the
+4.3.1 Medium Data Scenario: Hausa                                 WER and improvements in CER were not statistically signif-
+                                                                  icant (e.g. the improvement 6.06 to 6.00 CER when adding
+Given that the total training corpus size is equal among the      77h  of synthetic data is well within the standard deviation of
+500h:0h, 100h:400h (1:4 real:synthetic) and 250h:250h (1:1        0.29  and 0.23 respectively). On CommonVoice, adding 19h of
+real:synthetic) models, we sought a constant or improving per-    synthetic  data for a 1:1 ratio improved performance from 30.64
+formance to show that real data can be substituted with synthetic ±  0.51  to 28.76 ± 0.46 WER and from 6.99 ± 0.22 to 6.09 ±
+data without performance loss, thereby implying that similarly    0.15  CER.   Adding further synthetic data did not yield further
+performing models can also be trained on less human data.         improvements.
+                                                                     In contrast, for Chichewa (see Table 7), we found consistent
+   While the performance differs between the evaluation
+                                                                  improvements when adding synthetic data. Adding 68 hours
+datasets, in general, replacing half of the human data with
+                                                                  of synthetic data for a 1:2 ratio between real and synthetic data
+synthetic data, i.e. a 250h:250h ratio, in model training yields
+                                                                  and adding 307h of synthetic data for a 1:9 ratio resulted in
+performance only marginally worse or even better than a model
+                                                                  the best performing models. On Zambezi Voice, the 1:2 ratio
+trained on 500h of real data (see Table 5). Especially mod-
+                                                                  yielded the best absolute performance of 18.54 ± 0.71 WER
+els trained with synthetic data created with XTTS perform
+                                                                  and 4.41 ± 0.38 CER although this is not statistically better
+marginally better. On the CommonVoice testdata, even a model
+                                                                  than the performance of a 1:9 ratio. Evaluation on the FLEURS
+trained on a 1:4 ratio performs better than the model trained on
+                                                                  test set confirmed these results, only that the 1:9 ratio exhibited
+500h of real data.
+                                                                  best absolute WER performance
+   We also tested whether these results might stem from model        Unfortunately, the available evaluation data did not allow an
+saturation at 100h or 250h of real data. However, the data analysis of performance by gender. For Dholuo, all speakers in
+ablation study indicated that this is not the case as the mod- the FLEURS and Common Voice evaluation sets are women.
+els still showed the same slight improvements as with adding For Chichewa, all speakers in the FLEURS evaluation set are
+real data. Usually, increasing the training corpus yields higher male, while Zambezi Voice does not provide gender metadata.
+performance, and we observed the same, with our full data
+model trained on all available data showing the best perfor-
+mance across most evaluation sets and metrics, albeit with only 4.3.3 Evaluation Challenges Due to Non-standardized
+minor improvements.                                                        Scripts and Potential Errors in Evaluation Data
+   We also evaluated performance by gender. Given that our         Spot checks of the errors by different models indicated that part
+synthetic speech data is exclusively male, this is of special      of the word error rate might be due to non-standardized scripts
+importance to ensure that we do not develop ASR models that        and diacritics in Hausa, Dholuo, and Chichewa, where differ-
+show gender bias and perform worse for female voices.              ent but equally legitimate ways of writing the same word are
+   We found that on average the fine-tuned models perform          counted as errors and where diacritics are not consistently used
+slightly worse for male voices than for female voices (see         or transcribed. This aligns with work on potential limitations
+the Appendix D for detailed results). On FLEURS, the mod-          of WER [Aksënova et al., 2021] and benchmarking for Indic
+els performed on average ∼ 9.67 percentage points WER and          languages [Watts et al., 2024].
+∼ 0.82 percentage points CER worse for men than for women.            Although a thorough analysis of this issue is beyond the
+Closer inspection of the Hausa FLEURS evaluation datasets          scope of this paper, we used the NeMo Speech Data Explorer
+showed that it only contained one male sample, probably ex-        [Bakhturina et al., 2021] to extract some of the unrecognized
+plaining these stark differences. NaijaVoices and Common           words with the highest frequency in our evaluation set transcrip-
+Voice therefore provide better gender-disaggregated evaluation.    tions. These are words present in the evaluation transcript, but
+The gender-disaggregated performance on the NaijaVoices test       which the ASR model always fails to transcribe correctly.
+and Common Voice test set showed an average difference in             Our first results created by native speakers evaluating se-
+WER/ CER is ∼ 1.82/ ∼ −0.17 and ∼ 1.29/ ∼ 0.57 percentage          lected errors from the various models indicate that we poten-
+points, respectively (positive numbers indicate worse perfor-      tially underestimate the ASR performance. Of 19 to 20 errors
+mance for male speakers).                                          per language evaluated, the evaluators labeled all 19 as no er-
+               Model                      Architecture                     Hausa                 Dholuo             Chichewa
+                                                                     Intell. Natural.       Intell. Natural.     Intell. Natural.
+               MMS                        VITS                        2.47        2.35         –         –        4.35       4.03
+               Original BibleTTS          VITS                        3.53        3.53         –         –          –          –
+               New BibleTTS               VITS                        3.00        2.89         –         –          –          –
+               XTTS                       Transformer-based           3.72        3.55       3.61      3.34       2.79       2.85
+               YourTTS                    VITS                        4.50        4.07       4.71      4.59       4.45       3.82
+
+    Table 4: Human evaluation of intelligibility and naturalness of different TTS models for Hausa, Dholuo and Chichewa.
+
+
+rors for Dholuo, 20 as no errors for Hausa (with 4 errors in the                for male voices or does not increase gender bias in ASR per-
+evaluation transcript), and 2 out of 20 as no errors for Chichewa.              formance, depending on the evaluation dataset and in spite of
+We present examples to illustrate challenges and potential short-               our synthetic data only including male voices. Further investi-
+comings of current evaluation datasets and metrics. Further                     gations also illustrated the challenges of working with human
+examples can be found in Appendix E. Those results also imply                   evaluators in low-resource languages where code-mixing and
+that comparisons of WER between languages are not robust,                       non-standardized scripts are common, as well as the limitations
+as those issues differ between languages in kind and number.                    and shortcomings of existing evaluation datasets and resulting
+Text normalization as a potential remedy is an ongoing field                    metrics.
+of research. However, some research has shown that current
+techniques might not be appropriate for low-resource languages
+with non-Latin scripts [Manohar et al., 2024].                                  5.1    Avenues for future research
+                                                                                Our research could show the utility of synthetic voice data in a
+4.3.4    Limitations                                                            controlled setting on commonly used evaluation sets. Future
+                                                                                research should further investigate the robustness of synthetic
+Our work is limited to the selected languages, and future re-                   data for use in practical applications. This might include inves-
+search would need to extend the language coverage of studies                    tigating the utility of multiple-speaker TTS and voice cloning
+on synthetic data for African languages. In addition, we could                  based on very small voice samples to create more diverse syn-
+only explore a certain set of parameters for our data genera-                   thetic data [Ogun et al., 2024, Yang et al., 2024]. This might
+tion pipeline and model training. As illustrated in the previous                allow for the creation of synthetic data for specific use cases
+sections, our results are also limited by potential issues in the               and speaker groups.
+evaluation datasets that we used, despite their common usage.
+                                                                                   Yang et al. [2024] show that text diversity plays a key role in
+Furthermore, we present our findings on challenges in human
+                                                                                the utility of synthetic voice data. Chen et al. [2024] and Finch
+evaluation for low-resource languages, which we think require
+                                                                                and Choi [2024] show the positive effects of synthetic text di-
+further investigation.
+                                                                                versity for LLM training and dialogue state tracking. Therefore,
+                                                                                future work should investigate methods and effectiveness of
+                                                                                increasing text diversity and options to target text generation to
+5       Conclusion and Future Work                                              specific domains and use cases (see Zhu et al. [2025] on how
+We investigated the creation of synthetic text and voice data                   to measure text diversity in synthetic data).
+for 10 African languages. Our results show that synthetic                          Our work illustrates the challenges in human evaluation.
+text generation with LLMs is feasible for various languages,                    Intercoder reliability can be low and should be monitored. Im-
+except for the lowest-resourced languages such as Kanuri or                     proved evaluation guidelines are likely needed to increase re-
+Kinande. We estimate that we created high-quality synthetic                     liability. We showed that unreliable text generation, e.g. in
+voice data for Hausa, Dholuo and Chichewa for less than 1%                      cases where LLMs create text in better-resourced languages
+the cost of human data19 , based on internal estimates of the                   like Hausa when prompted for very low-resource languages
+cost of real voice data. Our results show promising utility of                  like Kanuri, further aggravates intercoder reliability. Further
+the so-created synthetic voice data in complementing human                      work on synthetic text data would likely benefit from the inves-
+data when training ASR models. But our results also indicate                    tigation of which metrics are most suitable and indicative of
+that a minimum of human data is needed. For Hausa, we show                      downstream performance.
+that the use of synthetic data either worsens the performance                      The examples presented illustrate that beyond synthetic data,
+                                                                                ASR evaluation in low-resource languages requires further in-
+   19 These costs only include LLM API costs and GPU costs for TTS training
+                                                                                vestigation to handle non-standardized scripts, either through
+and data creation. Costs might be higher if data for TTS model training needs
+to be generated but likely will remain substantially lower. In addition, as a
+                                                                                semantic measures, measures robust to plurality in spellings
+minimum amount of real data is usually needed, this data might also serve as    or language-appropriate normalizers, and work on improved
+training data for the ASR model, although we did not explore this process.      evaluation datasets.
+                                           FLEURS                         NaijaVoices                     Common Voice
+ Real-to-synthetic data ratios
+                                     WER              CER              WER            CER               WER          CER
+
+ 500h constant training corpus size
+ 100h:400h XTTS                     28.58             10.64           24.57            6.26            17.95            3.73
+                                (28.63 ± 0.86)    (10.04 ± 0.47)   (24.57 ± 0.33)   (6.26 ± 0.12)   (17.94 ± 0.67)   (3.73 ± 0.16)
+ 100h:400h YourTTS                  29.85             11.57           27.33            7.11             19.8            4.16
+                                 (29.88 ± 0.9)     (11.64 ± 0.7)   (27.33 ± 0.34)   (7.11 ± 0.12)    (19.8 ± 0.68)   (4.16 ± 0.17)
+ 250h:250h XTTS                     26.17             9.01            22.91            5.84            18.69            3.67
+                                (26.23 ± 0.65)     (9.03 ± 0.42)   (22.92 ± 0.31)   (5.84 ± 0.17)   (18.68 ± 0.67)   (3.73 ± 0.16)
+ 250h:250h YourTTS                  27.02             10.47            23              5.75            18.73            3.64
+                                (27.03 ± 0.87)      (10.5 ± 0.7)    (22.99 ± 0.3)   (5.75 ± 0.11)   (18.74 ± 0.69)   (3.64 ± 0.16)
+
+ Real data ablation
+ 100h:0                             30.23             10.58           24.06            6.23            19.53            4.03
+                                 (30.25 ± 0.81)    (10.6 ± 0.54)   (24.07 ± 0.34)   (6.24 ± 0.12)   (19.52 ± 0.67)   (4.03 ± 0.16)
+ 250h:0                              27.8             10.21           23.01            5.75            19.04            3.76
+                                 (27.79 ± 0.78)   (10.19 ± 0.57)    (23.0 ± 0.31)   (5.75 ± 0.17)   (19.04 ± 0.67)   (3.76 ± 0.15)
+ 500h:0h                            26.91             9.64            22.49            5.71            17.91            3.60
+                                  (26.9 ± 0.67)    (9.63 ± 0.47)    (22.5 ± 0.34)   (5.72 ± 0.11)    (17.9 ± 0.67)   (3.61 ± 0.15)
+
+ Full data
+ 579h:450h XTTS                     25.73             8.96            22.43            5.74            18.16             3.44
+                                 (25.75 ± 0.63)    (8.97 ± 0.44)   (22.42 ± 0.33)   (5.74 ± 0.11)   (18.17 ± 0.67)   (3.44 ± 0.15)
+ 579h:993h YourTTS                  28.42             11.22           22.06            5.64            17.45            3.45
+                                 (28.47 ± 0.98)   (11.27 ± 0.79)    (22.06 ± 0.3)   (5.64 ± 0.12)   (17.42 ± 0.66)   (3.45 ± 0.15)
+
+Table 5: WER and CER for Wav2Vec-Bert 2.0 Hausa models trained on different ratios of real and synthetic data. In parentheses,
+we present bootstrapped mean and standard deviation WER and CER.
+
+
+  Lastly, further work should be undertaken to investigate attributed to the Foundation.
+other uses of synthetic data in African languages, including the
+development of (small) language models and N-gram language
+models to further improve ASR models.                            References
+                                                                 Nazmiye Abay, Yan Zhou, Murat Kantarcioglu, Bhavani Thu-
+6    Acknowledgements                                              raisingham, and Latanya Sweeney. Privacy preserving syn-
+                                                                   thetic data release using deep learning. In Joint European
+CLEAR Global is grateful for the support of the Gates Founda-      Conference on Machine Learning and Knowledge Discovery
+tion that enabled this work and the sub-award and partnership      in Databases, pages 510–526, 12 2018. ISBN 978-981-13-
+with Dimagi. The authors are indebted to Polly Harlow and Ar-      6048-0. doi: 10.1007/978-3-030-10925-7_31.
+isha Siddiqui, whose organizational skills we could not replace.
+We are also grateful to Daniel Wilson at XRI Global, Muham- Idris Abdulmumin, Michael Beukman, Jesujoba Alabi,
+mad Abdul-Mageed and his team at the University of British         Chris Chinenye Emezue, Everlyn Chimoto, Tosin Adewumi,
+Columbia, and Howard Lakougna at the Gates Foundation, who         Shamsuddeen Muhammad, Mofetoluwa Adeyemi, Oreen
+provided trusted partnership and valuable feedback. We thank      Yousuf, Sahib Singh, and Tajuddeen Gwadabe. Sepa-
+Alp Öktem at CLEAR Global for review and feedback and              rating grains from the chaff: Using data filtering to im-
+Joyce Nabende, Alvin Nahabwe, and the team at Makerere Uni-        prove multilingual translation for low-resourced African lan-
+versity for the close collaboration and exchange around their      guages. In Philipp Koehn, Loïc Barrault, Ondřej Bojar, Fethi
+related project on ASR in African languages, which informed        Bougares, Rajen Chatterjee, Marta R. Costa-jussà, Chris-
+and strengthened our work. Lastly, we would like to thank the      tian Federmann, Mark Fishel, Alexander Fraser, Markus
+evaluators from the TWB Community, without whom we could           Freitag, Yvette Graham, Roman Grundkiewicz, Paco Guz-
+not have implemented this research.                                man, Barry Haddow, Matthias Huck, Antonio Jimeno Yepes,
+   This work was supported by the Gates Foundation (Grant          Tom Kocmi, André Martins, Makoto Morishita, Christof
+number INV-076358). The conclusions and opinions expressed         Monz, Masaaki Nagata, Toshiaki Nakazawa, Matteo Ne-
+in this work are those of the authors alone and shall not be       gri, Aurélie Névéol, Mariana Neves, Martin Popel, Marco
+                                                    FLEURS                                     Common Voice
+ Real-to-synthetic data ratios
+                                       WER                       CER                    WER                     CER
+
+ 19h:0h                              26.92                     6.07                  30.65                    6.99
+                                   (26.92 ± 0.91)            (6.06 ± 0.29)         (30.64 ± 0.51)           (6.99 ± 0.22)
+ 19h:19h                             27.15                     6.43                  28.75                    6.10
+                                   (27.22 ± 0.83)            (6.45 ± 0.30)         (28.76 ± 0.46)           (6.09 ± 0.15)
+ 19h:38h                              29.4                     6.61                  29.25                    6.55
+                                    (29.4 ± 0.86)            (6.59 ± 0.30)         (29.27 ± 0.49)           (6.56 ± 0.21)
+ 19h:77h                             28.28                     6.01                  30.18                    6.69
+                                   (28.26 ± 0.73)            (6.00 ± 0.23)          (30.2 ± 0.50)           (6.69 ± 0.17)
+
+Table 6: WER and CER for Wav2Vec-Bert 2.0 Dholuo models trained on different ratios of real and synthetic data. In parentheses,
+we present bootstrapped mean and standard deviation WER and CER.
+
+                                                    FLEURS                                     Zambezi Voice
+ Real-to-synthetic data ratios
+                                       WER                       CER                    WER                     CER
+
+ 34h:0h                              35.38                     7.67                  19.76                    4.51
+                                   (35.39 ± 0.59)            (7.67 ± 0.40)         (19.76 ± 0.70)           (4.52 ± 0.40)
+ 34h:34h                             34.32                     7.56                  19.90                    4.57
+                                   (34.33 ± 0.59)            (7.55 ± 0.39)         (19.86 ± 0.74)           (4.56 ± 0.39)
+ 34h:68h                             33.39                     7.15                  18.53                    4.38
+                                    (33.4 ± 0.59)            (7.15 ± 0.36)         (18.54 ± 0.71)           (4.41 ± 0.38)
+ 34h:102h                            34.10                     7.42                  20.28                    4.74
+                                    (34.1 ± 0.61)            (7.43 ± 0.41)          (20.3 ± 0.76)           (4.75 ± 0.40)
+ 34h:136h                            34.72                     7.65                  21.20                    4.96
+                                   (34.71 ± 0.59)            (7.65 ± 0.40)         (21.21 ± 0.72)           (4.97 ± 0.39)
+ 34h:307h                            32.95                     7.27                  18.69                    4.46
+                                   (32.95 ± 0.61)            (7.25 ± 0.38)         (18.71 ± 0.70)           (4.48 ± 0.38)
+
+Table 7: WER and CER for Wav2Vec-Bert 2.0 Chichewa models trained on different ratios of real and synthetic data. In
+parentheses, we present bootstrapped mean and standard deviation WER and CER.
+
+
+  Turchi, and Marcos Zampieri, editors, Proceedings of the    evaluation dataset for topic classification in 200+ languages
+  Seventh Conference on Machine Translation (WMT), pages      and dialects, 2024. URL https://arxiv.org/abs/2309
+  1001–1014, Abu Dhabi, United Arab Emirates (Hybrid), De-    .07445.
+  cember 2022. Association for Computational Linguistics.
+  URL https://aclanthology.org/2022.wmt-1.98/.              Uchechukwu Ajuzieogu. Ethical Data Augmentation Tech-
+                                                              niques for Low-Resource Language AI: A Framework for
+Idris Abdulmumin, Sthembiso Mkhwanazi, Mahlatse Mbooi,       African Languages. PhD thesis, University of Nigera, 07
+  Shamsuddeen Hassan Muhammad, Ibrahim Said Ahmad,            2023.
+  Neo Putini, Miehleketo Mathebula, Matimba Shingange,
+  Tajuddeen Gwadabe, and Vukosi Marivate. Correcting FLO- Alëna Aksënova, Daan van Esch, James Flynn, and Pavel Go-
+  RES evaluation dataset for four African languages. In       lik. How might we create better benchmarks for speech
+  Barry Haddow, Tom Kocmi, Philipp Koehn, and Christof        recognition? In Kenneth Church, Mark Liberman, and
+  Monz, editors, Proceedings of the Ninth Conference on Ma-   Valia Kordoni, editors, Proceedings of the 1st Workshop
+  chine Translation, pages 570–578, Miami, Florida, USA,      on Benchmarking: Past, Present and Future, pages 22–
+  November 2024. Association for Computational Linguis-       34, Online, August 2021. Association for Computational
+  tics. doi: 10.18653/v1/2024.wmt-1.44. URL https:            Linguistics. doi: 10.18653/v1/2021.bppf- 1.4. URL
+  //aclanthology.org/2024.wmt-1.44/.                          https://aclanthology.org/2021.bppf-1.4/.
+
+David Ifeoluwa Adelani, Hannah Liu, Xiaoyu Shen, Nikita          Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler,
+  Vassilyev, Jesujoba O. Alabi, Yanke Mao, Haonan Gao, and         Josh Meyer, Michael Henretty, Reuben Morais, Lindsay
+  Annie En-Shiun Lee. Sib-200: A simple, inclusive, and big        Saunders, Francis Tyers, and Gregor Weber. Common voice:
+Language   Evaluation transcript      Model output                Evaluator assessment        Evaluator comments
+
+Hausa      sautin dala da wasan       sautin dala da wasan        No error                    The only difference is the
+           haske na daya daga cikin   haske na ,daya daga cikin                               use of special Hausa char-
+           abubuwa masu dadi a        abubuwa masu dad, i a                                   acters.
+           fanni kananan yara         fanni ,kananan yara
+
+Hausa      za’a yi mata aiki a        za a yi mata aiki a         Error in evaluation tran-   Grammatically, the cor-
+           kwak, walwa
+           ,                          kwak, walwa
+                                      ,                           script                      rect form is ’za a’ not
+                                                                                              ’za’a’ However, many
+                                                                                              people are using ’za’a’.
+
+Hausa      mallam aminu dan ka-       malam aminu ,dan kasuwa     Error in original tran-     Model output is the cor-
+           suwa ne ’à’ kasuwan kure   ne a kasuwan kure           script (see Abdulminim et   rect version. There is no
+                                                                  al. 2024 for known errors   à in Hausa writing style
+                                                                  in FLORES)                  that we physically see and
+                                                                                              read.
+
+Dholuo     otho sa adek okinyi        otho saa adek okinyi        No error                    No error, we either say
+                                                                                              ’sa’ or ’saa’.
+
+Dholuo     pesa jaduong ile           pesa jaduong’ ile           No error                    Optional final apostro-
+                                                                                              phe.
+
+Chichewa   kujambula makanema         kujambula makanema          Errors in both original     Evaluation transcrip-
+           kwabweletsa        zofu-   kwabweretsa       zofu-     transcript and model out-   tion: Milisecond should
+           nikira     pakumasulira    nikira    pakumasulira      put                         be    transliterated    to
+           kwa         mawonedwe      kwa          maonedwe                                   Millisekondi.      Model
+           ang’onoang’ono      ofo-   ang’onoang’ono     ofo-                                 Output: milceand is
+           tokoza       chinachake    tokoza      chinachake                                  a wrong spelling of
+           kuyenda kwa nkhope         kuyenda kwa nkhope                                      millisecond, which is
+           komwe kumatha kutenga      komwe kumatha kutenga                                   normally transliterated as
+           kanthawi        kochepa    kanthawi       kochepa                                  milisekondi.
+           kwambiri zedi monga ma     kwambiri zedi monga
+           millisecond ochepa         milceand ochepa
+
+Chichewa   ku barcelena chiyankhulo   ku barcelona chiyankhulo    Errors in both original     Evaluation transcrip-
+           chovomelezeka        ndi   chovomelezeka         ndi   transcript and model out-   tion: ndi should not be
+           catalan ndichi sipanishi   catalan ndi chi spanishi    put                         combined with chi but
+           theka la anthu amakonda    thekalathu    amakonda                                  rather goes together with
+           kuyakhula catalan ambiri   kuyankhula        catalan                               the name of the language
+           amachimvetsesa ndipo       ambiri amachimvetsetsa                                  to read: chisipanishi. Chi
+           pafupifupi onse amamva     ndipo pafupifupi onse                                   and sipanishi should be
+           ndikudziwa chi sipanishi   amava ndikudziwa chi                                    written conjunctively.
+                                      spanishi                                                Model Output: Chi and
+                                                                                              sipanishi should be writ-
+                                                                                              ten conjunctively.
+
+               Table 8: Human evaluation of ASR model errors across Hausa, Dholuo, and Chichewa.
+  A massively-multilingual speech corpus. In Nicoletta Cal- Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera
+  zolari, Frédéric Béchet, Philippe Blache, Khalid Choukri,       Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and
+  Christopher Cieri, Thierry Declerck, Sara Goggi, Hitoshi        Ankur Bapna. Fleurs: Few-shot learning evaluation of
+  Isahara, Bente Maegaard, Joseph Mariani, Hélène Mazo,           universal representations of speech, 2022. URL https:
+  Asuncion Moreno, Jan Odijk, and Stelios Piperidis, editors,     //arxiv.org/abs/2205.12446.
+  Proceedings of the Twelfth Language Resources and Evalua-
+  tion Conference, pages 4218–4222, Marseille, France, May Anna Dixon. Talk at openai devday 2024, community spotlight:
+  2020. European Language Resources Association. ISBN             Dimagi. https://www.youtube.com/watch?v=Cj4MU_
+  979-10-95546-34-4. URL https://aclanthology.org                 CJhwU,   2024. Accessed: May 2025.
+  /2020.lrec-1.520/.                                            Bradley Efron. Bootstrap methods: Another look at the jack-
+                                                                  knife. In Samuel Kotz and Norman L. Johnson, editors,
+Evelina Bakhturina, Vitaly Lavrukhin, and Boris Ginsburg. A
+                                                                  Breakthroughs in Statistics: Methodology and Distribution,
+  toolbox for construction and analysis of speech datasets. In
+                                                                  pages 569–593. Springer New York, New York, NY, 1992.
+  Thirty-fifth Conference on Neural Information Processing
+                                                                  ISBN 978-1-4612-4380-9. doi: 10.1007/978-1-4612-438
+  Systems Datasets and Benchmarks Track (Round 2), 2021.
+                                                                  0-9_41. URL https://doi.org/10.1007/978-1-461
+  URL https://openreview.net/forum?id=oJ0oHQtA
+                                                                  2-4380-9_41.
+  ld.
+                                                                Bradley Efron and Robert J. Tibshirani. An Introduction
+Edresson Casanova, Julian Weber, Christopher Shulby, Ar-          to the Bootstrap. Chapman and Hall/CRC, 1994. ISBN
+  naldo Candido Junior, Eren Gölge, and Moacir Antonelli          9780412042317. doi: 10.1201/9780429246593.
+  Ponti. Yourtts: Towards zero-shot multi-speaker tts and zero-
+  shot voice conversion for everyone, 2023. URL https: Chris Emezue, NaijaVoices Community, Busayo Awobade,
+  //arxiv.org/abs/2112.02418.                                     Abraham Owodunni, Handel Emezue, Gloria Monica To-
+                                                                  bechukwu Emezue, Nefertiti Nneoma Emezue, Sewade
+Edresson Casanova, Kelly Davis, Eren Gölge, Görkem Gök-           Ogun, Bunmi Akinremi, David Ifeoluwa Adelani, and Chris
+  nar, Iulian Gulea, Logan Hart, Aya Aljafari, Joshua Meyer,      Pal. The naijavoices dataset: Cultivating large-scale, high-
+  Reuben Morais, Samuel Olayemi, and Julian Weber. Xtts: a        quality, culturally-rich speech data for african languages,
+  massively multilingual zero-shot text-to-speech model, 2024.    2025. URL https://arxiv.org/abs/2505.20564.
+  URL https://arxiv.org/abs/2406.04904.
+                                                                James D. Finch and Jinho D. Choi. Diverse and effective
+Hao Chen, Abdul Waheed, Xiang Li, Yidong Wang, Jindong            synthetic data generation for adaptable zero-shot dialogue
+  Wang, Bhiksha Raj, and Marah I. Abdin. On the diversity         state tracking. In Yaser Al-Onaizan, Mohit Bansal, and
+  of synthetic data and its impact on training large language     Yun-Nung Chen, editors, Findings of the Association for
+  models, 2024. URL https://arxiv.org/abs/2410.152                Computational Linguistics: EMNLP 2024, pages 12527–
+  26.                                                             12544, Miami, Florida, USA, November 2024. Association
+                                                                  for Computational Linguistics. doi: 10.18653/v1/2024.findi
+Seamless Communication, Loïc Barrault, Yu-An Chung, Mar-          ngs-emnlp.731. URL https://aclanthology.org/202
+  iano Coria Meglioli, David Dale, Ning Dong, Mark Dup-           4.findings-emnlp.731/.
+  penthaler, Paul-Ambroise Duquenne, Brian Ellis, Hady Elsa-
+  har, Justin Haaheim, John Hoffman, Min-Jae Hwang, Hiro- Fabrizio Gilardi, Meysam Alizadeh, and Maël Kubli. Chatgpt
+  fumi Inaguma, Christopher Klaiber, Ilia Kulikov, Pengwei Li,    outperforms crowd workers for text-annotation tasks. Pro-
+  Daniel Licht, Jean Maillard, Ruslan Mavlyutov, Alice Rako-      ceedings of the National Academy of Sciences, 120(30), July
+  toarison, Kaushik Ram Sadagopan, Abinesh Ramakrishnan,          2023. ISSN 1091-6490. doi: 10.1073/pnas.2305016120.
+  Tuan Tran, Guillaume Wenzek, Yilin Yang, Ethan Ye, Ivan         URL http://dx.doi.org/10.1073/pnas.23050161
+  Evtimov, Pierre Fernandez, Cynthia Gao, Prangthip Hansanti,     20.
+  Elahe Kalbassi, Amanda Kallet, Artyom Kozhevnikov,
+  Gabriel Mejia Gonzalez, Robin San Roman, Christophe Global Bible Initiative. Open.bible translation corpus [data set].
+  Touret, Corinne Wong, Carleigh Wood, Bokai Yu, Pierre           https://open.bible, n.d. Accessed May 2025.
+  Andrews, Can Balioglu, Peng-Jen Chen, Marta R. Costa- Ramazan Gokay and Hulya Yalcin. Improving low resource
+  jussà, Maha Elbayad, Hongyu Gong, Francisco Guzmán,             turkish speech recognition with data augmentation and tts.
+  Kevin Heffernan, Somya Jain, Justine Kao, Ann Lee, Xu-          In 2019 16th International Multi-Conference on Systems,
+  tai Ma, Alex Mourachko, Benjamin Peloquin, Juan Pino,           Signals and Devices (SSD), pages 357–360, 2019. doi: 10.1
+  Sravya Popuri, Christophe Ropers, Safiyyah Saleem, Holger       109/SSD.2019.8893184.
+  Schwenk, Anna Sun, Paden Tomasello, Changhan Wang,
+  Jeff Wang, Skyler Wang, and Mary Williamson. Seamless: Ting-Yao Hu, Mohammadreza Armandpour, Ashish Shrivas-
+  Multilingual expressive and streaming speech translation,       tava, Jen-Hao Rick Chang, Hema Koppula, and Oncel Tuzel.
+  2023. URL https://arxiv.org/abs/2312.05187.                     Synt++: Utilizing imperfect synthetic data to improve speech
+  recognition, 2021. URL https://arxiv.org/abs/2110                   Abdul-Mageed. JAWAHER: A multidialectal dataset of Ara-
+  .11479.                                                             bic proverbs for LLM benchmarking. In Luis Chiruzzo,
+                                                                      Alan Ritter, and Lu Wang, editors, Proceedings of the 2025
+Zhuangqun Huang, Gil Keren, Ziran Jiang, Shashank Jain,               Conference of the Nations of the Americas Chapter of the
+  David Goss-Grubbs, Nelson Cheng, Farnaz Abtahi, Duc                 Association for Computational Linguistics: Human Lan-
+  Le, David Zhang, Antony D’Avirro, Ethan Campbell-Taylor,            guage Technologies (Volume 1: Long Papers), pages 12320–
+  Jessie Salas, Irina-Elena Veliche, and Xi Chen. Text genera-        12341, Albuquerque, New Mexico, April 2025. Association
+  tion with speech synthesis for asr data augmentation, 2023.         for Computational Linguistics. ISBN 979-8-89176-189-6.
+  URL https://arxiv.org/abs/2305.16333.                               URL https://aclanthology.org/2025.naacl-long.
+Pratik Joshi, Sebastin Santy, Amar Budhiraja, Kalika Bali,            613/.
+  and Monojit Choudhury. The state and fate of linguistic Kavya Manohar, Leena G Pillai, and Elizabeth Sherly. What is
+  diversity and inclusion in the nlp world, 2021. URL https:           lost in normalization? exploring pitfalls in multilingual asr
+  //arxiv.org/abs/2004.09095.                                          model evaluations, 2024. URL https://arxiv.org/abs/
+                                                                       2409.02449.
+Philipp Koehn. Statistical significance tests for machine trans-
+  lation evaluation. In Dekang Lin and Dekai Wu, editors, Josh Meyer, David Ifeoluwa Adelani, Edresson Casanova, Alp
+  Proceedings of the 2004 Conference on Empirical Methods              Öktem, Daniel Whitenack Julian Weber, Salomon Kabongo,
+  in Natural Language Processing, pages 388–395, Barcelona,            Elizabeth Salesky, Iroro Orife, Colin Leong, Perez Ogayo,
+  Spain, July 2004. Association for Computational Linguistics.         Chris Emezue, Jonathan Mukiibi, Salomey Osei, Apelete Ag-
+  URL https://aclanthology.org/W04-3250/.                              bolo, Victor Akinode, Bernard Opoku, Samuel Olanrewaju,
+                                                                       Jesujoba Alabi, and Shamsuddeen Muhammad. Bibletts: a
+Tai K Koo and Mae Y Li. A guideline of selecting and report-
+                                                                       large, high-fidelity, multilingual, and uniquely african speech
+  ing intraclass correlation coefficients for reliability research.
+                                                                       corpus, 2022. URL https://arxiv.org/abs/2207.035
+  Journal of Chiropractic Medicine, 15(2):155–163, June 2016.
+                                                                       46.
+  doi: 10.1016/j.jcm.2016.02.012. Erratum in: J Chiropr Med.
+  2017 Dec;16(4):346. doi: 10.1016/j.jcm.2017.10.001.               Yasmin Moslem. Leveraging synthetic audio data for end-to-
+                                                                       end low-resource speech translation, 2024. URL https:
+Julia Kreutzer, Isaac Caswell, Lisa Wang, Ahsan Wahab, Daan
+                                                                       //arxiv.org/abs/2406.17363.
+  van Esch, Nasanbayar Ulzii-Orshikh, Allahsera Tapo, Nis-
+  hant Subramani, Artem Sokolov, Claytone Sikasote, Monang Mozilla Foundation. Common voice dataset version 17.0 [data
+  Setyawan, Supheakmungkol Sarin, Sokhar Samb, Benoît                  set]. https://commonvoice.mozilla.org/en/datas
+  Sagot, Clara Rivera, Annette Rios, Isabel Papadimitriou,             ets, 2024a. Accessed May 2025.
+  Salomey Osei, Pedro Ortiz Suarez, Iroro Orife, Kelechi
+  Ogueji, Andre Niyongabo Rubungo, Toan Q. Nguyen, Math- Mozilla Foundation. Common voice dataset version 19.0 [data
+  ias Müller, André Müller, Shamsuddeen Hassan Muham-                  set]. https://commonvoice.mozilla.org/en/datas
+  mad, Nanda Muhammad, Ayanda Mnyakeni, Jamshidbek                     ets,  2024b. Accessed May 2025.
+  Mirzakhalov, Tapiwanashe Matangira, Colin Leong, Nze
+                                                                    Mozilla Foundation. Common voice dataset version 21.0 [data
+  Lawson, Sneha Kudugunta, Yacine Jernite, Mathias Jenny,
+                                                                       set]. https://commonvoice.mozilla.org/en/datas
+  Orhan Firat, Bonaventure F. P. Dossou, Sakhile Dlamini,
+                                                                       ets, 2025. Accessed May 2025.
+  Nisansa de Silva, Sakine Çabuk Ballı, Stella Biderman,
+  Alessia Battisti, Ahmed Baruwa, Ankur Bapna, Pallavi Bal- Sewade Ogun, Abraham T. Owodunni, Tobi Olatunji, Eniola
+  jekar, Israel Abebe Azime, Ayodele Awokoya, Duygu Ata-               Alese, Babatunde Oladimeji, Tejumade Afonja, Kayode Olal-
+  man, Orevaoghene Ahia, Oghenefego Ahia, Sweta Agrawal,               eye, Naome A. Etori, and Tosin Adewumi. 1000 african
+  and Mofetoluwa Adeyemi. Quality at a glance: An audit                voices: Advancing inclusive multi-speaker multi-accent
+  of web-crawled multilingual datasets. Transactions of the            speech synthesis, 2024. URL https://arxiv.org/ab
+  Association for Computational Linguistics, 10:50–72, 01              s/2406.11727.
+  2022. ISSN 2307-387X. doi: 10.1162/tacl_a_00447. URL
+  https://doi.org/10.1162/tacl_a_00447.                             Frederico S. Oliveira, Edresson Casanova, Arnaldo Cândido
+                                                                       Júnior, Anderson S. Soares, and Arlindo R. Galvão Filho.
+Ruibo Liu, Jerry Wei, Fangyu Liu, Chenglei Si, Yanzhe Zhang,           Cml-tts a multilingual dataset for speech synthesis in low-
+  Jinmeng Rao, Steven Zheng, Daiyi Peng, Diyi Yang, Denny              resource languages, 2023. URL https://arxiv.org/ab
+  Zhou, and Andrew M. Dai. Best practices and lessons learned          s/2306.10097.
+  on synthetic data, 2024. URL https://arxiv.org/abs/
+  2404.07503.                                                       Iroro Orife, Julia Kreutzer, Blessing Sibanda, Daniel White-
+                                                                       nack, Kathleen Siminyu, Laura Martinus, Jamiil Toure Ali,
+Samar Mohamed Magdy, Sang Yun Kwon, Fakhraddin Alwa-                   Jade Abbott, Vukosi Marivate, Salomon Kabongo, Musie
+  jih, Safaa Taher Abdelfadil, Shady Shehata, and Muhammad             Meressa, Espoir Murhabazi, Orevaoghene Ahia, Elan van
+  Biljon, Arshath Ramkilowan, Adewale Akinfaderin, Alp Ök- C. Sikasote, K. Siaminwe, S. Mwape, B. Zulu, M. Phiri,
+  tem, Wole Akin, Ghollah Kioko, Kevin Degila, Herman Kam-      M. Phiri, D. Zulu, M. Nyirenda, and A. Anastasopoulos.
+  per, Bonaventure Dossou, Chris Emezue, Kelechi Ogueji,        Zambezi voice: A multilingual speech corpus for zambian
+  and Abdallah Bashir. Masakhane – machine translation for      languages. In Proceedings of Interspeech 2023, pages 3984–
+  africa, 2020. URL https://arxiv.org/abs/2003.115              3988, 2023. doi: 10.21437/Interspeech.2023-1979.
+  29.
+                                                              Shivalika Singh, Angelika Romanou, Clémentine Fourrier,
+Salsabila Zahirah Pranida, Rifo Ahmad Genadi, and Fajri Koto.   David I. Adelani, Jian Gang Ngui, Daniel Vila-Suero, Peerat
+  Synthetic data generation for culturally nuanced common-      Limkonchotiwat, Kelly Marchisio, Wei Qi Leong, Yosephine
+  sense reasoning in low-resource languages, 2025. URL          Susanto, Raymond Ng, Shayne Longpre, Wei-Yin Ko, Se-
+  https://arxiv.org/abs/2502.12932.                             bastian Ruder, Madeline Smith, Antoine Bosselut, Alice Oh,
+                                                                Andre F. T. Martins, Leshem Choshen, Daphne Ippolito,
+Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello,      Enzo Ferrante, Marzieh Fadaee, Beyza Ermis, and Sara
+  Arun Babu, Sayani Kundu, Ali Elkahky, Zhaoheng Ni,            Hooker. Global mmlu: Understanding and addressing cul-
+  Apoorv Vyas, Maryam Fazel-Zarandi, Alexei Baevski, Yossi      tural and linguistic biases in multilingual evaluation, 2025.
+  Adi, Xiaohui Zhang, Wei-Ning Hsu, Alexis Conneau, and         URL https://arxiv.org/abs/2412.03304.
+  Michael Auli. Scaling speech technology to 1,000+ lan-
+  guages, 2023. URL https://arxiv.org/abs/2305.135 Pablo Villalobos, Anson Ho, Jaime Sevilla, Tamay Besiroglu,
+  16.                                                           Lennart Heim, and Marius Hobbhahn. Will we run out of
+                                                                data? limits of llm scaling based on human-generated data,
+Rifki Afina Putri, Faiz Ghifari Haznitrama, Dea Adhista, and    2024. URL https://arxiv.org/abs/2211.04325.
+  Alice Oh. Can llm generate culturally relevant commonsense
+  qa data? case study in indonesian and sundanese, 2024. URL Gary Wang, Andrew Rosenberg, Zhehuai Chen, Yu Zhang,
+  https://arxiv.org/abs/2402.17302.                             Bhuvana Ramabhadran, Yonghui Wu, and Pedro Moreno.
+                                                                Improving speech recognition using consistent predictions
+Osvaldo Luamba Quinjica and David Ifeoluwa Adelani. An-         on synthesized speech. In ICASSP 2020 - 2020 IEEE
+  gofa: Leveraging ofa embedding initialization and synthetic   International Conference on Acoustics, Speech and Sig-
+  data for angolan language model, 2024. URL https:             nal Processing (ICASSP), pages 7029–7033, 2020. doi:
+  //arxiv.org/abs/2404.02534.                                   10.1109/ICASSP40776.2020.9053831.
+Abhinav Sukumar Rao, Aditi Khandelwal, Kumar Tanmay, Ze Wang, Zekun Wu, Jeremy Zhang, Xin Guan, Navya Jain,
+  Utkarsh Agarwal, and Monojit Choudhury. Ethical reasoning   Skylar Lu, Saloni Gupta, and Adriano Koshiyama. Bias
+  over moral alignment: A case and framework for in-context   amplification: Large language models as increasingly biased
+  ethical policies in LLMs. In Houda Bouamor, Juan Pino, and  media, 2025. URL https://arxiv.org/abs/2410.152
+  Kalika Bali, editors, Findings of the Association for Com-  34.
+  putational Linguistics: EMNLP 2023, pages 13370–13388,
+  Singapore, December 2023. Association for Computational Ishaan Watts, Varun Gumma, Aditya Yadavalli, Vivek Seshadri,
+  Linguistics. doi: 10.18653/v1/2023.findings-emnlp.892.      Manohar Swaminathan, and Sunayana Sitaram. Pariksha: A
+  URL https://aclanthology.org/2023.findings-e                large-scale investigation of human-llm evaluator agreement
+  mnlp.892/.                                                  on multilingual and multi-cultural data, 2024. URL https:
+                                                              //arxiv.org/abs/2406.15053.
+Sebastian Raschka. Model evaluation, model selection, and
+  algorithm selection in machine learning, 2020. URL https: Sierra Wyllie, Ilia Shumailov, and Nicolas Papernot. Fairness
+  //arxiv.org/abs/1811.12808.                                 feedback loops: Training on synthetic data amplifies bias,
+                                                              2024. URL https://arxiv.org/abs/2403.07857.
+Mohamed El Amine Seddik, Suei-Wen Chen, Soufiane Hayou,
+  Pierre Youssef, and Merouane Debbah. How bad is training Jin Xu, Xu Tan, Yi Ren, Tao Qin, Jian Li, Sheng Zhao, and Tie-
+  on synthetic data? a statistical analysis of language model Yan Liu. Lrspeech: Extremely low-resource speech synthesis
+  collapse, 2024. URL https://arxiv.org/abs/2404.0            and recognition, 2020. URL https://arxiv.org/abs/
+  5090.                                                       2008.03687.
+Patrick E. Shrout and Joseph L. Fleiss. Intraclass correlations: Xiaohan Xu, Ming Li, Chongyang Tao, Tao Shen, Reynold
+   uses in assessing rater reliability. Psychological Bulletin, 86 Cheng, Jinyang Li, Can Xu, Dacheng Tao, and Tianyi Zhou.
+   (2):420–428, 1979. doi: 10.1037//0033-2909.86.2.420.            A survey on knowledge distillation of large language models,
+                                                                   2024. URL https://arxiv.org/abs/2402.13116.
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal,
+   Nicolas Papernot, and Ross Anderson. The curse of recur- Shaofei Xue, Jian Tang, and Yazhu Liu. Improving speech
+   sion: Training on generated data makes models forget, 2024.     recognition with augmented synthesized data and conditional
+   URL https://arxiv.org/abs/2305.17493.                           model training. In 2022 13th International Symposium on
+  Chinese Spoken Language Processing (ISCSLP), pages 443–
+  447, 2022. doi: 10.1109/ISCSLP57327.2022.10037977.
+Guanrou Yang, Fan Yu, Ziyang Ma, Zhihao Du, Zhifu Gao,
+  Shiliang Zhang, and Xie Chen. Enhancing low-resource asr
+  through versatile tts: Bridging the data gap, 2024. URL
+  https://arxiv.org/abs/2410.16726.
+Yuchang Zhu, Huizhe Zhang, Bingzhe Wu, Jintang Li, Zibin
+  Zheng, Peilin Zhao, Liang Chen, and Yatao Bian. Measuring
+  diversity in synthetic datasets, 2025. URL https://arxiv.
+  org/abs/2502.08512.
+Appendix A Synthetic text generation language evaluation summary statistics
+
+
+Language   Model                Readability &        Grammatical         Real Words [0,1]   Notable Error [0,1]   Adequacy &
+                                Naturalness [1..7]   Correctness [0,1]                                            Accuracy [1..7]
+
+           Claude 3.5 Sonnet    6.08 ± 1.18          0.82 ± 0.38         0.82 ± 0.38        0.21 ± 0.41           5.83 ± 1.41
+           Claude 3.7 Sonnet    5.80 ± 1.26          0.78 ± 0.41         0.78 ± 0.42        0.25 ± 0.43           5.63 ± 1.43
+Bambara
+           GPT-4o               3.72 ± 2.08          0.20 ± 0.40         0.31 ± 0.46        0.87 ± 0.34           2.54 ± 1.34
+           GPT-4.5              3.95 ± 1.84          0.24 ± 0.43         0.43 ± 0.50        0.78 ± 0.41           2.85 ± 1.40
+
+           Claude 3.5 Sonnet    5.88 ± 1.05          0.75 ± 0.43         0.87 ± 0.33        0.13 ± 0.33           4.62 ± 1.81
+           Claude 3.5 Sonnet*   5.20 ± 1.77          0.67 ± 0.47         0.92 ± 0.28        0.27 ± 0.44           4.91 ± 1.62
+Chichewa
+           GPT-4o               5.73 ± 1.11          0.76 ± 0.43         0.91 ± 0.29        0.19 ± 0.40           4.54 ± 1.66
+           O1                   5.00 ± 1.72          0.59 ± 0.49         0.84 ± 0.37        0.25 ± 0.44           4.02 ± 1.62
+
+           Claude 3.5 Sonnet    5.14 ± 1.26          0.38 ± 0.49         0.47 ± 0.50        0.63 ± 0.48           5.07 ± 1.39
+Hausa
+           GPT-4o               5.67 ± 0.94          0.59 ± 0.49         0.64 ± 0.48        0.42 ± 0.49           5.63 ± 1.03
+
+           Claude 3.5 Sonnet    2.67 ± 1.64          0.02 ± 0.14         0.14 ± 0.34        0.58 ± 0.49           1.38 ± 0.98
+           Claude 3.7 Sonnet    1.18 ± 0.57          0.00 ± 0.00         0.00 ± 0.07        1.00 ± 0.00           1.33 ± 0.64
+Kanuri     GPT-4o               1.55 ± 0.70          0.02 ± 0.14         0.00 ± 0.00        0.51 ± 0.50           1.40 ± 1.39
+           GPT-4.5              2.02 ± 2.10          0.11 ± 0.32         0.11 ± 0.32        0.91 ± 0.29           2.03 ± 2.00
+           O1                   1.51 ± 0.64          0.00 ± 0.00         0.00 ± 0.00        0.51 ± 0.50           1.03 ± 0.30
+
+           Claude 3.5 Sonnet    5.91 ± 1.42          0.78 ± 0.42         0.94 ± 0.24        0.48 ± 0.50           5.82 ± 1.48
+Dholuo     GPT-4o               3.45 ± 2.01          0.15 ± 0.36         0.85 ± 0.36        0.91 ± 0.29           3.22 ± 2.01
+           O1                   3.64 ± 2.09          0.22 ± 0.42         0.80 ± 0.40        0.87 ± 0.34           3.23 ± 1.99
+Language          Model               Readability &        Grammatical         Real Words [0,1]   Notable Error [0,1]   Adequacy &
+                                      Naturalness [1..7]   Correctness [0,1]                                            Accuracy [1..7]
+
+                  Claude 3.5 Sonnet   3.61 ± 1.77          0.26 ± 0.44         0.31 ± 0.46        0.79 ± 0.41           2.99 ± 1.73
+                  Claude 3.7 Sonnet   3.38 ± 1.61          0.22 ± 0.41         0.28 ± 0.45        0.79 ± 0.41           2.86 ± 1.57
+Kinande
+                  GPT-4o              1.77 ± 0.96          0.01 ± 0.10         0.01 ± 0.10        0.98 ± 0.14           1.58 ± 0.94
+                  GPT-4.5             2.51 ± 1.31          0.08 ± 0.26         0.10 ± 0.30        0.90 ± 0.30           2.16 ± 1.27
+
+                  Claude 3.5 Sonnet   6.06 ± 1.28          0.485 ± 0.50        0.94 ± 0.24        0.33 ± 0.47           6.37 ± 1.03
+Northern Somali   GPT-4o              6.03 ± 1.35          0.78 ± 0.41         0.97 ± 0.17        0.19 ± 0.39           6.50 ± 0.97
+                  O1                  5.97 ± 1.43          0.47 ± 0.50         0.95 ± 0.23        0.30 ± 0.46           6.33 ± 1.06
+
+                  Claude 3.5 Sonnet   5.53 ± 1.50          0.62 ± 0.49         0.71 ± 0.45        0.54 ± 0.50           5.18 ± 1.91
+                  Claude 3.7 Sonnet   5.49 ± 1.51          0.40 ± 0.49         0.52 ± 0.50        0.62 ± 0.48           4.74 ± 1.94
+Twi
+                  GPT-4o              4.67 ± 1.81          0.49 ± 0.50         0.81 ± 0.39        0.71 ± 0.45           4.10 ± 2.04
+                  O1                  4.35 ± 1.91          0.38 ± 0.49         0.63 ± 0.48        0.73 ± 0.44           3.87 ± 2.11
+
+                  Claude 3.5 Sonnet   5.77 ± 0.93          0.93 ± 0.25         0.66 ± 0.47        0.31 ± 0.46           5.97 ± 1.35
+Wolof             GPT-4o              5.04 ± 1.54          0.97 ± 0.17         0.82 ± 0.39        0.65 ± 0.48           4.94 ± 1.77
+                  O1                  5.04 ± 1.41          0.97 ± 0.18         0.72 ± 0.45        0.25 ± 0.43           4.96 ± 1.66
+
+                  Claude 3.5 Sonnet   6.14 ± 0.86          0.93 ± 0.26         0.96 ± 0.19        0.25 ± 0.43           5.92 ± 1.16
+Yoruba            GPT-4o              5.59 ± 1.37          0.68 ± 0.47         0.97 ± 0.18        0.46 ± 0.50           5.54 ± 1.43
+                  O1                  5.35 ± 1.38          0.71 ± 0.46         0.90 ± 0.30        0.54 ± 0.50           5.26 ± 1.51
+Appendix B           Synthetic Kanuri text inter-rater reliability analysis
+
+   This appendix analyzes inter-rater reliability for 400 sen-
+tences generated in Kanuri using the methodology described in
+Section 3.1. The corpus is sourced equally from four LLMs:
+Claude 3.5 Sonnet, Claude 3.7 Sonnet, GPT-4o and GPT-4.5.
+Ten native-speaking linguists performed a blind evaluation of
+the 400 randomly shuffled sentences on three metrics meant
+to capture language quality in the target language: readability
+and naturalness of the sentence, grammatical correctness and
+all words being from the target language. For this analysis, we
+focus on the readability and naturalness metric which evaluates
+how natural and culturally appropriate the sentence is in the
+target language, rated on a scale of [1–7].
+   Linguists in low-resource languages are possibly the most
+critical and limited resource for this project, motivating this
+analysis to determine the minimum number of linguists and                                    (a)
+sentences needed for reliable rating of our generated sentences.
+We measure linguists’ agreement of sentence readability in
+Kanuri using the intraclass correlation coefficient (see [Shrout
+and Fleiss, 1979]). In particular, we observe ICC(2,k), which
+measures the reliability of an average rating of a sentence across
+k raters (linguists). We perform a grid search of two variables,
+number of sentences and number of raters, to observe their
+relationship with ICC(2,k). For each grid point, we perform                                  (b)
+bootstrap sampling for 1,000 iterations and calculate the mean
+to increase confidence in the ICC measurement. According to
+[Koo and Li, 2016], ICC values can be interpreted as follows:
+"values less than 0.5, between 0.5 and 0.75, between 0.75 and
+0.9, and greater than 0.90 are indicative of poor, moderate,
+good, and excellent reliability, respectively."
+   Figure B.1 shows the impact of sentence volume and number
+of linguists on ICC(2,k) for each LLM. A somewhat intuitive
+insight confirmed by this analysis is that the number of linguists                           (c)
+rating sentences has a larger impact on ICC than sentence vol-
+ume. The number of linguists is also the largest constraint as
+linguist raters are difficult to source in the low-resource lan-
+guages of interest in this work. For Claude 3.5 and Claude
+3.7, we observe that increasing the number of raters substan-
+tially improves ICC scores. For this experiment, we conclude
+that 6 raters reviewing 50 sentences and 5 raters reviewing 35
+sentences are needed to reach the ICC=0.5 moderate threshold
+for Claude 3.5 and Claude 3.7, respectively. For the OpenAI                                  (d)
+models (GPT-4o and GPT-4.5), we observed consistently high
+disagreement between raters, resulting in poor reliability scores Figure B.1: Observed mean ICC(2,k) for a varying number of
+(ICC < 0.5) even with the maximum number of raters and raters and sentences rated in Kanuri for (a) Claude 3.5 Sonnet,
+sentences tested. Section 4.1.1 details the investigation and (b) Claude 3.7 Sonnet, (c) GPT-4o and (d) GPT4.5.
+implications of the linguist rater disagreement.
+Appendix C MMS-1B Performance for Hausa across different ratios of real and
+           synthetic data
+
+
+                     Real-to-synthetic data ratios    FLEURS          NaijaVoices     Common Voice
+                                                     WER CER          WER CER         WER   CER
+                     50h:0                           30.34    10.45   34.72   9.00    27.26   5.67
+                     500h:0                          29.13    9.19    34.92   9.02    27.22   5.62
+                     250h:250h XTTS                  29.77    10.16   37.61    9.63   28.43   5.87
+                     100h:400h XTTS                  30.27     9.86   38.95   10.12   27.42   5.91
+                     50h:450h XTTS                   31.88    10.82   40.42   10.52   28.92   6.15
+
+
+
+
+Appendix D            Hausa Wav2Vec-BERT 2.0 ASR Results by gender
+
+
+  Real:Synth Ratio                 FLEURS                            NaijaVoices                Common Voice
+                             Male         Female                 Male          Female         Male       Female
+                             (n=1)       (n=620)               (n=2845)       (n=1679)      (n=180)      (n=34)
+                         WER CER WER CER                     WER CER WER CER              WER CER WER CER
+  500h:0                 28.57 8.57 26.91 9.64               23.11 5.63 21.43 5.86        19.23 3.85 13.19 2.45
+  100h:400h XTTS         42.86 12.86 28.57 10.64             25.36 6.28 23.24 6.23        17.35 3.82 14.47 2.80
+  100h:400h YourTTS      42.86 15.71 29.84 11.57             28.47 7.15 25.41 7.03        19.58 4.20 21.70 4.29
+  250h:250h XTTS         35.71 14.29 26.16 9.00              23.35 5.71 22.16 6.05        18.47 3.68 17.87 3.68
+  250h:250h YourTTS      35.71 10.00 27.01 10.47             23.42 5.64 22.28 5.93        19.72 3.89 14.04 2.63
+  579h:450h XTTS         42.86 11.43 25.71 8.96              23.06 5.68 21.39 5.85        17.70 3.46 13.62 2.80
+  579h:993h YourTTS      35.71 10.00 28.41 11.22             22.54 5.51 21.26 5.85        17.77 3.60 17.45 3.06
+
+Table D.1: Gender-disaggregated Hausa WER and CER scores for FLEURS, NaijaVoices, and Common Voice test sets across
+different real-to-synthetic training ratios.
+Appendix E           Human evaluation of ASR model errors
+
+                                    Table E.1: Human evaluation of ASR model errors in Hausa.
+
+
+Evaluation transcript               Model output                          Evaluator assess-     Evaluator comments
+                                                                          ment
+sautin dala da wasan haske na       sautin dala da wasan haske na         No error              The only difference is the use of spe-
+daya daga cikin abubuwa masu        daya daga cikin abubuwa masu
+                                    ,                                                           cial Hausa characters.
+dadi a fanni kananan yara           dad, i a fanni ,kananan yara
+a wasu wurare minti daya ya isa     a wasu wurare minti ,daya ya isa      No error              The only difference is the use of spe-
+ruwa ya tafasa amma a wasu          ruwa ya tafasa amma a wasu                                  cial Hausa characters.
+wuraren kuma yana bukatar           wuraren kuma yana buk, atar
+mintuna da yawa                     mintuna da yawa
+a sauran biranen kasar italiya da   a sauran biranen k, asar italiya da   No error              The only difference is the use of spe-
+kuma sauran kasashen duniya         kuma sauran ,kasashen duniya                                cial Hausa characters.
+musamman a poland an kafa           musamman a foland an kafa
+makamancin ginuwar wanda ya         makamancin ginuwar wanda ya
+samu dubiyar jama’a da dama         samu dubiyar jama’a da dama
+aukuwar tsananin yanayin yanki      aukuwar tsananin yanayin yanki        No error              The only difference is the use of spe-
+da na lokacin sun hada da           da na lokacin sun had, a da                                 cial Hausa characters.
+guguwar iska hadari mai dusar       guguwar iska hadari mai dusar
+kankara guguwar kankara da          k, ank, ara guguwar k, ank, ara da
+guguwar k, ura                      guguwar kura
+garken zaki sun kunshi maza         garken zaki sun ,kunshi maza          No error              The only difference is the use of spe-
+manya daya zuwa uku masu dan-       manya d, aya zuwa uku masu dan-                             cial Hausa characters.
+gantaka tare da mata da dama        gantaka tare da mata da dama
+har zuwa talatin tare da ’ya’ya     har zuwa talatin tare da yaya
+dong ,dan kasar koriya ne           dung d, an k, asar koriya ne          No error              The only difference is the use of spe-
+                                                                                                cial Hausa characters.
+manyan jami’ai ne kawai suka        manyan jami’ai ne kawai suka          No error              The only difference is the use of spe-
+samu damar shiga wurin shuga-       samu damar shiga wurin shuga-                               cial Hausa characters.
+ban kasar                           ban ,kasar
+dalibai sun yi wasan kwallo         d, alibai sun yi wasan k, wallo       No error              The only difference is the use of spe-
+                                                                                                cial Hausa characters.
+dalibai sun kai ziyara gidan        d, alibai sun kai ziyara gidan        No error              The only difference is the use of spe-
+masu tabin hankali                  masu tab, in hankali                                        cial Hausa characters.
+dakin karatun yana dauke da dal-    dakin karatun yana ,dauke da
+                                    ,                                     No error              The only difference is the use of spe-
+ibai kusan dubu daya                dalibai kusan dubu d, aya
+                                     ,                                                          cial Hausa characters.
+sai karfe tara na dare za’a sanar   sai ,karfe tara na dare za a sanar    No error              The only difference is the use of spe-
+da sakamakon zab, en                da sakamakon zab, en                                        cial Hausa characters.
+za’a yi mata aiki a ,kwak, walwa    za a yi mata aiki a k, wak, walwa     Error in evaluation   Grammatically, the correct form is ‘za
+                                                                          transcript            a’, not ‘za’a’. However, many people
+                                                                                                are using ‘za’a’.
+                                                                                                              Continued on next page
+                                  Table E.1: (continued) Human evaluation of ASR model errors in Hausa.
+
+Evaluation Transcription                Model output                          Evaluator assess-     Evaluator comment
+                                                                              ment
+ana shan magani idan ba’a da            ana shan magani idan ba a da          Error in evaluation   Grammatically, the correct form is ‘ba
+lafiya                                  lafiya                                transcript            a’, not ‘a’ba’. However, many people
+                                                                                                    are using ‘ba’a’.
+abuja na cikin nijeria                  abuja na cikin najeriya               No error              Both ‘Nijeriya’ and ‘Naijeriya’ are
+                                                                                                    used, so it depends on the newspaper
+                                                                                                    or individual.
+oguta karamin jiha ce a cikin ni-       oguta k, aramin jiha ce a cikin na-   No error              The only difference is the use of spe-
+jeria                                   jeriya                                                      cial Hausa characters.
+sitika ,din ,yana ,da ,kyau             sitika d, in yana da kyau             Error in evaluation   The only difference is the use of spe-
+                                                                              transcript            cial Hausa characters. And there are
+                                                                                                    wrong use of the special characters e.g
+                                                                                                    yana The correct version is yana.
+                                                                                                    ,
+
+y, an shi’a sun yi tattaki jiya         yan shi’a sun yi tattaki jiya         No error              The only difference is the use of spe-
+                                                                                                    cial Hausa characters.
+macaroni abincin y, an italiya ne       makaroni abincin yan italiya ne       No error              The only difference is the use of spe-
+                                                                                                    cial Hausa characters.
+kula da alak, a mai k, arfi da y, an    kula da alak, a mai k, arfi da        No error              The only difference is the use of spe-
+uwa                                     yan’uwa                                                     cial Hausa characters.
+mallam aminu dan kasuwa ne à            malam aminu ,dan kasuwa ne a          Error in evaluation   Error in the evaluation transcript.
+kasuwan kure                            kasuwan kure                          transcript            There is no à in Hausa wrting sytle
+                                                                                                    that we physically see and read.
+
+
+
+                                       Table E.2: Human evaluation of ASR model errors in Dholuo.
+
+
+Evaluation transcript                   Model output                          Evaluator assess-     Evaluator comments
+                                                                              ment
+e piny kenya mano en ketho              e piny kenya mano en ketho            No error              Written Luo uses apostrophe at the fi-
+maduong’ ahinya                         maduong’ ahinya                                             nal syllable as in the word maduong’
+                                                                                                    but this does not result in a difference
+                                                                                                    in meaning.
+tuwo mar sukari ema ne onego            tuo mar sukari ema ne onego           No error              Excellent, in Luo we either say ‘tuo’
+owadawano                               owadwano                                                    or ‘tuwo’.
+e wi mano tuwo mar corona ne            e wi mano tuo mar corona ne           No error
+oketho chenro mag somo e pinje          oketho chenro mag somo e pinje
+otho sa adek okinyi                     otho saa adek okinyi                  No error              No error, we either use ‘sa’ or ‘saa’.
+neru maduong’ osekendo                  neru maduong’ osekendo                No error              Only difference in apostrophe used.
+seche moko ginyalo bedo jii             seche moko ginyalo bedo ji            No error              No error, it’s either ‘ji’ or ‘jii’. This a
+ariyo ma penjo penjo                    ariyo ma penjo penjo                                        feature in Luo for monosyllabics.
+dhii uywe kund dhok                     dhi uywe kund dhok                    No error              See comments above.
+welo dhii e kanisa kawuono              welo dhi e kanisa kawuono             No error              See comments above.
+                                                                                                                    Continued on next page
+                           Table E.2: (continued) Human evaluation of ASR model errors in Dholuo.
+
+Evaluation Transcription            Model output                       Evaluator assess-   Evaluator comment
+                                                                       ment
+ngama kare ber                      ng’ama kare ber                    No error            Native speakers know this and would
+                                                                                           understand.
+unega kayiem nang’o                 unega kayiem nang’o                No error
+pesa jadoung ile                    pesa jadoung’ ile                  No error            Again optional final apostrophe.
+ng’ama nigi jadoung machiegni       ng’ama nigi jadoung’ machiegni     No error
+en chieng’ maduong                  en chieng’ maduong’                No error
+antie gi othinyo mangeny            antie gi othinyo mang’eny          No error
+we bedo gi gombo mangeny            we bedo gi gombo mang’eny          No error
+mol mar trafik en timo nonro        mol mar trafik en timo nonro       No error            No error, ‘u’ is an alternative for ‘wu’.
+kata puonjruok kuom timbe mag       kata puonjruok kuom timbe mag
+joriembo kod mtokni e seche ma      joriembo kod mtokni e seche
+gisudo e kind kuonde ariyo to       magisudo e kind kuonde ariyo to
+kod tudruoge magitimo e kindgi      kod tudruoge magitimo e kindgi
+giwegi                              giwegi
+onge wach achiel e piny duto ma     onge wach achiel e piny duto       No error
+lero tiend kaka mwandu molosi       malero tiend kaka mwandu
+ichako luongi ni gima nyachon       molosi ichako luongi ni gima
+kembe moko mag solo osuru           nyachon kembe moko mag
+lero kuom mwandu mosteetieko        solo osuru lero kuom mwandu
+higni maloyo 100 kaka gigo ma       mosteetieko higni maloyo 100
+nyachon                             kaka gigo ma nyachon
+jarieko manyinge aristolet nowa-    jarieko manyinge aristotle nowa-   No error            See my comment on monosyllabics.
+cho ni gik moko olos kod riwo       cho ni gik moko olos kod riwo
+achiel ariyo kata ang’wen mag       achiel ariyo kata ang’wen mag
+gigi piny pii muya kod mach         gigi piny pii muya kod mach
+atom moko nitiere kod nyuk- atom moko ni tiyoore kod nyuk-             No error
+ila ma ok ochung’ motegno ila ma ok ochung’ motegno ma-
+ma tiende ni gibarore ga ka tiende ni gibarore ga ka ot-
+otwomgi matin kata ka ok ot- womgi matin kata ka ok ot-
+womgi chutho                 womgi chutho
+
+
+
+                                  Table E.3: Human evaluation of ASR model errors in Chichewa.
+
+
+Evaluation transcript               Model output                       Evaluator assess-   Evaluator comments
+                                                                       ment
+pa maulendo ena makampani           pamaulendo ena makampani           Error               Model Output: grammar rules requires
+ena akuluakulu ali ndi ndege zao    ena akuluakulu ali ndi ndege                           that pamaulendo written disjunctively
+koma pa maulendo ena makam-         zawo koma pamaulendo ena                               as it is not a locative partical. Tran-
+pani ang’onoang’ono amakhala        makampani ang’onoang’ono                               script: zao is gramatically wrong,
+ndi vuto                            amakhala ndi vuto                                      should be written as zawo
+                                                                                                          Continued on next page
+                         Table E.3: (continued) Human evaluation of ASR model errors in Chichewa.
+
+Evaluation Transcription          Model output                      Evaluator assess-   Evaluator comment
+                                                                    ment
+ana okulira kwaokha osakumana     ana okulira kwaokha osaku-        Error               Model Output: kuzuzidwa is a spelling
+ndi anthu akhoza kutheka kuchi-   mana ndi anthu akhoza kutheka                         error, it should be kuzunzidwa.
+tilidwa nkhanzza kapena kuzun-    kuchitilidwa nkhanzza kapena
+zidwa asanasiyeidwe kapena        kuzuzidwa       asanasiyeidwe
+kuthawa                           kapena kuthawa
+ma blog amathanidzaniso ana       ma blogamothandizaso ana          Error               Model Output: blogamothandizaso is
+asukulu kuphunzila kulemba        asukulu kuphunzila kulemba                            unknown word made from combina-
+ngakhalke kuti poyamba ophun-     ngakhalke kuti poyamba ophun-                         tion of two or three words. This would
+zila amayamba ndi kulakwista      zila amayamba ndi kulakwitsa                          confuse the reader. Amayambamba is
+galamala ndi zilembo za mawu      galamala ndi zilembo zamawu                           a wrong spelling, it should be as in
+kupeza kwa anthu omweolega        kupeza kwa anthu owenerenga                           Transcription: amayamba.
+kumathandizila kusintha izi       kumathandizila kusintha izi
+ngoziyi inachitikira mwamba       ngoziyi inachitikira m’mwamba     Error               Transcription: atali should be aatali as
+m’mapiri       atali    ndipo     m’mapiri        atali    ndipo                        in model output. a chibwembu is nor-
+akukhulupilira     kuti  zina-    akukhulupilira      kuti  zina-                       mally written conjunctively and should
+chitika chifukwa cha adani        chitika chifukwa cha adani                            be achibwembu as in Model Output.
+achiwembu                         achiwembu
+ku barcelona chiyankhulo          ku barcelona chiyankhulo          Error               Transcription: chi should not be com-
+chovomelezeka ndi catalan         chovomelezeka ndi catalan                             bined with chi but rather goes together
+ndikli sipanishi theka la an-     ndi chi sipanishi theka la                            with the name of the language to read:
+thu akudziwa catalan ambiri       anthu akudziwa catalan ambiri                         chisapnishi. Chi and sipanishi should
+amachimvetsa ndiipo pafupifupi    amachimvetsa ndiipo pafupifupi                        be written conjunctively. Model Out-
+onse amamva ndikudziwsa chi       onse amamva ndikudziwsa chi                           put: Chi and sipanishi should be writ-
+sipanishi                         sipanishi                                             ten conjunctively.
+zolegeza zathawi zonse mu         zolegeza za nthawi zonse          Error               Transcription: chi should not be com-
+metro zimapangidwa muchi-         mu     metro     zimapangidwa                         bined with chi but rather goes to-
+lankhulo chachi kalatani basi     muchilankhulo chachi kalatani                         gether with the name of the language
+koma zosiyanasiyana zima-         basi koma zosiyanasiyana                              to read: chisapnishi. Kompyuta should
+sulutidwa kudzera makina          zimasulutidwa kudzera makina                          be kompyuta. chisipanishi chingerezi
+a kompyuta mu zilankhulo          a kompyuta mu zilankhulo                              falansa arabic ndi japanese should have
+zosiyanasiyanansiya kuphatik-     zosiyanasiyana kuphatikizika                          commas in between.
+izikachisapanishi chingerezi      chisipanishi chingerezi falansa
+falansa arabic ndi japanese       arabic ndi japanese
+owona zangozi zokugwa madzi-      owona zangozi zokugwa mwazi-      Error               Transcription: madziidzi is an incom-
+idzi ku mpoto kwa mariana         izizi kumpoto kwa mariana                             plete word which should read mwadzi-
+ati palibe zomve zidanowoneka     ati palibe zomve zidanowoneka                         idzi. Model Output: Mwazizizi is gra-
+pomwe analengezera a nation       pomwe analengezera a nation                           matically incorrect.
+apia ndi likulu la samoa          apia ndi likulu la samoa          Error               Model Output: City of a pia should be
+tauinyi ili pachilumba cha        tauinyi ili pachilumba cha                            Apia and the a should not be separated
+upolu ndipo pali chilengedwe      upolu ndipo pali chilengedwe                          from pia.
+chachilengedwe cha anthu          chachilengedwe cha anthu
+ochepera pa 40000                 ochepera pa 4000
+                                                                                                      Continued on next page
+                         Table E.3: (continued) Human evaluation of ASR model errors in Chichewa.
+
+Evaluation Transcription           Model output                      Evaluator assess-   Evaluator comment
+                                                                     ment
+safari ndi mawu amene am-          safari ndi mawu amene am-         Error               Model Output: zaku should be written
+atchulidwa kawirikawiri ndiipo     atchulidwa kawirikawiri ndiipo                        separately as za ku.
+amatanthauza ulendo wopam-         amatanthauza ulendo wopam-
+tunda wokaona nyama zokon-         tunda wokaona nyama zokon-
+gola zakutchire za ku africa       gola zakutchire zaku africa
+kawirikawiri ku savanna            kawirikawiri ku savanna
+kutenga sitima za m’madzi          kutenga sitima za m’madzi         Error               Model Output: kooloka is wrong
+kunyamulira katundu ndi njira      kunyamulira katundu ndi njira                         spelling of kuwoloka
+yoyenera zedi yonyamulira          yoyenera zedi yonyamulira an-
+anthu wochuluka komanso            thu ochuluka komanso katundu
+katundu kuwoloka pa nyanja         kooloka panyanja
+mkulu wophunzitsa pa sukulu        mgalu wophunzitsa pasukulu        Error               Model Output: mgulu is wrong
+ya ukachenjede ya dundee uni-      yaukachenjede ya dud univer-                          spelling of mkulu. Yaukachenjede
+versity a pulofesa pamela fergu-   sity a pulofesa pamella fega-                         should be written as ya ukachenjede
+son adati atolankhani akuoneka     son adati atolankhani akuoneka
+kuti akuyenda mu chiwopsezo        kuti akuyenda mu chiopsezo
+akamasindikiza zithunzi ndi        akamasindikiza zithuzi ndi zina
+zina zotero za oganizilidwa ku-    zotero za oganizilidwa kupala-
+palamula milandu                   mula milandu
+thandizo          loiyikidwa       thandizo          loiyikidwa      Error               Model Output: ndunudmiko is wrong
+m’maphunziro apa kompyuta          m’maphunziro apakompyuta                              spelling of ndondomeko and kompyuta
+ndipo akuyenera kufunsa            ndipo akuyenera kufunsa                               should read kompyuta.
+kupanga zina zakefotokoz-          kupanga zina zake ndikufo-
+era    ndondomeko     zomwe        tokozera ndunudmiko zomwe
+zikanakhala   zovuta     kwa       zikanakhala   zovuta     kwa
+ophunzira                          ophunzira
+bomba la fission limagwira         bomba la fission limagwira        No error
+ntchito  pamene     limafuna       ntchito  pamene     limafuna
+mphamvu kuti liyike pamodzi        mphamvu kuti liyike pamodzi
+ma nucleus wochulukana ndi         ma nucleus wochulukana ndi
+ma proton ambiri ndi ma            ma proton ambiri ndi ma
+neutron                            neutron
+ma ion ndima proton a hydrogen     ma ion ndi ma proton a hy-        Error               Model Output: amathotoleledwa is
+amathotholedwa popeza hydro-       drogen amathotholedwa popeza                          wrong spelling of amathotholedwa
+gen amakhala ndi proton imodzi     hydrogen amakhala ndi proton
+ndi electron imodzi                imodzi ndi electron imodzi
+wakhalapo akulepherera kumwa       wakhalapo akulepherera kumwa      No error            Transcription: Woyima should be oy-
+mankhwala ofunikira pochiza ul-    mankhwala ofunikira pochiza ul-                       ima. Model Output: Kuwumikizana is
+ulu omwe akumva chifukwa cha       ulu omwe akumva chifukwa cha                          wrong spelling of kulumikizana. Maro
+matenda alowedwa pa masew-         matenda olestedwa pamasewera                          is wrong spelling of Malo.
+era
+                                                                                                      Continued on next page
+                         Table E.3: (continued) Human evaluation of ASR model errors in Chichewa.
+
+Evaluation Transcription          Model output                      Evaluator assess-   Evaluator comment
+                                                                    ment
+zilumba                zambiri    zilumba                zambiri    Error               Transcription: Woyima should be oy-
+zing’onoang’ono ndi mayiko        zing’onoang’ono ndi mayiko                            ima. Model Output: Kuwumikizana is
+woyima powapita kulumikizana      woyima powapita kulumikizana                          wrong spelling of kulumikizana. Maro
+ndi dziko la france ndi ziko la   ndi dziko la france ndi ziko la                       is wrong spelling of Malo.
+arabic ndi japanese               arabic ndi japanese
+kuwonetsera kwa nyumba kuwonetsera kwa nyumba                       Error               Model Output: victoria harpur is mis-
+zomwe zimapangidwa ma- zomwe zimapangidwa ma-                                           spelling of victoria harbour.
+wonedweko a hong kong skyline wonedweko a hongkong skyline
+akutchulidwa victoria harpur akutchulidwa victoria harpur
+bar tatchi yowala kwambiri bar tatchi yowala kwambiri
+m’madera oyandikira doko m’madera oyandikira doko
+chikwangwanzi akamapereka chikwangwanzi akamapereka
+zikwangwanzi m’dera lozun- zikwangwanzi mdera lozun-
+gulira zonyamula anthu omwe gulira zonyamula anthu omwe
+amafika mochuluka             amafika mochuluka
+kujambula makamera amachita       kujambula makamera amachita       Error               Transcription: Milisecond should be
+kusiyana atakhala pa kompyuta     kusiyana atakhala pa kompyuta                         transliterated to Milisekondi. Model
+pakumasulira kwa mwachangu        pakumasulira kwa mwachangu                            Output: miliceand is a wrong spelling
+amene ang’ono chinthu chi-        amene ang’ono chinthu chi-                            of millisecond which is normally
+nasache kupeza kwa linako         nasache kupeza kwa linako                             transliterated as milisecond.
+kapena wotsekereza monga          kapena wotsekereza monga
+ndondomeko yomwe ingathe          ndondomeko yomwe ingathe
+kupangidwa ndi anthu ochepa       kupangidwa ndi anthu ochepa
+pamene mafumu ndi akuluakulu      pamene mafumu ndi akuluakulu      Error               Model Output: mufikeko is wrong
+mabanja ndi zochitika mufu-       mabanja ndi zochitika mufu-                           spelling of mufikeko.
+nikanso kuti mufikeko nsanga      nikanso kuti mufikeko nsanga
+ngati kuli msanga apafupi ndi     ngati kuli msanga apafupi ndi
+nyumba                            nyumba
+pakuti mu nthawi yao kuon- pakuti mu nthawi yao kuon-               Error               Model Output: panu is wrong spelling
+jeza kuwala kwa sikunali jeza kuwala kwa sikunali                                       of pano. Campus should be transliter-
+wuto monga anali pa makolo wuto monga anali pa makolo                                   ated to kampasi or just describe what
+m’pang’ono amafunika kuwala m’pang’ono amafunika kuwala                                 a campus is.
+koopsa kufikila kusiyana ndi koopsa kufikila kusiyana ndi
+omwe amaganidwa makono ano omwe amaganidwa makono ano
+Appendix F          Wav2Vec-BERT 2.0 Hyperparameters
+
+                                           Hyperparameter               Value
+                                           Learning rate                3e-05
+                                           Warmup ratio                   0.1
+                                           Evaluation steps             1000
+                                           Early stopping patience         5
+                                           Add adapter                  True
+                                           Mask time probability           0
+                                           Attention dropout             0.05
+                                           Feature projection dropout    0.05
+                                           Hidden layer dropout          0.05
+                                           CTC zero infinity            True
+
+                                Table F.1: Common Wav2Vec-BERT 2.0 hyperparameters.
+
+
+                        Real:Synth Ratio    (Maximum) Number of epochs          (Total) Batch size
+                        100h:0                         250                             320
+                        250h:0                         100                             320
+                        500h:0                          50                             320
+                        100h:400h                       50                             320
+                        250h:250h                       50                             320
+                        579h:450h                       24                             320
+                        579h:993h                       16                             320
+
+Table F.2: Hausa Wav2Vec-BERT 2.0 Hyperparameters. We keep epoch-hours constant, that is the number of epochs multiplied
+by the total duration of the training dataset in hours.
+
+
+                                   (Maximum) Number of steps       (Total) Batch size
+                                           100000                          64
+
+                         Table F.3: Dholuo and Chichewa Wav2Vec-BERT 2.0 hyperparameters.
+

@@ -1,0 +1,283 @@
+
+Donate Speech campaign awarded as the best European audio project in 2021 | Aalto University
+      Skip to main content
+Sign of Change
+Sign of Change
+              Donate
+              Apply to Aalto
+Valitse sivuston kieli
+ / 
+Välj webbplatsens språk
+ / 
+Select site language
+EN
+FI
+Suomeksi
+SV
+Svenska
+EN
+English
+Search
+                Log in
+Menu
+Close menu
+Student Guide
+For personnel
+Aalto community members please  
+log in
+ to see internal content
+          Admissions and studies
+      Apply to Aalto          
+      Find a study programme          
+      How to apply          
+      Scholarships and tuition fees          
+      Bachelor's admissions (programmes in Finnish and Swedish)          
+      Bachelor’s admissions (programmes in English)          
+      Master's admissions          
+      Doctoral admissions          
+      Campus life          
+      Events for applicants          
+      Chat with students          
+      Subscribe to newsletter
+      Contact admission services          
+      Founder School: from students to founders          
+      Lifewide Learning          
+      Exchange students          
+          Research and art
+      About our research and art          
+      Tenure track career system          
+      Doctoral education          
+      Research and learning infrastructures          
+      Research portal research.aalto.fi
+      Rankings          
+          Schools and departments
+Schools
+      School of Arts, Design and Architecture           
+      School of Business          
+      School of Chemical Engineering          
+      School of Electrical Engineering          
+      School of Engineering          
+      School of Science          
+Departments
+      Accounting & Business Law          
+      Applied Physics          
+      Architecture          
+      Art and Media          
+      Bioproducts and Biosystems          
+      Built Environment          
+      Chemical and Metallurgical Engineering          
+      Chemistry and Materials Science          
+      Civil Engineering          
+      Computer Science          
+      Design          
+      Economics          
+      Electrical Engineering and Automation          
+      Electronics and Nanoengineering          
+      Film, Television and Scenography          
+      Finance          
+      Industrial Engineering and Management          
+      Information and Communications Engineering          
+      Information and Service Management          
+      Management Studies          
+      Marketing          
+      Mathematics and Systems Analysis          
+      Energy and Mechanical Engineering          
+      Neuroscience and Biomedical Engineering          
+Other units
+      Language Centre          
+      Library - Learning Centre          
+          Collaboration
+      Collaborate with us          
+      For alumni          
+      Corporate collaboration          
+      Aalto networking platform          
+      Aalto Innovation          
+      Cooperation with HEI and research institutes          
+      Collaboration with cities and regions          
+      Support us          
+          News and events
+      Highlights          
+      News          
+      Events          
+      Aalto University Magazine          
+      OurBlogs
+      Podcasts          
+          About us
+      About Aalto University          
+      Our strategy          
+      Sustainability          
+      Code of Conduct          
+      Aalto Handbook          
+      Campus          
+      People and contact information          
+      For the media          
+      Careers          
+          Tools and services
+      All tools (requires login)          
+      All services          
+Most used tools
+      Aalto AI Assistant
+      Abacus-accounting
+      Abacus-planning
+      Asio (booking.aalto.fi)
+      Halli
+      Marketing Cloud
+      MOT Kielipalvelu (language service)
+      Neo
+      People hub          
+      Phone book
+      PowerBI report finder
+      Salesforce (Service platform)
+      Tiima
+      Webmail
+      Webropol
+      Workday
+Most used services
+      AI in Aalto          
+      Communications services          
+      HR services          
+      IT Services          
+      Learning services          
+      Occupational health          
+      Research and innovation services          
+      Teacher's Handbook          
+      Travel services          
+For students
+      Sisu
+      MyCourses
+      MyStudies
+      Browse all courses
+Safety and emergencies
+      Emergencies          
+      Safety and security observations          
+      Cyber Security          
+      Cyber Security incident report          
+Other
+      Aalto Space          
+      Aalto University Shop
+      Brand library and design system
+      Lunch menus
+EN
+FI
+SV
+                      Apply to Aalto
+                    Donate
+                      Student Guide
+                                            For personnel
+Aalto community members please log in to see internal content
+                      Log in
+Search
+News
+  Donate Speech campaign awarded as the best European audio project in 2021
+Published:   
+2.11.2021
+                    Professor of Speech and Language Processing Mikko Kurimo believes that other small languages and countries can model the successful and award-winning concept
+Finnish and the majority of the world's 6,000 languages suffer from the same problem: services that utilise speech recognition are not available, as using them requires fluency in English, says Professor Mikko Kurimo. Image: Kalle Kataila/Aalto University
+The Donate Speech campaign (
+Lahjoita puhetta
+ in Finnish) won the best European Digital Audio Project of the Year 2021 at the
+ PRIX EUROPA 2021 f
+estival. PRIX EUROPA was founded by the European Parliament, the European Commission and the European Cultural Foundation in 1987. At the event, European television, radio and digital media productions are awarded.
+The aim of the Donate Speech campaign is to collect all kinds of spoken Finnish as much as possible. The donated speech is used to develop speech recognition and artificial intelligence to better understand spoken Finnish. Taking part in the project are the Finnish Broadcasting Company Yle, the University of Helsinki, the Finnish State Development Company Vake (today the Finnish Climate Fund) and Aalto University, among others. Speech can be donated using a computer browser or a mobile app. Learn more about the campaign 
+here
+ (in Finnish).
+The speech recognition research group at Aalto University is led by Professor 
+Mikko Kurimo
+, who has been involved in the project from the start. Professor Kurimo says that Finnish and the majority of the world's 6,000 languages suffer from the same problem: services that utilise speech recognition are not available, as using them requires fluency in English.
+He believes that other small languages and countries can also model the successful and award-winning concept.
+‘The collection has been a great success. There have been a lot of participants, technology has worked and the collected data has proven to be very important. As far as I know, there has never even been an attempt at this kind of fully virtual collection campaign led and marketed by a public television company, which also benefits the companies developing language technology, anywhere in the world’, Professor Kurimo says.
+Now that over 4,000 hours of speech has been collected, Kurimo's research group has a large task on their hands as they develop different automatic methods for examining, correcting, describing and classifying the material. So far, over 1,500 hours of the material has been transcribed, which has already helped to develop a better Finnish speech recognition system. The group has also created systems using the material that can identify the speaker's age, gender and dialect.
+‘The systems can be used to examine, for example, whether current artificial intelligence serves some groups of people better than others and how it could be made more equal’, Professor Kurimo explains.
+Do you wish to take part in the speech campaign and improve Finnish-language speech recognition? The campaign is still in progress - you can donate speech at the address 
+lahjoitapuhetta.fi
+! Remember that the campaign collects all kinds of spoken Finnish, so you don't need to be a native speaker to participate. 
+            Read more
+Earlier the campaign received the Grand One media prize in the Best Mobile Service category.
+  Toward better speech recognition: Lahjoita puhetta campaign wins prize as best mobile service
+'Thanks to the successful campaign, Finland has the possibility to be a pioneer in speech recognition for small languages,' says Professor Mikko Kurimo
+28.5.2021
+News
+            Updated:             
+3.11.2021
+Published:   
+2.11.2021
+Share
+URL copied!
+Read more news
+See all
+                          Cooperation, 
+  University
+Published:   
+18.12.2026
+  Join a Unite! matchmaking event on forging new consortia for Horizon Europe applications
+  Calling researchers and industry partners to connect at a virtual matchmaking session designed to spark project collaborations for Horizon Europe funding. Registration deadline, 18 January.
+                          Research & Art
+Published:   
+17.12.2026
+  Aalto researchers receive significant funding from Jane and Aatos Erkko Foundation
+  Funding is used to study biomedical innovations, formation of sea ice, bio-based cooling materials and new neurotechnology
+                          Research & Art
+Published:   
+17.12.2026
+  Grants to Aalto researchers from the Finnish Academy of Science and Letters
+  The grant recipients conduct research on a range of topics in mathematics and the natural sciences. In addition, Jose Lado received the Väisälä Prize
+                          Awards and Recognition, 
+  Studies, 
+  University
+Published:   
+16.12.2026
+  Nominate for the 2026 ENG Teaching Award
+  Staff and students of the School of Engineering are invited to nominate candidates for the 2026 Award for Achievements in Teaching.
+See all
+Front page
+News
+Donate Speech campaign awarded as the best European audio project in 2021
+Sign of Change
+Aalto University
+P.O. Box 11000 (Otakaari 1B)
+FI-00076 AALTO
+Switchboard: +358 9 47001
+Follow us:
+Facebook
+LinkedIn
+Bluesky
+Instagram
+Youtube
+Snapchat
+Blogs
+Quicklinks
+Research and artistic outputs
+Library – Learning Centre
+Admissions
+Alumni
+Media
+IT services
+Open University
+Aalto University Shop
+Site index
+Latest
+News
+Events
+Careers
+Outages and disruptions
+Contact
+Campus maps
+Contact information
+Ethical channel – Whistleblowing
+For students
+Student Guide
+Webmail
+MyCourses
+MyStudies
+Sisu
+                Together towards a better world.
+Support new ideas, research, work and leadership development towards a stronger Finland.
+Donate to Aalto University
+Privacy notice
+Cookie policy
+Feedback
+Accessibility statement
+Cookie settings
+Suomeksi
+Svenska
+English

@@ -1,0 +1,7320 @@
+<!DOCTYPE html>
+<html>
+  <head>
+   
+   <!-- Google Tag Manager -->
+    <script nonce="zPin862p8/NKlvKcvlf/JA==">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P9DX5R3K');</script>
+    <!-- End Google Tag Manager -->
+    
+    <!-- meta -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Cache-Control" content="must-revalidate" />
+    <meta http-equiv="Expires" content="0" />
+    
+
+<meta property="og:title" content="日本語諸方言コーパスの構築とコーパスを使った方言研究の開拓" />
+<meta property="og:type" content="articl" />
+<meta property="og:url" content="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-16H01933/" />
+<meta property="og:site_name" content="KAKEN" />
+<meta property="og:description" content="本研究では以下の２点を実施した。(1) 日本各地の方言の談話音声データを整備し、諸方言を横断的に検索することが可能な「日本語諸方言コーパス（COJADS）」を作成・公開した。COJADSは、文化庁が1977年から1985年にかけて行った「各地方言収集緊急調査」の談話データをソースとし、国語研が開発した検索アプリケーション「中納言」で検索するように設計されている。(2) (1)で構築したCOJADSを使って、「日本語諸方言における主語、目的語の標示形式の地域差に関する研究」や「丁寧形式「デス」の用法の地域差に関する研究」等を行い、データに基づく方言研究の例を提示した。" />
+<meta property="og:locale" content="ja_JP" />
+
+<link rel="alternate" href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-16H01933/" hreflang="en" />
+<meta name="citation-fulltext-worldreadable" content="" />
+
+<meta name="citation-pdf-url" content="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16H01933/16H01933seika.pdf" />
+
+<meta name="description" content="研究代表者：木部 暢子, 研究期間 (年度)：2016-04-01 – 2021-03-31, 研究種目：基盤研究(A), 応募区分：一般, 研究分野：日本語学" />
+
+
+    <link rel="shortcut icon" href="/static/images/favicon_kakenhi.ico" type="image/vnd.microsoft.ico" />
+    <link rel="icon" href="/static/images/favicon_kakenhi.ico" type="image/vnd.microsoft.ico" />
+    <!-- Bootstrap core CSS -->
+    <link id="switch_style" href="/static/css/bootstrap-modal.css?1691548535" rel="stylesheet" />
+    <!-- Custom styles for this template -->
+    <link href="/static/css/chosentree.css?1697515756" rel="stylesheet" />
+	<link href="/static/css/treeselect.css?1697515756" rel="stylesheet" />
+    <link href="/static/css/cinii.css?1744344496" rel="stylesheet" />
+    <link href="/static/css/dropzone.css?1691548535" rel="stylesheet" />
+    <link href="/static/css/font-awesome.css?1691548535" rel="stylesheet" />
+    <link href="/static/css/jquery-ui.min.css?1691548535" rel="stylesheet" />
+    <link href="/static/css/box-flex.css?1691548535" rel="stylesheet" />
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script type="text/javascript" src="/static/js/html5shiv.js?1691548536"></script>
+    <script type="text/javascript" src="/static/js/respond.min.js?1691548536"></script>
+    <![endif]-->
+    <script nonce="zPin862p8/NKlvKcvlf/JA==" type="text/javascript">
+    //<![CDATA[
+    var static_url="/static/";
+    var fault_mode="False";
+
+    
+		var ga_search= false;
+    
+    //]]>
+
+    if(navigator.userAgent.match(/(iPad)/)){
+        document.write('<meta name="viewport" content="width=980">');
+    }
+    else{
+        document.write('<meta name="viewport" content="width=device-width">');
+    }
+</script>
+
+
+    <script type="text/javascript" src="/static/js/jquery.min.js?1691548536" ></script>
+    <script type="text/javascript" src="/static/js/common.js?1691548535"></script>
+
+    <!-- <script type="text/javascript" src="/static/js/changeDisplayMode.js?1691548535"></script>
+ -->
+    <script type="text/javascript" src="/static/js/jquery-ui.min.js?1691548536"></script>
+    <script type="text/javascript" src="/static/js/search.js?1738037204"></script>
+    <!--[if IE 8.0]>
+      <link href="/static/css/cinii-ie8.css?1691548535" rel="stylesheet" type="text/css" />
+    <![endif]-->
+  <title>KAKEN &mdash; 研究課題をさがす | 日本語諸方言コーパスの構築とコーパスを使った方言研究の開拓 (KAKENHI-PROJECT-16H01933)</title>
+  </head>
+  <body class="kakenhi grants topscreen with_sidenavi ja">
+  
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P9DX5R3K"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div id="content">
+  <form id="search" method="post" action="." autoclass="form-signin" class="form-vertical"><input type='hidden' name='csrfmiddlewaretoken' value='tcOJnhlLJ1GJfWGGnjizGCGV9pDOay5xkR1qtc7dBstNy3SnRySNe5R6LYrKWj9J' />
+  <input type="hidden" name="lang" id="lang" value="ja" />
+  <input type="hidden" name="url_lang" id="url_lang" value="1" />
+    
+    <nav class="navbar navbar-header">
+      <div class="navbar-topcontent">
+        <!--ブランド名 ロゴ名の表示-->
+        <a href="/ja/index/" class="navbar-brand headerlogo"></a>
+        <!--トグルボタンの設置-->
+		<button class="navbar-toggler button-menu collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nav-content" aria-controls="nav-content" aria-expanded="false" aria-label="メニュー">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button type="button" class="navbar-toggler button-search collapsed" data-bs-toggle="collapse" data-bs-target="#searchbox">
+          検索
+        </button>
+        <div id="nav-content" class="collapse navbar-collapse headermenu">
+        <ul class="nav navbar-nav menu-service-list btn-group">
+        　<li class="active"><a href="/ja/index/">研究課題をさがす</a></li>
+          <li><a href="https://nrid.nii.ac.jp/ja/index/">研究者をさがす</a></li>
+          </ul>
+          <ul class="nav navbar-nav menu-kaken-use-list btn-group">
+            <li><a href="https://support.nii.ac.jp/kaken/howtouse/" target="_blank">KAKENの使い方</a></li>
+          </ul>
+          <ul class="nav navbar-nav menu-utility-list btn-group">
+            
+            
+                <li class="menu-utility-item">
+                  <select class="form-control" name="langChange" id="langChange">
+                  
+                    <option value="ja" selected="selected">日本語</option>
+                  
+                    <option value="en">英語</option>
+                  
+                  </select>
+                </li>
+            
+          </ul>
+        </div>
+      </div>
+    </nav>
+  
+<div class="container body-wrap" id="listings-page">
+
+  <div class="listing-wrapper">
+    <div class="clearfix">
+      <ol class="breadcrumb">
+        <li><a id="searchBack" class="link-page underline link_pointer"><i class="fa fa-chevron-left"></i> 前のページに戻る</a></li>
+      </ol>
+    </div>
+    
+    
+    <div class="summary-area">
+      
+
+
+  
+  
+  
+  
+  
+ 
+ 
+  
+
+<div class="page-title project">
+  <h1>日本語諸方言コーパスの構築とコーパスを使った方言研究の開拓</h1>
+  
+  <div class="ptype project"><p>研究課題</p></div>
+  
+</div>
+<div class="row listing-row">
+  <div class="col-sm-12">
+    
+     <div class="year-tab">
+       <select class="form-control input-sm" name="year" id="yearChange">
+        
+          <option value="" selected="selected">サマリー</option>
+        
+          <option value="2020">2020年度</option>
+        
+          <option value="2019">2019年度</option>
+        
+          <option value="2018">2018年度</option>
+        
+          <option value="2017">2017年度</option>
+        
+          <option value="2016">2016年度</option>
+        
+          <option value="grantAwardInfo">基礎情報</option>
+        
+       </select>
+       <input type="hidden" id="base_path" value="/grant/KAKENHI-PROJECT-16H01933/" />
+     </div>
+    
+    
+    <table class="summary-table">
+    
+    
+
+	
+		<tr><th>研究課題/領域番号</th><td>
+    	
+			16H01933
+    		</td></tr>
+		
+	
+	
+	
+	
+
+    <tr>
+     <th>研究種目</th>
+     <td>
+      
+    <p> 
+        
+        
+      <a href="/ja/search/?qc=%E5%9F%BA%E7%9B%A4%E7%A0%94%E7%A9%B6%28A%29" class="link-page underline">基盤研究(A)</a>
+    
+    </p>
+     </td></tr>
+    
+    <!-- <tr><th>体系的番号</th><td>JP16H01933</td></tr> -->
+    <tr><th>配分区分</th><td>補助金 </td></tr>
+    <tr><th>応募区分</th><td>一般</td></tr>
+    <tr><th>研究分野</th>
+      <td>
+      
+      <a href="/ja/search/?qd=%5B%E7%A0%94%E7%A9%B6%E5%88%86%E9%87%8E%3A%E7%B4%B0%E7%9B%AE%5D%E4%BA%BA%E6%96%87%E7%A4%BE%E4%BC%9A%E7%B3%BB/%E4%BA%BA%E6%96%87%E5%AD%A6/%E8%A8%80%E8%AA%9E%E5%AD%A6/%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AD%A6" class="link-page underline">日本語学</a>
+      
+        </td></tr>
+    
+    
+    <tr><th>研究機関</th><td><a href="/ja/search/?qe=%E5%A4%A7%E5%AD%A6%E5%85%B1%E5%90%8C%E5%88%A9%E7%94%A8%E6%A9%9F%E9%96%A2%E6%B3%95%E4%BA%BA%E4%BA%BA%E9%96%93%E6%96%87%E5%8C%96%E7%A0%94%E7%A9%B6%E6%A9%9F%E6%A7%8B%E5%9B%BD%E7%AB%8B%E5%9B%BD%E8%AA%9E%E7%A0%94%E7%A9%B6%E6%89%80" class="link-page underline">大学共同利用機関法人人間文化研究機構国立国語研究所</a> </td></tr>
+    
+      
+        
+          <tr><th><h3><strong>研究代表者</strong></h3></th>
+          <td>
+          <h4><span><a href="https://nrid.nii.ac.jp/ja/nrid/1000030192016/">木部 暢子</a></span>&nbsp;&nbsp;大学共同利用機関法人人間文化研究機構国立国語研究所,&nbsp;研究系,&nbsp;名誉教授&nbsp;(30192016)</h4>
+          </td></tr>
+        
+      
+        
+      
+      
+        
+      
+        
+          <tr><th><strong>研究分担者</strong></th>
+          <td>
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000090172725/">新田 哲夫</a>&nbsp;&nbsp;金沢大学,&nbsp;歴史言語文化学系,&nbsp;教授&nbsp;(90172725)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000080292358/">日高 水穂</a>&nbsp;&nbsp;関西大学,&nbsp;文学部,&nbsp;教授&nbsp;(80292358)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000000549008/">五十嵐 陽介</a>&nbsp;&nbsp;大学共同利用機関法人人間文化研究機構国立国語研究所,&nbsp;言語変異研究領域,&nbsp;教授&nbsp;(00549008)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000050219672/">三井 はるみ</a>&nbsp;&nbsp;國學院大學,&nbsp;文学部,&nbsp;教授&nbsp;(50219672)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000070765685/">椎名 渉子</a>&nbsp;&nbsp;名古屋市立大学,&nbsp;大学院人間文化研究科,&nbsp;准教授&nbsp;(70765685)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000090645813/">田附 敏尚</a>&nbsp;&nbsp;神戸松蔭女子学院大学,&nbsp;文学部,&nbsp;准教授&nbsp;(90645813)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000090263186/">井上 文子</a>&nbsp;&nbsp;大学共同利用機関法人人間文化研究機構国立国語研究所,&nbsp;言語変異研究領域,&nbsp;准教授&nbsp;(90263186)
+          <br />
+          <a href="https://nrid.nii.ac.jp/ja/nrid/1000030215016/">熊谷 康雄</a>&nbsp;&nbsp;大学共同利用機関法人人間文化研究機構国立国語研究所,&nbsp;言語変異研究領域,&nbsp;名誉所員&nbsp;(30215016)
+          </td></tr>
+        
+      
+    
+    
+    <tr>
+     <th>研究期間 (年度)</th>
+     <td>
+      <span class="fiscal_year">2016-04-01&nbsp;&ndash;&nbsp;2021-03-31</span>
+     </td>
+    </tr>
+    
+    
+    <tr>
+     <th>研究課題ステータス</th>
+     <td>
+      <span class="pstatus">完了&nbsp;(2021年度)</span>
+     </td>
+    </tr>
+    
+    
+    
+    	<tr><th>配分額&nbsp;<a class="award_amount_help win_open" href="https://support.nii.ac.jp/kaken/project_details">*注記</a></th>
+    	<td>
+    	 <h5>40,560千円 (直接経費: 31,200千円、間接経費: 9,360千円)</h5>
+    	 
+    	 2020年度: 7,410千円 (直接経費: 5,700千円、間接経費: 1,710千円)<br />
+    	 
+    	 2019年度: 8,320千円 (直接経費: 6,400千円、間接経費: 1,920千円)<br />
+    	 
+    	 2018年度: 8,190千円 (直接経費: 6,300千円、間接経費: 1,890千円)<br />
+    	 
+    	 2017年度: 8,580千円 (直接経費: 6,600千円、間接経費: 1,980千円)<br />
+    	 
+    	 2016年度: 8,060千円 (直接経費: 6,200千円、間接経費: 1,860千円)
+    	 
+    	 </td></tr>
+    
+    <tr><th>キーワード</th><td>COJADS / 方言の横断検索 / 検索アプリケーション中納言 / 格表現の地域差 / 主語、目的語の標示形式 / 丁寧表現形式デス / 消滅危機言語 / 中納言 / フィラー / オノマトペ / 対格標示形式 / 言語学 / 方言学 / 諸方言の横断検索 / 音声コーパス / コーパス言語学 / 推量表現の地域差 / 音声とテキストの自動アラインメント / 音声学 / 方言コーパス / COJADSモニター版 / 方言談話資料 / 方言検索 / 日本のふるさとことば集成 / 国語学 / 情報システム / 対格標示形式の地域差 / 疑問文の文末音調の地域差 / 各地方言収集緊急調査 / 諸方言横断検索 / 方言テキスト / コーパスを使った方言分析 / 文化庁「各地方言収集緊急調査」 / ふるさとことば集成 / 格標示形式の地域差 / 標準語テキスト / タグ付け</td></tr>
+    
+    
+    <tr>
+      <th>研究成果の概要</th>
+      <td>
+        <p>本研究では以下の２点を実施した。<br />(1) 日本各地の方言の談話音声データを整備し、諸方言を横断的に検索することが可能な「日本語諸方言コーパス（COJADS）」を作成・公開した。COJADSは、文化庁が1977年から1985年にかけて行った「各地方言収集緊急調査」の談話データをソースとし、国語研が開発した検索アプリケーション「中納言」で検索するように設計されている。<br />(2) (1)で構築したCOJADSを使って、「日本語諸方言における主語、目的語の標示形式の地域差に関する研究」や「丁寧形式「デス」の用法の地域差に関する研究」等を行い、データに基づく方言研究の例を提示した。
+        
+        </p>
+      </td>
+    </tr>
+    
+    
+    
+    <tr>
+      <th>研究成果の学術的意義や社会的意義</th>
+      <td>
+        <p>近年さまざまな言語のデータベース化が進み、データに基づく言語研究がさかんになったことにより、言語研究に新たな展開が生じている。しかし、日本の方言に関しては、大規模なデータベースやコーパスがこれまで構築されてこなかった。そのような中、本研究では80時間に及ぶ各地方言の談話データを搭載した「日本語諸方言コーパス（COJADS）」を構築・公開し、方言や地域の文化・民俗等の研究基盤を整備して学術研究に貢献した。<br />また、消滅の危機にある各地方言の談話データを大量に搭載したCOJADSは、地域の言語や文化の記録・保存として高い価値をもつと同時に、方言を地域の振興につなげるという社会的意義をもっている。
+        
+        </p>
+      </td>
+    </tr>
+    
+    
+   
+    
+    </table>
+    
+    
+  </div>
+</div>
+    </div>
+    
+    
+    
+    <div class="details-heading"><h2>報告書  </h2><span class="count">(6件)</span></div>
+    <ul class="details-list">
+    
+      <li class="detail"><span class="list-title">2021</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H01933seika/">研究成果報告書</a></span>
+      (
+      <a href="/ja/file/KAKENHI-PROJECT-16H01933/16H01933seika.pdf" class="link-page underline" target="_blank"><i class="fa fa-file"></i> PDF</a>
+      )
+      
+      
+      </li>
+     
+      <li class="detail"><span class="list-title">2020</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">実績報告書</a></span>
+      
+      
+      
+      </li>
+     
+      <li class="detail"><span class="list-title">2019</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">実績報告書</a></span>
+      
+      
+      
+      </li>
+     
+      <li class="detail"><span class="list-title">2018</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">実績報告書</a></span>
+      
+      
+      
+      </li>
+     
+      <li class="detail"><span class="list-title">2017</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">実績報告書</a></span>
+      
+      
+      
+      </li>
+     
+      <li class="detail"><span class="list-title">2016</span>
+      
+       <span class="list-title"><a class="link-page underline" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">実績報告書</a></span>
+      
+      
+      
+      </li>
+     
+   </ul>
+    
+    
+    <div class="details-heading" id="heading-tabs">
+      <ul class="nav nav-tabs nav-justified" role="tablist">
+      <li role="presentation"><a href="#tab1" data-bs-toggle="tab" role="tab" class="active"><h2>研究成果  </h2><span class="count">(<span id="product_cnt">101</span>件)</span></a></li>
+      
+      </ul>
+    </div>
+      <div id="myTabContent" class="tab-content">
+        
+        
+        <div class="tab-pane in active" id="tab1">
+          <div id="product_list">
+            <input type="hidden" id="grant_id" value="KAKENHI-PROJECT-16H01933" />
+<input type="hidden" id="product_p_id" value="" />
+<input type="hidden" id="record_set" value="kakenhi" />
+<input type="hidden" id="cond_type" value="" />
+<input type="hidden" id="cond_year" value="" />
+<div class="conditions">
+  <p>
+   
+   <a id="year-all" class="link_pointer disabled clicked">すべて</a>
+   <a id="year-2022" class="link_pointer searchProductYear">2022</a>
+   <a id="year-2021" class="link_pointer searchProductYear">2021</a>
+   <a id="year-2020" class="link_pointer searchProductYear">2020</a>
+   <a id="year-2019" class="link_pointer searchProductYear">2019</a>
+   <a id="year-2018" class="link_pointer searchProductYear">2018</a>
+   <a id="year-2017" class="link_pointer searchProductYear">2017</a>
+   <a id="year-2016" class="link_pointer searchProductYear">2016</a>
+   <a id="year-0000" class="link_pointer searchProductYear">その他</a>
+  </p>
+  
+  <p>
+    
+    <a id="type-all" class="link_pointer disabled clicked">
+    すべて</a>
+    <a id="type-journal_article" class="link_pointer searchProductType">
+    雑誌論文
+     (33件)
+     
+     (うち査読あり&nbsp;10件、
+     
+     オープンアクセス&nbsp;13件、
+     
+     謝辞記載あり&nbsp;1件)
+     
+     </a>
+    <a id="type-presentation" class="link_pointer searchProductType">
+    学会発表
+     (56件)
+     
+     (うち国際学会&nbsp;17件、
+     
+     招待講演&nbsp;16件)
+     
+     </a>
+    <a id="type-book" class="link_pointer searchProductType">
+    図書
+     (11件)
+     
+     </a>
+    <a id="type-note" class="link_pointer searchProductType">
+    備考
+     (1件)
+     
+     </a>
+  </p>
+  
+</div>
+
+  <ul>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_1">
+              <h4>[雑誌論文]  談話類型からみた現代漫才 : 『M-1グランプリ』決勝ネタの分析<span class="pull-right year">2022</span></h4>
+            </a>
+          
+          
+          <div id="product_1" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>國文學</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;106
+                
+                <span>ページ</span>:&nbsp;214～195
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.32286/00026153" class="win_open">10.32286/00026153</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_2">
+              <h4>[雑誌論文]  俯瞰する方言文法研究<span class="pull-right year">2022</span></h4>
+            </a>
+          
+          
+          <div id="product_2" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>日本語文法</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;22(1)
+                
+                <span>ページ</span>:&nbsp;154-169
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_3">
+              <h4>[雑誌論文]  昔話談話にみる待遇表現の地域差<span class="pull-right year">2022</span></h4>
+            </a>
+          
+          
+          <div id="product_3" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>近藤泰弘、澤田淳［編］『敬語の文法と語用論』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;298-340
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_4">
+              <h4>[雑誌論文]  配慮の発想と運用<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_4" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>表現研究</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;114
+                
+                <span>ページ</span>:&nbsp;38-47
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_5">
+              <h4>[雑誌論文]  不利益を被る場面における非難の言語行動の地域差ー東北と近畿に注目してー<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_5" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>小林隆［編］『全国調査による言語行動の方言学』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;165-192
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_6">
+              <h4>[雑誌論文]  結末部分の定型化からみる東西漫才<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_6" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>國文學</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;105
+                
+                <span>ページ</span>:&nbsp;282～263
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.32286/00025638" class="win_open">10.32286/00025638</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_7">
+              <h4>[雑誌論文]  Corpus-based study of Japanese dialects: Regional differences in accusative case marking system<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_7" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe,Kumiko Sato,Taro Nakanishi,Kohei Nakazawa</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>Proceedings of Methods XVI</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;197-207
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_8">
+              <h4>[雑誌論文]  KOTONOHA: A Corpus Concordance System for Skewer-Searching NINJAL Corpora<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_8" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Teruaki Oka, Yuichi Ishimoto, Yutaka Yagi, Takenori Nakamura, Masayuki Asahara, Kikuo Maekawa, Toshinobu Ogiso, Hanae Koiso, Kumiko Sakoda, Nobuko Kibe</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>Proceedings of the 12th Edition of its Language Resources and Evaluation Conference</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;7077-7083
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり&nbsp;/&nbsp;オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_9">
+              <h4>[雑誌論文]  方言文法の対照研究<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_9" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>方言の研究</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;6
+                
+                <span>ページ</span>:&nbsp;95-117
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_10">
+              <h4>[雑誌論文]  諸方言コーパスに見るモダリティ形式のバリエーション－推量表現の地域差<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_10" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>くろしお出版『データに基づく日本語のモダリティ研究』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;41-61
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_11">
+              <h4>[雑誌論文]  九州方言のゴトアルについて－COJADSのデータより－<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_11" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>創想社『坂口至教授退職記念日本語論集』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;50-62
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_12">
+              <h4>[雑誌論文]  ことばから見た日本列島人の起源<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_12" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>歴博</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;218
+                
+                <span>ページ</span>:&nbsp;12-15
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_13">
+              <h4>[雑誌論文]  動詞におけるラ行音の撥音化・促音化現象<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_13" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">田附敏尚</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>東北大学方言研究センター編『生活を伝える方言会話ー分析編―』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;3-23
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_14">
+              <h4>[雑誌論文]  疑問文の文末音調による系統内類型論の試み－イントネーション研究のために－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_14" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>国語と国文学</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;96-1
+                
+                <span>ページ</span>:&nbsp;3-13
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_15">
+              <h4>[雑誌論文]  日本語方言の多様性－アクセントの地域差－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_15" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>東京外国語大学 国際日本学研究 報告</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;5
+                
+                <span>ページ</span>:&nbsp;1-9
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.15026/92928" class="win_open">10.15026/92928</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_16">
+              <h4>[雑誌論文]  日本の危機言語・方言－奄美・沖縄の親族名称・親族呼称－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_16" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>東京外国語大学 国際日本学研究 報告</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;5
+                
+                <span>ページ</span>:&nbsp;10-19
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.15026/92929" class="win_open">10.15026/92929</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_17">
+              <h4>[雑誌論文]  奄美・沖縄の言語研究から－奄美方言のエビデンシャリティ－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_17" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>東京外国語大学 国際日本学研究 報告</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;5
+                
+                <span>ページ</span>:&nbsp;33-46
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.15026/92931" class="win_open">10.15026/92931</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_18">
+              <h4>[雑誌論文]  対格標示形式の地域差 －無助詞形をめぐって－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_18" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>東京外国語大学 国際日本学研究 報告</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;5
+                
+                <span>ページ</span>:&nbsp;20-32
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.15026/92930" class="win_open">10.15026/92930</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_19">
+              <h4>[雑誌論文]  役割関係からみた＜完成期＞の東西漫才<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_19" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>関西大学 国文学</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;103
+                
+                <span>ページ</span>:&nbsp;414-438
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_20">
+              <h4>[雑誌論文]  評価に関わる言語行動の表現<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_20" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>文化庁委託事業報告『被災地方言の保存・継承のための方言の記録と公開２』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;8
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_21">
+              <h4>[雑誌論文]  日本語学習者のための「日本語音便データベース」の作成<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_21" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">池谷知子・黒木邦彦・田附敏尚</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>Theoretical and applied linguistics at Kobe Shoin</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;22
+                
+                <span>ページ</span>:&nbsp;25-32
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">DOI</h5><div class="col-sm-12 col-md-10"><p><a href="https://doi.org/10.14946/00002083" class="win_open">10.14946/00002083</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_22">
+              <h4>[雑誌論文]  消えゆく言語・方言を守るには<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_22" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>國學院雑誌</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;119-12
+                
+                <span>ページ</span>:&nbsp;47-56
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_23">
+              <h4>[雑誌論文]  対照方言学の方法論と展開<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_23" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>関西大学文学論集</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;68-3
+                
+                <span>ページ</span>:&nbsp;139-166
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_24">
+              <h4>[雑誌論文]  昔話の談話構造と表現形式にみる地域性<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_24" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>國學院雑誌</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;119-11
+                
+                <span>ページ</span>:&nbsp;217-230
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_25">
+              <h4>[雑誌論文]  談話展開からみた＜創生期＞の東西漫才<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_25" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>関西大学 国文学</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;102
+                
+                <span>ページ</span>:&nbsp;399-424
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_26">
+              <h4>[雑誌論文]  青森県五所川原市方言の感動詞「アッツァ」について<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_26" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">田附敏尚</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>小林隆編『感性の方言学』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;1
+                
+                <span>ページ</span>:&nbsp;233-251
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_27">
+              <h4>[雑誌論文]  「富山の方言－砺波市方言の引用標識をめぐって－」<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_27" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>『砺波散村地域研究所研究紀要』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;35
+                
+                <span>ページ</span>:&nbsp;1-11
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_28">
+              <h4>[雑誌論文]  「『日本言語地図』と『日本言語地図』データベース：データベース化（LAJDB）による多角的分析に向けて」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_28" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">熊谷康雄</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>『方言の研究』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;3
+                
+                <span>ページ</span>:&nbsp;29-51
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_29">
+              <h4>[雑誌論文]  「首都圏若年層の言語に地域差をもたらすもの」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_29" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">三井はるみ，鑓水兼貴</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>『方言の研究』</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;3
+                
+                <span>ページ</span>:&nbsp;103-127
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_30">
+              <h4>[雑誌論文]  地域語に見る大和言葉<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_30" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>日本語学</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;36-1
+                
+                <span>ページ</span>:&nbsp;52-61
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">謝辞記載あり</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_31">
+              <h4>[雑誌論文]  隠岐の島の方言<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_31" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>隠岐の文化財</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;34
+                
+                <span>ページ</span>:&nbsp;24-38
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_32">
+              <h4>[雑誌論文]  記述方言学の研究動向<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_32" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>方言の研究</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;２
+                
+                <span>ページ</span>:&nbsp;63-82
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり&nbsp;/&nbsp;オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_33">
+              <h4>[雑誌論文]  南琉球宮古語池間方言・多良間方言の韻律構造<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_33" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+          <li>
+            <h5 class="col-sm-12 col-md-1">雑誌名</h5>
+            <div class="col-sm-12 col-md-10">
+              <p>言語研究</p>
+              
+              <p>
+                <span>巻</span>:&nbsp;150
+                
+                <span>ページ</span>:&nbsp;33-57
+              </p>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">査読あり&nbsp;/&nbsp;オープンアクセス</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_34">
+              <h4>[学会発表]  音声コミュニケーションのダイバーシティ－日本の方言音声について－<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_34" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本音響学会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_35">
+              <h4>[学会発表]  昔話の叙述型の全国概観<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_35" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">国立国語研究所シンポジウム「日本語文法研究のフロンティア―日本の言語・方言の対照研究を中心に―」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_36">
+              <h4>[学会発表]  語用論的方言学の資料<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_36" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本語用論学会第24回（2021年度）大会シンポジウム「語用論的方言学への招待」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_37">
+              <h4>[学会発表]  配慮の発想と運用<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_37" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">第58回表現学会全国大会シンポジウム「方言表現論の最前線」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_38">
+              <h4>[学会発表]  Grammatical Relations in Japonic<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_38" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子、中澤光平、横山晶子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">ILCAA The 2nd meeting</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_39">
+              <h4>[学会発表]  配慮表現の地域差 日本語諸方言コーパス（COJADS）から<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_39" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">NINJALシンポジウム「言語コミュニケーションの多様性」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_40">
+              <h4>[学会発表]  南琉球宮古語伊良部佐和田方言のアクセント体系の初期報告<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_40" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本言語学会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_41">
+              <h4>[学会発表]  琉球語と九州語が共有する分節音における非中央語的特徴<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_41" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">国立国語研究所シンポジウム 「日琉諸方言系統論の展望」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_42">
+              <h4>[学会発表]  Corpus based study of Japanese dialects; Regional differences in case marking system<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_42" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">新学術領域・ヤポネシアゲノム・言語班2019年度研究集会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_43">
+              <h4>[学会発表]  日本語諸方言における助詞との縮約形の地域差：COJADSに基づく分析から<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_43" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">中澤光平 ，大槻知世 ，上村健太郎 ，CARLINO Salvatore ，佐藤久美子 ，木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本方言研究会第108回研究発表会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_44">
+              <h4>[学会発表]  コーパスを使った方言研究の開拓－『日本語諸方言コーパス（COJADS）モニター版』を使って－<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_44" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">大槻知世, 上村健太郎, カルリノ・サルバトーレ, 佐藤久美子, 中澤光平, 木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本語学会2019 年度春季大会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_45">
+              <h4>[学会発表]  Reporting on endangered languages and dialects in Japan: Their recording, conservation, and transmission<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_45" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">21st Biennial Conference of Japanese Studies Association of Australia</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会&nbsp;/&nbsp;招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_46">
+              <h4>[学会発表]  COJADS に見るモダリティ形式のバリエーション<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_46" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">方言コ―パス研究発表会2019 「方言コーパスを活用した方言研究の開拓」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_47">
+              <h4>[学会発表]  方言談話の叙述の文末表現<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_47" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高瑞穂</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">方言コ―パス研究発表会2019 「方言コーパスを活用した方言研究の開拓」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_48">
+              <h4>[学会発表]  A Report on Language Revitalization on Yoron Island<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_48" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe, Hidenori Kiku, and Rintaro Kiku</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The International Year of Indigenous Languages 2019: Perspectives Conference</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_49">
+              <h4>[学会発表]  Demonstration of Corpus Concordance Systems: Chunagon and Kotonoha<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_49" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Hanae Koiso, Masayuki Asahara, Salvatore Carlino, Ken&#39;ya Nishikawa, Kazuki Aoyama, Yuichi Ishimoto, Aya Wakasa, Michiko Watanabe, Yoshimi Yoshikawa, Nobuko Kibe, Kikuo Maekawa</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 3rd International Symposium on Linguistic Patterns in Spontaneous Speech</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_50">
+              <h4>[学会発表]  Corpus of Japanese Dialects (COJADS)<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_50" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Salvatore Carlino, Yoshimi Yoshikawa, Kazuki Aoyama, Nobuko Kibe</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 3rd International Symposium on Linguistic Patterns in Spontaneous Speech</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_51">
+              <h4>[学会発表]  Comments to papers in the panel: “Dialectal differences in the rules that determine the accent of Japanese compound nouns: Issues concerning the reconstruction of a proto-system common to all dialects”<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_51" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Yosuke Igarashi</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 3rd EAJS Conference in Japan</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_52">
+              <h4>[学会発表]  Dialect-specific prosodic phrasing in Japanese: With a focus on dialects without lexical tone contrasts<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_52" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Yosuke Igarashi</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 6th NINJAL International Conference on Phonetics and Phonology</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_53">
+              <h4>[学会発表]  Raising language diversity awareness in Japan through web-based open access application<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_53" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Kenan CELIK, Nobuko KIBE</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 6th International Conference on Language Documentation &amp; Conservation</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_54">
+              <h4>[学会発表]  日本語のイントネーションのイントネーションと言語類型論<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_54" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Prosody &amp; Grammar Festa 3</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_55">
+              <h4>[学会発表]  Intonational Variations at the End of Interrogative Sentences in Japanese Dialects<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_55" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The NINJAL-SGRL-UHM Linguistics Workshop</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_56">
+              <h4>[学会発表]  日本語と琉球語の成立をさぐる－アクセントの比較対照から－<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_56" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">第72回日本人類学会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_57">
+              <h4>[学会発表]  Accent systems in Japanese dialects<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_57" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">NINJAL International symposium, Approaches to Endangered Languages in Japan and Northeast Asia: Description, Documentation and Revitalization</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_58">
+              <h4>[学会発表]  危機言語の記録・保存・復興<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_58" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">沖縄言語研究センター40周記念シンポジウム</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_59">
+              <h4>[学会発表]  Intonational Variations at the End of Interrogative Sentences in Japanese Dialects: From the “Corpus of Japanese Dialects”<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_59" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe, Tomoyo Otsuki and Kumiko Sato</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Special Session, LREC-2018</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_60">
+              <h4>[学会発表]  疑問文のイントネーション<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_60" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">方言コ―パス研究発表会「日本語諸方言コーパスデータを使った方言の分析」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_61">
+              <h4>[学会発表]  方言コーパスに見るモダリティ形式のバリエーション<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_61" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">コーパス合同シンポジウム「コーパスに見る日本語のバリエーション―モダリティ－」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_62">
+              <h4>[学会発表]  Developing a Block Puzzle Game for Studying Ryukyuan Language Phonetic System<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_62" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Takayuki KAGOMIYA, Yuto NIINAGA and Nobuko KIBE</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Eighth Conference of Japanese Association for Digital Humanities (JADH2018)</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_63">
+              <h4>[学会発表]  方言コーパスに見るモダリティ形式のバリエーション<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_63" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">NINJALシンポジウム「データに基づく日本語研究」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_64">
+              <h4>[学会発表]  これからの方言アクセント研究がなすべきこと<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_64" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本語学会2018度春季大会シンポジウム「日本語記述研究の未来－今なすべきこと－」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_65">
+              <h4>[学会発表]  Towards an adequate description of the tonal systems of Southern Ryukyuan<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_65" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">NINJAL International symposium, Approaches to Endangered Languages in Japan and Northeast Asia: Description, Documentation and Revitalization</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会&nbsp;/&nbsp;招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_66">
+              <h4>[学会発表]  3拍名詞第4類における本土日本語と琉球語間の1対2のアクセント型の対応について<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_66" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">「対照言語学の観点から見た日本語の音声と文法」研究発表会―琉球語のアクセント</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_67">
+              <h4>[学会発表]  九州語と琉球語からなる「南日本語派」は成立するか？：共通改新としての九州・琉球同源語に焦点を置いた系統樹構築<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_67" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">平成30度琉球大学学長PIプロジェクト「琉球諸語における『動的』言語系統樹システムの構築をめざして」―鹿児島大学公開共同シンポジウム「九州-沖縄におけるコトバとヒト・モノの移動」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_68">
+              <h4>[学会発表]  分岐学的手法に基づいた日本語・琉球語諸方言の系統分類の試み<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_68" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">シンポジウム 「フィールドと文献から見る日琉諸語の系統と歴史」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_69">
+              <h4>[学会発表]  A quantitative observation of dialect diffusion based on population distributions and road networks<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_69" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Yasuo Kumagai</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">9th Congress of the International Society for Dialectology and Geolinguistics (SIDG 2018)</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_70">
+              <h4>[学会発表]  非難の言語行動の地域差―東北と近畿に注目して<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_70" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">椎名渉子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">東北大学文学部/大学院文学研究科言語学シンポジウム</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_71">
+              <h4>[学会発表]  諸方言コーパスを使った方言の分析 (1)<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_71" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">田附敏尚</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">方言コ―パス研究発表会「日本語諸方言コーパスデータを使った方言の分析」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_72">
+              <h4>[学会発表]  日本語学習者のための「日本語連声データベース」の作成<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_72" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">池谷知子・黒木邦彦・田附敏尚</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">ヴェネツィア2018年日本語教育国際研究大会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_73">
+              <h4>[学会発表]  「言語調査における連携・協力～八丈島・岡崎市・鶴岡市などの調査から」<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_73" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">第３２回人文機構シンポジウム／情報・システム研究機構シンポジウム</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_74">
+              <h4>[学会発表]  方言コーパスに見る日本語諸方言の助詞<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_74" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">平成28年度コーパス合同シンポジウム「コーパスに見る日本語のバリエーション―助詞のすがた―」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2017-03-09</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_75">
+              <h4>[学会発表]  「日本語諸方言コーパス」の構築について<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_75" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子，佐藤久美子，中西太郎，中澤光平</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">言語資源活用ワークショップ2016</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2017-03-07</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_76">
+              <h4>[学会発表]  諸方言の「やる・くれる・もらう」－テキストを使った方言研究－<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_76" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">九州方言研究会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">宮崎中央公民館</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2017-01-07</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_77">
+              <h4>[学会発表]  「日本語諸方言コーパスに見る富山方言」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_77" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">富山大学人文学部 第６回言語学・日本語学公開講演会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_78">
+              <h4>[学会発表]  「ことばが接するところ －富山の方言－」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_78" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">砺波散村地域研究所例会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_79">
+              <h4>[学会発表]  “Copus based study of Japanese dialects: Regional differences in case marking system”<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_79" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Nobuko Kibe, Kumiko Sato, Taro Nakanishi and Kohei Nakazawa</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Methods in Dialectology XVI</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_80">
+              <h4>[学会発表]  “A quantitative observation of the relation among population distributions, road networks, and dialect similiarities”<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_80" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Yasuo Kumagai</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Methods in Dialectology XVI</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_81">
+              <h4>[学会発表]  “The structure of diversified language usage in metropolitan Tokyo”<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_81" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">MITSUI Harumi, YARIMIZU Kanetaka, SAWAKI Motoei</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Methods in Dialectology XVI</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_82">
+              <h4>[学会発表]  “Plural Forms in Yoron-Ryukyuan”<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_82" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Kibe, Nobuko and Oshima, Hajime</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">The 25th Japanese/Korean Linguistics Conference</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">国際学会</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_83">
+              <h4>[学会発表]  「統語的曖昧性を解消する韻律的手段：東京方言と近畿方言」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_83" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介，広瀬友紀</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">第31回日本音声学会全国大会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_84">
+              <h4>[学会発表]  「諸方言の文末イントネーション－日本語諸方言コーパスから－」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_84" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子・大槻知世・佐藤久美子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">音声資源活用シンポジウム</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_85">
+              <h4>[学会発表]  「諸方言コーパスに見る男性の言葉・女性の言葉」<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_85" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子・佐藤久美子・大槻知世</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">コ―パス合同シンポジウム「コーパスに見る日本語のバリエーション―話者の属性―」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_86">
+              <h4>[学会発表]  諸方言コーパスに見る格と取り立て－九州方言を中心に－<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_86" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">共同研究プロジェクト研究発表会「格と取り立て」</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2016-09-21</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_87">
+              <h4>[学会発表]  「肩・種・汗・雨」と「息・舟・桶・鍋」がアクセント型で区別される日本語本土方言―佐賀県杵島方言と琉球語の比較<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_87" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">五十嵐陽介・平子達也</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">日本音声学会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">早稲田大学</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2016-09-18</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_88">
+              <h4>[学会発表]  An urgent task for research on the tone systems of Japanese and Ryukyuan: What should fieldworkers do in the next decade?<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_88" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">Igarashi, Yosuke</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">Phonology Forum 2016</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">金沢大学</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2016-08-24</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_89">
+              <h4>[学会発表]  対格表現の地域差－助詞ゼロをめぐって－<span class="pull-right year">2016</span></h4>
+            </a>
+          
+          
+          <div id="product_89" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">学会等名</h5><div class="col-sm-12 col-md-10">東京外国語大学語学定例研究会</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">発表場所</h5><div class="col-sm-12 col-md-10">東京外国語大学</div></li>
+          <li><h5 class="col-sm-12 col-md-1">年月日</h5><div class="col-sm-12 col-md-10">2016-07-06</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332016jisseki/">2016  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          <li><div class="col-sm-12 col-md-12">招待講演</div></li>
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_90">
+              <h4>[図書]  青森県八戸方言調査報告書<span class="pull-right year">2021</span></h4>
+            </a>
+          
+          
+          <div id="product_90" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子、中川奈津子、菅沼健太郎、岩崎真梨子、寺嶋大輔</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">82</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784910257075</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_91">
+              <h4>[図書]  フィールドワーク事前研修報告書<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_91" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">青井隼人・木部暢子・児倉徳和</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">233</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">アジア・アフリカ言語文化研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784910257037</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_92">
+              <h4>[図書]  青森県むつ市方言調査報告書<span class="pull-right year">2020</span></h4>
+            </a>
+          
+          
+          <div id="product_92" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">青井隼人・木部暢子</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">65</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">大学共同利用機関法人人間文化研究機構国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784910257037</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_93">
+              <h4>[図書]  明解方言学辞典<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_93" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">173</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">三省堂</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784385135793</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332019jisseki/">2019  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_94">
+              <h4>[図書]  『消滅危機方言の調査・保存のための総合的研究　木曽川方言調査報告書』<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_94" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">青井隼人・木部暢子編</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">193</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_95">
+              <h4>[図書]  『椎葉村方言語彙集中間報告書―上椎葉・尾八重・鹿野遊・大河内編―』<span class="pull-right year">2019</span></h4>
+            </a>
+          
+          
+          <div id="product_95" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">麻生玲子・山本友美・木部暢子編</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">115</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_96">
+              <h4>[図書]  『椎葉村方言語彙集中間報告書―仲塔・松尾編―』<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_96" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子・山本友美・麻生玲子・新永悠人編</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">96</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_97">
+              <h4>[図書]  シリーズ〈日本語の語彙〉 8　方言語の語彙―日本語を彩る地域語の世界―<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_97" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">小林隆編、志村隆文、新井小枝子、小川俊輔、小林隆、櫛引祐希子、椎名渉子、八木澤亮、作田将三郎、大西拓一郎、半沢康、佐藤高司、大野眞男、竹田晃子、小島聡子、坂喜美佳著</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">198</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">朝倉書店</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784254516685C3381</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332018jisseki/">2018  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_98">
+              <h4>[図書]  『日本の危機言語・方言の記録とドキュメンテーションの作成 島根県隠岐の島方言調査報告書』<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_98" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">木部暢子編</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">154</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_99">
+              <h4>[図書]  『日本の危機言語・方言の記録とドキュメンテーションの作成 石川県白峰方言調査報告書』<span class="pull-right year">2018</span></h4>
+            </a>
+          
+          
+          <div id="product_99" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">原田走一郎、新田哲夫編</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">85</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">国立国語研究所</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_100">
+              <h4>[図書]  『語彙論的統語論の新展開』<span class="pull-right year">2017</span></h4>
+            </a>
+          
+          
+          <div id="product_100" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          <li><h5 class="col-sm-12 col-md-1">著者名/発表者名</h5><div class="col-sm-12 col-md-10">日高水穂</div></li>
+          
+              
+              
+              
+          
+          <li><h5 class="col-sm-12 col-md-1">総ページ数</h5><div class="col-sm-12 col-md-10">275</div></li>
+          
+          <li><h5 class="col-sm-12 col-md-1">出版者</h5><div class="col-sm-12 col-md-10">くろしお出版</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">ISBN</h5><div class="col-sm-12 col-md-10">9784874247488</div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332017jisseki/">2017  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+    <li>
+        <div class="col-sm-12 accordion">
+          
+            <a class="accordion-toggle accordion-caret collapsed" data-bs-toggle="collapse" href="#product_101">
+              <h4>[備考]  日本語諸方言コーパス (COJADS)<span class="pull-right year"></span></h4>
+            </a>
+          
+          
+          <div id="product_101" class="accordion-body collapse">
+          <ul class="list-unstyled">
+          
+          
+              
+              
+              
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">URL</h5><div class="col-sm-12 col-md-10"><p><a href="https://www2.ninjal.ac.jp/cojads/index.html" class="win_open"><i class="fa fa-globe"></i> https://www2.ninjal.ac.jp/cojads/index.html</a></p></div></li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li><h5 class="col-sm-12 col-md-1">関連する報告書</h5><div class="col-sm-12 col-md-10">
+            
+            
+             <i class="fa fa-file"></i> <a class="link-page" href="/ja/report/KAKENHI-PROJECT-16H01933/16H019332020jisseki/">2020  実績報告書</a>
+            
+            
+            </div>
+          </li>
+          
+          
+          
+        </ul>
+      </div>
+      
+     </div>
+    </li>
+  
+  </ul>
+
+          </div>
+        </div>
+        
+        
+      </div>
+    
+  </div>
+  <div class="listing-footer">
+    <p class="footer-links"><strong>URL:&nbsp;</strong><input type="text" size="80" readonly="readonly" value="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-16H01933/" /></p>
+   
+    <div>
+      <p class="pull-right">
+      
+        公開日:&nbsp;2016-04-21&nbsp;&nbsp;
+        更新日:&nbsp;2025-11-18&nbsp;&nbsp;
+      
+      
+      </p>
+    </div>
+  </div>
+
+</div><!--container-->
+
+ </form>
+</div><!-- #content -->
+
+  
+<div class="footer">
+  <div class="footer-wrap">
+      <div class="row">
+          <div class="col-sm-8 col-xs-12">
+              <p class="footer-links">
+               
+                  <a href="https://support.nii.ac.jp/kaken/" class="win_open active">サービス概要</a>
+               
+                  <a href="https://support.nii.ac.jp/kaken/quicksearch" class="win_open">検索マニュアル</a>
+               
+                  <a href="https://support.nii.ac.jp/kaken/faq/general" class="win_open">よくある質問</a>
+               
+                  <a href="https://support.nii.ac.jp/news/kaken" class="win_open">お知らせ</a>
+               
+                  <a href="https://support.nii.ac.jp/kaken/about/terms" class="win_open">利用規程</a>
+               
+                  <a href="https://support.nii.ac.jp/kaken/kakenhi" class="win_open">科研費による研究の帰属</a>
+               
+              </p>
+          </div>
+          <div class="col-sm-4 col-xs-12">
+             <a class="pull-right" href="https://www.nii.ac.jp/" target="_blank"><strong>Powered by NII</strong></a>
+             <a class="pull-right kakenhi-footer-logo" href="https://www.jsps.go.jp/" target="_blank"><img src="/static/images/kaken_footer_logo_ja.png" alt="kakenhi" width="100" height="43" class="kakenhi logo" /></a>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script type="text/javascript" src="/static/bootstrap/js/bootstrap.min.js?1697515756"></script>
+<script type="text/javascript" src="/static/js/jquery.flot.js?1691548536"></script>
+<script type="text/javascript" src="/static/js/dropzone.js?1691548536"></script>
+
+
+</body>
+</html>

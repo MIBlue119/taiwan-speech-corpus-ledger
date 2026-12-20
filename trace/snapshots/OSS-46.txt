@@ -1,0 +1,335 @@
+
+Project Euphonia’s new step: 1,000 hours of speech recordings
+          Skip to main content
+Project Euphonia’s new step: 1,000 hours of speech recordings
+                Innovation & AI
+                Products & platforms
+                Company news
+Feed
+Newsletter
+        Back
+Innovation & AI
+            See all in Innovation & AI
+              Models & Research
+                    Google DeepMind
+                    Google Research
+                    Google Labs
+                    Gemini models
+                    Quantum computing
+                    See all
+              Products
+                    Developer tools
+                    Gemini app
+                    Gemini Notebook
+                    See all
+              Infrastructure & cloud
+                    Global network
+                    Google Cloud
+                    See all
+              Technology
+                    Safety & Security
+                    Health
+                    See all
+Learn more:
+              Google DeepMind blog
+              Google Research blog
+              Google Developers blog
+              Google Cloud blog
+        Back
+Products & platforms
+            See all in Products & platforms
+              Products
+                    Search
+                    Maps
+                    Chrome
+                    Google Photos
+                    Google Workspace
+                    Learning & Education
+                    Shopping
+                    See all
+              Platforms
+                    Android
+                    Google Play
+                    Wear OS
+                    See all
+              Devices
+                    Pixel
+                    Google Nest
+                    Fitbit
+                    Chromebook
+                    Googlebook
+                    See all
+Learn more:
+              Google Ads & Commerce blog
+              Waze blog
+              YouTube blog
+        Back
+Company news
+            See all in Company news
+              Outreach & initiatives
+                    Creating opportunity
+                    Safety & security
+                    Google.org
+                    Public policy
+                    Sustainability
+                    Health
+                    See all
+              Leadership
+                    Sundar Pichai, CEO
+                    More authors
+                    See all
+              Inside Google
+                    Around the globe
+                    Life at Google
+                    See all
+Learn more:
+              Google Security blog
+              Innovation & AI
+Innovation & AI
+              See all in Innovation & AI
+Models & Research
+                          Google DeepMind 
+                          Google Research 
+                          Google Labs 
+                          Gemini models 
+                          Quantum computing 
+See all 
+Products
+                          Developer tools 
+                          Gemini app 
+                          Gemini Notebook 
+See all 
+Infrastructure & cloud
+                          Global network 
+                          Google Cloud 
+See all 
+Technology
+                          Safety & Security 
+                          Health 
+See all 
+              Learn more:
+Google DeepMind blog
+Google Research blog
+Google Developers blog
+Google Cloud blog
+              Products & platforms
+Products & platforms
+              See all in Products & platforms
+Products
+                          Search 
+                          Maps 
+                          Chrome 
+                          Google Photos 
+                          Google Workspace 
+                          Learning & Education 
+                          Shopping 
+See all 
+Platforms
+                          Android 
+                          Google Play 
+                          Wear OS 
+See all 
+Devices
+                          Pixel 
+                          Google Nest 
+                          Fitbit 
+                          Chromebook 
+                          Googlebook 
+See all 
+              Learn more:
+Google Ads & Commerce blog
+Waze blog
+YouTube blog
+              Company news
+Company news
+              See all in Company news
+Outreach & initiatives
+                          Creating opportunity 
+                          Safety & security 
+                          Google.org 
+                          Public policy 
+                          Sustainability 
+                          Health 
+See all 
+Leadership
+                          Sundar Pichai, CEO 
+                          More authors 
+See all 
+Inside Google
+                          Around the globe 
+                          Life at Google 
+See all 
+              Learn more:
+Google Security blog
+              Feed
+Project Euphonia’s new step: 1,000 hours of speech recordings
+Share
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+    []
+Preferences
+        Global (English)
+        Africa (English)
+        Australia (English)
+        Brasil (Português)
+        Canada (English)
+        Canada (Français)
+        Česko (Čeština)
+        Deutschland (Deutsch)
+        España (Español)
+        France (Français)
+        Greece (Ελληνικά)
+        India (English)
+        Indonesia (Bahasa Indonesia)
+        Ireland (English)
+        Italia (Italiano)
+        日本 (日本語)
+        대한민국 (한국어)
+        Latinoamérica (Español)
+        Malaysia (English)
+        الشرق الأوسط وشمال أفريقيا (اللغة العربية)
+        MENA (English)
+        Nederlands (Nederland)
+        New Zealand (English)
+        Polska (Polski)
+        Portugal (Português)
+        România (Română)
+        Sverige (Svenska)
+        ประเทศไทย (ไทย)
+        Türkiye (Türkçe)
+        台灣 (中文)
+Dark mode
+Links
+Images
+RSS feed
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Newsletter
+Breadcrumb
+            Home
+                Company News
+                Outreach & Initiatives
+                Accessibility
+Project Euphonia’s new step: 1,000 hours of speech recordings
+Oct 15, 2020
+|
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Julie Cattiau
+Product Manager, Google AI
+                  Share
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Muratcan Cicek, a PhD candidate at UC Santa Cruz, worked as a summer intern on Google’s 
+Project Euphonia
+, which aims to improve computers’ abilities to understand impaired speech. This work was especially relevant and important for Muratcan, who was born with cerebral palsy and has a severe speech impairment.
+Before his internship, Muratcan recorded 2,000 phrases for 
+Project Euphonia
+. These phrases, expressions like “
+Turn the lights on
+” and “
+Turn up thermostat to 74 degrees
+,” were used to build a personalized speech recognition model that could better recognize the unique sound of his voice and transcribe his speech. The prototype allowed Muratcan to share the transcription in a video call so others could better understand him. He used the prototype to converse with co-workers, give status updates during team meetings and connect with people in ways that were previously impossible. Muratcan says, “Euphonia transformed my communication skills in a way that I can leverage in my career as an engineer without feeling insecure about my condition.”
+Muratcan, a summer research intern on the Euphonia team, uses the Euphonia prototype app
+1,000 hours of speech samples
+The phrases that Muratcan recorded were key to training custom machine learning models that could help him be more easily understood. To help other people that have impaired speech caused by ALS, Parkinson’s disease or Down Syndrome, we need to gather samples of their speech patterns. So we’ve worked with partners like 
+CDSS
+, 
+ALS TDI
+, 
+ALSA
+, 
+LSVT Global
+, 
+Team Gleason and CureDuchenne
+ to encourage people with speech impairments to record their voices and contribute to this research.
+Since 2018, nearly 1,000 participants have recorded over 1,000 hours of speech samples. For many, it’s been a source of pride and purpose to shape the future of speech recognition, not only for themselves but also for others who struggle to be understood.
+While the technology is still under development, the speech samples we’ve collected helped us create personalized speech recognition models for individuals with speech impairments, like Muratcan. For more technical details about how these models work, see the 
+Euphonia
+ and 
+Parrotron
+ blog posts. We’re evaluating these personalized models with a group of early testers. The next phase of our research aims to improve speech recognition systems for many more people, but it requires many more speech samples from a broad range of speakers.
+How you can contribute
+To continue our research, we hope to collect speech samples from an additional 5,000 participants. If you have difficulty being understood by others and want to contribute to meaningful research to improve speech recognition technologies, 
+learn more and consider signing up to record phrases
+. We look forward to hearing from more participants and experts— and together, helping everyone be understood.
+Posted in:
+    Accessibility
+    AI Products
+    Google Research
+    Diversity and Inclusion
+        Related stories
+          AI
+        Google’s 2026 year in review: Research breakthroughs for the agentic era
+          By
+            James Manyika
+            & 
+            Koray Kavukcuoglu
+            & 
+            Demis Hassabis
+          Google Research
+        Here’s how we help cities time traffic lights to cut emissions.
+          Google Research
+        Inside our project to curb stop-and-go traffic
+          By
+            Hannah Hunt
+          Google Research
+        Here’s how we're helping communities and public health teams with Outbreak Resilience.
+          Quantum computing
+        Announcing the first research projects selected for REPLIQA
+          By
+            Hartmut Neven
+          AI
+        How scientists really use AI, according to new data
+          By
+            Mihai Codreanu
+            & 
+            Juan Mateos-Garcia
+        Privacy
+        Terms
+        Help
+      More of Google
+      Google Products
+      About the Blog
+        Global (English)
+        Africa (English)
+        Australia (English)
+        Brasil (Português)
+        Canada (English)
+        Canada (Français)
+        Česko (Čeština)
+        Deutschland (Deutsch)
+        España (Español)
+        France (Français)
+        Greece (Ελληνικά)
+        India (English)
+        Indonesia (Bahasa Indonesia)
+        Ireland (English)
+        Italia (Italiano)
+        日本 (日本語)
+        대한민국 (한국어)
+        Latinoamérica (Español)
+        Malaysia (English)
+        الشرق الأوسط وشمال أفريقيا (اللغة العربية)
+        MENA (English)
+        Nederlands (Nederland)
+        New Zealand (English)
+        Polska (Polski)
+        Portugal (Português)
+        România (Română)
+        Sverige (Svenska)
+        ประเทศไทย (ไทย)
+        Türkiye (Türkçe)
+        台灣 (中文)

@@ -1,0 +1,472 @@
+
+聾聽協作 建置系統性手語語料研究分析 ｜ 公視新聞 PNN
+    熱門議題
+川習4度會面
+梁傑財遇襲身亡
+    國際
+    政治
+    社會
+    環境
+    生活文教
+    社福人權
+    Live正發生
+    深度報導
+    觀點
+    副刊
+    影音
+    節目
+    會員專區
+    專屬推薦
+    按讚紀錄
+    登出
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    國際
+    熱門關鍵字
+紐約華裔廚師遇襲身亡
+輝達晶片走私案
+艾普斯坦案解密
+    美保險CEO遭槍殺案 被告遭判35年5月徒刑
+    12/19 18:42
+    義大利外海橡皮艇翻船15死 地中海路線今年已逾千難民遇難
+    12/19 13:17
+    囚犯鋸斷欄杆翻牆成功逃獄 比利時本月已兩起越獄
+    12/19 13:11
+    北海道東部外海 昨晚規模7.4淺層地震
+    12/19 11:06
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    政治
+    熱門關鍵字
+2027立委補選
+雲林、花蓮等地驗票
+國造潛艦海鯤號
+    宜陽艦大修燒焊失火1死2傷 近20年海軍7起軍艦火警
+    12/19 18:39
+    藍營內部疑對藍白合意見不一 柯文哲：不要在能合作時對抗
+    12/19 13:28
+    退役上校周宇平涉共諜案 依國安法起訴
+    12/18 20:33
+    中選會公布立委補選日期 明年3/13投票
+    12/18 19:30
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    社會
+    熱門關鍵字
+馬德涉共諜案
+    苗栗家長疑逼男童喝酒 縣府：提供兒少酒類可罰十萬
+    12/19 18:44
+    員警遭上級斥責疑職場霸凌 台中市警察局：已進行保護處置
+    12/19 13:22
+    蘇澳宜陽艦維修期間失火 釀1死2傷
+    12/19 11:22
+    駕車撞擊護理師二度輾壓 駕駛依殺人罪起訴
+    12/18 20:29
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    環境
+    熱門關鍵字
+廢除非核家園修法
+    民團倡議建置校園空品防護網 監測空氣品質減低對兒少影響
+    12/19 18:45
+    核二換照申請與再運轉計畫 台電18日已送核安會
+    12/19 12:35
+    馬頭山社區遭傾倒飄惡臭 高市府初判非屬肥料
+    12/18 20:56
+    高雄、台南候鳥排遺驗出H5N9 新病毒株在日韓禽場也驗出
+    12/18 21:04
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    生活文教
+    熱門關鍵字
+中聯食油致癌物超標
+2027普發一萬
+國際記者專區
+    入冬首波大陸冷氣團明報到 估中部以北低溫下探12℃
+    12/19 18:41
+    新疆通報3例MERS、1死 台灣升級旅遊疫情警示
+    12/19 14:45
+    民代籲納管神農商圈騎樓攤販 宜縣府：保障行人通行前提修法
+    12/19 13:20
+    四階段審查後中聯油復工 中市府：不等於立即上市
+    12/18 20:46
+ {
+                    this.open = false;
+                }, 120);
+            },
+            toggle() {
+                clearTimeout(this.hideTimer);
+                this.updatePosition();
+                this.open = ! this.open;
+            },
+            // 對齊 drawer 的跨層慣例：共用層只派 design-system-overlay-state，
+            // 不讀產品 store。產品層（alpine.js）把事件轉成遮罩計數。
+            notifyOverlay(open) {
+                window.dispatchEvent(new CustomEvent('design-system-overlay-state', { detail: { open } }));
+            },
+            init() {
+                this.$nextTick(() => this.updatePosition());
+                this.$watch('open', (value) => this.notifyOverlay(value));
+                if (this.open) {
+                    this.notifyOverlay(true);
+                }
+            },
+            // 展開中被移除時 $watch 不會再觸發，計數會停在 1、遮罩卡死。
+            // 卸載補一次關閉事件，計數才與畫面上還開著的面板數一致。
+            destroy() {
+                if (this.open) {
+                    this.notifyOverlay(false);
+                }
+            },
+        }"
+        x-on:resize.window="open && updatePosition()"
+        x-on:scroll.window="open && updatePosition()"
+                    x-on:mouseenter="show()"
+            x-on:mouseleave="hide()"
+            >
+    社福人權
+    熱門關鍵字
+事後避孕藥擬納管
+美光桃園廠勞資糾紛
+三班護病比入法
+    事後避孕藥將採「雙軌制」 估明年第一季公布試辦內容
+    12/19 12:55
+    高雄「暖心宴」活動 邀獨居、弱勢長輩共享午餐
+    12/19 13:30
+    《兒少權法》修法卡關半年 民團籲衛福部盡速送審草案
+    12/17 13:49
+    蕁麻疹新藥自費昂貴 皮膚科醫學會籲納健保
+    12/17 12:34
+    深度報導
+    影音
+    國際
+    政治
+    社會
+    環境
+    生活文教
+    社福人權
+    深度報導
+    影音
+*]:shrink-0">
+川習4度會面
+梁傑財遇襲身亡
+    登入
+    首頁
+    專屬推薦
+    選單
+    登入
+使用 Google 帳號登入
+    還沒有帳號，現在去註冊
+    完成帳號登入及註冊代表同意我們的
+    隱私權政策
+首頁
+文教科技
+聾聽協作 建置系統性手語語料研究分析
+台灣手語
+語料庫
+手語
+中正大學
+...
+團隊
+成員
+語言
+保存
+                讚
+加入公視會員，
+按讚收藏你關注的報導
+                        登入會員
+                        下次再說
+發布時間：
+2026/4/21 12:56
+更新時間：
+2026/5/6 12:48
+鄭涵熏
+ / 採訪報導
+吳嘉堡
+ / 攝影
+台灣手語語料庫不僅為手語學習者開了一扇窗，也為手語使用者及研究者留下系統性的語料記錄、奠定研究基礎。接下來這則報導，就帶您來看台灣手語語料庫是如何建置而成。
+為了保存珍貴的台灣手語語料，推廣教育應用與學術發展，文化部委託中正大學語言學研究所團隊建置了線上台灣手語語料庫。
+語料庫建置計畫主持人張榮興說「它蒐集了這個語言的使用者的真實的使用情形，那我們的語料庫之所以會跟一般的資料庫不一樣，是因為語料庫蒐集進來以後，我們會依照它所表達的這個手語的句子，它的篇章做不同層次的標記，每一個詞彙事實上，它會標了大概有二十幾層這麼多，因為它標記了所有的各種面向，以後電腦在搜尋時候它很快可以找到哪一個影片，這個影片裡面某一個字，馬上我就搜尋到了。」
+一位聾人演示者，搭配兩位聾督導進行語料拍攝，同時由負責設計華語篇章的聽人夥伴核對語意，共同確保手形清晰、結構正確，除了在錄製前，聾聽團隊夥伴一同討論手語呈現台灣手語語料庫，更講求以手語為依歸，倘若在錄製過程中發現演示者的手語表達和華語語意有出入，團隊成員會選擇保留聾人自然的手語篇章呈現，修改華語的字句。
+語料庫建置計畫聾人團隊成員陳怡靜表示「以前手語沒有影像紀錄，圖像也有限制，只能人跟人之間『手手相傳』，學長姐傳承給學弟妹。還好有這個語料庫的建置邀集北中南、老中青、男女聾人共同參與，每個人的手語習慣跟表達都不一樣，可以保留傳承。」
+收錄16種主題、共132支的手語影片，以篇章與對話的形式記錄當代聾人的台灣手語，兼具共時性的紀錄與歷時性的比較，語料庫整合大量的語料數據，作為文化保存、學術研究與科技發展的基礎。
+聾人團隊成員麥慶賓說明「我在語料庫團隊中負責的工作是督導，目的是看手語結構、手形表現有沒有偏誤，一開始要求比較謹慎，要不然的話手語表現會參差不齊，語料蒐集也會不清楚，所以一開始一定要嚴格，哪個最多人使用就選用，較少人使用的先保留，不會剔除，現在完成第一階段，第二、第三階段可以開放納入各地不同的手語，尊重每個地方的手語表達。」
+「我覺得很棒的是它蒐集了全台不同地區的聾人的手語的多樣性，就是我們全台的聾人都有一起參與這個計畫，我們不是只是限定於某一個特定區域的聾人來做蒐集而已，所以我覺得它優點在於它的語言的多樣性很足。」聽人團隊成員詹富娟進一步闡述。
+台灣手語語料庫的建置，是首次以大規模、系統化的方式分析保存台灣手語，透過聾聽協作廣納多元語言樣貌，語料庫不只是資料的累積，更是文化記憶的承載，隨著語料持續擴充，期盼線上語料庫能夠深化教學應用推動學術研究，讓台灣手語跨越世代與聾聽社群持續流動。
+鄭涵熏
+/
+編輯
+台灣
+學術
+華語
+研究
+...
+系統
+影片
+此網頁已閒置超過5分鐘，請點透明黑底或右上×按鈕繼續閱讀
+普發1萬先行動支二讀通過 賴清德：請行政團隊做好準備
+新疆通報3例MERS、1死 台灣升級旅遊疫情警示
+美商務部公布最新出口管制名單 台灣12個實體入列
+2027年行事曆公布 9個3天以上連假一次看
+菲律賓副總統彈劾案 參議院投票通過免職
+閱讀更多
+#台灣手語
+ 有關的新聞
+台灣手語語料庫上線 動態影像記錄視覺語言
+台灣手語
+語料庫
+手語
+中正大學
+...
+手語教支
+龍門國中
+南湖高中
+手語老師
+同學
+學習
+2026/4/21 11:57
+編輯推薦
+2027起教召改每年1召、每次14天 各項實施細節一次看
+|
+                                                政治
+梁傑財身亡引發紐約華裔抗議潮 事件始末與司法進度一次看
+|
+                                                全球
+運安會推「疲勞駕駛評估表」 身體、情緒症狀指標一次看
+|
+                                                生活
+北市拆除成功市場2部興建中電梯 市府、里長各方說法一次看
+|
+                                                生活
+美股啟動「23/5交易」新模式 對台灣投資人可能有何影響？
+|
+                                                產經
+最多人閱讀
+                                    1
+普發1萬先行動支二讀通過 賴清德：請行政團隊做好準備
+2026/12/18 19:36
+                                    2
+新疆通報3例MERS、1死 台灣升級旅遊疫情警示
+2026/12/19 14:45
+                                    3
+美商務部公布最新出口管制名單 台灣12個實體入列
+2026/12/19 12:26
+                                    4
+2027年行事曆公布 9個3天以上連假一次看
+2026/5/23 16:20
+                                    5
+菲律賓副總統彈劾案 參議院投票通過免職
+2026/12/17 20:15
+                                    6
+梁傑財案15歲兇嫌獲准返家候審 法官認定未參與致命毆打
+2026/12/18 14:40
+                                    7
+台南殺警案兇嫌二審撤銷死刑 高分院：並非全無改善可能性
+2026/12/18 12:34
+                                    8
+廈門翔安機場距金門僅10公里 民航局：已與中方達航管協議
+2026/12/17 18:20
+ {});
+        }
+    }">
+= 0;
+        }
+    }"
+    x-init="checkFooterProgress()"
+    x-on:scroll.window.throttle.100ms="checkFooterProgress()"
+    x-on:resize.window.throttle.100ms="checkFooterProgress()"
+>
+    國際
+    政治
+    社會
+    環境
+    生活
+    社福人權
+    Live正發生
+    深度報導
+    觀點
+    副刊
+    熱門議題
+    影音
+    節目
+    公廣集團
+    公共電視
+    PTS XS
+    Taiwan+
+    公視台語台
+    客家電視台
+    中華電視公司
+    主題網站
+    我們的島
+    獨立特派員
+    公視新聞實驗室
+    PNN新聞議題中心
+    關於我們
+    更正啟事
+    最新消息
+    服務條款
+    隱私權保護政策
+    Copyright © 2020 Public Television Service Foundation. All Rights Reserved.
+                            本網站使用 Cookie 技術提升體驗，詳見
+服務條款
+。繼續瀏覽即代表同意上述規範。

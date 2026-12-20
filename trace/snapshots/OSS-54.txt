@@ -1,0 +1,494 @@
+
+README.md · CLEAR-Global/Gamayun-kits at main
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+CLEAR-Global
+/
+Gamayun-kits
+Like
+3
+Follow
+CLEAR Global
+30
+Tasks:
+Translation
+Modalities:
+Tabular
+Text
+Formats:
+csv
+Languages:
+Hausa
+Kanuri
+English
++ 8
+Size:
+100K - 1M
+Libraries:
+Datasets
+pandas
+Polars
++ 1
+License:
+cc-by-4.0
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+1
+ main
+Gamayun-kits
+/
+README.md
+alp
+Update README.md
+b80906d
+verified
+7 months ago
+Gamayun-kits
+/
+README.md
+Gamayun-kits
+/
+README.md
+ Top
+preview
+code
+|
+ Download
+Download README.md from CLEAR-Global/Gamayun-kits: direct link, hf CLI and curl.
+Browser
+Download file
+6.54 kB
+Copy download link
+https://huggingface.co/datasets/CLEAR-Global/Gamayun-kits/resolve/main/README.md
+Command line
+Copy hf CLI command
+hf download hf://datasets/CLEAR-Global/Gamayun-kits/README.md
+Copy curl command
+curl -L -o README.md https://huggingface.co/datasets/CLEAR-Global/Gamayun-kits/resolve/main/README.md
+ Raw
+ History
+ Blame
+ Contribute
+ Delete
+ 6.54 kB
+*:last-child]:rounded-b-lg min-h-[100px]">
+---
+task_categories:
+-
+translation
+language:
+-
+ha
+-
+kr
+-
+en
+-
+fr
+-
+es
+-
+sw
+-
+swc
+-
+ln
+-
+nnb
+-
+rhg
+-
+ti
+size_categories:
+-
+10K<n<100K
+pretty_name:
+Gamayun
+kits
+license:
+cc-by-4.0
+configs:
+-
+config_name:
+hau-eng
+data_files:
+-
+split:
+kit5k
+path:
+parallel/hau-eng/kit5k.tsv
+-
+split:
+kit10k
+path:
+parallel/hau-eng/kit10k.tsv
+-
+split:
+kit15k
+path:
+parallel/hau-eng/kit15k.tsv
+default:
+true
+-
+config_name:
+kau-eng
+data_files:
+-
+split:
+kit5k
+path:
+parallel/kau-eng/kit5k.tsv
+-
+config_name:
+lin-fra
+data_files:
+-
+split:
+kit5k
+path:
+parallel/lin-fra/kit5k.tsv
+-
+config_name:
+nnb-fra
+data_files:
+-
+split:
+kit5k
+path:
+parallel/nnb-fra/kit5k.tsv
+-
+split:
+kit10k
+path:
+parallel/nnb-fra/kit10k.tsv
+-
+config_name:
+rhg-eng
+data_files:
+-
+split:
+kit5k
+path:
+parallel/rhg-eng/kit5k.tsv
+-
+config_name:
+swa-eng
+data_files:
+-
+split:
+kit5k
+path:
+parallel/swa-eng/kit5k.tsv
+-
+config_name:
+swc-fra
+data_files:
+-
+split:
+kit5k
+path:
+parallel/swc-fra/kit5k.tsv
+-
+split:
+kit10k
+path:
+parallel/swc-fra/kit10k.tsv
+-
+split:
+kit15k
+path:
+parallel/swc-fra/kit15k.tsv
+-
+config_name:
+tig-eng
+data_files:
+-
+split:
+kit5k
+path:
+parallel/tig-eng/kit5k.tsv
+-
+config_name:
+core-v1-en
+data_files:
+-
+split:
+kit5k
+path:
+core/v1/en/kit5k.tsv
+-
+split:
+kit10k
+path:
+core/v1/en/kit10k.tsv
+-
+split:
+kit15k
+path:
+core/v1/en/kit15k.tsv
+-
+split:
+kit30k
+path:
+core/v1/en/kit30k.tsv
+-
+config_name:
+core-v1-fr
+data_files:
+-
+split:
+kit5k
+path:
+core/v1/fr/kit5k.tsv
+-
+split:
+kit10k
+path:
+core/v1/fr/kit10k.tsv
+-
+split:
+kit15k
+path:
+core/v1/fr/kit15k.tsv
+-
+split:
+kit30k
+path:
+core/v1/fr/kit30k.tsv
+-
+config_name:
+core-v1-es
+data_files:
+-
+split:
+kit5k
+path:
+core/v1/es/kit5k.tsv
+-
+split:
+kit10k
+path:
+core/v1/es/kit10k.tsv
+-
+split:
+kit15k
+path:
+core/v1/es/kit15k.tsv
+-
+split:
+kit30k
+path:
+core/v1/es/kit30k.tsv
+-
+config_name:
+core-v2
+data_files:
+-
+split:
+kit5k
+path:
+core/v2/kit5k.tsv
+-
+split:
+kit10k
+path:
+core/v2/kit10k.tsv
+-
+split:
+kit15k
+path:
+core/v2/kit15k.tsv
+-
+split:
+kit30k
+path:
+core/v2/kit30k.tsv
+---
+# Gamayun Language Data Kits
+CLEAR Global's Gamayun kits are a starting point for developing audio and text corpora for languages without pre-existing data resources. We create parallel data for a language by translating a pre-compiled set of general-domain sentences in English. If audio data is needed, these translated sentences are recorded by native speakers.
+To scale corpus production, we offer four dataset versions:
+-
+ Mini-kit of 5,000 sentences (
+`kit5k`
+)
+-
+ Small-kit of 10,000 sentences (
+`kit10k`
+)
+-
+ Medium-kit of 15,000 sentences (
+`kit15k`
+)
+-
+ Large-kit of 30,000 sentences (
+`kit30k`
+)
+Some of these kits are also recorded and shared in our repository.
+## Repository layout
+All sentence data is stored as TSV with a header row so it can be browsed in the Hugging Face dataset viewer. Each config below is selectable from the viewer; each kit size is a split within its config.
+```
+core/
+  v1/{en,fr,es}/kit{5,10,15,30}k.tsv         # columns: id, text
+  v1/fr/etc/                                  # vocab, missingvocab, linkeduntil
+  v2/kit{5,10,15,30}k.tsv                     # columns: eng_id, eng, fra_id, fra
+  v2/etc/kit{N}k_stats.txt                    # vocabulary coverage stats
+parallel/
+  hau-eng/kit{5,10,15}k.tsv                   # columns: eng, hau
+  kau-eng/kit5k.tsv                           # columns: eng, kau
+  lin-fra/kit5k.tsv                           # columns: fra, lin
+  nnb-fra/kit{5,10}k.tsv                      # columns: fra, nnb
+  rhg-eng/kit5k.tsv                           # columns: eng, rhg
+  swa-eng/kit5k.tsv                           # columns: eng, swa
+  swc-fra/kit{5,10,15}k.tsv                   # columns: fra, swc, swc_clean
+  tig-eng/kit5k.tsv                           # columns: eng, tig
+```
+`id`
+ columns refer to sentence IDs in the [
+Tatoeba
+](
+https://tatoeba.org
+) corpus.
+Kit sizes for a given language are 
+**independent selections**
+ (not cumulative); 
+`kit10k`
+ is not a superset of 
+`kit5k`
+.
+## Source sentences (`core`)
+Sentences in 
+`core`
+ are in English, French and Spanish and are sourced from the [
+Tatoeba repository
+](
+https://tatoeba.org
+). The selection algorithm ensures representation of the most frequently used words in the language. For more information, see the [
+corepus-gen repository
+](
+https://github.com/translatorswb/corepus-gen
+).
+Two versions are published:
+-
+**v1**
+ — monolingual kits in English, French and Spanish, independently selected per language.
+-
+**v2**
+ — parallel English–French kits drawn from Tatoeba translation links.
+Files in 
+`core/v1/fr/etc/`
+ and 
+`core/v2/etc/`
+ retain auxiliary kit-generation metadata (vocabulary coverage, linked-until markers, etc.).
+## Parallel corpora (`parallel`)
+Translations are performed by professionals and volunteers of CLEAR Global's translator community. 
+**All parallel corpora are translated from the v1 source kits**
+ (
+`core-v1-en`
+ or 
+`core-v1-fr`
+); rows are aligned line-for-line with the corresponding v1 kit, with a handful of incidental source-side edits introduced during the translation workflow.
+| Language            | Source  | # Segments | Tatoeba source kit |
+|---------------------|---------|-----------:|--------------------|
+| Hausa (
+`hau`
+)       | English |     15,000 | 
+`core-v1-en`
+       |
+| Kanuri (
+`kau`
+)      | English |      5,000 | 
+`core-v1-en`
+       |
+| Nande (
+`nnb`
+)       | French  |     15,000 | 
+`core-v1-fr`
+       |
+| Lingala (
+`lin`
+)     | French  |      5,000 | 
+`core-v1-fr`
+       |
+| Rohingya (
+`rhg`
+)    | English |      5,000 | 
+`core-v1-en`
+       |
+| Swahili, Coastal (
+`swa`
+)    | English |  5,000 | 
+`core-v1-en`
+ |
+| Swahili, Congolese (
+`swc`
+)  | French  | 25,305 | 
+`core-v1-fr`
+ |
+| Tigrinya (
+`tig`
+)    | English |      5,000 | 
+`core-v1-en`
+       |
+Notes:
+-
+`swc-fra`
+ includes a third column 
+`swc_clean`
+ with parenthetical content removed. For 
+`kit5k`
+ no cleaned variant was produced, so 
+`swc_clean`
+ duplicates 
+`swc`
+.
+-
+`swc-fra/kit15k.tsv`
+ contains the first 10,305 sentences of the 15k kit (the translation of this kit was delivered in chunks; only chunk 1 is published here).
+## Reference
+If you need to cite Gamayun kits:
+```
+Alp Öktem, Muhannad Albayk Jaam, Eric DeLuca, Grace Tang
+Gamayun –  Language Technology for Humanitarian Response
+In: 2020 IEEE Global Humanitarian Technology Conference (GHTC)
+2020 October 29 - November 1; Virtual.
+Link: https://ieeexplore.ieee.org/document/9342939
+```

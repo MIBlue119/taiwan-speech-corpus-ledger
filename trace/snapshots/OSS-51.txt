@@ -1,0 +1,167 @@
+
+puhelahjat: Donate Speech datasets (for research use) | Kielipankki
+ -->
+Language Bank
+Access
+Corpora
+Tools
+Organization
+Support
+suomeksi
+på svenska
+Donate Speech datasets (puhelahjat) for research use
+Suomeksi
+Donate Speech datasets for commercial use:
+ see further details on another page
+Donate Speech datasets for commercial use
+-->
+Important information for all users of this resource: Removal requests
+Versions of this resource:
+Donate Speech Corpus, version 1.0
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+icon-sign-in
+ Apply for access rights
+, academic research use only
++PRIV:
+ This resource contains personal data.
+Submit public information about personal data processing
+icon-sign-in
+ Download the resource
+Donate Speech Corpus: Sample
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+icon-sign-in
+ Download the resource
+Donate Speech Corpus: Selected dataset
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+icon-sign-in
+ Download the resource
+Donate Speech Corpus: Training data (100h)
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+Downloadable as part of the Selected dataset, see above
+icon-sign-in
+ Download the resource
+-->
+Donate Speech Corpus: Test data (10h)
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+Downloadable as part of the Selected dataset, see above
+icon-sign-in
+ Download the resource
+-->
+Donate Speech Corpus: Development data (10h)
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+Downloadable as part of the Selected dataset, see above
+icon-sign-in
+ Download the resource
+-->
+Donate Speech Corpus: Multi-transcriber test data (1h)
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+Downloadable as part of the Selected dataset, see above
+icon-sign-in
+ Download the resource
+-->
+Donate Speech Corpus: Test data from multi-transcriber speakers (10h)
+icon-info-circle
+Metadata
+icon-info-circle
+License (for researchers)
+icon-quote-right
+ Attribution instructions
+Downloadable as part of the Selected dataset, see above
+icon-sign-in
+ Download the resource
+-->
+Look for other versions of this resource
+Contents of the resource
+The Donate Speech Corpus, abbreviated Puhelahjat, was compiled in the 
+Donate Speech campaign
+ implemented by Vake Oy (later Ilmastorahasto), Yle and the University of Helsinki, launched on June 16, 2020. During the project, anyone who speaks some Finnish had the opportunity to donate their own speech in order to promote language research and the development of language technology. The donated speech was recorded via an easy-to-use browser or mobile application.
+The first version of the audio material includes the speech samples that were donated by spring 2021. The total duration of the recordings in this version is approximately 3200 hours. In 2021, approximately 1,600 hours of the recordings were transcribed by hand, and the resulting transcriptions were aligned with the corresponding audio recordings using automatic methods.
+The version 1.0 of the dataset is available in the download service for researchers that have been granted access. Some subsets of the complete dataset (selected for instance for the development of automatic speech recognition) will also be made available as separate download packages. The description and the citation practices of each subset can be found in the corresponding metadata records.
+The Donate Speech datasets can be updated later, for instance after a sufficient amount of new donations have accumulated. New versions can also be created as researchers or companies continue to transcribe and annotate the existing recordings more extensively.
+The instructions used in transcribing the Annotated dataset: 
+Litterointiohjeet
+ (pdf; in Finnish only)
+How to obtain access to use the material?
+The research use of the Donate Speech Corpus and any of its subsets is subject to the 
+license
+ of the resource. Note that the license also includes resource-specific data protection conditions.
+Research use
+Researchers can apply for the right to use the data via the usual application procedure in the Language Bank Rights system (
+see instructions
+).
+When applying for access, the researcher must consider to the license requirements, including the resource-specific data protection terms and conditions regarding the processing of personal data, see 
+license (for researchers)
+.
+Before starting to process the data, the researcher must submit the title of the project and the link to the public Privacy Notice regarding the processing of personal data in their project (see the 
+e-form
+).
+When the application is approved, the researcher can access the entire Donate Speech Corpus as well as all versions and subsets of the resource.
+The instructions for commercial use
+ can be found 
+on a separate page
+.
+Last updated: 7.3.2024
+Persistent identifier of this page: 
+urn:nbn:fi:lb-2022102121
+Search the Language Bank Portal:
+Haku:
+Researcher of the Month: Katri Priiki
+News
+Researcher of the Month: Katri Priiki (17.12.2026)
+Language Bank Rights has been updated – the service break is over (3.12.2026)
+Unexpected service break in Language Bank Rights (LBR) (27.11.2026)
+Researcher of the Month: Kirsi Sandberg (25.11.2026)
+Korp service break (4.11.2026)
+More news
+						Upcoming events					
+	Notice
+					Ei tulevia tapahtumia tapahtumat.				
+Contact
+The Language Bank's technical support:
+kielipankki (at) csc.fi
+tel. +358 9 4572001
+Requests related to language resources:
+fin-clarin (at) helsinki.fi
+tel. +358 29 4129317
+More contact information
+© 2015 Kielipankki, FIN-CLARIN ja CSC – Tieteen Tietotekniikan keskus
+Yhteys tekniseen tukeen
+Legal Statement
+-->
+© 2015–2026 The Language Bank of Finland, FIN-CLARIN and CSC – IT Center for Science
+Terms of use and privacy practices of the Language Bank of Finland

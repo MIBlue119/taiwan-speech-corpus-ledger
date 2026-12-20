@@ -1,0 +1,407 @@
+
+Mozilla and BMZ Announce Cooperation to Open Up Voice Technology for African Languages
+Mozilla and BMZ Announce Cooperation to Open Up Voice Technology for African Languages | The Mozilla Blog
+Skip to content
+Mozilla
+Internet Culture
+Life Online
+Deep Dives
+Q&As
+Firefox Blog
+ (opens firefox.com)
+New Products
+Advertising
+Principles
+Our Work
+Internet Policy
+From the Team
+Download
+ Firefox
+Search
+Search for:
+                    News        
+Mozilla and BMZ Announce Cooperation to Open Up Voice Technology for African Languages
+November 25, 2019
+Mozilla
+Mozilla and the German Ministry for Economic Cooperation and Development (BMZ) to jointly build new alliance to foster open voice data and technology in Africa and beyond
+Berlin – 25 November 2019.
+ Today, Mozilla and the 
+German Ministry for Economic Cooperation and Development (BMZ)
+ have announced to join forces in the collection of open speech data in local languages, as well as the development of local innovation ecosystems for voice-enabled products and technologies. The initiative builds on the 
+pilot project,
+ which our Open Innovation team and the Machine Learning Group started together with the organization “Digital Umuganda” earlier this year. The Rwandan start-up collects language data in Kinyarwanda, an African language spoken by over 12 million people. Further languages in Africa and Asia are going to be added.
+Kelly Davis, Head of Mozilla’s Machine Learning Group, explaining the design and technology behind Deep Speech and Common Voice at a Hackathon in Kigali, February 2019.
+Mozilla’s projects 
+Common Voice
+ and
+ Deep Speech
+ will be the heart of the joint initiative, which aims at collecting diverse voice data and opening up a common, public database. Mozilla and the BMZ are planning to partner and collaborate with African start-ups, which need respective training data in order to develop locally suitable, voice-enabled products or technologies that are relevant to their Sustainable Development Goals (SDGs). Mozilla and the BMZ are also inviting like-minded companies and identifying further countries interested in joining their efforts to open up language data.
+The German Ministry and Mozilla share a similar vision and work towards the responsible use of automated decision-making and artificial intelligence for sustainable development on scale. Supporting partner countries in reaching the SDGs, today, the BMZ is carrying out more than 470 digitally enhanced projects in over 90 countries around the world. As part of the National Strategy for Artificial Intelligence, the Federal German Government has agreed to support developing countries in building up capacities and knowledge on opportunities and challenges of AI – an area of expertise that the Mozilla Foundation has heavily invested in with their work on 
+trustworthy AI
+.
+“Artificial Intelligence is changing and shaping our societies globally. It is critical that these technologies are both trustworthy and truly serve everyone. And that means they need to be developed with local needs and expertise in mind, diverse, decentralized, and not driven by monopolies,” says Mark Surman, Executive Director of the Mozilla Foundation.
+“Innovating in AI poses complex technological, regulatory and ethical challenges. This is why I am very pleased to see multiple teams within Mozilla working together in this promising cooperation with the BMZ, building on our shared visions and objectives for a positive digital future,” adds Katharina Borchert, Chief Open Innovation Officer of the Mozilla Corporation.
+The cooperation was announced at Internet Governance Forum (IGF) in Berlin and will be part of the BMZ initiative “Artificial Intelligence for All: F
+AI
+R FORWARD”. A Memorandum of Understanding (MoU) was signed at Mozilla’s headquarters in Mountain View on November 14.
+From left to right: Björn Richter, Head of Digital Development Sector Program, GIZ, Dr. Andreas Foerster, Head of Division Digital Technologies in Development Cooperation, BMZ, Katharina Borchert, Chief Open Innovation Officer, Mozilla, Ashley Boyd, VP, Advocacy Mozilla Foundation, and Udbhav Tiwari, Public Policy Advisor, Mozilla
+Mozilla believes that the internet is a global public resource that must remain open and accessible for all people, no matter where they are and which language they speak. With projects such as 
+Common Voice
+ and
+ Deep Speech
+, Mozilla’s
+ Machine Learning Group
+ is working on advancing and democratizing voice recognition technology on the web.
+Useful Links:
+Mozilla Medium Blog Post: 
+Sustainable tech development needs local solutions: Voice tech ideation in Kigali
+Mozilla Foundation: 
+Trustworthy Artificial Intelligence
+About Common Voice
+About Deep Speech
+“
+Demand Better Of The Internet”: Mozilla at Internet Governance Forum Berlin
+Previous Post
+          Princesses make terrible passwords for Disney+ and every other account        
+Next Post
+          Mozilla and the Contract for the Web        
+Related Articles
+Internet Policy
+Building collective resilience: A policy agenda for the post-quantum transition
+Read More
+Our Work
+Accelerating our post-quantum transition
+Read More
+Our Work
+Memory should be sovereign, and measurable
+Read More
+ -->
+Keep up with all things Firefox
+Get how-tos, advice and news to make your Firefox experience work best for you.
+Your e-mail address
+Country
+- select -
+Afghanistan
+Akrotiri
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Ashmore and Cartier Islands
+Australia
+Austria
+Azerbaijan
+Bahamas, The
+Bahrain
+Baker Island
+Bangladesh
+Barbados
+Bassas da India
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire, Sint Eustatius, and Saba
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei
+Bulgaria
+Burkina Faso
+Burma
+Burundi
+Cabo Verde
+Cambodia
+Cameroon
+Canada
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Clipperton Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo (Brazzaville)
+Congo (Kinshasa)
+Cook Islands
+Coral Sea Islands
+Costa Rica
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Côte d’Ivoire
+Denmark
+Dhekelia
+Diego Garcia
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Europa Island
+Falkland Islands (Islas Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern and Antarctic Lands
+Gabon
+Gambia, The
+Gaza Strip
+Georgia
+Germany
+Ghana
+Gibraltar
+Glorioso Islands
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong
+Howland Island
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Jan Mayen
+Japan
+Jarvis Island
+Jersey
+Johnston Atoll
+Jordan
+Juan de Nova Island
+Kazakhstan
+Kenya
+Kingman Reef
+Kiribati
+Korea, North
+Korea, South
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau
+Macedonia
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Midway Islands
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Namibia
+Nauru
+Navassa Island
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palmyra Atoll
+Panama
+Papua New Guinea
+Paracel Islands
+Paraguay
+Peru
+Philippines
+Pitcairn Islands
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Russia
+Rwanda
+Saint Barthelemy
+Saint Helena, Ascension, and Tristan da Cunha
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and South Sandwich Islands
+South Sudan
+Spain
+Spratly Islands
+Sri Lanka
+Sudan
+Suriname
+Svalbard
+Swaziland
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tromelin Island
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Virgin Islands, British
+Virgin Islands, U.S.
+Wake Island
+Wallis and Futuna
+West Bank
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+Language
+English
+Bahasa Indonesia
+Deutsch
+Español
+Français
+Polski
+Português
+Русский
+正體中文
+Format
+ HTML
+ Text
+                            I’m okay with Mozilla handling my info as explained in this 
+Privacy Policy
+.            
+Sign up now
+We will only send you
+            Mozilla-related information.
+Thanks!
+          If you haven’t previously confirmed a subscription to a Mozilla-related newsletter you may have to do so.          Please check your inbox or your spam filter for an e-mail from us.        
+Mozilla
+Mozilla
+About
+Contact Us
+Donate
+Firefox
+Download Firefox
+Desktop
+Mobile
+Features
+Beta, Nightly, Developer Edition
+Resources
+Privacy Hub
+Browser Comparison
+Brand Standards
+Social
+Follow @Firefox
+Twitter
+ (@mozilla)
+Instagram
+ (@mozilla)
+YouTube
+ (@firefoxchannel)
+Follow @Mozilla
+Twitter
+ (@mozilla)
+Instagram
+ (@mozilla)
+Website Privacy Notice
+Cookies
+Legal

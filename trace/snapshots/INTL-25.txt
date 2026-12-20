@@ -1,0 +1,2482 @@
+
+KAKEN — 研究課題をさがす | 日常場面と特定場面の日本語会話コーパスの構築と言語・相互行為研究の新展開 (KAKENHI-PROJECT-17H00914)
+          検索
+研究課題をさがす
+研究者をさがす
+KAKENの使い方
+日本語
+英語
+ 前のページに戻る
+日常場面と特定場面の日本語会話コーパスの構築と言語・相互行為研究の新展開
+研究課題
+サマリー
+2020年度
+2019年度
+2018年度
+2017年度
+基礎情報
+研究課題/領域番号
+			17H00914
+研究種目
+基盤研究(A)
+体系的番号
+JP17H00914
+ -->
+配分区分
+補助金 
+応募区分
+一般
+研究分野
+言語学
+研究機関
+千葉大学
+研究代表者
+傳 康晴
+  千葉大学, 大学院人文科学研究院, 教授 (70291458)
+研究分担者
+小磯 花絵
+  大学共同利用機関法人人間文化研究機構国立国語研究所, 音声言語研究領域, 教授 (30312200)
+森本 郁代
+  関西学院大学, 法学部, 教授 (40434881)
+高梨 克也
+  滋賀県立大学, 人間文化学部, 教授 (30423049)
+横森 大輔
+  京都大学, 国際高等教育院, 准教授 (90723990)
+遠藤 智子
+  東京大学, 大学院総合文化研究科, 准教授 (40724422)
+名塩 征史
+  広島大学, 森戸国際高等教育学院, 講師 (00466426)
+黒嶋 智美
+  玉川大学, ELFセンター, 助教 (50714002)
+石本 祐一
+  大学共同利用機関法人人間文化研究機構国立国語研究所, コーパス開発センター, プロジェクト非常勤研究員 (50409786)
+居關 友里子
+  大学共同利用機関法人人間文化研究機構国立国語研究所, 音声言語研究領域, プロジェクト非常勤研究員 (70780500)
+研究期間 (年度)
+2017-04-01 – 2021-03-31
+研究課題ステータス
+完了 (2021年度)
+配分額 
+*注記
+43,420千円 (直接経費: 33,400千円、間接経費: 10,020千円)
+    	 2020年度: 9,230千円 (直接経費: 7,100千円、間接経費: 2,130千円)
+    	 2019年度: 10,140千円 (直接経費: 7,800千円、間接経費: 2,340千円)
+    	 2018年度: 10,530千円 (直接経費: 8,100千円、間接経費: 2,430千円)
+    	 2017年度: 13,520千円 (直接経費: 10,400千円、間接経費: 3,120千円)
+キーワード
+コーパス言語学 / 相互行為言語学 / 研究資源 / 基盤整備 / 相互利用
+研究成果の概要
+本研究では、教授場面などを含む特定場面の日本語会話コーパスを構築し、日常場面コーパスと統合的に利用することで、言語・相互行為研究に新展開をもたらした。とくに、以下のような研究テーマに関する新規な知見を得た：マルチモーダルな教授活動・グループ学習・知覚の相互行為論・援助の申し出。これらの知見は、今後の言語・相互行為研究の新たな研究課題の創出に資することができる。さらに、これらの研究を支える研究基盤として、談話行為アノテーション基準を策定し、日常場面コーパスに対して施行・公開した。
+研究成果の学術的意義や社会的意義
+1. 本研究の特定場面コーパスを広く研究利用に供することにより、我々の日常的な活動に関する言語・相互行為研究の包括的な理解に資することができる。
+2. 本研究の成果は、国際公開シンポジウムや国際会議のパネルセッションにおいて、世界的に著名な研究者たちと共同で発信し、世界最先端の研究の中に位置付けた。
+3. 本研究が提供する研究資源・成果は、人文社会科学・認知科学・知能情報学などの分野の発展にとって多大なる貢献をする。
+報告書  
+(5件)
+2021
+研究成果報告書
+      (
+ PDF
+      )
+2020
+実績報告書
+2019
+実績報告書
+2018
+実績報告書
+2017
+実績報告書
+研究成果  
+(
+245
+件)
+すべて
+2022
+2021
+2020
+2019
+2018
+2017
+その他
+    すべて
+    雑誌論文
+     (66件)
+     (うち国際共著 3件、
+     オープンアクセス 28件、
+     査読あり 38件)
+    学会発表
+     (170件)
+     (うち国際学会 38件、
+     招待講演 17件)
+    図書
+     (4件)
+    備考
+     (3件)
+    学会・シンポジウム開催
+     (2件)
+[雑誌論文]  『日本語日常会話コーパス』本公開版の構築
+2022
+著者名/発表者名
+小磯花絵
+雑誌名
+自然言語処理
+巻
+: 29 (1)
+ページ
+: 224-229
+DOI
+10.5715/jnlp.29.224
+関連する報告書
+2020  実績報告書
+オープンアクセス
+[雑誌論文]  英文法の学習経験の共有を示唆する認識的態度：授業内グループワークの会話分析から
+2022
+著者名/発表者名
+横森大輔
+雑誌名
+京都大学国際高等教育院紀要
+巻
+: 5
+ページ
+: 135-151
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Multimodal conflict resolution: A conversation analytic study of a group work activity in English class
+2022
+著者名/発表者名
+Tomoko Endo
+雑誌名
+Komaba Journal of English Education
+巻
+: 13
+ページ
+: 27-49
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Students expressing difficulties in group activities: Conversation analysis of a college English learning activity
+2022
+著者名/発表者名
+Tomoko Endo
+雑誌名
+4th JAAL in JACET Proceedings
+巻
+: -
+ページ
+: 38-44
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Working toward group accomplishment through a proposal sequence: Conversation analysis of a college English learning activity
+2022
+著者名/発表者名
+Satomi Kuroshima
+雑誌名
+4th JAAL in JACET Proceedings
+巻
+: -
+ページ
+: 30-37
+関連する報告書
+2020  実績報告書
+[雑誌論文]  Interaction for synchronization: Multimodal analysis of the process of instructing and learning Shamisen skills
+2022
+著者名/発表者名
+Seiji Nashio
+雑誌名
+Journal of Morito Institute of Global Higher Education Hiroshima University
+巻
+: 4
+ページ
+: 55-67
+関連する報告書
+2020  実績報告書
+[雑誌論文]  Embodied practice in a tidying up activity: Responsibility of family members for their objects
+2021
+著者名/発表者名
+Ron Korenaga, Ippei Mori, Masafumi Sunaga, Satoru Ikegami, and Tomoko Endo
+雑誌名
+Research on Children and Social Interaction
+巻
+: 5
+ページ
+: 151-178
+DOI
+10.1558/rcsi.12420
+関連する報告書
+2020  実績報告書
+査読あり
+[雑誌論文]  家庭内における遊びと感情の表出：遊びの展開と対立のマネジメント
+2021
+著者名/発表者名
+遠藤智子
+雑誌名
+エスノメソドロジー　住まいの中の小さな社会秩序　家庭における活動と学び：身体・ことば・モノを通じた対話の観察から（是永論 ・富田晃夫編）
+巻
+: 1
+ページ
+: 105-120
+関連する報告書
+2020  実績報告書
+[雑誌論文]  討論：現象の記述と規範的コミットメント
+2021
+著者名/発表者名
+秋谷直矩・坂井志織・高梨克也
+雑誌名
+質的心理学フォーラム
+巻
+: 13
+ページ
+: 37-41
+関連する報告書
+2020  実績報告書
+[雑誌論文]  「つながりの実感」を考える
+2021
+著者名/発表者名
+秋谷直矩・坂井志織・高梨克也
+雑誌名
+質的心理学フォーラム
+巻
+: 13
+ページ
+: 5-12
+関連する報告書
+2020  実績報告書
+[雑誌論文]  語りにおけるケド節の談話機能―『日本語日常会話コーパス』を用いて―
+2021
+著者名/発表者名
+燕興・伝康晴
+雑誌名
+社会言語科学
+巻
+: 24 (1)
+ページ
+: 236-248
+DOI
+10.19024/jajls.24.1_236
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  アンドロイドERICAの傾聴対話システム－人間による傾聴との比較評価－
+2021
+著者名/発表者名
+井上昂治・ララディベッシュ・山本賢太・中村静・高梨克也・河原達也
+雑誌名
+人工知能学会論文誌
+巻
+: 36 (5)
+ページ
+: H-L51_1-12
+DOI
+10.1527/tjsai.36-5_H-L51
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  個体識別と匿名性
+2021
+著者名/発表者名
+高梨克也
+雑誌名
+出会いと別れ：「あいさつ」をめぐる相互行為論（木村大治・花村俊吉編）
+巻
+: -
+ページ
+: 167-186
+関連する報告書
+2020  実績報告書
+[雑誌論文]  Toward a praxeological account of performing surgery: Overcoming methodological and technical constraints
+2021
+著者名/発表者名
+Satomi Kuroshima and Jonas Ivarsson
+雑誌名
+Social Interaction. Video-Based Studies of Human Sociality
+巻
+: 4 (3)
+ページ
+: -
+DOI
+10.7146/si.v4i3.128146
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス / 国際共著
+[雑誌論文]  会話への途中参加を巡る動機付けと許容に関する認知語用論的考察―理容室でのコミュニケーションを対象とした事例分析をもとに―
+2021
+著者名/発表者名
+名塩征史
+雑誌名
+動的語用論の構築へ向けて（田中廣明・秦かおり・吉田悦子・山口征孝編）
+巻
+: 3
+ページ
+: 162-181
+関連する報告書
+2020  実績報告書
+[雑誌論文]  身体的実演を伴う教授場面の相互行為分析－アドレス性に注目して－
+2021
+著者名/発表者名
+伝康晴
+雑誌名
+動的語用論の構築へ向けて（田中廣明・秦かおり・吉田悦子・山口征孝編）
+巻
+: 3
+ページ
+: 140-161
+関連する報告書
+2020  実績報告書
+[雑誌論文]  When OKAY is repeated: Closing the talk so far in Korean and Japanese conversations
+2021
+著者名/発表者名
+Satomi Kuroshima, Stephanie Hyeri Kim, Kaoru Hayano, Mary Shin Kim and Seung-Hee Lee
+雑誌名
+OKAY Across Languages: Toward a comparative approach to its use in talk-in-interaction (Emma Betz, Arnulf Deppermann, Lorenza Mondada, and Marja-Leena Sorjonen, eds.)
+巻
+: -
+ページ
+: 235-265
+関連する報告書
+2020  実績報告書
+国際共著
+[雑誌論文]  語りに伴うジェスチャーが会話の場にもたらす影響についての一考察 ― 語りによる出来事の再現と図像的ジェスチャー__
+2021
+著者名/発表者名
+名塩征史
+雑誌名
+森戸国際高等教育学院紀要
+巻
+: 3
+ページ
+: 14-27
+関連する報告書
+2020  実績報告書
+[雑誌論文]  フィールド調査とビデオ記録を用いた対話の分析
+2021
+著者名/発表者名
+高梨克也
+雑誌名
+研究者・研究職・大学院生のための対話トレーニング（加納圭・水町衣里・城綾実・一方井祐子編）
+巻
+: -
+ページ
+: 47-60
+関連する報告書
+2020  実績報告書
+[雑誌論文]  医療記録を「読むこと」と「見ること」の会話分析
+2021
+著者名/発表者名
+黒嶋智美
+雑誌名
+日本保健医療社会学会論集
+巻
+: 31
+ページ
+: 67-77
+関連する報告書
+2020  実績報告書
+査読あり
+[雑誌論文]  アクティブ・ラーニングにおける大学生の話し合いの特徴―意見や提案の連鎖の分析から
+2020
+著者名/発表者名
+森本郁代
+雑誌名
+これからの話し合いを考えよう（村田和代編）
+巻
+: -
+ページ
+: 45-62
+関連する報告書
+2020  実績報告書
+[雑誌論文]  維持されるものとしての発話の権利：クライアントの意向を尊重もしくは利用する
+2020
+著者名/発表者名
+高梨克也
+雑誌名
+発話の権利（定延利行編）
+巻
+: -
+ページ
+: 165-195
+関連する報告書
+2020  実績報告書
+[雑誌論文]  身体的技術の指導－学習過程における相互行為－－年少者向け空手教室で の「相手を意識した」経験の共有－－
+2020
+著者名/発表者名
+名塩征史
+雑誌名
+社会言語科学
+巻
+: 23 (1)
+ページ
+: 100-115
+DOI
+10.19024/jajls.23.1_100
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  共同体「心体知」の学習―共同参与から学ぶ成員の心がけ―
+2020
+著者名/発表者名
+榎本美香・伝康晴
+雑誌名
+社会言語科学
+巻
+: 23 (1)
+ページ
+: 69-83
+DOI
+10.19024/jajls.23.1_69
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  話し合いの可能性：異質な他者との対話を通した学習とは
+2020
+著者名/発表者名
+村田和代・水上悦雄・森本郁代
+雑誌名
+社会言語科学
+巻
+: 23 (1)
+ページ
+: 37-52
+DOI
+10.19024/jajls.23.1_37
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Design and annotation of two-level utterance units in Japanese
+2020
+著者名/発表者名
+Takehiko Maruyama, Yasuharu Den, and Hanae Koiso
+雑誌名
+In search of basic units of spoken language: A corpus-driven approach (Shlomo Izre'el, Heliana Mello, Alessandro Panunzi, and Tommaso Raso, eds.)
+巻
+: -
+ページ
+: 155-180
+関連する報告書
+2020  実績報告書
+[雑誌論文]  A conversation-analytic annotation of turn-taking behavior in Japanese multi-party conversation and its preliminary analysis
+2020
+著者名/発表者名
+Mika Enomoto, Yasuharu Den, and Yuichi Ishimoto
+雑誌名
+Proceedings of the 12th International Conference on Language Resources and Evaluation
+巻
+: -
+ページ
+: 644-652
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Therapist and patient accountability through tactility and sensation in medical massage sessions
+2020
+著者名/発表者名
+Satomi Kuroshima
+雑誌名
+Social Interaction. Video-Based Studies of Human Sociality
+巻
+: 3 (1)
+ページ
+: -
+DOI
+10.7146/si.v3i1.120251
+関連する報告書
+2020  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  日常会話コーパスを活用した丁寧さ・対人モダリティの生起要因とその実態の解明
+2020
+著者名/発表者名
+小磯花絵
+雑誌名
+データに基づく日本語のモダリティ研究（田窪行則・野田尚史（編））
+巻
+: -
+ページ
+: 3-20
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  伝達意図とアドレス性
+2020
+著者名/発表者名
+伝 康晴
+雑誌名
+語用論研究
+巻
+: 21
+ページ
+: 1-18
+関連する報告書
+2019  実績報告書
+[雑誌論文]  『日本語日常会話コーパス』モニター版の設計・評価・予備的分析
+2020
+著者名/発表者名
+小磯花絵・天谷晴香・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴・西川賢哉
+雑誌名
+国立国語研究所論集
+巻
+: 18
+ページ
+: 17-33
+DOI
+10.15084/00002540
+関連する報告書
+2019  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  「他者の発話を理解すること」の生態学
+2019
+著者名/発表者名
+高梨克也
+雑誌名
+動的語用論の構築に向けて（田中廣明・秦かおり・吉田悦子・山口征孝（編））
+巻
+: 1
+ページ
+: 168-189
+関連する報告書
+2019  実績報告書
+[雑誌論文]  Prosodic diversity according to relationship among participants in everyday Japanese conversation
+2019
+著者名/発表者名
+Yuichi Ishimoto and Hanae Koiso
+雑誌名
+Proceedings of the 3rd International Symposium on Linguistic Patterns in Spontaneous Speech (LPSS 2019)
+巻
+: -
+ページ
+: 62-66
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  A corpus-based analysis of the functions of "kedo utterances" related to topic mangagement
+2019
+著者名/発表者名
+Xing Yan and Yasuharu Den
+雑誌名
+Proceedings of the 3rd International Symposium on Linguistic Patterns in Spontaneous Speech (LPSS 2019)
+巻
+: -
+ページ
+: 39-43
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  How social settings affect our language and interaction: A case of fillers
+2019
+著者名/発表者名
+Yasuharu Den
+雑誌名
+Proceedings of the 3rd International Symposium on Linguistic Patterns in Spontaneous Speech (LPSS 2019)
+巻
+: -
+ページ
+: 30-34
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  Characteristics of everyday conversation derived from the analysis of dialog act annotation
+2019
+著者名/発表者名
+Yuriko Iseki, Keisuke_Kadota,_and Yasuharu_Den
+雑誌名
+Proceedings of Oriental COCOSDA 2019
+巻
+: -
+ページ
+: 08_1-6
+DOI
+10.1109/O-COCOSDA46868.2019.9041235
+関連する報告書
+2019  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Field interaction analysis: A second-person viewpoint approach to Maai
+2019
+著者名/発表者名
+Katsuya Takanashi and Yasuharu Den
+雑誌名
+New Generation Computing
+巻
+: 37
+ページ
+: 263-283
+DOI
+10.1007/s00354-019-00062-2
+関連する報告書
+2019  実績報告書
+オープンアクセス
+[雑誌論文]  『日本語日常会話コーパス』モニター公開版の構築
+2019
+著者名/発表者名
+小磯花絵
+雑誌名
+計量国語学
+巻
+: 32
+ページ
+: 133-141
+関連する報告書
+2019  実績報告書
+[雑誌論文]  Multimodal interaction analysis of the usage of Japanese spatio-temporal deixis “KORE” and “SORE” in cooperative activities within intricate material environments
+2019
+著者名/発表者名
+Mika Enomoto and Katsuya Takanashi
+雑誌名
+Proceedings of the 6th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC 2019)
+巻
+: -
+ページ
+: 4C_1-4
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  発散型ワークショップでの発言に伴う指さし－多重の行為から見た活動への志向－
+2019
+著者名/発表者名
+高梨克也
+雑誌名
+指さしと相互行為（安井永子・杉浦秀行・高梨克也（編））
+巻
+: -
+ページ
+: 191-217
+関連する報告書
+2019  実績報告書
+[雑誌論文]  家庭内の共同活動における子どもの指さしと養育者の反応
+2019
+著者名/発表者名
+遠藤智子・高田明
+雑誌名
+指さしと相互行為（安井永子・杉浦秀行・高梨克也（編））
+巻
+: -
+ページ
+: 161-189
+関連する報告書
+2019  実績報告書
+[雑誌論文]  受け手に「直接経験」として聞くことを要請すること－過去の出来事を受け手に「帰属」させる指さし－
+2019
+著者名/発表者名
+森本郁代
+雑誌名
+指さしと相互行為（安井永子・杉浦秀行・高梨克也（編））
+巻
+: -
+ページ
+: 63-88
+関連する報告書
+2019  実績報告書
+[雑誌論文]  How science, technology and innovation can be placed in broader visions?: Public opinions from inclusive public engagement activities
+2019
+著者名/発表者名
+Kei Kano, Mitsuru Kudo, Go Yoshizawa, Eri Mizumachi, Makiko Suga, Naonori Akiya, Kuniyoshi Ebina, Takayuki Goto, Masayuki Itoh, Ayami Joh, Haruhiko Maenami, Toshifumi Minamoto, Mikihiko Mori, Yoshitaka Morimura, Tamaki Motoki, Akie Nakayama, and Katsuya Takanashi
+雑誌名
+Journal of Science Communication
+巻
+: 8
+ページ
+: A02_1-19
+DOI
+10.22323/2.18030202
+関連する報告書
+2019  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  話し言葉コーパスの構築と公開
+2019
+著者名/発表者名
+小磯花絵
+雑誌名
+電子情報通信学会誌
+巻
+: 102
+ページ
+: 554-557
+関連する報告書
+2019  実績報告書
+[雑誌論文]  Tte Yuu Ka as a repair-preface in Japanese
+2019
+著者名/発表者名
+Makoto Hayashi,  Yuri Hosoda, and Ikuyo Morimoto
+雑誌名
+Research on Language and Social Interaction
+巻
+: 52
+ページ
+: 104-123
+DOI
+10.1080/08351813.2019.1608093
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  Embodying stance: wo juede ‘I think’ and gaze
+2019
+著者名/発表者名
+Tomoko Endo
+雑誌名
+Multimodality in Mandarin conversation (Li, Xiaoting and Tsuyoshi Ono (eds.))
+巻
+: -
+ページ
+: 148-178
+関連する報告書
+2019  実績報告書
+査読あり
+[雑誌論文]  グループの外の声を聞く：大学英語授業内グループワークの相互行為分析から
+2018
+著者名/発表者名
+横森大輔
+雑誌名
+聞き手行動のコミュニケーション学（村田和代編）
+巻
+: -
+ページ
+: 111-133
+関連する報告書
+2018  実績報告書
+[雑誌論文]  会話における「そうしたら」と「そうすると」の出現状況―『日本語日常会話コーパス』を題材に―
+2018
+著者名/発表者名
+川端良子・伝康晴
+雑誌名
+国立国語研究所論集
+巻
+: 16
+ページ
+: 1-18
+DOI
+10.15084/00001605
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Agreeing in overlap: A comparison of response practices and resources for projection in Finnish, Japanese and Mandarin talk-in-interaction
+2018
+著者名/発表者名
+Tomoko Endo, Anna Vatanen, and Daisuke Yokomori
+雑誌名
+社会言語科学
+巻
+: 21 (1)
+ページ
+: 160-174
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス / 国際共著
+[雑誌論文]  瞬発的運動のジレンマ―雪上での木遣りの事例分析から―
+2018
+著者名/発表者名
+高梨克也
+雑誌名
+生態心理学研究
+巻
+: 11 (2)
+ページ
+: 30-33
+関連する報告書
+2018  実績報告書
+[雑誌論文]  『日本語日常会話コーパス』における転記の基準と作成手法
+2018
+著者名/発表者名
+臼田泰如・川端良子・西川賢哉・石本祐一・小磯花絵
+雑誌名
+国立国語研究所論集
+巻
+: 15
+ページ
+: 177-193
+DOI
+10.15084/00001602
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  『日本語日常会話コーパス』データ公開方針―法的・倫理的な観点からの検討を踏まえて―
+2018
+著者名/発表者名
+小磯花絵・伝康晴
+雑誌名
+国立国語研究所論集
+巻
+: 15
+ページ
+: 75-89
+DOI
+10.15084/00001597
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Construction of the Corpus of Everyday Japanese Conversation: An interim report
+2018
+著者名/発表者名
+Hanae Koiso, Yasuharu Den, Yuriko Iseki, Wakako Kashino, Yoshiko Kawabata, Ken’ya Nishikawa, Yayoi Tanaka, and Yasuyuki Usuda
+雑誌名
+Proc. 11th International Conference on Language Resources and Evaluation
+巻
+: -
+ページ
+: 4259-4264
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Preliminary analysis of embodied interactions between science communicators and visitors based on a multimodal corpus of Japanese conversations in a science museum
+2018
+著者名/発表者名
+Rui Sakaida, Ryosaku Makino, and Mayumi Bono
+雑誌名
+Proc. 11th International Conference on Language Resources and Evaluation
+巻
+: -
+ページ
+: 4036-4043
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  F-formation and social context: How spatial orientation of participants' bodies is organized in the vast field
+2018
+著者名/発表者名
+Yasuharu Den
+雑誌名
+Proc. LREC2018 Workshop: LB-IRL2018 and MMC2018 Joint Workshop
+巻
+: -
+ページ
+: 35-39
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Sitting down and standing up as resources for reorganization of participation framework: Analysis of preparatory meeting for Nozawa Onsen Fire Festival
+2018
+著者名/発表者名
+Rui Sakaida and Yasuharu Den
+雑誌名
+Proc. LREC2018 Workshop: LB-IRL2018 and MMC2018 Joint Workshop
+巻
+: -
+ページ
+: 15-19
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  Design and preliminary analysis of the Corpus of Everyday Japanese Conversation
+2018
+著者名/発表者名
+Hanae Koiso, Yasuyuki Usuda, Haruka Amatani, Yoshiko Kawabata, and Yasuharu Den
+雑誌名
+Proc. LREC2018 Workshop: LB-IRL2018 and MMC2018 Joint Workshop
+巻
+: -
+ページ
+: 1-5
+関連する報告書
+2018  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  祭りの伝承にみられる共同体〈心体知〉
+2018
+著者名/発表者名
+榎本美香・坊農真弓・細馬宏通・伝康晴・高梨克也・寺岡丈博・阿部廣二・坂井田瑠衣
+雑誌名
+社会言語科学
+巻
+: 20 (2)
+ページ
+: -
+関連する報告書
+2017  実績報告書
+オープンアクセス
+[雑誌論文]  Evidencing the experience of seeing: A case of medical reasoning in surgical operations
+2018
+著者名/発表者名
+Satomi Kuroshima
+雑誌名
+Co-operative Engagements in Intertwined Semiosis: Essays in Honour of Charles Goodwin
+巻
+: -
+ページ
+: 208-222
+関連する報告書
+2017  実績報告書
+[雑誌論文]  Stopping/restarting play during string quartet rehearsals: Ethnographic approach to performance analysis
+2018
+著者名/発表者名
+Hiroko Nishida & Daisuke Yokomori
+雑誌名
+Studies in Languages and Cultures
+巻
+: 40
+ページ
+: 69-84
+関連する報告書
+2017  実績報告書
+査読あり
+[雑誌論文]  『日本語日常会話コーパス』の構築 : 会話収録法に着目して
+2018
+著者名/発表者名
+田中弥生・柏野和佳子・角田ゆかり・伝康晴・小磯花絵
+雑誌名
+国立国語研究所論集
+巻
+: 14
+ページ
+: 275-292
+DOI
+10.15084/00001424
+関連する報告書
+2017  実績報告書
+査読あり / オープンアクセス
+[雑誌論文]  他者の発話を理解することの生態学的価値を考慮した発話理解モデルの提案
+2017
+著者名/発表者名
+高梨克也
+雑誌名
+日本語用論学会大会発表論文集
+巻
+: 12
+ページ
+: 219-222
+関連する報告書
+2017  実績報告書
+[雑誌論文]  多職種チームにおける協働のための工夫と困難―日本科学未来館展示制作チームのフィールド調査から
+2017
+著者名/発表者名
+高梨克也
+雑誌名
+質的心理学フォーラム
+巻
+: 9
+ページ
+: 45-53
+関連する報告書
+2017  実績報告書
+査読あり
+[雑誌論文]  確認要求に用いられる感動詞的用法の「なに」：認識的スタンス標識の相互行為上の働き
+2017
+著者名/発表者名
+遠藤智子・横森大輔・林誠
+雑誌名
+社会言語科学
+巻
+: 20 (1)
+ページ
+: 110-114
+関連する報告書
+2017  実績報告書
+査読あり
+[雑誌論文]  The Japanese change-of-state tokens a and aa in responsive units
+2017
+著者名/発表者名
+Tomoko Endo
+雑誌名
+Journal of Pragmatics
+巻
+: 123
+ページ
+: 151-166
+DOI
+10.1016/j.pragma.2017.06.010
+関連する報告書
+2017  実績報告書
+査読あり
+[雑誌論文]  制度的場面における会話の終結に関する一考察―実習反省会の観察から―
+2017
+著者名/発表者名
+居關友里子
+雑誌名
+国立国語研究所論集
+巻
+: 13
+ページ
+: 51-64
+DOI
+10.15084/00001371
+関連する報告書
+2017  実績報告書
+査読あり / オープンアクセス
+[学会発表]  文化の伝承を支える他者との向き合い方
+2022
+著者名/発表者名
+伝康晴
+学会等名
+第14回共創学研究会
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  『日本語日常会話コーパス』の設計と特徴
+2022
+著者名/発表者名
+小磯花絵・天谷晴香・石本祐一・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴・西川賢哉・渡邊友香
+学会等名
+言語処理学会第28回年次大会
+関連する報告書
+2020  実績報告書
+[学会発表]  フィールドインタラクション分析の技法としての「活動」概念
+2022
+著者名/発表者名
+高梨克也
+学会等名
+ことば・認知・インタラクション10
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』バランスの検証と研究の可能性
+2022
+著者名/発表者名
+小磯花絵
+学会等名
+ことば・認知・インタラクション10
+関連する報告書
+2020  実績報告書
+[学会発表]  行為構築の資源としての味覚
+2022
+著者名/発表者名
+黒嶋智美
+学会等名
+ことば・認知・インタラクション10
+関連する報告書
+2020  実績報告書
+[学会発表]  教えるための参加・学ぶための参加 : 年少者向け空手教室における指導 ―学習過程の分析
+2022
+著者名/発表者名
+名塩征史
+学会等名
+ことば・認知・インタラクション10
+関連する報告書
+2020  実績報告書
+[学会発表]  トラブル言明のフォーマットとしての「～けど」発話
+2022
+著者名/発表者名
+横森大輔
+学会等名
+Symposium on Formulaicity in Interactional Discourse 2022
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』が拓く相互行為研究の可能性
+2022
+著者名/発表者名
+伝康晴
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  「はい」と「うん」：楽器レッスン場面における聞き手行動の分析
+2022
+著者名/発表者名
+横森大輔
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』にみる日常会話音声の基本周波数の多様性
+2022
+著者名/発表者名
+石本祐一
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』の転記テキストの詳細化―相互行為研究の観点から―
+2022
+著者名/発表者名
+若松史恵・伝康晴
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』談話行為アノテーションにみる聞き手反応
+2022
+著者名/発表者名
+居關友里子
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  武道における身体化された指導：「相手の身体に触れる」ふるまいの分析から
+2022
+著者名/発表者名
+森本郁代
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』を活用した話し言葉研究の可能性
+2022
+著者名/発表者名
+小磯花絵
+学会等名
+日常会話コーパスVII
+関連する報告書
+2020  実績報告書
+[学会発表]  相互行為のなかの認識―外科手術場面の会話分析より
+2022
+著者名/発表者名
+黒嶋智美
+学会等名
+人工知能学会第94回言語・音声理解と対話処理研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  話し言葉の分析：『日本語日常会話コーパス』CEJC
+2022
+著者名/発表者名
+小磯花絵
+学会等名
+講演会「日本語コーパスの設計・構築・応用」
+関連する報告書
+2020  実績報告書
+[学会発表]  コーパスを通して日常のことばの特徴を探る
+2022
+著者名/発表者名
+小磯花絵
+学会等名
+第16回NINJALフォーラム「ここまで進んだ！ここまで分かった！多様な言語資源に基づく日本語研究」
+関連する報告書
+2020  実績報告書
+[学会発表]  ‘Translanguaging’ gestures and onomatopoeia as a resource for repairing the problem with speaking
+2021
+著者名/発表者名
+Satomi Kuroshima, Blagoja Dimoski, Tricia Okada, Yuri Jody Yujobo, and Rasami Chaikul
+学会等名
+1st International Conference on ELF-Aware Practices for Inclusive Multilingual Classrooms
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  Working toward group accomplishment through a proposal sequence: Conversation analysis of a college English learning activity
+2021
+著者名/発表者名
+Satomi Kuroshima
+学会等名
+4th JAAL in JACET
+関連する報告書
+2020  実績報告書
+[学会発表]  Students expressing difficulties in group activities: Conversation analysis of English learning activities
+2021
+著者名/発表者名
+Tomoko Endo
+学会等名
+4th JAAL in JACET
+関連する報告書
+2020  実績報告書
+[学会発表]  Understanding first-contact encounters in online communication among ELF users: Pre-pandemic observations of transcultural and strategic language use
+2021
+著者名/発表者名
+Blagoja Dimoski, Satomi Kuroshima, Yuri Jody Yujobo, Tricia Okada, and Rasami Chaikul
+学会等名
+19th AsiaTEFL International Conference 2021
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  In another context：～オカベ文に辿り着くまで／辿り着いてから～
+2021
+著者名/発表者名
+高梨克也
+学会等名
+日本認知科学会「教育環境のデザイン」研究分科会：「ファンカルチャーのデザイン」を愉しむ会
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  “Normally speaking”: A normalization device to resist heteronormativity
+2021
+著者名/発表者名
+Satomi Kuroshima, Sachie Tsuruta, and Katsumi Harima
+学会等名
+2021 American Anthropological Association Annual Meeting
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  裁判官と裁判員をチームにする実践：自己指示表現「私たち／われわれ」の分析から
+2021
+著者名/発表者名
+森本郁代
+学会等名
+法と心理学会第22回大会
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  会話における「認識性」を巡る日本語の事例分析
+2021
+著者名/発表者名
+名塩征史
+学会等名
+第19回対照言語行動学研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  空手の形（かた）の稽古に用いられる「号令」：実在しない相手との「間合い」
+2021
+著者名/発表者名
+名塩征史
+学会等名
+日本認知科学会「間合い」研究分科会第19回研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  複数の学び手がいる場での役割に応じた身体の位置取り
+2021
+著者名/発表者名
+榎本美香・伝康晴
+学会等名
+日本認知科学会「間合い」研究分科会第19回研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  相互行為の資源としての「学習英文法」の知識と経験：英語授業内グループワークの会話分析から
+2021
+著者名/発表者名
+横森大輔
+学会等名
+第13回動的語用論研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』で観察される日常会話音声のF0の多様性
+2021
+著者名/発表者名
+石本祐一
+学会等名
+言語資源活用ワークショップ2021
+関連する報告書
+2020  実績報告書
+[学会発表]  調理法は後から決めてもよいか～あるいは，ブレの技法～
+2021
+著者名/発表者名
+高梨克也
+学会等名
+日本認知科学会第38回大会
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  Invoking shared knowledge in proposal sequences for collaborative activities
+2021
+著者名/発表者名
+Satomi Kuroshima
+学会等名
+116th Annual Meeting of American Sociological Association
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  De-ritualization as management of social roles: Multimodal analysis of ritual language and bodily behavior
+2021
+著者名/発表者名
+Tomoko Endo
+学会等名
+17th International Pragmatics Conference
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  The multimodal ritual practices used for organizing transitions between activities in a Budo class: an analysis of a Taido lesson
+2021
+著者名/発表者名
+Ikuyo Morimoto
+学会等名
+17th International Pragmatics Conference
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  Instruction by installment: A recurrent format used in teaching Jiu-jitsu techniques
+2021
+著者名/発表者名
+Yasuharu Den
+学会等名
+17th International Pragmatics Conference
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  The application of standard melody patterns to instruction in Shamisen lessons: Findings from multimodal analysis of Shamisen practice through simultaneous imitation
+2021
+著者名/発表者名
+Seiji Nashio
+学会等名
+17th International Pragmatics Conference
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  非流暢で自然な日本語：会話分析の観点から
+2021
+著者名/発表者名
+遠藤智子
+学会等名
+日本語プロフィシェンシー学会10周年記念シンポジウム
+関連する報告書
+2020  実績報告書
+[学会発表]  異なる他者との話し合いに見られる他者の視点や立場への志向
+2021
+著者名/発表者名
+森本郁代
+学会等名
+日本地域政策学会第20回全国研究大会
+関連する報告書
+2020  実績報告書
+[学会発表]  日本語日常会話コーパスの構築 －日常のことばの特徴を探る－
+2021
+著者名/発表者名
+小磯花絵
+学会等名
+第6回学習者コーパス・ワークショップ&シンポジウム
+関連する報告書
+2020  実績報告書
+[学会発表]  裁判官と裁判員を「チーム」にする実践―参加者を指し示す表現の選択に焦点を当てて―
+2021
+著者名/発表者名
+森本郁代
+学会等名
+日本法社会学会2021年度学術大会
+関連する報告書
+2020  実績報告書
+[学会発表]  作業遂行時における幼児と母親の会話のスタイルシフトと脱文脈化
+2021
+著者名/発表者名
+田中弥生・滕越・小磯花絵
+学会等名
+社会言語科学会第45回研究大会
+関連する報告書
+2020  実績報告書
+[学会発表]  長唄三味線の稽古中に師匠が用いる「ね」発話の様相
+2021
+著者名/発表者名
+名塩征史
+学会等名
+ことば・認知・インタラクション9
+関連する報告書
+2020  実績報告書
+[学会発表]  接客場面における店員間のチームワーク：リクルートメントの観点から
+2021
+著者名/発表者名
+森本郁代
+学会等名
+ことば・認知・インタラクション9
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』における談話行為タグの利用可能性
+2021
+著者名/発表者名
+居關友里子
+学会等名
+日常会話コーパスVI
+関連する報告書
+2020  実績報告書
+[学会発表]  『日本語日常会話コーパス』だからできること: 独り言とスマホいじりの分析
+2021
+著者名/発表者名
+伝康晴
+学会等名
+日常会話コーパスVI
+関連する報告書
+2020  実績報告書
+[学会発表]  取引先との打ち合わせ談話における脱文脈化観点からの特徴
+2021
+著者名/発表者名
+田中弥生・小磯花絵
+学会等名
+人工知能学会第91回言語・音声理解と対話処理研究会
+関連する報告書
+2020  実績報告書
+[学会発表]  学習者の相互行為能力－会話分析からのアプローチ－
+2020
+著者名/発表者名
+森本郁代
+学会等名
+第二言語習得研究会第31回全国大会シンポジウム
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  日常会話コーパスに見る配慮の表現・行動の多様性
+2020
+著者名/発表者名
+小磯花絵
+学会等名
+NINJALシンポジウム 「言語コミュニケーションの多様性」
+関連する報告書
+2020  実績報告書
+[学会発表]  日常会話に見られる言葉の性差：『日本語日常会話コーパス』に基づく分析を通して
+2020
+著者名/発表者名
+小磯花絵
+学会等名
+日本語学会2020年度秋季大会シンポジウム「データから見る日本語と「性差」」
+関連する報告書
+2020  実績報告書
+[学会発表]  子ども-保護者間会話における［要求-拒否］のやり取り
+2020
+著者名/発表者名
+居關友里子・小磯花絵
+学会等名
+言語資源活用ワークショップ2020
+関連する報告書
+2020  実績報告書
+[学会発表]  同時演奏を基調とする三味線の稽古場面のマルチモーダル分析__「演奏 すること」を教授する対面・同期形式での指導__
+2020
+著者名/発表者名
+名塩征史
+学会等名
+日本認知科学会第37回大会
+関連する報告書
+2020  実績報告書
+[学会発表]  デモンストレーションを是認・否認することー指導者の演奏を止める実践から
+2020
+著者名/発表者名
+黒嶋智美
+学会等名
+日本認知科学会第37回大会
+関連する報告書
+2020  実績報告書
+[学会発表]  動作の前に力の大きさを決める
+2020
+著者名/発表者名
+高梨克也
+学会等名
+人工知能学会第89回言語・音声理解と対話処理研究会
+関連する報告書
+2020  実績報告書
+招待講演
+[学会発表]  日本語日常会話コーパスから見える会話場面と声の高さの関係性
+2020
+著者名/発表者名
+石本祐一
+学会等名
+言語資源活用ワークショップ2020
+関連する報告書
+2020  実績報告書
+[学会発表]  Cross-cutting preference of the evaluation of radioactive dose: Local epistemology and moral accountability
+2020
+著者名/発表者名
+Satomi Kuroshima & Tomone Komiya
+学会等名
+115th Annual Meeting of American Sociological Association
+関連する報告書
+2020  実績報告書
+国際学会
+[学会発表]  話し合いの可能性―異なる他者との対話を通した相転移
+2020
+著者名/発表者名
+森本郁代
+学会等名
+社会言語科学会第44回研究大会
+関連する報告書
+2019  実績報告書
+[学会発表]  『日本語日常会話コーパス』への韻律ラベリング－ラベリングの設計と日常会話の韻律の特徴－
+2020
+著者名/発表者名
+小磯花絵・菊池英明・山田高明
+学会等名
+人工知能学会 第88回言語・音声理解と対話処理研究会
+関連する報告書
+2019  実績報告書
+[学会発表]  大規模日常会話コーパスにおけるイントネーションラベリング
+2020
+著者名/発表者名
+菊池英明・山田高明・小磯花絵
+学会等名
+日本音響学会2020年春季研究発表会
+関連する報告書
+2019  実績報告書
+[学会発表]  『日本語日常会話コーパス』の設計と研究の可能性
+2020
+著者名/発表者名
+小磯花絵
+学会等名
+情報処理学会 第131回音声言語情報処理研究会
+関連する報告書
+2019  実績報告書
+招待講演
+[学会発表]  認識動詞を用いた話し手の態度表明：認識的モダリティと認識的スタンス
+2019
+著者名/発表者名
+遠藤智子
+学会等名
+日本英語学会第37回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  英語学習活動の相互行為における知識や理解の交渉：イントロダクション
+2019
+著者名/発表者名
+遠藤智子
+学会等名
+日本語用論学会第22回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  リンガ・フランカとしての英語使_場_における.断_的発話と認識的スタンスの調整
+2019
+著者名/発表者名
+横森大輔
+学会等名
+日本語用論学会第22回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  成員性と物質―野沢温泉村道祖神祭りのフィールド調査から―
+2019
+著者名/発表者名
+高梨克也
+学会等名
+日本認知科学会第36回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  シンポジウム「歩行を起点とする発達のカスケード」
+2019
+著者名/発表者名
+外山紀子・西尾千尋・高梨克也・根ケ山光一・高田明
+学会等名
+日本心理学会第83回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  「慣れることを避ける」仕組み：コミュニティ生涯発達の観点から見た野沢温泉村三夜講
+2019
+著者名/発表者名
+高梨克也
+学会等名
+日本質的心理学会第16回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  不寛容社会における教養を考える：相互行為分析の実践から
+2019
+著者名/発表者名
+阿部廣二・高梨克也・細馬宏通
+学会等名
+日本質的心理学会第16回大会
+関連する報告書
+2019  実績報告書
+[学会発表]  『日本語日常会話コーパス』モニター公開版：研究の可能性
+2019
+著者名/発表者名
+小磯花絵
+学会等名
+言語資源活用ワークショップ2019
+関連する報告書
+2019  実績報告書
+[学会発表]  日常会話における縮約の特徴
+2019
+著者名/発表者名
+小磯花絵
+学会等名
+コーパス合同シンポジウム 「コーパスに見る日本語のバリエーション ―くだけた表現―」
+関連する報告書
+2019  実績報告書
+[学会発表]  日本語日常会話コーパスを用いた会話場面と声の高さの関係性の検討
+2019
+著者名/発表者名
+石本祐一・小磯花絵
+学会等名
+日本音響学会2019年秋季研究発表会
+関連する報告書
+2019  実績報告書
+[学会発表]  認知科学から見た非流暢性
+2019
+著者名/発表者名
+伝康晴
+学会等名
+第1回社会言語科学会シンポジウム
+関連する報告書
+2019  実績報告書
+[学会発表]  Dealing with surgical uncertainty: Acknowledging, accounting, and calibrating for the procedures of surgical operations
+2019
+著者名/発表者名
+Satomi Kuroshima
+学会等名
+The 2019 Conference of the International Institute for Ethnomethodology and Conversation Analysis (IIEMCA 2019)
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Embodied ways of intervening into and instructing pairs of trainees: A multimodal analysis of Taido lessons
+2019
+著者名/発表者名
+Kenta Kishimoto and Ikuyo Morimoto
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Recruiting assistance in teamwork: An analysis of embodied coordination among service providers
+2019
+著者名/発表者名
+Ikuyo Morimoto
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Membership and participation: Child as a resource for interaction between in-laws in Japanese casual conversation
+2019
+著者名/発表者名
+Tomoko Endo
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Bodily behavior as constructional meaning: The case of benefactive construction in Japanese family interaction
+2019
+著者名/発表者名
+Tomoko Endo
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Instructive utterances contributing to multimodal instruction in child-oriented karate lessons: Variety of utterances intended to correct the bodily motions
+2019
+著者名/発表者名
+Seiji Nashio
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Instructing with demonstrating bodily interaction: Multimodal resources used in instruction of Jiu-jitsu tequniques
+2019
+著者名/発表者名
+Yasuharu Den
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  When to withhold a reference to a head noun: A study of turn-final use of the complementizer toiu/tteyuu in Japanese conversation
+2019
+著者名/発表者名
+Daisuke Yokomori
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  Self-talk creating a participation framework: Reading text aloud in class activities
+2019
+著者名/発表者名
+Masanobu Masuda and_Daisuke Yokomori
+学会等名
+16th International Pragmatics Conference
+関連する報告書
+2019  実績報告書
+国際学会
+[学会発表]  多職種連携における安心と信頼のための実践知の解明
+2019
+著者名/発表者名
+高梨克也
+学会等名
+2019年度科学基礎論学会シンポジウム「安心と信頼の科学と哲学」
+関連する報告書
+2019  実績報告書
+招待講演
+[学会発表]  暗黙的協同と共鳴的共在
+2019
+著者名/発表者名
+坂井田瑠衣
+学会等名
+第13回VNV年次大会
+関連する報告書
+2018  実績報告書
+[学会発表]  「手段としてのコミュニケーション」をコミュニケーション研究の目的とする
+2019
+著者名/発表者名
+高梨克也
+学会等名
+第13回VNV年次大会
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』モニター公開版の設計と特徴
+2019
+著者名/発表者名
+小磯花絵・天谷晴香・石本祐一・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴・西川賢哉
+学会等名
+言語処理学会第25回年次大会
+関連する報告書
+2018  実績報告書
+[学会発表]  Instructive bodily demonstrations situated in Karate lessons
+2019
+著者名/発表者名
+Seiji Nashio
+学会等名
+EIL2019 & LCI-7 Joint International Symposium
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  起業コンサルテーション会話における信頼構築・維持のための実践の解明
+2019
+著者名/発表者名
+高梨克也
+学会等名
+シンポジウム「インタラクションと信頼」
+関連する報告書
+2018  実績報告書
+[学会発表]  談話行為情報から見る会話データの性質
+2019
+著者名/発表者名
+居關友里子・門田圭祐・伝康晴
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』から見える日常会話音声の韻律的特徴
+2019
+著者名/発表者名
+石本祐一・小磯花絵
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  日常場面における間接アドレス発話
+2019
+著者名/発表者名
+伝康晴・居關友里子
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  日本語における「オッケーオッケー」の相互行為的機能
+2019
+著者名/発表者名
+黒嶋智美・早野薫
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  身体動作による参与構造の組織
+2019
+著者名/発表者名
+坂井田瑠衣
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  日英語の反応発話における韻律バリエーションと参与地位：ほんとう／Really」を例に
+2019
+著者名/発表者名
+横森大輔
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  参与構造の類型について：日常会話コーパスを用いたボトムアップのアプローチ
+2019
+著者名/発表者名
+遠藤智子
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』モニター公開版 ―話し言葉研究の展開―
+2019
+著者名/発表者名
+小磯花絵
+学会等名
+シンポジウム「日常会話コーパス」IV
+関連する報告書
+2018  実績報告書
+[学会発表]  「気になる」が気になる：懸念導入表現の多角的分析の動機と工夫
+2018
+著者名/発表者名
+高梨克也
+学会等名
+第6回より豊かな言語研究をめざす会
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』の特徴
+2018
+著者名/発表者名
+小磯花絵・柏野和佳子
+学会等名
+NINJALシンポジウム「データに基づく日本語研究」
+関連する報告書
+2018  実績報告書
+[学会発表]  日常会話コーパスに見るモダリティの多様性
+2018
+著者名/発表者名
+小磯花絵
+学会等名
+NINJALシンポジウム「データに基づく日本語研究」
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』が話し言葉研究に果たす役割
+2018
+著者名/発表者名
+小磯花絵
+学会等名
+NINJALシンポジウム「データに基づく日本語研究」
+関連する報告書
+2018  実績報告書
+[学会発表]  伝達意図とアドレス性
+2018
+著者名/発表者名
+伝康晴
+学会等名
+日本語用論学会第21回大会
+関連する報告書
+2018  実績報告書
+招待講演
+[学会発表]  Who's beneficiary and who's a benefactor?: Request turn design and the sequence organization at a Japanese sushi restaurant
+2018
+著者名/発表者名
+Satomi Kuroshima
+学会等名
+日本英語学会第36回大会
+関連する報告書
+2018  実績報告書
+[学会発表]  談話標識への会話分析的アプローチ：情報を受けとめるreallyを中心に
+2018
+著者名/発表者名
+横森大輔
+学会等名
+日本英文学会九州支部第71回大会
+関連する報告書
+2018  実績報告書
+[学会発表]  評議における議論のプロセスは裁判員の意見形成にどのように関わるか―予備評決後の意見表明を中心に
+2018
+著者名/発表者名
+森本郁代・岸本健太
+学会等名
+法と心理学会第19回大会
+関連する報告書
+2018  実績報告書
+[学会発表]  「収録するという活動」と「収録対象活動」の関係―収録終了の際に打たれるカチンコに注目して―
+2018
+著者名/発表者名
+居關友里子
+学会等名
+社会言語科学会42回研究大会
+関連する報告書
+2018  実績報告書
+[学会発表]  相互行為の資源としての異文化－日本人学生と留学生の話し合いにおける成員カテゴリー化の実践を中心に－
+2018
+著者名/発表者名
+森本郁代
+学会等名
+社会言語科学会42回研究大会
+関連する報告書
+2018  実績報告書
+[学会発表]  三味線の稽古場面における師匠と習い手の相互行為―マルチモーダルな指導における発話形式の使い分け―
+2018
+著者名/発表者名
+名塩征史
+学会等名
+社会言語科学会42回研究大会
+関連する報告書
+2018  実績報告書
+[学会発表]  言語使用を取り巻く日常生活環境のダイナミズムを捉える視点：成員性と関与
+2018
+著者名/発表者名
+高梨克也
+学会等名
+第8回動的語用論研究会
+関連する報告書
+2018  実績報告書
+招待講演
+[学会発表]  日常における会話の多様性を考慮した『日本語日常会話コーパス』の構築
+2018
+著者名/発表者名
+石本祐一・天谷春香・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴・西川賢哉・小磯花絵
+学会等名
+日本音響学会2018年度秋季研究発表会
+関連する報告書
+2018  実績報告書
+[学会発表]  Ancestor or grandpa: Referential forms in Japanese household shinto ritual
+2018
+著者名/発表者名
+Tomoko Endo
+学会等名
+Referentiality Workshop
+関連する報告書
+2018  実績報告書
+国際学会 / 招待講演
+[学会発表]  日常会話コーパスに見るモダリティの多様性
+2018
+著者名/発表者名
+小磯花絵
+学会等名
+コーパス合同シンポジウム 「コーパスに見る日本語のバリエーション ―モダリティ研究の可能性―」
+関連する報告書
+2018  実績報告書
+[学会発表]  『日本語日常会話コーパス』モニター公開版の概要
+2018
+著者名/発表者名
+小磯花絵・天谷晴香・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・西川賢哉・伝康晴
+学会等名
+言語資源活用ワークショップ2018
+関連する報告書
+2018  実績報告書
+[学会発表]  私の行動に出会うために：二人称的現実と意のままにならない物質から始まる認知科学
+2018
+著者名/発表者名
+高梨克也
+学会等名
+日本認知科学会第35回大会
+関連する報告書
+2018  実績報告書
+[学会発表]  購買活動における「価値」概念の記述のされ方―会話分析と行動経済学による一考察―
+2018
+著者名/発表者名
+黒嶋智美・萱場豊・小俣貴宣
+学会等名
+日本認知科学会第35回大会
+関連する報告書
+2018  実績報告書
+[学会発表]  Two levels of projection: Cross-linguistic investigation of agreeing overlapping response
+2018
+著者名/発表者名
+Tomoko Endo, Anna Vatanen, and Daisuke Yokomori
+学会等名
+3rd International Conference on Interactional Linguistics and Chinese Language Studies
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  Perception in the work of identification of human anatomy: A case of medical reasoning in surgical operations
+2018
+著者名/発表者名
+Satomi Kuroshima
+学会等名
+113th Annual Meeting of the American Sociological Association
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  Problem statements with KEDO in Japanese talk-in-interaction
+2018
+著者名/発表者名
+Daisuke Yokomori
+学会等名
+5th International Conference on Conversation Analysis
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  Epistemic pointing: Multimodal resources for next speaker selection in ordinary Japanese conversation
+2018
+著者名/発表者名
+Ikuyo Morimoto
+学会等名
+5th International Conference on Conversation Analysis
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  On accounting for concerns: Members' methods for measuring radioactive doses
+2018
+著者名/発表者名
+Satomi Kuroshima and Tomone Komiya
+学会等名
+5th International Conference on Conversation Analysis
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  Cross-linguistic investigation of projection in overlapping agreements to assertions
+2018
+著者名/発表者名
+Tomoko Endo, Anna Vatanen, and Daisuke Yokomori
+学会等名
+5th International Conference on Conversation Analysis
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  When gestures affect syntactic structurs: A case of postposed construction in Japanese conversation
+2018
+著者名/発表者名
+Yasuharu Den
+学会等名
+8th Conference of the International Society for Gesture Studies
+関連する報告書
+2018  実績報告書
+国際学会
+[学会発表]  フィールド撮影データは何を語るか?
+2018
+著者名/発表者名
+伝康晴
+学会等名
+2018年度人工知能学会全国大会（第32回）
+関連する報告書
+2018  実績報告書
+[学会発表]  人はいかにして「一緒に歩く」ことを達成するのか：科学館における展示物間の移動をめぐる相互行為
+2018
+著者名/発表者名
+坂井田瑠衣・坊農真弓
+学会等名
+電子情報通信学会第61回ヴァーバル・ノンヴァーバル・コミュニケーション研究会
+関連する報告書
+2018  実績報告書
+招待講演
+[学会発表]  Construction of the Corpus of Everyday Japanese Conversation: An interim report
+2018
+著者名/発表者名
+Hanae Koiso
+学会等名
+11th International Conference on Language Resources and Evaluation
+関連する報告書
+2018  実績報告書
+国際学会 / 招待講演
+[学会発表]  日常的活動に埋め込まれた会話場の再編
+2018
+著者名/発表者名
+坂井田瑠衣
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  日常会話における「と文末」
+2018
+著者名/発表者名
+伝康晴
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  参与の次の問い：成員性と関与
+2018
+著者名/発表者名
+高梨克也
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  「見ること」の帰属可能性と相互行為の基盤的構造
+2018
+著者名/発表者名
+黒嶋智美
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  二段階発話連鎖アノテーション：意味・語用論と相互行為
+2018
+著者名/発表者名
+居關友里子・伝康晴
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  会話におけるトラブルへの言及と発話フォーマット
+2018
+著者名/発表者名
+横森大輔
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  修復の前置き(repair preface)としての「てゆうか」
+2018
+著者名/発表者名
+林誠・細田由利・森本郁代
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  参与構造の創発に関わる諸要因の整理に向けて
+2018
+著者名/発表者名
+遠藤智子
+学会等名
+シンポジウム「日常会話コーパス」III
+関連する報告書
+2017  実績報告書
+[学会発表]  同定・確認作業における「見ること」の相互行為的基盤
+2018
+著者名/発表者名
+黒嶋智美
+学会等名
+公開シンポジウム「ことば・認知・インタラクション６」
+関連する報告書
+2017  実績報告書
+[学会発表]  会話する動機：職務でのコミュニケーションの分析に向けて
+2018
+著者名/発表者名
+高梨克也
+学会等名
+公開シンポジウム「ことば・認知・インタラクション６」
+関連する報告書
+2017  実績報告書
+[学会発表]  援助はどのように行われるか：サービス場面の相互行為分析
+2018
+著者名/発表者名
+森本郁代
+学会等名
+公開シンポジウム「ことば・認知・インタラクション６」
+関連する報告書
+2017  実績報告書
+[学会発表]  『日本語日常会話コーパス』構築状況と予備的分析
+2018
+著者名/発表者名
+小磯花絵・天谷晴香・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴
+学会等名
+言語処理学会第24回年次大会
+関連する報告書
+2017  実績報告書
+[学会発表]  Infant’s pointing and participation framework
+2018
+著者名/発表者名
+Tomoko Endo
+学会等名
+1st seminar on the development of intersubjective recognition
+関連する報告書
+2017  実績報告書
+国際学会 / 招待講演
+[学会発表]  マルチモーダルコーパス公開のための個人情報保護の試み
+2018
+著者名/発表者名
+坊農真弓・坂井田瑠衣・牧野遼作
+学会等名
+電子情報通信学会 ヒューマンコミュニケーショングループ ヴァーバル・ノンヴァーバル・コミュニケーション研究会 第12回年次大会
+関連する報告書
+2017  実績報告書
+[学会発表]  多層的な非対称性のある相互行為場面における間主観的理解の達成: 失語がある人の生活場面のエスノメソドロジー・会話分析研究 (4)
+2018
+著者名/発表者名
+西澤弘行・坂井田瑠衣・南保輔・川嶋明子
+学会等名
+第82回人工知能学会 言語・音声理解と対話処理研究会
+関連する報告書
+2017  実績報告書
+[学会発表]  相手の知識状態を把握する: 視覚障害者と歩行訓練士の相互行為場面から
+2018
+著者名/発表者名
+坂井田瑠衣・西澤弘行・南保輔
+学会等名
+第82回人工知能学会 言語・音声理解と対話処理研究会
+関連する報告書
+2017  実績報告書
+[学会発表]  失語がある人の生活場面のエスノメソドロジー・会話分析研究 (3): 発話の共同構築による間主観的理解の共創的達成
+2017
+著者名/発表者名
+西澤弘行・川嶋明子・坂井田瑠衣
+学会等名
+第1回共創学会年次大会
+関連する報告書
+2017  実績報告書
+[学会発表]  発話を重ねること: 視覚障害者と晴眼者における「素早い」間主観的理解への志向
+2017
+著者名/発表者名
+坂井田瑠衣・南保輔・西澤弘行
+学会等名
+第1回共創学会年次大会
+関連する報告書
+2017  実績報告書
+[学会発表]  Playing with metaphors: A cross-cultural study of string quartet rehearsal communication in Hong Kong and Japan
+2017
+著者名/発表者名
+Suyin Mak Hiroko Nishida, & Daisuke Yokomori
+学会等名
+Society for Ethnomusicology 62nd Annual Meeting
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  「何が始まるか」を伝える一振り：年少者向け空手教室における個別指導の間合い
+2017
+著者名/発表者名
+名塩征史
+学会等名
+日本認知科学会「間合い－時空間インタラクション」第9回分科会
+関連する報告書
+2017  実績報告書
+[学会発表]  Interactional functions of verbalizing troubles: Self-addressed questions in Japanese conversation
+2017
+著者名/発表者名
+Tomoko Endo  & Daisuke Yokomori
+学会等名
+25th Japanese/Korean Linguistics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  『日本語日常会話コーパス』 の設計と構築
+2017
+著者名/発表者名
+小磯花絵
+学会等名
+第81回人工知能学会言語・音声理解と対話処理研究会
+関連する報告書
+2017  実績報告書
+招待講演
+[学会発表]  多層的な成員性がもたらす会話場の再編
+2017
+著者名/発表者名
+坂井田瑠衣
+学会等名
+公開シンポジウム「祭りの支度を通じた共同体〈心体知〉の集団学習メカニズムの解明」
+関連する報告書
+2017  実績報告書
+[学会発表]  合意形成型対話における相手行為の繰り返し
+2017
+著者名/発表者名
+居關友里子
+学会等名
+社会言語科学会第40回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  会話の組織化に寄与する「話題性」－「いかに〈話すこと〉を促すか」という観点からの捉え直し－
+2017
+著者名/発表者名
+名塩征史
+学会等名
+社会言語科学会第40回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  日常会話における共有プランの構築過程の類型
+2017
+著者名/発表者名
+川端良子・伝康晴
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  空手の基本動作を教授・練習する場の相互行為：統率の枠を超える参与者（師範）による個別指導の観察と分析
+2017
+著者名/発表者名
+名塩征史
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  室内楽の練習場面におけるメタファー表現の使用：概念領域と身体動作の傾向を中心に
+2017
+著者名/発表者名
+西田紘子・横森大輔
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  協働活動に埋め込まれた現場指示の「これ」と「それ」の用法～北信州野沢温泉に伝わる道祖神祭りの準備作業場面より～
+2017
+著者名/発表者名
+榎本美香・高梨克也
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  広大な野外における会話時の身体の空間配置：野沢温泉道祖神祭りの準備作業における事例から
+2017
+著者名/発表者名
+伝康晴
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  「わかっている」ことを示すこと: 知覚の不均衡における認識の擦り合わせ
+2017
+著者名/発表者名
+坂井田瑠衣・西澤弘行・南保輔
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  猿田彦の舞における拍子方の相互行為分析：野沢温泉湯澤神社例祭の事例から
+2017
+著者名/発表者名
+寺岡丈博・伝康晴・榎本美香
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  失語がある人の生活場面のエスノメソドロジー・会話分析研究 (2)
+2017
+著者名/発表者名
+西澤弘行・坂井田瑠衣・川嶋明子
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  協働作業において相手の環境との関わり方を観察する－野沢温泉村道祖神祭りの準備における氷点下の木遣りの事例から－
+2017
+著者名/発表者名
+高梨克也
+学会等名
+日本認知科学会第34回大会
+関連する報告書
+2017  実績報告書
+[学会発表]  多職種チームにおける協働のための工夫と困難―日本科学未来館展示制作チームのフィールド調査から
+2017
+著者名/発表者名
+高梨克也
+学会等名
+日本質的心理学会第14回大会
+関連する報告書
+2017  実績報告書
+招待講演
+[学会発表]  話し言葉コーパスに見る言葉の年齢差
+2017
+著者名/発表者名
+小磯花絵
+学会等名
+シンポジウム「コーパスに見る日本語のバリエーション―話者の属性―」
+関連する報告書
+2017  実績報告書
+[学会発表]  『日本語日常会話コーパス』のデータ公開方針－法的・倫理的な観点から－
+2017
+著者名/発表者名
+小磯花絵・伝康晴
+学会等名
+言語資源活用ワークショップ2017
+関連する報告書
+2017  実績報告書
+[学会発表]  Concern-alignment for negotiation and joint inquiry in dialogues
+2017
+著者名/発表者名
+Yasuhiro Katagiri, Katsuya Takanashi, Masato Ishizaki, Mika Enomoto, & Yasuharu Den
+学会等名
+21st Workshop on the Semantics and Pragmatics of Dialogue (SemDial 2017)
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  「していること」と「話されていること」との関連から参与枠組みの変容を見る－理容室での会話事例をもとに－
+2017
+著者名/発表者名
+名塩征史
+学会等名
+国立国語研究所共同プロジェクト「会話における創発的参与構造の解明と類型化」定例研究会
+関連する報告書
+2017  実績報告書
+[学会発表]  クライアントの提案への評価の先触れとなるコンサルタントの聞き手行動
+2017
+著者名/発表者名
+榎本美香・伝康晴・高梨克也・片桐恭弘
+学会等名
+第80回人工知能学会言語・音声理解と対話処理研究会
+関連する報告書
+2017  実績報告書
+[学会発表]  会話場の再編を司る身体配置・関与配分・成員性: 野沢温泉道祖神祭りの準備作業場面から
+2017
+著者名/発表者名
+坂井田瑠衣・伝康晴
+学会等名
+第80回人工知能学会言語・音声理解と対話処理研究会
+関連する報告書
+2017  実績報告書
+[学会発表]  会話の話し手・聞き手ってなに?
+2017
+著者名/発表者名
+伝康晴
+学会等名
+立命館大学文学部言語コミュニケーション専攻講演会
+関連する報告書
+2017  実績報告書
+招待講演
+[学会発表]  The benefactive _te ageru construction in Japanese child-caregiver interaction
+2017
+著者名/発表者名
+Tomoko Endo
+学会等名
+15th International Pragmatics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  Tte yuu ka as a repair preface in Japanese
+2017
+著者名/発表者名
+Makoto Hayashi, Yuri Hosoda, & Ikuyo Morimoto
+学会等名
+15th International Pragmatics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  Progressivity management in string quartet rehearsals: Stopping/restarting play as interactional achievements
+2017
+著者名/発表者名
+Hiroko Nishida & Daisuke Yokomori
+学会等名
+15th International Pragmatics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  Formulations of opinions expressed by lay judges in courtroom deliberations
+2017
+著者名/発表者名
+Ikuyo Morimoto
+学会等名
+15th International Pragmatics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  Interactional ground: Synchronous walking during conversation
+2017
+著者名/発表者名
+Rui Sakaida & Mayumi Bono
+学会等名
+15th International Pragmatics Conference
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  身体の言語性
+2017
+著者名/発表者名
+坂井田瑠衣
+学会等名
+第31回人工知能学会全国大会
+関連する報告書
+2017  実績報告書
+[学会発表]  Evidencing the intersubjective experience of seeing: A case of medical reasoning in surgical operations
+2017
+著者名/発表者名
+Satomi Kuroshima & Yukio Oshiro
+学会等名
+Intersubjectivity in Action
+関連する報告書
+2017  実績報告書
+国際学会
+[学会発表]  グループ（ワーク）の創発とリスナーシップ
+2017
+著者名/発表者名
+横森大輔
+学会等名
+第129回次世代大学教育研究会
+関連する報告書
+2017  実績報告書
+[図書]  「間合い」とは何か：二人称的身体論
+2020
+著者名/発表者名
+諏訪正樹・伝康晴・坂井田瑠衣・高梨克也
+総ページ数
+272
+出版者
+春秋社
+ISBN
+4393373316
+関連する報告書
+2019  実績報告書
+[図書]  『日本語日常会話コーパス』モニター公開版 コーパスの設計と特徴（プロジェクト報告書3）
+2019
+著者名/発表者名
+小磯花絵・天谷晴香・石本祐一・居關友里子・臼田泰如・柏野和佳子・川端良子・田中弥生・伝康晴・西川賢哉
+総ページ数
+58
+出版者
+国立国語研究所
+関連する報告書
+2018  実績報告書
+[図書]  会話分析の広がり
+2018
+著者名/発表者名
+平本毅・横森大輔・増田将伸・戸江哲理・城綾実
+総ページ数
+300
+出版者
+ひつじ書房
+ISBN
+978-4894768536
+関連する報告書
+2018  実績報告書
+[図書]  多職種チームで展示をつくる：日本科学未来館「アナグラのうた」ができるまで
+2018
+著者名/発表者名
+高梨克也
+総ページ数
+232
+出版者
+ひつじ書房
+ISBN
+978-4894767317
+関連する報告書
+2018  実績報告書
+[備考]  特定場面プロジェクト
+URL
+ http://www.jdri.org/tokutei
+関連する報告書
+2020  実績報告書
+2019  実績報告書
+[備考]  特定場面
+URL
+ http://www.jdri.org/tokutei
+関連する報告書
+2018  実績報告書
+[備考]  特定場面
+URL
+ http://www.jdri.org/tokutei/
+関連する報告書
+2017  実績報告書
+[学会・シンポジウム開催]  EIL2019 & LCI-7 Joint International Symposium: Embodied Interaction and Linguistics 2019 & Language, Cognition, and Interaction 7
+2019
+関連する報告書
+2018  実績報告書
+[学会・シンポジウム開催]  LREC2018 Workshop: Language and Body in Real-Life
+2018
+関連する報告書
+2018  実績報告書
+URL: 
+        公開日: 2017-04-28  
+        更新日: 2025-11-20  
+サービス概要
+検索マニュアル
+よくある質問
+お知らせ
+利用規程
+科研費による研究の帰属
+Powered by NII

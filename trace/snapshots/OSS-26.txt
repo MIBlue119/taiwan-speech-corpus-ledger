@@ -1,0 +1,611 @@
+                                                          Language Technology Programme for Icelandic 2019–2023
+
+                                                   Anna Björk Nikulásdóttir1 , Jón Guðnason2 , Anton Karl Ingason3 , Hrafn Loftsson2 ,
+                                                     Eiríkur Rögnvaldsson3,4, Einar Freyr Sigurðsson4 , Steinþór Steingrímsson2,4
+                                               The Árni Magnússon Institute for Icelandic Studies4 , Grammatek1, Reykjavík University2, University of Iceland3
+                                               Árnagarði við Suðurgötu, IS-102 Reykjavík3,4, Suðurgötu 57, IS-300 Akranes1 , Menntavegi 1, IS-102 Reykjavík2
+                                                                 anna@grammatek.com, jg@ru.is, antoni@hi.is, hrafn@ru.is, eirikur@hi.is,
+                                                               einar.freyr.sigurdsson@arnastofnun.is, steinthor.steingrimsson@arnastofnun.is
+
+                                                                                                      Abstract
+                                         In this paper, we describe a new national language technology programme for Icelandic. The programme, which spans a period of
+                                         five years, aims at making Icelandic usable in communication and interactions in the digital world, by developing accessible, open-
+
+
+
+
+arXiv:2003.09244v1 [cs.CL] 20 Mar 2020
+                                         source language resources and software. The research and development work within the programme is carried out by a consortium of
+                                         universities, institutions, and private companies, with a strong emphasis on cooperation between academia and industries. Five core
+                                         projects will be the main content of the programme: language resources, speech recognition, speech synthesis, machine translation, and
+                                         spell and grammar checking. We also describe other national language technology programmes and give an overview over the history of
+                                         language technology in Iceland.
+
+                                         Keywords: language technology programmes, infrastructure, Icelandic
+
+
+                                                             1. Introduction                                  tion, speech synthesis, machine translation, and spell and
+                                                                                                              grammar checking. All deliverables of the programme will
+                                         During the last decade, we have witnessed enormous ad-
+                                                                                                              be published under open licenses, to encourage use of re-
+                                         vances in language technology (LT). Applications that al-
+                                                                                                              sources and software in commercial products.
+                                         low users to interact with technology via spoken or written
+                                                                                                              While the government-funded programme for the develop-
+                                         natural language are emerging in all areas, and access to
+                                                                                                              ment of resources and infrastructure software builds the
+                                         language resources and open-source software libraries en-
+                                                                                                              backbone of the Icelandic LT programme, another branch
+                                         ables faster development for new domains and languages.
+                                                                                                              is a competitive fund for research and development. This
+                                         However, LT is highly language dependent and it takes con-           Strategic Research and Development Programme for Lan-
+                                         siderable resources to develop LT for new languages. The             guage Technology is managed by the Icelandic Centre for
+                                         recent LT development has focused on languages that have             Research, Rannís1 , which publishes calls for applications
+                                         both a large number of speakers and huge amounts of dig-             on a regular basis.
+                                         itized language resources, like English, German, Spanish,
+                                                                                                              The third pillar of the programme is the revival of the joint
+                                         Japanese, etc. Other languages, that have few speakers               Master’s programme in LT at Reykjavik University (RU)
+                                         and/or lack digitized language resources, run the risk of be-        and the University of Iceland (UI). The goal is further to
+                                         ing left behind.                                                     increase the number of PhD students and to build strong
+                                         Icelandic is an example of a language with almost a neg-             knowledge centres for sustainable LT development in Ice-
+                                         ligible number of speakers, in terms of market size, since           land.
+                                         only about 350,000 people speak Icelandic as their native            The budget estimation for the programme, including the
+                                         language. Icelandic is therefore seldom on the list of sup-          competitive fund, education plan and infrastructure costs,
+                                         ported languages in LT software and applications.                    is around 14 million euros. Additionally, around 3.6 mil-
+                                         The Icelandic Government decided in 2017 to fund a five-             lion euros is expected to be the contribution of the industry
+                                         year programme for Icelandic LT, based on a report written           through the competitive fund.
+                                         by a group of LT experts (Nikulásdóttir et al., 2017). Af-           This paper is structured as follows: In Section 2 we discuss
+                                         ter more than two years of preparation, a consortium con-            national LT programmes that have been run in other Euro-
+                                         sisting of universities, institutions, associations, and private     pean countries and helped developing the Icelandic project
+                                         companies started the work on the programme on the 1st of            plan. Section 3 gives an overview over the 20 years of LT
+                                         October 2019. The goal of the programme is to ensure that            development in Iceland. Section 4 shows the organisation
+                                         Icelandic can be made available in LT applications, and thus         of the new programme, and in Section 5 we describe the
+                                         will be usable in all areas of communication. Furthermore,           core projects that have been defined for it. Finally, a con-
+                                         that access to information and other language-based com-             clusion is presented in Section 6.
+                                         munication and interaction in Icelandic will be accessible
+                                         to all, e.g. via speech synthesis or speech-to-text systems.                 2. Other European LT Programmes
+                                         The focus of the programme will be on the development                In recent years, there has been much international discus-
+                                         of text and speech-based language resources, on the devel-           sion on how the future of languages depends on them be-
+                                         opment of core natural language processing (NLP) tools               ing usable in the digital world. This concern has led to a
+                                         like tokenisers, taggers and parsers, and finally, to pub-
+                                                                                                                 1
+                                         lish open-source software in the areas of speech recogni-                   https://rannis.is
+number of national LT programmes. We studied three of            The estimated total cost of the programme was 90 million
+these national programmes: the STEVIN programme in the           euros. As the programme had just recently started when the
+Netherlands which ran between 2004 and 2011, the Plan for        Icelandic programme was being planned, we did not have
+the Advancement of Language Technology in Spain, and,            any information on what went well and what could have
+in particular, the Estonian LT programmes that have been         been done better.
+running since 2006.
+                                                                 2.3. Estonia
+2.1. The Netherlands                                             Regarding LT, the Estonian situation is, in many ways, sim-
+The STEVIN programme was launched in 2004 to                     ilar to that of Iceland: It has too few users for companies to
+strengthen the position of Dutch in LT by building es-           see opportunities in embarking on development of (costly)
+sential resources for the language. Its objectives were to       LT, but on the other hand society is technologically ad-
+raise awareness of LT in order to stimulate demand for LT        vanced – people use, or want to be able to use, LT software.
+products, to promote strategic research in the field and de-     In Estonia, the general public wants Estonian to maintain
+velop essential resources, and to organise the management,       its status, and like Icelandic, the language has a complex in-
+maintenance and distribution of language resources that          flection system and very active word generation. The prob-
+have been developed (D’Halleweyn et al., 2006). The pro-         lems faced by Estonia are therefore not unlike those that
+gramme was based on cooperation between government,              Iceland faces.
+academia and industry, both in Flanders and the Nether-          In Estonia, three consecutive national programmes have
+lands. It encompassed a range of projects from basic re-         been launched. The third national programme, Estonian
+sources to applications for language users, and attention        Language Technology 2018–2027, is currently under way.
+was paid to distribution, dissemination and valorisation of      While the Estonian Ministry of Education and Research has
+project results by means of the HLT Agency, which also           been responsible for the programmes, the universities in
+had a role in clearing intellectual property rights (IPRs) and   Tallinn and Tartu, together with the Institute of the Esto-
+issuing licence agreements (Boekestein et al., 2006).            nian Language, led the implementation.
+The general targets of the STEVIN programme were                 The National Programme for Estonian Language Technol-
+reached to a large extent. According to a report on the          ogy was launched in 2006. The first phase ran from 2006
+results of the programme (Spyns and D’Halleweyn, 2013),          to 2010. All results of this first phase, language resources
+it resulted in a network with strong ties between academia       and software prototypes, were released as public domain.
+and industry, beneficial for future utilisation of the STEVIN    All such resources and tools are preserved long term and
+results. The evaluators of the programme qualified it as suc-    available from the Center of Estonian Language Resources.
+cessful, but had recommendations for a future programme,         33 projects were funded, which included the creation of
+if initiated. They suggested more interaction with other         reusable language resources and development of essential
+similar (inter)national R&D programmes, asserted that the        linguistic software, as well as bringing the relevant infras-
+complexity of IPR issues had been seriously underesti-           tructure up to date (Vider et al., 2012). The programme
+mated and called for a better clarification of the role of       managed to significantly improve upon existing Estonian
+open-source. The total cost of the STEVIN programme was          language resources, both in size, annotation and standard-
+over 10 million euros, of which well over 80% was spent on       isation. In creating software, most noticeable results were
+R&D projects.                                                    in speech technology. Reporting on the results of the pro-
+                                                                 gramme (Vider et al., 2012) stress that the first phase of the
+2.2. Spain                                                       programme created favourable conditions for LT develop-
+The Spanish LT programme Plan for Advancement of Lan-            ment in Estonia. According to an evaluation of the success
+guage Technology started in 2016, and is scheduled to fin-       of the programme, at least 84% of the projects had satisfac-
+ish in 2020. Its aims are to develop infrastructure for          tory results. The total budged for this first phase was 3.4
+LT in Spain, specifically for Spanish and the co-official        million euros.
+languages, Basque, Catalan, Galician and Aranese. Fur-           The second phase of the programme ran from 2011 to 2017
+thermore, to promote the LT industry by boosting knowl-          with a total budget of approx. 5.5 million euros. It fo-
+edge transfer between research and industry actors, and          cused on the implementation and integration of existing re-
+to improve the quality and capacity of public services           sources and software prototypes in public services. Project
+by employing NLP and machine translation (MT) tech-              proposals were called for, funding several types of actions
+nology. Government should be the leading participant             in an open competition. The main drawback of this method
+in LT with high-profile projects in healthcare, as well as       is that it does not fully cover the objectives, and LT sup-
+in the judicial and educational systems, and in tourism          port for Estonian is thus not systematically developed. Re-
+(Agenda Digital para España, 2015).                              searchers were also often mostly interested in results us-
+The plan was to facilitate the development of tools and          ing prototypes rather than stable applications. As most of
+linguistic resources. Examples of tools are named entity         the projects were instigated at public institutes, relation to
+recognisers, word-sense disambiguation, tools for comput-        IT business was weak. Furthermore, the programme does
+ing semantic similarity and text classification, automatic       not deal explicitly with LT education. On the other hand,
+summarisation and MT. Examples of linguistic resources           the state of LT in Estonia soon become relatively good
+to be developed in the programme are parallel corpora, lists     compared to languages with similar number of speakers
+of proper nouns, terminology lists and dictionaries.             (Vider, 2015).
+            3. History of Icelandic LT                         since 2011. Acoustic data for speech recognition was
+The history of Icelandic LT is usually considered to have      collected and curated at RU (Guðnason et al., 2012;
+begun around the turn of the century, even though a couple     Petursson et al., 2016; Steingrímsson et al., 2017) and
+of LT resources and products were developed in the years       a baseline speech recognition system for Icelandic
+leading up to that. Following the report of an expert group    was developed (Nikulásdóttir et al., 2018b).            Spe-
+appointed by the Minister of Education, Science and Cul-       cialised speech recognisers have also been developed
+ture (Menntamálaráðuneytið, 1999), the Icelandic Govern-       at RU for the National University Hospital and Al-
+ment launched a special LT Programme in the year 2000,         thingi (Helgadóttir et al., 2017; Helgadóttir et al., 2019;
+with the aim of supporting institutions and companies to       Rúnarsdóttir et al., 2019).       A work on a baseline
+create basic resources for Icelandic LT work. This initia-     speech synthesis system for Icelandic has also
+tive resulted in a few projects which laid the ground for      been carried out at RU (Nikulásdóttir et al., 2018a;
+future work in the field. The most important of these were     Nikulásdóttir and Guðnason, 2019).
+a 25 million token, balanced, tagged corpus, a full-form       The AMI has built a 1.3-billion-word corpus, the Icelandic
+database of Icelandic inflections, a training model for PoS    Gigaword Corpus (IGC) (Steingrímsson et al., 2018), par-
+taggers, an improved speech synthesiser, and an isolated       tially funded by the Icelandic Infrastructure Fund. Further,
+word speech recogniser (Rögnvaldsson, 2008).                   a private company, Miðeind Ltd., has developed a context-
+After the LT Programme ended in 2004, researchers from         free parser (Þorsteinsson et al., 2019) partially funded by
+three institutions, UI, RU, and the Árni Magnússon Insti-      the LT Fund.
+tute for Icelandic Studies (AMI), joined forces in a con-      In October 2016, the Minister of Education, Science and
+sortium called the Icelandic Centre for Language Technol-      Culture appointed a special LT steering group, consist-
+ogy (ICLT), in order to follow up on the tasks of the Pro-     ing of representatives from the Ministry, from academia,
+gramme. In the following years, these researchers devel-       and from the Confederation of Icelandic Enterprise (CIE).
+oped a few more tools and resources with support from          The steering group commissioned three LT experts to
+The Icelandic Research Fund, notably a rule-based tagger,      work out a detailed five-year Project Plan for Ice-
+a shallow parser, a lemmatiser, and a historical treebank      landic LT. The experts delivered their proposals, Lan-
+(Helgadóttir and Rögnvaldsson, 2013).                          guage Technology for Icelandic 2018–2022 – Project Plan
+In 2011–2012, researchers from the ICLT also participated      (Nikulásdóttir et al., 2017) to the Minister in June 2017.
+in two speech technology projects initiated by others: A
+new speech synthesiser for Icelandic which was developed             4. Organisation of the Icelandic LT
+by the Polish company Ivona, now a subsidiary of Amazon,                    Programme 2019–2023
+for the Icelandic Association for the Visually Impaired,       The Icelandic Government decided soon after the publica-
+and a speech recogniser for Icelandic developed by Google      tion of the report Language Technology for Icelandic 2018–
+(Helgadóttir and Rögnvaldsson, 2013).                          2022 – Project Plan to use the report as a base for a five-
+Iceland was an active participant in the META-NORD             year government funded LT programme for Icelandic. The
+project, a subproject of META-NET2 , from 2011 to              self-owned foundation Almannarómur, founded in 2014 to
+2013. Within that project, a number of language re-            support the development of Icelandic LT, was to be pre-
+sources for Icelandic were collected, enhanced, and made       pared to take over a role as a Centre of Icelandic LT and
+available, both through META-SHARE and through a               to elaborate on how the programme could be organised and
+local website, málföng.is (málföng being a neolo-              executed to meet the goals defined in the report.
+gism for ‘language resources’). Among the main de-             The Icelandic Ministry of Education, Science and Culture
+liveries of META-NET were the Language White Pa-               signed an agreement with Almannarómur in August 2018,
+pers (Rehm and Uszkoreit, 2012). The paper on Icelandic        giving Almannarómur officially the function of organising
+(Rögnvaldsson et al., 2012a) highlighted the alarming sta-     the execution of the LT programme for Icelandic. Follow-
+tus of Icelandic LT. Icelandic was among four languages        ing a European Tender published in March 2019, Almanna-
+that received the lowest score, “support is weak or non-       rómur decided to make an agreement with a consortium of
+existent” in all four areas that were evaluated.               universities, institutions, associations, and private compa-
+The White Paper received considerable attention in Ice-        nies (nine in total) in Iceland (listed in Table 1) to per-
+landic media and its results were discussed in the Ice-        form the research and development part of the programme.
+landic Parliament. In 2014, the Parliament unanimously         This Consortium for Icelandic LT (Samstarf um íslenska
+accepted a resolution where the Minister of Education, Sci-    máltækni – SÍM) is a joint effort of LT experts in Iceland
+ence and Culture was given mandate to appoint an expert        from academia and industry. SÍM is not a legal entity but
+group which should come up with a long-term LT plan for        builds the cooperation on a consortium agreement signed
+Icelandic. The group delivered its report to the Minister in   by all members. During the preparation of the project, an
+December 2014. The result was that a small LT Fund was         expert panel of three experienced researchers from Den-
+established in 2015.                                           mark, the Netherlands, and Estonia was established to over-
+During the last years, a strong centre for speech tech-        see the project planning and to evaluate deliverables at pre-
+nology has been established at RU, where development           defined milestones during the project.
+in speech recognition and synthesis has been ongoing           SÍM has created teams across the member organisations,
+                                                               each taking charge of a core project and/or defined sub-
+   2
+       http://meta-net.eu                                      tasks. This way the best use of resources is ensured, since
+ SÍM member                      Website                            texts will be done in the programme, and the gold
+ The Árni Magnússon Instit.                                         standard updated accordingly.
+ for Icelandic Studies           https://arnastofnun.is             We will update the IGC with new data from more
+ Reykjavik University (RU)       https://www.ru.is                  sources and continue collecting data from rights hold-
+ University of Iceland (UI)      https://www.hi.is                  ers who have given their permission for using their
+ RÚV                             https://www.ruv.is                 material. A new version will be released each year
+ Creditinfo                      https://www.creditinfo.is          during the five-year programme.
+ The Association of the
+ Visually Impaired               https://www.blind.is            2. Treebanks. The largest of the syntactically parsed
+                                                                    treebanks that exist is the Icelandic Parsed His-
+ Grammatek                       https://grammatek.com
+                                                                    torical Corpus (IcePaHC; Wallenberg et al., 2011;
+ Miðeind                         https://mideind.is
+                                                                    Rögnvaldsson et al., 2011, 2012), which contains
+ Tiro                            https://tiro.is
+                                                                    one million words from the 12th to the 21st cen-
+                                                                    tury. The scheme used for the syntactic annotation
+Table 1: Members of the SÍM consortium for Icelandic LT
+                                                                    is based on the Penn Parsed Corpora of Historical
+                                                                    English (Kroch and Taylor, 2000; Kroch et al., 2004).
+                                                                    On the other hand, no Universal Dependencies (UD)-
+the team building is not restricted to one organisation per         treebanks are available for Icelandic. Within the
+project. One project manager coordinates the work and               programme, a UD-treebank will by built, based on
+handles communication and reporting to Almannarómur                 IcePaHC, and extended with new material.
+and the expert panel.
+Besides the role of the executive of the research and de-        3. Morphological database. The Database of Icelandic
+velopment programme itself, Almannarómur will conduct               Morphology (DIM; Bjarnadóttir et al., 2019) contains
+communication between the executing parties and the local           inflectional paradigms of about 287,000 lemmas. A
+industry, as well as foreign companies and institutions. To-        part of the database, DMII-Core, only includes data in
+gether with the executing parties, Almannarómur will also           a prescriptive context and is suited for language learn-
+host conferences and events to promote the programme and            ers, creating teaching material and other prescriptive
+bring together interested parties.                                  uses. It consists of the inflection of approx. 50,000
+                                                                    words. We will extend it by reviewing ambiguous in-
+                  5. Core Projects                                  flection forms. We will define format for data pub-
+                                                                    lication as the core will be available for use by a
+In this section, we describe the five core projects that have       third party. For the sake of simplifying the process of
+been defined in the Icelandic LT programme.                         adding material to the database and its maintenance,
+                                                                    we will take advantage of the lexicon acquisition tool
+5.1. Language Resources
+                                                                    described in Section 5.2 and adapt it for DIM.
+As mentioned above, a number of language resources have
+been made available at the repository málföng.3 Most of          4. Hyphenation tool. Hyphenation from one language
+these are now also available at the CLARIN-IS website4              to another often seems rather idiosyncratic but within
+and will be integrated into the CLARIN Virtual Language             one and the same language, such as Icelandic, such
+Observatory.5 Below we give a brief and non-exhaustive              rules are often reasonably clear. A list of more than
+overview of language resources for Icelandic which will be          200,000 Icelandic words with permissible hyphen-
+developed in the programme.                                         ations is available in the language resources reposi-
+                                                                    tory. It will be expanded based on words from the
+ 1. Tagged        corpora.                  The      IGC            DIM. A new hyphenation tool, trained on the extended
+    (Steingrímsson et al., 2018) contains 1.3 billion               list, will be built in the programme. The tool makes
+    running words, tagged and lemmatised. It is much                a suggestion for correct hyphenation possibilities of
+    bigger than previous tagged corpora, most notably               words that are not found on the hyphenation list.
+    the Icelandic Frequency Dictionary (IFD; Pind et al.,
+                                                                 5. Icelandic wordnet.          The Icelandic wordnet
+    1991), which was the first morphologically tagged
+                                                                    (Jónsson and Úlfarsdóttir, 2011), which contains
+    corpus of Icelandic texts, containing half a million
+                                                                    200,000 phrasemes of various kinds and about
+    words tokens from various texts, and the Tagged
+                                                                    100,000 compounds, is not a traditional dictionary
+    Icelandic Corpus (MÍM; Helgadóttir et al,. 2012), a
+                                                                    as it analyses internal connections semantically and
+    balanced corpus of texts from the first decade of the
+                                                                    syntactically within Icelandic vocabulary. We will
+    21st century, containing around 25 million tokens. A
+                                                                    define a more appropriate data format and convert the
+    gold standard tagged corpus was created from a subset
+                                                                    wordnet data to that format. In addition, we will work
+    of MÍM (Loftsson et al., 2010). Some revisions of
+                                                                    on improving the wordnet itself by filling in gaps in
+    the morphosyntactic tagset used for tagging Icelandic
+                                                                    various categories.
+   3
+     http://málföng.is/                                         5.2. NLP Tools
+   4
+     https://clarin.is/en/resources/                            A wide variety of NLP tools are to be developed or im-
+   5
+     https://www.vlo.clarin.eu/                                 proved upon within the programme. It is of vital impor-
+tance to develop quality NLP tools, as many tools often              (Ingólfsdóttir et al., 2019). It has been shown to
+form a pipeline that analyses data and delivers the results          be quite accurate, although a standardised test set is
+to tools used by end users, and, in the pipeline, errors can         not available to compare it to other lemmatisers, like
+accumulate and perpetuate.                                           Lemmald (Ingason et al., 2008). Its main weakness
+When the programme started,                there were a              is in lemmatising unknown words, which is a hard
+few available tools for Icelandic.                   IceNLP          problem for inflected languages. We will study if its
+(Loftsson and Rögnvaldsson, 2007) is a suite of NLP                  accuracy can be improved in that regard.
+tools containing modules for tokenisation, PoS-tagging,
+lemmatising, parsing and named entity recognition.                4. Parser. Three parsers have previously been de-
+Greynir (Þorsteinsson et al., 2019) is a full parser which           veloped for Icelandic. IceNLP includes a shal-
+also includes a tokeniser and recognises some types                  low parser based on a cascade of finite-state trans-
+of named entities.        Nefnir (Ingólfsdóttir et al., 2019)        ducers (Loftsson and Rögnvaldsson, 2007). Greynir,
+is a lemmatiser which uses suffix substitution rules,                on the other hand, fully parses sentences accord-
+derived from the Database of Icelandic Morphology                    ing to a hand-crafted context-free grammar. A pars-
+(Bjarnadóttir et al., 2019), giving results that outperform          ing pipeline for Icelandic based on the IcePaHC
+IceNLP. ABLTagger (Steingrímsson et al., 2019) is a PoS              corpus and the Berkeley-parser has also been re-
+tagger that outperforms other taggers that have been trained         leased (Jökulsdóttir et al., 2019). No Universal De-
+for tagging Icelandic texts.                                         pendencies (UD) parser is available for Icelandic and
+Some of these tools give good results, but can be improved           no UD treebank, but in a project that started in
+upon. For other tasks, new tools need to be built. As part           2019, independent of the LT programme, IcePaHC
+of the release process care will be taken to ensure all re-          (Rögnvaldsson et al., 2012b) will be converted to a
+sulting software are up to high quality standards, and well          UD treebank.
+documented to facilitate use by third parties. Where appli-          The IceNLP and Greynir parsers will be evaluated and
+cable, RESTful APIs will also be set up to further promote           either one of them or both developed further. We will
+the usage of the products.                                           also adapt a UD-parser to Icelandic UD-grammar.
+ 1. Tokeniser. A basic step in NLP is to segment text             5. Named entity recogniser. Some work has been
+    into units, normally sentences and tokens. Since any             carried out on named entity recognition for Ice-
+    errors made at this stage will cascade through the pro-          landic. IceNLP contains a rule-based module that has
+    cess, it is important that the tokeniser is as accurate as       achieved 71-79% accuracy and a recent tool based on
+    possible. A tokeniser for Icelandic needs to be able to          a bidirectional LSTM (Ingólfsdóttir et al., 2019) ob-
+    correctly recognises abbreviations, time units, dates,           tained an F1 score of 81.3%. There is also a named
+    etc. It must also be adjustable and able to run using            entity recogniser for proper names in Greynir, but its
+    different settings, since its output must be adaptable to        accuracy has not yet been evaluated. Within the pro-
+    different projects and different uses.                           gramme, different training methods will be experi-
+     Previously, two tokenisers have been built for Ice-             mented with and evaluated, and the most promising
+     landic, one is a part of IceNLP and the other a part            tools evaluated further.
+     of Greynir. As Greynir is still in active development,
+                                                                  6. Semantic analysis. A variety of different tasks in-
+     it will be used as a base for the LT project’s develop-
+                                                                     volve semantic analysis, including word-sense dis-
+     ment. In order to be able to test the tokenisers’ ac-
+                                                                     ambiguation (WSD), anaphora resolution, identifying
+     curacy, a test set that takes different tokeniser settings
+                                                                     co-references, analysing semantic similarity between
+     into account will be developed.
+                                                                     compound verbs and phrases, and more.
+ 2. PoS tagger. Precise PoS-tagging is important in many             We will work on these four aspects of semantic anal-
+    LT projects because information on word class or mor-            ysis listed above. In recent years, not much work has
+    phological features is often needed in later stages of an        been carried out in this field for Icelandic. This part of
+    NLP pipeline. Improved tagging accuracy, thus often              the LT programme will thus start with researching the
+    results in an improvement in the overall quality of LT           current state-of-the-art and defining realistic goals.
+    software.
+                                                                  7. Lexicon acquisition tool. When constructing and
+     A number of PoS-taggers have been developed
+     for Icelandic, with the best results achieved                   maintaining lexical databases, such as DIM, the Ice-
+     by a recent bidirectional LSTM tagging model                    landic wordnet or other related resources, it is vital to
+                                                                     be able to systematically add neologies and words that
+     (Steingrímsson et al., 2019). While developing PoS
+     taggers for Icelandic further using state-of-the-art            are missing from the datasets, especially those com-
+     methods, we will also study and try to estimate how             monly used in the language. Within the LT programme
+     much accuracy can theoretically be reached in tagging           a flexible lexicon acquisition tool will be developed.
+     a variety of Icelandic text styles, using the tag set           It will be able to identify and collect unknown words
+                                                                     and word forms, together with statistics, through struc-
+     chosen for the LT programme (see Section 5.1).
+                                                                     tured lexical acquisition from the Icelandic Gigaword
+ 3. Lemmatiser.           A new lemmatiser for Ice-                  Corpus, which is constantly being updated, and other
+    landic, Nefnir,       has recently been published                data sources in the same format.
+5.3. Automatic Speech Recognition (ASR)                          2. Statistical parametric speech synthesis.          Forty
+The main aim of the automatic speech recognition (ASR)              voices for statistical parametric speech synthesis
+project is to gather all necessary language and software re-        (SPSS) will be recorded during the project. The
+sources to implement and build standard speech recognition          plan is to publish open-source unit-selection and SPSS
+systems for Icelandic. The project should enable develop-           recipes with all necessary language resources so that
+ers to either research, develop or implement ASR without            programmers and researchers can continue to develop
+having to gather language resources. To achieve this goal,          voices for Icelandic.
+the project is divided into data gathering, recipe develop-          Suitable TTS voices for web-reading and smartphones
+ment, and software implementation and research.                      will be developed within an open-source paradigm.
+ 1. Data gathering. The data gathering part of the                   This will allow the industry to use the voices devel-
+    project encompasses a wide variety of speech and                 oped within the project.
+    transcript resources. A continuation of the Málrómur         3. Research. The targeted research part of the project
+    project (Steingrímsson et al., 2017) has already been           will facilitate the recipe development and software im-
+    implemented using Mozilla Common Voice6 . Here the              plementation. Quality assessment systems will be set
+    aim is to double the size of the existing data set, get a       up, text normalization for Icelandic will be developed
+    more even distribution of speakers across geographic            fully, and intonation analysis for Icelandic will be im-
+    locations and age groups, and gather data from second           plemented and applied to TTS.
+    language speakers. Additionally, radio and television
+    transcripts are being gathered on a large scale and pre-    5.5. Spell and Grammar Checking
+    pared for publication for ASR development. Conver-          The Spell and Grammar Checking project will develop
+    sations, queries and lectures will also be transcribed      and make freely available, under open-source licens-
+    and published, and large open historical data sets will     ing, important data sets and tools for further establish-
+    be aligned and prepared for publication.                    ment of automated text correction systems for Icelandic.
+ 2. Recipe development. ASR recipes for Icelandic               The project makes extensive use of other resources that
+    will be developed further using more language re-           have been developed independently, or will be devel-
+    sources (Nikulásdóttir et al., 2018b) and specific ap-      oped within the larger framework of the current LT Pro-
+    plication areas such as conversations, question an-         gramme for Icelandic, including the Database of Icelandic
+    swering and voice commands will be given a special          Morphology (Bjarnadóttir et al., 2019), the Greynir system
+    attention. ASR systems that focus on teenagers, chil-       (Þorsteinsson et al., 2019), and the Icelandic Gigaword cor-
+    dren and second language speakers are also within the       pus (Steingrímsson et al., 2018). On the one hand, the
+    scope of the project. These recipes are then used to        project focuses on developing error corpora for Icelandic,
+    create resources for smart-phone and web-based inte-        and on the other, it focuses on creating a set of correc-
+    gration of ASR for Icelandic.                               tion tools. Challenges associated with richly inflected lan-
+                                                                guages continue to be a matter of central interest in this
+ 3. Software implementation and research. The re-               project, like previous work on Icelandic spelling correction
+    search areas are chosen so to enhance the language re-      (Ingason et al., 2009).
+    source development for Icelandic. A punctuation sys-
+    tem for Icelandic will be analysed and implemented.          1. Text correction data. The data construction aspect
+    Compound words are common in Icelandic and the                  of the project will develop three error corpora that can
+    language also has a relatively rich inflection structure        be used for quantitative analysis of errors in written
+    so it is important to address those features for language       Icelandic text. The error corpora will also serve as
+    modeling. Pronunciation analysis, speaker diarization           a foundation for training data-driven training correc-
+    and speech analysis will also be addressed especially           tion systems. One corpus will focus on the written
+    for Icelandic, and acoustic modelling for children and          language of Icelandic speakers who are not known to
+    teenagers receive attention in the project.                     have unusual language properties. Another corpus will
+5.4. Speech Synthesis (TTS)                                         focus on speakers who are in the process of learning
+                                                                    Icelandic as a second language, and a third one will
+. The text-to-speech project will produce language re-
+                                                                    include data from dyslexic speakers.
+sources that enable voice building for Icelandic.
+ 1. Unit selection. Eight voices for unit-selection TTS          2. Software development. The software development
+    will be recorded, with the aim of attaining diversity           tasks of the spell and grammar checking project will
+    in age and dialect, with an equal number of male and            build a working open source correction system whose
+    female voices. The reason why unit-selection is cho-            development is informed by the analysis of the data
+    sen is to increase the likelihood that the project will         sets created within the project. The spell and grammar
+    produce useful and viable voices that can be used in            checker will be based on the foundation for processing
+    addition to the two unit-selection voices that already          Icelandic text provided by the Greynir system.
+    exist for Icelandic.
+                                                                5.6. Machine Translation
+   6
+   The project is called Samrómur and is accessible here:       The purpose of the MT project is to build open-source sys-
+https://samromur.is/                                            tems capable of translating between Icelandic and English,
+in both directions, is→en and en→is. The goal is that the              a statistical phrase-based MT system based on
+translation quality will be good enough to be useful for               Moses (Koehn et al., 2007), second, a bidirectional
+translators in specific domains. A part of the MT project              LSTM model using the neural translation system
+is indeed to define in which translation domain most value             OpenNMT (Klein et al., 2017), and, third, a sys-
+can be gained with the systems.                                        tem based on an attention-based neural network
+Very limited work on MT for Icelandic has been carried out             (Bahdanau et al., 2015) using Tensor2Tensor8. All the
+since the turn of the century. A prototype of an open-source           three systems will be trained on ParIce, and the addi-
+is→en rule-based MT system has been developed using the                tional data from tasks 1 and 2 above. Eventually, the
+Apertium platform (Brandt et al., 2011), but this system is            goal is to choose the best performing MT-system for
+not currently in public use.                                           further development of MT for Icelandic.
+The AMI has recently compiled an English-Icelandic par-
+allel corpus, ParIce, the first parallel corpus built for the    4. MT interface. An API and a web user interface for
+purposes of MT research and development for Icelandic               the three baseline systems, mentioned in item 3 above,
+(Barkarson and Steingrímsson, 2019). The primary goal               will be developed to give interested parties access to
+of the compilation of ParIce was to build a corpus large            the systems under development, and to establish a test-
+enough and of good enough quality for training useful MT            ing environment in which members of the public can
+systems. ParIce currently consists of 39 million Icelandic          submit their own text. Thus, results from the three
+words in 3.5 million segment pairs. The largest parts of            systems can be compared directly, as well as to the
+ParIce consists of film and TV subtitles from the Opus              translations produced by Google Translate. Moreover,
+corpus (Tiedemann, 2012), and texts from the European               in this part, a crowd-sourcing mechanism will be de-
+Medicines Agency document portal, included in the Tilde             veloped, i.e. a functionality to allow users to submit
+MODEL corpus (Rozis and Skadins, 2017).                             improved translations back to the system for inclusion
+Google Translate7 supports translations between Icelandic           in the training corpus.
+and various languages and is currently used widely by Ice-       5. Pre- and postprocessing. Preprocessing in MT is
+landers and foreigners for obtaining understandable transla-        the task of changing the training corpus/source text
+tions of given texts (the task of assimilation). The problem        in some manner for the purpose of making the trans-
+with Google’s system is, however, that neither the source           lation task easier or mark particular words/phrases that
+code nor the training data is publicly available. Moreover,         should not be translated. Postprocessing is then the
+the system is a general translation engine, but not developed       task of restoring the generated target language to its
+specifically for translating texts in a particular domain.          normal form. An example of pre- and postprocessing
+Our MT project in the new LT programme consists of the              in our project is the handling of named entities (NEs).
+following sub-parts:                                                NEs are found and matched within source and target
+ 1. Parallel data. Icelandic’s rich morphology and rela-            sentence pairs in the training corpus, and replaced by
+    tively free word order is likely to demand large amount         placeholders with information about case and singu-
+    of training data in order to develop MT systems that            lar/plural number. NE-to-placeholder substitution is
+    produce adequate and fluent translations. The ParIce            implemented in the input and placeholder-to-NE sub-
+    corpus currently consists of only 3.5 million sentence          stitution in the output pipelines of the translation sys-
+    pairs which is rather small in relation to parallel cor-        tem.
+    pora in general. The goal of this phase is to create an
+    aligned and filtered parallel corpus of translated doc-                          6. Conclusion
+    uments from the European Economic Area (EEA) do-            We have described a five-year, national LT programme for
+    main (e.g. regulations and directives). As of 2017,         Icelandic. The goal is to make Icelandic useable in com-
+    around 7,000 documents were available in Icelandic          munication and interactions in the digital world. Further,
+    with corresponding documents in English. The aim is         to establish graduate and post-graduate education in LT in
+    to pair all accessible documents in the course of the       Iceland to enable the building of strong knowledge centres
+    project.                                                    in LT in the country.
+                                                                After studying somewhat similar national programmes in
+ 2. Back-translation. In order to augment the training
+                                                                other European countries, we have defined the most impor-
+    data, back-translated texts will be used. Monolingual
+                                                                tant factors that in our opinion will help lead to the success
+    Icelandic texts will be selected and translated to En-
+                                                                of the programme: First, we have defined core projects that
+    glish with one of the baseline system (see below). By
+                                                                comprise the most important language resources and soft-
+    doing so, more training data can be obtained for the
+                                                                ware tools necessary for various LT applications. Second,
+    en→is direction. An important part of using back-
+                                                                all deliverables will be published under as open licenses as
+    translated texts during training is filtering out trans-
+                                                                possible and all resources and software will be easily acces-
+    lations that may otherwise lead to poor quality of the
+                                                                sible. The deliverables will be packaged and published for
+    augmented part.
+                                                                use in commercial applications, where applicable. Third,
+ 3. Baseline system.  In this part, three base-                 from the beginning of the programme, we encourage in-
+    line MT systems will be developed.    First,                novation projects from academia and industry through a
+
+   7                                                               8
+       https://translate.google.com/                                   https://github.com/tensorflow/tensor2tensor
+competitive R&D fund, and fourth, constant communica-              thingi’s parliamentary speeches. In Proceedings of In-
+tion with users and industry through conferences, events           terspeech, Interspeech 2017, Stockholm, Sweden.
+and direct interaction will be maintained, with the aim of       Helgadóttir, I. R., Nikulásdóttir, A. B., Borskỳ, M., Fong,
+putting deliverables to use in products as soon as possible.       J. Y., Kjaran, R., and Guðnason, J. (2019). The Althingi
+The cooperation between academia and industry is also re-          ASR system. In Proceedings of Interspeech, Interspeech
+flected in the consortium of universities, institutions, asso-     2019, Graz, Austria.
+ciations, and private companies, performing the R&D work         Helgadóttir, S., Svavarsdóttir, A., Rögnvaldsson, E.,
+for all core projects.                                             Bjarnadóttir, K., and Loftsson, H. (2012). The Tagged
+The described plan is tied in with 20 years of LT history in       Icelandic Corpus (MÍM). In Proceedings of the Work-
+Iceland, and despite the steep path to getting where we are,       shop on Language Technology for Normalisation of
+we have every reason to be optimistic about the future of          Less-Resourced Languages – SaLTMiL 8 – AfLaT, Istan-
+Icelandic LT.                                                      bul, Turkey.
+                                                                 Ingason, A. K., Helgadóttir, S., Loftsson, H., and Rögn-
+          7. Bibliographical References
+                                                                   valdsson, E. (2008). A Mixed Method Lemmatization
+Agenda Digital para España. (2015). Plan for the Advance-          Algorithm Using a Hierarchy of Linguistic Identities
+  ment of Language Technology.                                     (HOLI). In Proceedings of Sixth International Confer-
+Bahdanau, D., Cho, K., and Bengio, Y. (2015). Neu-                 ence on Natural Language Processing, GoTAL 2008,
+  ral Machine Translation by Jointly Learning to Align             Gothenburg, Sweden.
+  and Translate. In Proceedings of the Third International       Ingason, A. K., Jóhannsson, S. B., Rögnvaldsson, E., Lofts-
+  Conference on Learning Representations, ICLR 2015,               son, H., and Helgadóttir, S. (2009). Context-Sensitive
+  San Diego, CA, USA.                                              Spelling Correction and Rich Morphology. In Proceed-
+Barkarson, S. and Steingrímsson, S. (2019). Compiling              ings of the 17th Nordic Conference of Computational
+  and Filtering ParIce: An English-Icelandic Parallel Cor-         Linguistics, NODALIDA 2009, Odense, Denmark.
+  pus. In Proceedings of the 22nd Nordic Conference on
+                                                                 Ingólfsdóttir, S. L., Þorsteinsson, S., and Loftsson, H.
+  Computational Linguistics, NODALIDA 2019, Turku,
+                                                                   (2019). Towards High Accuracy Named Entity Recog-
+  Finland.
+                                                                   nition for Icelandic. In Proceedings of the 22nd Nordic
+Bjarnadóttir, K., Hlynsdóttir, K. I., and Steingrímsson, S.        Conference on Computational Linguistics, NODALIDA
+  (2019). DIM: The Database of Icelandic Morphology. In            2019, Turku, Finland.
+  Proceedings of the 22nd Nordic Conference on Compu-
+                                                                 Ingólfsdóttir, S., Loftsson, H., Daðason, J., and Bjarna-
+  tational Linguistics, NODALIDA 2019, Turku, Finland.
+                                                                   dóttir, K. (2019). Nefnir: A high accuracy lemmatizer
+Boekestein, M., Depoorter, G., and Veenendaal, R. v.
+                                                                   for Icelandic. In Proceedings of the 22nd Nordic Confer-
+  (2006). Functioning of the Centre for Dutch Language
+                                                                   ence of Computational Linguistics, NODALIDA 2019,
+  and Speech Technology. In Proceedings of the Fifth
+                                                                   Turku, Finland.
+  International Conference on Language Resources and
+                                                                 Jökulsdóttir, T. F., Ingason, A. K., and Sigurðsson, E. F.
+  Evaluation, LREC 2006, Genoa, Italy.
+                                                                   (2019). A parsing pipeline for Icelandic based on the
+Brandt, M. D., Loftsson, H., Sigurþórsson, H., and Tyers,
+                                                                   IcePaHC corpus. In K. Simov et al., editors, Proceedings
+  F. M. (2011). Apertium-IceNLP: A rule-based Icelandic
+                                                                   of CLARIN Annual Conference 2019, Leipzig, Germany.
+  to English machine translation system. In Proceedings
+  of the 15th Annual Conference of the European Associa-         Jónsson, J. H. and Úlfarsdóttir, T. (2011). Íslenskt orðanet:
+  tion for Machine Translation, EAMT 2011, Leuven, Bel-            Et skritt mot en allmennspråklig onomasiologisk ordbok.
+  gium.                                                            LexicoNordica, 18:87–109.
+D’Halleweyn, E., Odijk, J., Teunissen, L., and Cuc-              Klein, G., Kim, Y., Deng, Y., Senellart, J., and Rush, A.
+  chiarini, C. (2006). The Dutch-Flemish HLT Pro-                  (2017). OpenNMT: Open-Source Toolkit for Neural Ma-
+  gramme STEVIN: Essential Speech and Language Tech-               chine Translation. In Proceedings of ACL 2017, System
+  nology Resources. In Proceedings of the Fifth Interna-           Demonstrations, Vancouver, Canada.
+  tional Conference on Language Resources and Evalua-            Koehn, P., Hoang, H., Birch, A., Callison-Burch, C., Fed-
+  tion, LREC 2006, Genoa, Italy.                                   erico, M., Bertoldi, N., Cowan, B., Shen, W., Moran, C.,
+Guðnason, J., Kjartansson, O., Jóhannsson, J., Carstens-           Zens, R., Dyer, C., Bojar, O., Constantin, A., and Herbst,
+  dóttir, E., Vilhjálmsson, H. H., Loftsson, H., Helgadóttir,      E. (2007). Moses: Open Source Toolkit for Statistical
+  S., Jóhannsdóttir, K. M., and Rögnvaldsson, E. (2012).           Machine Translation. In Proceedings of the 45th Annual
+  Almannarómur: An open Icelandic speech corpus. In                Meeting of the Association for Computational Linguis-
+  Proceedings of the Third International Workshop on Spo-          tics – Companion Volume Proceedings of the Demo and
+  ken Language Technologies for Under-Resourced Lan-               Poster Sessions, Prague, Czech Republic.
+  guages, SLTU 2012, Cape Town, South Africa.                    Kroch, A. S. and Taylor, A. (2000). Penn-Helsinki Parsed
+Helgadóttir, S. and Rögnvaldsson, E. (2013). Language              Corpus of Middle English. CD-ROM. Second Edition.
+  Resources for Icelandic. In Proceedings of the Workshop          Size: 1.3 million words.
+  on Nordic Language Research Infrastructure, NODAL-             Kroch, A. S., Santorini, B., and Delfs, L. (2004). Penn-
+  IDA 2013, Oslo, Norway.                                          Helsinki Parsed Corpus of Early Modern English. CD-
+Helgadóttir, I. R., Kjaran, R., Nikulásdóttir, A. B., and Guð-     ROM. First Edition. Size: 1.8 million words.
+  nason, J. (2017). Building an ASR corpus using Al-             Loftsson, H. and Rögnvaldsson, E. (2007). IceNLP: A
+  Natural Language Processing Toolkit for Icelandic. In        Rozis, R. and Skadins, R. (2017). Tilde MODEL – mul-
+  Proceedings of Interspeech – Speech and language tech-         tilingual open data for EU languages. In Proceedings of
+  nology for less-resourced languages, Interspeech 2007,         the 21nd Nordic Conference on Computational Linguis-
+  Antwerp, Belgium.                                              tics, NODALIDA 2017, Gothenburg, Sweden.
+Loftsson, H. and Rögnvaldsson, E. (2007). IceParser: An        Rúnarsdóttir, A. V., Helgadóttir, I. R., and Guðnason, J.
+  Incremental Finite-State Parser for Icelandic. In Pro-         (2019). Lattice re-scoring during manual editing for au-
+  ceedings of the 16th Nordic Conference of Computa-             tomatic error correction of ASR transcripts. In Proceed-
+  tional Linguistics, NODALIDA 2007, Tartu, Estonia.             ings of Interspeech, Interspeech 2017, Graz, Austria.
+Loftsson, H., Yngvason, J. H., Helgadóttir, S., and Rögn-      Spyns, P. and D’Halleweyn, E., (2013). The STEVIN Pro-
+  valdsson, E. (2010). Developing a PoS-tagged corpus            gramme: Result of 5 Years Cross-border HLT for Dutch
+  using existing tools. In Francis M. Tyers Sarasola, Kepa       Policy Preparation, pages 21–39. Springer Berlin Hei-
+  et al., editors, Proceedings of 7th SaLTMiL Workshop on        delberg, Berlin, Heidelberg.
+  Creation and Use of Basic Lexical Resources for Less-        Steingrímsson, S., Guðnason, J., Helgadóttir, S., and Rögn-
+  Resourced Languages, LREC 2010, Valetta, Malta.                valdsson, E. (2017). Málrómur: A Manually Verified
+Menntamálaráðuneytið. (1999). Tungutækni. Skýrsla starf-         Corpus of Recorded Icelandic Speech. In Proceedings of
+  shóps. [Language Technology. Report of an expert               the 21st Nordic Conference on Computational Linguis-
+  group.]. Skýrslur og álitsgerðir 9. Ministry of Education,     tics, NODALIDA 2017, Gothenburg, Sweden.
+  Science and Culture, Reykjavík. ISBN 9979-882-22-0.          Steingrímsson, S., Helgadóttir, S., Rögnvaldsson, E.,
+Nikulásdóttir, A. B. and Guðnason, J. (2019). Bootstrap-         Barkarson, S., and Guðnason, J. (2018). Risamálheild:
+  ping a Text Normalization System for an Inflected Lan-         A Very Large Icelandic Text Corpus. In Proceedings of
+  guage. Numbers as a Test Case. In Proceedings of Inter-        the Eleventh International Conference on Language Re-
+  speech, Interspeech 2019, Graz, Austria.                       sources and Evaluation, LREC 2018, Miyazaki, Japan.
+Nikulásdóttir, A. B., Guðnason, J., and Rögnvaldsson, E.       Steingrímsson, S., Kárason, Ö., and Loftsson, H. (2019).
+  (2018a). An Icelandic pronunciation dictionary for TTS.        Augmenting a BiLSTM tagger with a morphological lex-
+  In Proceedings of IEEE Spoken Language Technology              icon and a lexical category identification step. In Pro-
+  Workshop (SLT), Athens, Greece.                                ceedings of Recent Advances in Natural Language Pro-
+Nikulásdóttir, A. B., Helgadóttir, I. R., Pétursson, M.,         cessing, RANLP 2019, Varna, Bulgaria.
+  and Guðnason, J. (2018b). Open ASR for Icelandic:            Tiedemann, J. (2012). Parallel data, tools and interfaces
+  Resources and a baseline system. In Proceedings of             in OPUS. In Proceedings of the 8th International Con-
+  the Eleventh International Conference on Language Re-          ference on Language Resources and Evaluation, LREC
+  sources and Evaluation, LREC 2018, Miyazaki, Japan.            2012, Istanbul, Turkey.
+Nikulásdóttir, A. B., Guðnason, J., and Steingrímsson,         Vider, K., Liin, K., and Kahusk, N. (2012). Strategic Im-
+  S. (2017). Language Technology for Icelandic. Project          portance of Language Technology in Estonia. In Human
+  Plan. Icelandic Ministry of Science, Culture and Educa-        Language Technologies – The Baltic Perspective. IOS
+  tion.                                                          Press.
+                                                               Vider, K. (2015). Strategic Importance of Language Tech-
+Petursson, M., Klüpfel, S., and Gudnason, J. (2016). Eyra
+                                                                 nology in Estonia. Riga Summit.
+  – speech data acquisition system for many languages.
+                                                               Wallenberg, J. C., Ingason, A. K., Sigurðsson,
+  Procedia Computer Science, 81:53–60.
+                                                                 E. F., and Rögnvaldsson, E. (2011). Icelandic
+Jörgen Pind, et al., editors. (1991). Íslensk orðtíðnibók.
+                                                                 Parsed Historical Corpus (IcePaHC). Version 0.9.
+  Orðabók Háskólans, Reykjavík.
+                                                                 http://www.linguist.is/icelandic_treebank.
+Georg Rehm et al., editors. (2012). META-NET White Pa-
+                                                               Þorsteinsson, V., Óladóttir, H., and Loftsson, H. (2019).
+  per Series, volume 30. Springer, Berlin.
+                                                                 A Wide-Coverage Context-Free Grammar for Icelandic
+Rögnvaldsson, E., Ingason, A. K., Sigurðsson, E. F., and         and an Accompanying Parsing System. In Proceedings
+  Wallenberg, J. (2011). Creating a dual-purpose tree-           of Recent Advances in Natural Language Processing,
+  bank. JLCL, 26(2):139–150.                                     RANLP 2019, Varna, Bulgaria.
+Rögnvaldsson, E., Helgadóttir, S., Jóhannsdóttir, K. M.,
+  and Steingrímsson, S. (2012a). The Icelandic Language
+  in the Digital Age. META-NET White Paper Series.
+  Springer, Berlin. ISSN 2194-1416.
+Rögnvaldsson, E., Ingason, A. K., Sigurðsson, E. F., and
+  Wallenberg, J. (2012b). The Icelandic Parsed Historical
+  Corpus (IcePaHC). In Proceedings of the Eighth Inter-
+  national Conference on Language Resources and Evalu-
+  ation, LREC 2012, Istanbul, Turkey.
+Rögnvaldsson, E. (2008). Icelandic Language Technology
+  Ten Years Later. In Collaboration: Interoperability be-
+  tween People in the Creation of Language Resources for
+  Less-resourced Languages, SALTMIL workshop, LREC
+  2008, Marrakech, Marocco.
+

@@ -1,0 +1,330 @@
+          LIBRISPEECH: AN ASR CORPUS BASED ON PUBLIC DOMAIN AUDIO BOOKS
+
+                             Vassil Panayotov, Guoguo Chen∗ , Daniel Povey∗, Sanjeev Khudanpur∗
+   ∗
+       Center for Language and Speech Processing & Human Language Technology Center of Excellence
+                         The Johns Hopkins University, Baltimore, MD 21218, USA
+                              {vassil.panayotov,dpovey}@gmail.com, {guoguo,khudanpur}@jhu.edu
+
+
+
+                                ABSTRACT                                    the language models, which we make available with this corpus. Fi-
+                                                                            nally in Section 5 we present experimental results on models trained
+This paper introduces a new corpus of read English speech, suitable         on this data set, using both the LibriSpeech dev and test sets and
+for training and evaluating speech recognition systems. The Lib-            Wall Street Journal (WSJ) [5] test sets.
+riSpeech corpus is derived from audiobooks that are part of the Lib-
+riVox project, and contains 1000 hours of speech sampled at 16 kHz.                              2. AUDIO ALIGNMENT
+We have made the corpus freely available for download, along with
+separately prepared language-model training data and pre-built lan-         Most acoustic model training procedures expect that the training data
+guage models. We show that acoustic models trained on LibriSpeech           come in the form of relatively short utterances, usually up to few
+give lower error rate on the Wall Street Journal (WSJ) test sets than       tens of seconds in length, each with corresponding text. Therefore
+models trained on WSJ itself. We are also releasing Kaldi scripts           we need to align the audio recordings with the corresponding texts,
+that make it easy to build these systems.                                   and split them into short segments. We also aim to exclude seg-
+                                                                            ments of audio that might not correspond exactly with the aligned
+    Index Terms— Speech Recognition, Corpus, LibriVox                       text. Our procedure is similar to that described in [6], and consists
+                                                                            of two stages. (Note: we have since become aware of a different,
+                             1. INTRODUCTION                                phone-based approach [7]).
+
+The rapid increase in the amount of multimedia content on the In-
+                                                                            2.1. Text preprocessing, lexicon and LM creation
+ternet in recent years makes it feasible to automatically collect data
+for the purpose of training statistical models. This is particularly true   Each book’s text is normalized by converting it into upper-case, re-
+when the source data is already organized into well curated, machine        moving the punctuation, and expanding common abbreviations and
+readable collections. The LibriVox project1 , a volunteer effort, is        non-standard words [8]. Then the SRILM toolkit [9] is used to train
+currently responsible for the creation of approximately 8000 public         a Witten-Bell [10] smoothed bigram language model on the text of
+domain audio books, the majority of which are in English. Most of           that book. We base our lexicon on CMUdict, from which we remove
+the recordings are based on texts from Project Gutenberg2 , also in         the numeric stress markers; the pronunciations for out-of-vocabulary
+the public domain.                                                          (OOV) words are generated with the Sequitur G2P toolkit [11]. In
+     Although the use of audio books for building synthetic voices [1,      order to avoid possible problems with recognizing excessively long
+2] has previously been investigated, we are not aware of any freely         audio recordings, the audio chapters are split into segments of up
+available read speech corpus in English that is suitable for training       to 30 minutes in length. The audio is then recognized using the
+and testing speech recognition systems, and which is as large scale as      gmm-decode-faster decoder from the Kaldi toolkit, trained on the
+the one we present here. The volunteer-supported speech-gathering           VoxForge dataset. For this first decoding pass we use a triphone
+effort Voxforge3 , on which the acoustic models we used for align-          model discriminatively trained with Boosted MMI [12], based on
+ment were trained, contains a certain amount of LibriVox audio, but         MFCC [13] features processed with frame-splicing over 7 frames,
+the dataset is much smaller than the one we present here, with around       followed by LDA, followed by a global semi-tied covariance (STC)
+100 hours of English speech, and suffers from major gender and per-         transform [14].
+speaker duration imbalances.
+     This paper presents the LibriSpeech corpus, which is a read            2.2. First alignment stage
+speech data set based on LibriVox’s audio books. The corpus
+is freely available4 under the very permissive CC BY 4.0 li-                We use the Smith-Waterman alignment algorithm [15] to find the
+cense [3] and there are example scripts in the open source Kaldi            best single region of alignment between the recognized audio and the
+ASR toolkit [4] that demonstrate how high quality acoustic models           chapter text. This is like doing Levenshtein alignment [16], except
+can be trained on this data.                                                we do not require it to consume the whole reference or hypothesis
+     Section 2 presents the long audio alignment procedure that we          from the beginning to end, and it also has tunable rather than fixed
+used in the creation of this corpus. Section 3 describes the structure      weights for the different kinds of errors. From this we take the largest
+of the corpus. In Section 4 we describe the process we used to build        single region of similarity (which in most cases would be the entire
+                                                                            chapter) and discard the rest, if any. Within that region of similarity,
+   1 https://librivox.org/                                                  we mark a transcript word as being part of an “island of confidence”
+   2 http://www.gutenberg.org                                               if it is part of an exact match with the reference whose length is 12
+   3 http://www.voxforge.org                                                phones or more. We now split the audio into shorter segments, of
+   4 http://www.openslr.org/12/                                             35 seconds or less, using a dynamic programming algorithm. We
+                                                                                 Phone bigram
+
+                                 #ins0         #ins1   #ins2         #ins3       #ins4         #ins5   #ins6         #ins7   #ins8         #ins9
+
+                                                WRECK                        A                    NICE                BEACH
+                             start       0                     1                         2                     3                     4
+
+                                         sil       #del        sil       #del            sil       #del        sil       #del        sil
+
+
+                            Fig. 1. Example grammar (G) acceptor for the second stage of the alignment algorithm
+
+
+          Reference: A family of ten children will be always called a fine family ...
+    a)    Hypothesis: sil A FAMILY OF TEN CHILDREN WILL #del ALWAYS #ins0016 b iy #ins0017 CALLED A FINE FAMILY sil
+          Explanation: Transposition of “be” and “always”.
+
+          Reference: ... upon her arm and ... I rushed towards her ...
+    b)    Hypothesis: sil UPON HER ARM #ins0020 s #ins0021 sil AND ... I RUSHED sil #ins0054 ay r ah sh t #ins0055 TOWARDS HER
+          Explanation: Reader pronounces “arms” instead of “arm” and repeats “I rushed”.
+
+          Reference: Morning dawned before I arrived at the village of Chamounix ...
+    c)    Hypothesis: sil MORNING DAWNED BEFORE I ARRIVED AT THE VILLAGE OF sil #ins0018 sh ah m ow n iy #ins0021
+          Explanation: G2P error– the auto-generated dictionary entry is “CHAMOUNIX CH AE M UW N IH K S”, which is wrong.
+
+
+Fig. 2. Examples of typical text-audio discrepancies detected in second stage decoding. a) Chapter 1 of “Northanger Abbey” by J. Austen,
+read by Kara Shallenberg; b) Chapter 23 of “Frankenstein” by M. Shelley, read by Hugh McGuire; c) Chapter 15 of “Frankenstein” by M.
+Shelley, read by Gord Mackenzie
+
+
+only allow it to split on silence intervals whose length is at least 0.5                       model from word-position x in the transcript, we may only return at
+second and which are inside an island of confidence. This allows                               position x (corresponding to an insertion between words) or position
+us to generate, with reasonable confidence, a candidate text for each                          x+1 (corresponding to a substitution or deletion of a word). This
+split piece of audio.                                                                          is like a pushdown transducer that can only store one item in the
+                                                                                               pushdown store.
+                                                                                                    In this second decoding stage, we use a speaker-adapted
+2.3. Second alignment stage                                                                    model [18, 19] with fMLLR transforms estimated at the speaker
+                                                                                               level, based on the transcript generated by the first decoding pass.
+The goal of the second stage is to filter out segments where the can-
+                                                                                                    In most cases this algorithm succeeds in detecting text-audio
+didate text obtained by the first stage has a high likelihood of be-
+                                                                                               mismatches, especially for native speakers. There are also instances
+ing inaccurate. Possible sources of text-audio mismatch include in-
+                                                                                               of false rejections. A common problem is, for example, the “assimi-
+accuracies in Project Gutenberg texts, reader-introduced insertions,
+                                                                                               lation” of a short, 1-2 phone word into a neighboring silence period,
+deletions, substitutions and transpositions, and involuntary disfluen-
+                                                                                               which leads to an erroneous detection of deletion from the audio.
+cies [1, 17]. Other significant sources of mismatch that we noticed
+                                                                                               However, since the original amount of audio in the audiobooks is so
+are inaccurate text normalization and grapheme-to-phoneme errors
+                                                                                               large, we can afford to lose a certain percentage of it. Figure 2 shows
+in the automatically generated pronunciations.
+                                                                                               examples of the kinds of errors that we typically find by applying this
+     In this second stage of alignment, we use a custom-generated                              method.
+decoding graph for each segment. The decoding graph, diagrammed
+                                                                                                    The whole alignment process took approximately 65 hours on
+in Figure 1, is formed from a combination of the linear sequence
+                                                                                               two Amazon EC2 cc2.8xlarge instances, to produce an initial set of
+of words in the transcript with a generic phone-level bigram lan-
+                                                                                               aligned audio of size approximately 1200 hours.
+guage model. Our aim is to use the phone-level bigram to allow ar-
+bitrary insertions between words in the transcript, or replacement of
+words in the transcript; we will reject any utterance whose decoding                           2.4. Data segmentation
+shows any deviation from the transcript. We also experimented with                             The second stage of alignment, which we described above, gives
+a single-phone filler model to model errors, but found the phone-                              us a subset of the audio segments of length up to 35 seconds, that
+level bigram was more effective at finding segments with inaccurate                            have a good likelihood of having accurate transcripts. Next we break
+transcripts.                                                                                   these long segments up into smaller segments. We used two different
+     The most obvious way to generate the decoding graph would                                 methods for this. For training data, our rule was to split on any si-
+be to include multiple copies of the phone-level bigram graph, but                             lence interval longer than 0.3 seconds. For test data, we only allowed
+this would lead to very large decoding graphs. Instead we use a                                splits if those intervals coincided with a sentence break in the refer-
+single copy of the bigram part of the decoding graph (Figure 1), but                           ence text. The idea was that data split at sentence breaks is likely to
+we modify the decoder so that after entering the bigram part of the                            be easier to recognize from a language modeling point of view.
+     3. DATA SELECTION AND CORPUS STRUCTURE                                                                  per-spk   female   male     total
+                                                                                 subset           hours
+                                                                                                             minutes   spkrs    spkrs    spkrs
+3.1. Data selection                                                            dev-clean          5.4            8       20       20       40
+To select the audio recordings for inclusion into the corpus we use            test-clean         5.4            8       20       20       40
+LibriVox’s API5 to collect information about the readers, the audio            dev-other          5.3           10       16       17       33
+book projects in which they participated, and the chapters of books            test-other         5.1           10       17       16       33
+that they read. The URLs for audio files and reference texts were           train-clean-100      100.6          25      125      126       251
+obtained by matching the information from LibriVox’s API with the           train-clean-360      363.6          25      439      482       921
+metadata records from the Internet Archive6 and Project Gutenberg’s         train-other-500      496.7          30      564      602      1166
+RDF/XML files7 . For a small fraction of audiobooks no exact match
+for the title was found in Project Gutenberg, so to improve coverage                        Table 1. Data subsets in LibriSpeech
+we allowed a fuzzy matching of titles.
+     In order to guarantee that there was no speaker overlap between
+the training, development and test sets, we wanted to ensure that
+each recording is unambiguously attributable to a single speaker. To            The “other” pool was similarly split into test and development
+that end we exclude such LibriVox genres as, for example, “Dra-            sets, and a single training set of approximately 500 hours. For this
+matic Reading”, which include predominantly multi-reader audio             pool, however we did not choose the development and test sets at
+chapters. As an extra precaution, in the final post-processing step        random; instead we deliberately chose more challenging data. The
+of the alignment processing the recordings are processed with the          WER we computed using the WSJ models was used to rank the
+LIUM speaker diarization toolkit [20] to automatically detect multi-       speakers in order of increasing difficulty, and the speakers for the
+speaker chapters. A custom GUI application was written, that makes         test and development set were randomly chosen from the third quar-
+use of the text-audio alignment information and the speaker diariza-       tile of this sorted list. Table 1 provides a summary of all subsets in
+tion information, to allow for quick inspection and filtering out of       the corpus.
+the remaining multi-speaker recordings. This application also made
+it possible to quickly produce gender information for the speakers                              4. LANGUAGE MODELS
+and to discard a small number of recordings that had excessive au-
+                                                                           To make it easy to reproduce the results we report here, we have re-
+dio quality problems.
+                                                                           leased language model training data and pre-built language models
+     We ensured a gender balance at the speaker level and in terms of
+                                                                           online8 , along with the text data that we used to build the language
+the amount of data available for each gender.
+                                                                           models. The language model training material is carefully selected
+                                                                           to avoid any overlap with the texts which appear in the test and de-
+3.2. Corpus partitions                                                     velopment sets.
+The size of the corpus makes it impractical, or at least inconvenient           The source material for these language models is Project Guten-
+for some users, to distribute it as a single large archive. Thus the       berg books. All books, in their entirety, on which the test and de-
+training portion of the corpus is split into three subsets, with approx-   velopment sets are based were filtered out, as well as any book
+imate size 100, 360 and 500 hours respectively. A simple automatic         whose title has cosine similarity, over letter 3-grams, greater than
+procedure was used to select the audio in the first two sets to be, on     0.7 with any of the titles of these books. After filtering on titles,
+average, of higher recording quality and with accents closer to US         the text of approximately 22 000 candidate books was downloaded
+English. An acoustic model was trained on WSJ’s si-84 data subset          from Project Gutenberg. An inverted index of all 5-grams, with stop
+and was used to recognize the audio in the corpus, using a bigram          words deleted, is built for the books in the test and development
+LM estimated on the text of the respective books. We computed the          sets. All candidate books are then checked against this index and
+Word Error Rate (WER) of this automatic transcript relative to our         each book for which more than one percent of the 5-grams which
+reference transcripts obtained from the book texts.                        appear in it, appear in any of the books in the test and development
+     The speakers in the corpus were ranked according to the WER of        sets, is removed from the candidate set. The method is effective for
+the WSJ model’s transcripts, and were divided roughly in the middle,       finding shared text such as, for example, popular fairy tales which
+with the lower-WER speakers designated as “clean” and the higher-          are present in more than one fairy tales collection, long citations of
+WER speakers designated as “other”. From the “clean” pool, 20              poems in other works, and so on. We used other heuristics to also
+male and 20 female speakers were drawn at random and assigned to a         filter out texts such as numeric tables, sequences from the Human
+development set. The same was repeated to form a test set. For each        Genome Project, and other types of documents that were deemed
+dev or test set speaker, approximately eight minutes of speech are         inappropriate for language model training.
+used, for total of approximately 5 hours and 20 minutes each. Note              After the above steps, approximately 14 500 public domain
+that, as mentioned in Section 2.4, we use a different segmentation         books, containing around 803 million tokens in total and 900 000
+procedure for development and test data, than for training data.           unique words, remained.
+     The rest of the audio in the “clean” pool was randomly split into          To select a lexicon, the words in the corpus were ranked by fre-
+two training sets with approximate size 100 and 360 hours respec-          quency, and the 200 000 most frequent words were selected. Around
+tively. For each speaker in these training sets the amount of speech       one third of these words are present in the CMU pronunciation dic-
+was limited to 25 minutes, in order to avoid major imbalances in           tionary, accounting for around 97.5% of all tokens in the evaluation
+per-speaker audio duration.                                                sets; we generated pronunciations for the remaining words using the
+                                                                           Sequitur G2P toolkit [11]. Modified Kneser-Ney smoothed 3- and
+   5 https://librivox.org/api/info                                         4-grams [21, 22] are trained. The perplexity for the 3-gram model
+    6 http://blog.archive.org/2011/03/31/how-archive-org-items-are-
+                                                                           is 170, and the out of vocabulary token rate is approximately 0.4%
+structured/
+    7 http://www.gutenberg.org/wiki/Gutenberg:Offline Catalogs                8 http://www.openslr.org/11/
+on average. For the 4-gram language model the perplexity is around                                         dev-    test-      dev-     test-
+150.                                                                           Acoustic model              clean   clean      other    other
+                                                                                     SAT 100h               8.19    9.32      29.31    31.52
+                         5. EXPERIMENTS                                              SAT 460h               7.26    8.34      26.27    28.11
+                                                                                     SAT 960h               7.08    8.04      21.14    22.65
+                                                                              LS
+In this section we present decoding results using models trained                    DNN 100h                5.93    6.59      20.42    22.52
+using various amounts of LibriSpeech data, and on WSJ data, on                      DNN 460h                5.27    5.78      17.67    19.12
+both LibriSpeech and WSJ test sets. The recordings available from                   DNN 960h                4.90    5.51      12.98    13.97
+LibriVox are not completely ideal for training acoustic models for                  SAT si-284             10.87   12.44      39.44    41.26
+                                                                             WSJ
+other domains, because the audio is MP3-compressed and because                      DNN si-284              7.80    8.49      27.39    30.01
+the site’s guidelines for upload recommend noise removal9 and vol-
+ume normalization10 . These practices are not consistently enforced,     Table 3. WERs on LibriSpeech’s test sets; all results are obtained
+however, so there is a significant fraction of noisy and non-processed   by rescoring with a 4-gram language model.
+audio available, combined with audio that has been subjected to au-
+tomatic noise removal.
+     In order to assess the performance of the acoustic models on
+non-compressed audio we use the Wall Street Journal read speech          error rates for language models of different size. The first pass de-
+corpus [5], as a baseline. We employ language models, trained on the     coding is performed using the 3-gram model pruned with threshold
+text material the WSJ corpus provides, in conjunction with acoustic      3 × 10−7 using SRILM’s pruning method; the other numbers are
+models trained on the LibriSpeech data to decode WSJ’s test sets,        obtained through lattice rescoring.
+and compare the results with those for state-of-the-art models trained
+on WSJ’s own si-284 set (which contains 82 hours of speech data).                                             dev-    test-    dev-     test-
+The WSJ results we present in Table 2 are for the “open-vocabulary”           Language model                  clean   clean    other    other
+(60K) test condition, using not the standard 60K word dictionary              3-gram prn. thresh. 3e-7        7.54    8.02    18.51    19.41
+supplied with WSJ but an extended version that we built to cover              3-gram prn. thresh. 1e-7        6.57    7.21    16.72    17.66
+more of the words that appear in the WSJ language models. For the             3-gram full                     5.14    5.74    13.89    14.77
+language model we used a pruned version of the standard trigram               4-gram full                     4.90    5.51    12.98    13.97
+language model that is distributed with the WSJ corpus. The acoustic
+models, referred to as SAT in the tables, are speaker-adapted GMM
+models [18, 19], and those referred to as DNN, are based on deep             Table 4. LM rescoring results for the 960 hour DNN model
+neural networks with p-norm non-linearities [23], trained and tested
+on top of fMLLR features. The models estimated on LibriSpeech’s
+training data are named after the amount of audio they were built
+on. The models marked with 460h are trained on the union of the                                   6. CONCLUSIONS
+“train-clean-100” and “train-clean-360” subsets, and those marked
+with 960h are trained on all of LibriSpeech’s training sets.             We have automatically aligned and segmented English read speech
+                                                                         from audiobooks with the corresponding book text, and filtered out
+                                                                         segments with noisy transcripts, in order to produce a corpus of En-
+                                   eval’92     dev’93    eval’93
+          Acoustic model                                                 glish read speech suitable for training speech recognition systems.
+                SAT 100h            5.72        10.10      9.14          We have demonstrated that models trained with our corpus do better
+                SAT 460h            5.49         8.96      7.69          on the standard Wall Street Journal (WSJ) test sets than models built
+                SAT 960h            5.33         8.87      8.32          on WSJ itself – the larger size of our corpus (1000 hours, versus the
+         LS
+               DNN 100h             4.08         7.31      6.73          82 hours of WSJ’s si-284 data) outweighs the audio mismatch. We
+               DNN 460h             3.90         6.75      5.95          are releasing this corpus online11 and have introduced scripts into
+               DNN 960h             3.63         6.52      5.66          the Kaldi speech recognition toolkit so that others can easily repli-
+               SAT si-284           6.26         9.39      9.19          cate these results.
+        WSJ
+               DNN si-284           3.92         6.97      5.74
+                                                                                                   7. REFERENCES
+Table 2. WERs on WSJ’s test sets under the “open vocabulary”
+(60K) test condition                                                      [1] K. Prahallad, Automatic building of synthetic voices from audio
+                                                                              books, Ph.D. thesis, CMU, Pittsburgh, 2010.
+     Similarly LibriSpeech’s language models are used with WSJ            [2] S. King and V. Karaiskos, “The Blizzard Challenge 2012,” in
+acoustic models to decode LibriSpeech’s test sets. For these tests the        Proceedings Blizzard Workshop, 2012.
+results in Table 3 were obtained by rescoring with the full 4-gram
+                                                                          [3] “Creative Commons Attribution 4.0 International Pub-
+language model from Section 4.
+                                                                              lic   License,” https://creativecommons.org/
+     In order to be able to rescore lattices using large language mod-
+                                                                              licenses/by/4.0/, November 2013.
+els in a memory efficient manner, we implemented a new rescoring
+tool, which is now part of the Kaldi toolkit. Table 4 shows the word      [4] D. Povey, A. Ghoshal, et al., “The Kaldi Speech Recognition
+                                                                              Toolkit,” in Proc. ASRU, 2011.
+   9 http://wiki.librivox.org/index.php/Noise Cleaning
+  10 http://wiki.librivox.org/index.php/Questions and Answers              11 http://www.openslr.org/12/
+ [5] D. B. Paul and J. M. Baker, “The design for the Wall Street        [23] X. Zhang, J. Trmal, D. Povey, and S. Khudanpur, “Improving
+     Journal-based CSR corpus,” in Proceedings of the workshop on            deep neural network acoustic models using generalized maxout
+     Speech and Natural Language. Association for Computational              networks,” in IEEE International Conference on Acoustics,
+     Linguistics, 1992, pp. 357–362.                                         Speech and Signal Processing, ICASSP 2014, Florence, Italy,
+ [6] T. J. Hazen, “Automatic alignment and error correction of hu-           May 4-9, 2014, 2014, pp. 215–219.
+     man generated transcripts for long speech recordings,” in In
+     Proc. Interspeech, 2006.
+ [7] X. Anguera, J. Luque, and C. Gracia, “Audio-to-text align-
+     ment for speech recognition with very limited resources,” in
+     Interspeech, 2014.
+ [8] R. Sproat et al., “Normalization of non-standard words,” Com-
+     puter Speech & Language, vol. 15, no. 3, pp. 287–333, 2001.
+ [9] A. Stolcke, “SRILM - An Extensible Language Modeling
+     Toolkit,” in ICSLP, 2002.
+[10] I.H. Witten and T.C. Bell, “The zero-frequency problem: Es-
+     timating the probabilities of novel events in adaptive text com-
+     pression,” IEEE Transactions on Information Theory, vol. 37,
+     no. 4, 1991.
+[11] M. Bisani and H. Ney, “Joint-sequence models for grapheme-
+     to-phoneme conversion.,” Speech Communication, vol. 50, no.
+     5, pp. 434–451, 2008.
+[12] D. Povey and D. Kanevsky and B. Kingsbury and B. Ramab-
+     hadran and G. Saon and K. Visweswariah, “Boosted MMI
+     for Feature and Model Space Discriminative Training,” in
+     ICASSP, 2008.
+[13] S. Davis and P. Mermelstein, “Comparison of parametric repre-
+     sentations for monosyllabic word recognition in continuously
+     spoken sentences,” Acoustics, Speech and Signal Processing,
+     IEEE Transactions on, vol. 28, no. 4, pp. 357–366, 1980.
+[14] M.J.F. Gales, “Semi-tied covariance matrices for hidden
+     markov models,” IEEE Transactions on Speech and Audio Pro-
+     cessing, vol. 7, pp. 272–281, 1999.
+[15] T. Smith and M. Waterman, “Identification of common molec-
+     ular subsequences,” Journal of Molecular Biology, vol. 147,
+     no. 1, pp. 195–197, 1981.
+[16] V.I. Levenshtein, “Binary Codes Capable of Correcting Dele-
+     tions, Insertions and Reversals,” Soviet Physics Doklady, vol.
+     10, pp. 707, 1966.
+[17] N. Braunschweiler, M. J. F. Gales, and S. Buchholz, “Lightly
+     supervised recognition for automatic alignment of large coher-
+     ent speech recordings.,” in INTERSPEECH. 2010, pp. 2222–
+     2225, ISCA.
+[18] M. J. F. Gales and P. C. Woodland, “Mean and Variance Adap-
+     tation Within the MLLR Framework,” Computer Speech and
+     Language, vol. 10, pp. 249–264, 1996.
+[19] T. Anastasakos, J. McDonough, R. Schwartz, and J. Makhoul,
+     “A Compact Model for Speaker-Adaptive Training,” in ICSLP,
+     1996.
+[20] S. Meignier and T. Merlin, “LIUM SpkDiarization: an open
+     source toolkit for diarization,” in CMU SPUD Workshop, Dal-
+     las (Texas, USA), March 2010.
+[21] R. Kneser and H. Ney, “Improved backing-off for m-gram lan-
+     guage modeling,” in ICASSP, 1995, vol. 1, pp. 181–184.
+[22] S. F. Chen and J. Goodman, “An empirical study of smoothing
+     techniques for language modeling,” in Proceedings of the 34th
+     annual meeting on Association for Computational Linguistics.
+     Association for Computational Linguistics, 1996, pp. 310–318.
+

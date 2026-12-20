@@ -1,0 +1,1134 @@
+<style>
+/* ---- In-page detail panel (replaces popup windows) ---- */
+#tbnPanelBackdrop {display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:3000;}
+#tbnPanel {display:none; position:fixed; top:0; bottom:0; left:50%; transform:translateX(-50%);
+  width:min(var(--tbn-panel-w, 760px), 100%); background:#fff; z-index:3001; flex-direction:column;
+  box-shadow:0 0 24px rgba(0,0,0,.35);}
+body.tbn-panel-open #tbnPanelBackdrop {display:block;}
+body.tbn-panel-open #tbnPanel {display:flex;}
+body.tbn-panel-open {overflow:hidden;}
+#tbnPanelBar {flex:0 0 auto; display:flex; align-items:center; gap:8px; height:48px; padding:0 6px;
+  background:#ff9900; color:#fff;}
+#tbnPanelBar button {flex:0 0 auto; width:40px; height:40px; border:0; border-radius:8px; background:rgba(255,255,255,.2);
+  color:#fff; font-size:22px; line-height:40px; cursor:pointer; padding:0;}
+#tbnPanelBar button:hover {background:rgba(255,255,255,.35);}
+#tbnPanelBar button svg {width:22px; height:22px; vertical-align:middle;}
+#tbnPanelPrint[hidden] {display:none;}
+#tbnPanelTitle {flex:1 1 auto; min-width:0; font-size:16px; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#tbnPanelFrame {flex:1 1 auto; width:100%; border:0;}
+</style>
+<script language="JavaScript">
+<!--
+// openWin / openWinHelp: show the page inside this page instead of a popup window.
+// [<-] or [X] (or phone Back button / Esc) closes the panel and returns to the list.
+(function () {
+  function build() {
+    if (document.getElementById('tbnPanel')) return;
+    var bd = document.createElement('div'); bd.id = 'tbnPanelBackdrop';
+    bd.onclick = function () { tbnClosePanel(); };
+    var p = document.createElement('div'); p.id = 'tbnPanel';
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true');
+    p.innerHTML =
+      '<div id="tbnPanelBar">' +
+        '<button type="button" id="tbnPanelBack" title="返回" aria-label="返回">&#8592;</button>' +
+        '<span id="tbnPanelTitle">載入中…</span>' +
+        '<button type="button" id="tbnPanelPrint" title="列印" aria-label="列印" hidden>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7"/></svg></button>' +
+        '<button type="button" id="tbnPanelClose" title="關閉" aria-label="關閉">&#10005;</button>' +
+      '</div>' +
+      '<iframe id="tbnPanelFrame" title="詳細資料"></iframe>';
+    document.body.appendChild(bd); document.body.appendChild(p);
+    document.getElementById('tbnPanelBack').onclick = function () { tbnClosePanel(); };
+    document.getElementById('tbnPanelClose').onclick = function () { tbnClosePanel(); };
+    document.getElementById('tbnPanelPrint').onclick = function () {
+      var w = document.getElementById('tbnPanelFrame').contentWindow;
+      try { w.focus(); w.print(); } catch (e) {}
+    };
+    document.getElementById('tbnPanelFrame').onload = function () {
+      var t = '';
+      try { t = this.contentDocument.title || ''; } catch (e) {}
+      document.getElementById('tbnPanelTitle').textContent = t.replace(/\s*-\s*台灣採購公報網.*$/, '') || '詳細資料';
+      fitWidth(this);
+      // printer button for the page in the panel (detail pages already have their own print icon)
+      var own = false, page = false;
+      try { page = this.contentWindow.location.href !== 'about:blank';
+            own = !!this.contentDocument.querySelector('[onclick*="print("], [href*="print("]'); } catch (e) {}
+      document.getElementById('tbnPanelPrint').hidden = !page || own;
+    };
+  }
+
+  // Size the panel to the page's designed width (widest fixed-pixel table/image), not the full screen.
+  function fitWidth(frame) {
+    var w = 0;
+    try {
+      var els = frame.contentDocument.querySelectorAll('table, td, img, div');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i], a = e.getAttribute('width') || '', s = (e.style && e.style.width) || '';
+        var m = /^(\d+)(px)?$/.exec(a) || /^(\d+)px$/.exec(s);
+        if (m && e.offsetParent !== null) w = Math.max(w, parseInt(m[1], 10));
+      }
+    } catch (e) {}
+    if (!w) w = 700;
+    w = Math.min(Math.max(w + 40, 520), 960);   // + side margins, kept between 520 and 960px
+    document.getElementById('tbnPanel').style.setProperty('--tbn-panel-w', w + 'px');
+  }
+
+  function open(URL) {
+    // file downloads (PDF bill etc.) start straight away instead of showing an empty panel
+    if (/(^|\/)Download[A-Za-z]*\.asp/i.test(URL)) { window.location.href = URL; return; }
+    // If called from inside the panel, let the outer page show it instead of nesting panels.
+    try { if (window.top !== window && window.top.tbnOpenPanel) { window.top.tbnOpenPanel(URL); return; } } catch (e) {}
+    window.tbnOpenPanel(URL);
+  }
+
+  window.tbnOpenPanel = function (URL) {
+    // the horse-race game needs a wide landscape screen: on a computer open it in the full window (the narrow panel would show the 'turn your phone' notice)
+    if (/(PointCollection[A-Za-z]*Year|HorseRace)/i.test(URL) && window.innerWidth > 900) { window.location.href = URL; return; }
+    build();
+    document.getElementById('tbnPanelTitle').textContent = '載入中…';
+    document.getElementById('tbnPanelPrint').hidden = true;
+    document.getElementById('tbnPanelFrame').src = URL;
+    if (!document.body.classList.contains('tbn-panel-open')) {
+      document.body.classList.add('tbn-panel-open');
+      try { history.pushState({ tbnPanel: 1 }, ''); } catch (e) {}
+    }
+  };
+
+  window.tbnClosePanel = function (fromPopState) {
+    if (!document.body.classList.contains('tbn-panel-open')) return;
+    document.body.classList.remove('tbn-panel-open');
+    var f = document.getElementById('tbnPanelFrame'); if (f) f.src = 'about:blank';
+    if (!fromPopState && history.state && history.state.tbnPanel) { try { history.back(); } catch (e) {} }
+  };
+
+  window.addEventListener('popstate', function () { tbnClosePanel(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tbnClosePanel(); });
+
+  window.openWin = open;
+  window.openWinHelp = open;
+})();
+//-->
+</script>
+<html lang="zh-Hant-TW">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="tbn.css">
+<style>
+<!--BODY {font-family:新細明體;}
+td    {font-size: 13px;line-height: 12pt;-webkit-text-size-adjust:none; }
+.td    {font-size: 13px;line-height: 1.5;-webkit-text-size-adjust:none; }
+.big  {font-size: 21px;-webkit-text-size-adjust:none; }
+.small{font-size: 12px;-webkit-text-size-adjust:none; }
+A:hover {color: #0000ff; font-style:bold; }
+A:link {COLOR: blue ; TEXT-DECORATION:none}
+A:visited {COLOR: ; text-decoration:none}
+A:active {COLOR: ; text-decoration:none}-->
+</style>
+
+<script language="JavaScript">
+
+// only break out when a different website frames us (our own in-page panel is allowed)
+var tbnFramedByOther = false;
+try { tbnFramedByOther = (window != window.top) && (window.top.location.host !== location.host); } catch (e) { tbnFramedByOther = true; }
+if (tbnFramedByOther)
+  top.location.href = location.href;
+// opened inside our in-page panel: mark it so the banner is hidden and the menu sits behind a button
+try { if (window != window.top && window.top.tbnClosePanel) document.documentElement.className += ' tbn-in-panel'; } catch (e) {}
+
+</script>
+
+<style>
+/* ---- Narrow screen: hide left menu, show a toggle button ---- */
+/* ---- Font #8 for every page that uses head.inc (was only in defaultCL.asp): YaHei on Windows, PingFang on Apple, Noto on Android ---- */
+html body, html body td, html body input, html body select, html body textarea, html body button {
+  font-family: "Microsoft YaHei", "微軟雅黑", "PingFang TC", "Heiti TC", "Noto Sans TC", sans-serif;
+}
+/* ---- Section titles (td.wd): orange bar + square-block tail, like the 免費會員申請 image ---- */
+td.wd {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='19'%3E%3Crect x='0' y='0' width='10' height='9' fill='%23ff9c2b'/%3E%3Crect x='11' y='0' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='21' y='0' width='9' height='9' fill='%23ffbd7f'/%3E%3Crect x='30' y='0' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='49' y='0' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='60' y='0' width='9' height='9' fill='%23ffbd7f'/%3E%3Crect x='1' y='10' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='19' y='10' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='30' y='10' width='9' height='9' fill='%23ffbd7f'/%3E%3Crect x='40' y='10' width='9' height='9' fill='%23ff9c2b'/%3E%3Crect x='59' y='10' width='9' height='9' fill='%23ff9c2b'/%3E%3C/svg%3E") right center / 70px 19px no-repeat,
+              linear-gradient(#ff9c2b, #ff9c2b) left center / calc(100% - 70px) 19px no-repeat !important;
+  background-color: transparent !important;
+  height: 27px; padding: 0 8px; vertical-align: middle;
+}
+td.wd, td.wd b, td.wd font {
+  color: #fff !important; font-weight: bold; letter-spacing: 1px; font-size: 15px !important; line-height: 19px !important;
+  text-shadow: 1px 0 #c86400, -1px 0 #c86400, 0 1px #c86400, 0 -1px #c86400, 1px 1px #c86400;
+}
+#tbnMenuBtn, #tbnMenuBackdrop {display:none;}
+/* desktop: the menu's blue right-hand line runs all the way down the page */
+td.tbn-menu-cell {background:url("image/bottombg.gif") repeat-y 0 0;}
+.tbn-row {display:flex;} .tbn-lbl {flex:none; white-space:pre;} .tbn-val {flex:1; min-width:0;}
+/* small right-pointing triangle in front of list lines (was a plain ">") */
+.tbn-arr {display:inline-block; width:0; height:0; border-left:9px solid #ff9900; border-top:6px solid transparent; border-bottom:6px solid transparent; vertical-align:middle; margin:0 3px 2px 0;}
+td.tbn-arr-td, td:has(> span.tbn-arr:only-child) {width:14px; padding-right:4px; vertical-align:top; padding-top:0.3em;}
+/* "..." menus (自訂查詢 ...): open towards the left under the button, never past the right edge */
+.FBSubMenu {position:relative;}
+.FBSubMenu .sidenav, .FBSubMenu .dropdown-content {left:auto !important; right:0; top:100%; text-align:left; max-width:calc(100vw - 16px); max-height:75vh; overflow-y:auto;}
+/* link lists (常用/隨機的採購單位 ...): same width as the orange title bar */
+table.tbn-layout td table:has(> tbody > tr > td > ul) {width:555px; max-width:100%; table-layout:fixed;}
+table.tbn-layout td table:has(> tbody > tr > td > ul) ul {padding-left:22px; margin-top:0;}
+/* result lists (決標/招標 依日期查詢 ...): same width as the orange title bar */
+table.tbn-layout td table[width="90%"]:has(> tbody > tr[bgcolor] > td[width="10"]) {width:555px; max-width:100%;}
+/* opened ☰ menu: as wide as its longest item, so items never wrap */
+body.tbn-menu-open .tbn-menu-cell table {width:auto !important;}
+body.tbn-menu-open .tbn-menu-cell td {white-space:nowrap; padding-right:14px;}
+body.tbn-menu-open .tbn-menu-cell td[background] {background:none !important;}   /* its tiled image draws a line at 150px */
+body.tbn-menu-open .tbn-menu-cell img[src*="hr01"] {width:100% !important;}
+@media print {#tbnMenuBtn, #tbnMenuBackdrop {display:none !important;}
+  html.tbn-in-panel table.tbn-layout > tbody > tr:has(img.tbn-title) {display:block !important;}   /* printouts keep our banner */
+  html.tbn-in-panel td[width="100%"][valign="top"] {padding-top:8px !important;}}
+/* ---- Inside the in-page panel: no banner, menu behind the 選單 button (same as phones) ---- */
+html.tbn-in-panel table.tbn-layout > tbody > tr:has(img.tbn-title) {display:none;}
+html.tbn-in-panel .tbn-menu-cell, html.tbn-in-panel .tbn-menu-gap {display:none;}
+html.tbn-in-panel table.tbn-layout, html.tbn-in-panel table.tbn-layout > tbody, html.tbn-in-panel table.tbn-layout > tbody > tr {display:block; width:100% !important;}
+html.tbn-in-panel table.tbn-layout > tbody > tr > td:not(.tbn-menu-cell):not(.tbn-menu-gap) {display:block; width:auto !important;}
+html.tbn-in-panel td[width="100%"][valign="top"] {padding:44px 10px 0;}
+html.tbn-in-panel #tbnMenuBtn {display:block; position:fixed; top:6px; left:8px; z-index:1002;
+  background:#ff9900; color:#fff; border:0; border-radius:6px; padding:5px 12px;
+  font-size:15px; font-weight:bold; box-shadow:0 2px 6px rgba(0,0,0,.3); cursor:pointer;}
+html.tbn-in-panel body.tbn-menu-open .tbn-menu-cell {display:block; position:fixed; top:0; left:0; bottom:0;
+  width:auto; max-width:90vw; overflow-y:auto; background:#fff; z-index:1001; padding-top:48px; box-shadow:2px 0 10px rgba(0,0,0,.35);}
+html.tbn-in-panel body.tbn-menu-open #tbnMenuBackdrop {display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:1000;}
+/* 2026/12/01: no white seam between the banner picture and the orange line under it. The two pictures were on two text lines;
+   at some zoom levels / screens a hairline of white showed between them. Now they are stacked blocks and the line overlaps by 1px. */
+td:has(> a.tbn-title-a) {line-height:0 !important; font-size:0 !important;}
+td:has(> a.tbn-title-a) > br {display:none;}
+a.tbn-title-a {display:block !important; width:fit-content;}
+img.tbn-title {display:block;}
+td:has(> a.tbn-title-a) > img {display:block; position:relative; margin-top:-1px;}
+@media (max-width: 767px) {
+  img.tbn-title {max-width:100%; height:auto;}
+  .tbn-menu-cell, .tbn-menu-gap {display:none;}
+  /* 選單 button: small, semi-transparent, floating at the top-left corner (takes no space in the page) */
+  #tbnMenuBtn {display:block; position:fixed; top:6px; left:6px; z-index:1002;
+    background:rgba(255,153,0,.72); color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:16px; padding:3px 10px;
+    font-size:14px; font-weight:bold; line-height:1.4; box-shadow:0 1px 4px rgba(0,0,0,.25); cursor:pointer;
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);}
+  body.tbn-menu-open .tbn-menu-cell {display:block; position:fixed; top:0; left:0; bottom:0;
+    width:auto; max-width:90vw; overflow-y:auto; background:#fff; z-index:1001; padding-top:44px;
+    box-shadow:2px 0 10px rgba(0,0,0,.35);}
+  /* ---- Readable content on phones ---- */
+  /* Safari keeps space for the hidden menu columns, so stack the layout table as blocks */
+  table.tbn-layout, table.tbn-layout > tbody, table.tbn-layout > tbody > tr {display:block; width:100% !important;}
+  table.tbn-layout > tbody > tr > td:not(.tbn-menu-cell):not(.tbn-menu-gap) {display:block; width:auto !important;}
+  html, body {overflow-x:hidden;}
+  td[width="100%"][valign="top"] {padding:6px 10px 0;}   /* the 選單 button floats, so no room needs to be kept for it */
+  table.tbn-layout td[width="100%"][valign="top"] > br:first-child {display:none;}   /* no blank line above the page title */
+  .inlineblock {width:auto !important; max-width:100%; display:block !important;}
+  .inlineblock > table {width:100% !important;}
+  .inlineblock td[width] {width:auto !important;}
+  /* forms and lists built for a 500-580px desktop column (會員資料, 訂閱電子報 ...): fit the phone width */
+  table.tbn-layout td table[width]:not([width$="%"]) {width:100% !important;}
+  table.tbn-layout td table td[width]:not([width$="%"]) {width:auto !important;}
+  table.tbn-layout input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=reset]):not([type=button]),
+  table.tbn-layout select, table.tbn-layout textarea {max-width:100%; box-sizing:border-box;}
+  table.tbn-layout td table td[align=right]:first-child {white-space:nowrap; width:1% !important; vertical-align:top;}   /* form labels on one line */
+  table.tbn-layout td table[style*="width:5"], table.tbn-layout td table[style*="width:6"], table.tbn-layout td table[style*="width:7"] {width:100% !important;}   /* inline 500-700px tables, e.g. section title bars */
+  table.tbn-layout input[size="20"], table.tbn-layout input[size="25"], table.tbn-layout input[size="30"], table.tbn-layout input[size="35"],
+  table.tbn-layout input[size="40"], table.tbn-layout input[size="50"], table.tbn-layout input[size="52"], table.tbn-layout input[size="60"], table.tbn-layout input[size="45"], table.tbn-layout input[size="55"], table.tbn-layout input[size="56"], table.tbn-layout input[size="58"], table.tbn-layout input[size="65"],
+  table.tbn-layout input[size="70"], table.tbn-layout input[size="80"], table.tbn-layout textarea {width:100%;}   /* long text boxes: fill the cell instead of pushing the page wider */
+  /* list tables (追蹤標案管理 ...): one card per case - checkbox + no. + title on top, memo / type / date underneath */
+  table.listTable {table-layout:auto !important; width:100% !important;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr.head, table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr:not(:has(> td)) {display:none;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr {display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px 8px; padding:8px 0; border-bottom:1px solid #e3e3e3;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td {display:block; width:auto !important; padding:0 !important; text-align:left !important; border:0 !important;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td:nth-child(3) {flex:1 1 calc(100% - 80px); min-width:0;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td:nth-child(n+4) {font-size:14px !important; color:#666;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td:nth-child(4) {margin-left:60px;}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td:nth-child(4)::before {content:"備註 ";}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td:nth-child(n+5):last-child::before {content:"加入 ";}
+  table.listTable:has(> tbody > tr > td > input[type=checkbox]) > tbody > tr > td[colspan] {flex:1 1 100%; margin-left:0;}
+  /* result lists (決標/招標 依日期查詢 ...): full width, number at the top of each case */
+  table.tbn-layout td table[width="90%"], table.tbn-layout td table[width="80%"] {width:100% !important;}
+  table.tbn-layout td tr[bgcolor] > td[width="10"] {vertical-align:top; padding:6px 6px 0 4px; color:#888;}
+  table.tbn-layout td tr[bgcolor] > td[width="10"] + td {padding:6px 6px 8px 0;}
+  table.tbn-layout pre {white-space:pre-wrap; word-break:break-word;}   /* <pre> notes wrap instead of widening the page */
+  /* two-column link lists (常用的採購單位 / 隨機的決標廠商 ...): one column so nothing is cut off */
+  table.tbn-layout td table:has(> tbody > tr > td > ul), table.tbn-layout td table:has(> tbody > tr > td > ul) > tbody,
+  table.tbn-layout td table:has(> tbody > tr > td > ul) > tbody > tr, table.tbn-layout td table:has(> tbody > tr > td > ul) > tbody > tr > td {display:block; width:auto !important;}
+  table.tbn-layout td table:has(> tbody > tr > td > ul) ul {margin:0; padding-left:22px;}
+  table.tbn-layout td table:has(> tbody > tr > td > ul) td {min-width:0;} table.tbn-layout td table:has(> tbody > tr > td > ul) .btn-link {white-space:normal; text-align:left;}
+  /* lists with 4+ columns are short words (隨機的關鍵字 ...): two columns on the phone */
+  table.tbn-layout td table:has(> tbody > tr > td:nth-child(4) > ul) > tbody {display:grid !important; grid-template-columns:1fr 1fr; gap:0 6px;}
+  table.tbn-layout td table:has(> tbody > tr > td:nth-child(4) > ul) > tbody > tr {display:contents !important;}
+  /* category checkbox lists (訂閱電子報): one column */
+  table:has(> tbody > tr > td > input[name=sel]) > tbody > tr > td {display:block; width:auto !important;}
+  td, .td {font-size:16px !important; line-height:1.6 !important;}
+  td.wd {padding:0 8px; height:30px;}
+  .marquee {display:none !important;}   /* 動態看板: hidden on phones */
+  .container_Marquee {flex-wrap:wrap;}
+  .divContent {height:auto;}
+  /* 採購區域 / 採購類別: tidy grid instead of the desktop table rows */
+  .inlineblock table:has(> tbody > tr > td[width="11%"]) > tbody,
+  .inlineblock table:has(> tbody > tr > td[width="33%"]) > tbody {display:grid; gap:2px 10px;}
+  .inlineblock table:has(> tbody > tr > td[width="11%"]) > tbody {grid-template-columns:repeat(4, 1fr);}
+  .inlineblock table:has(> tbody > tr > td[width="33%"]) > tbody {grid-template-columns:repeat(2, 1fr);}
+  .inlineblock table:has(> tbody > tr > td[width="11%"]) > tbody > tr,
+  .inlineblock table:has(> tbody > tr > td[width="33%"]) > tbody > tr {display:contents;}
+  .inlineblock td[width="11%"], .inlineblock td[width="33%"] {display:block; width:auto !important; padding:4px 0;}
+  .inlineblock td[width="11%"] {white-space:nowrap;}
+  /* 追蹤案件提醒行事曆: stack by day (date bar, then that day's cases) */
+  .tableCalender {table-layout:auto !important;}
+  .tableCalender > tbody {display:grid; grid-template-columns:minmax(0,1fr);}
+  .tableCalender > tbody > tr {display:contents;}
+  .tableCalender > tbody > tr > td {display:block; width:auto !important; background:none !important;
+    font-size:15px !important; line-height:1.5 !important; text-align:left; padding:0;}
+  .tableCalender > tbody > tr:nth-child(1) > td:nth-child(1) {order:1;}
+  .tableCalender > tbody > tr:nth-child(2) > td:nth-child(1) {order:2;}
+  .tableCalender > tbody > tr:nth-child(1) > td:nth-child(2) {order:3;}
+  .tableCalender > tbody > tr:nth-child(2) > td:nth-child(2) {order:4;}
+  .tableCalender > tbody > tr:nth-child(1) > td:nth-child(3) {order:5;}
+  .tableCalender > tbody > tr:nth-child(2) > td:nth-child(3) {order:6;}
+  .tableCalender > tbody > tr:nth-child(n+3) > td {order:9; padding-top:4px;}
+  .tableCalender > tbody > tr > td:empty {display:none;}
+  .tableCalender td.td1 {background:none !important; font-weight:bold; color:#333; padding:4px 2px; margin-top:10px; height:auto !important; border-bottom:2px solid #ff9900;}
+  .tableCalender td.td2, .tableCalender td.td22 {padding:4px 0;}
+  .a_calendar, .tooltip123 {display:block !important;}
+  .divDeadLine, .divOpenTime {width:auto !important; height:auto !important; font-size:15px !important;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:4px 0 !important; padding:6px 12px !important;}
+  .cookiealert {font-size:14px;}
+  body.tbn-menu-open #tbnMenuBackdrop {display:block; position:fixed; inset:0;
+    background:rgba(0,0,0,.35); z-index:1000;}
+}
+/* 1.5: phone side menu - section headers and tappable rows */
+body.tbn-menu-open #tbnMenuCell {width:min(80vw,300px) !important; max-width:none; padding-top:52px; background:#fff !important;}
+body.tbn-menu-open #tbnMenuCell table {width:100% !important; background:none !important;}
+body.tbn-menu-open #tbnMenuCell td {background:none !important; padding:0 !important; white-space:nowrap;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-sep {display:none;}
+/* 2026/11/19: the menu column had its own extra 5px orange strip, which made the orange line under the banner thicker on the left than on the right */
+#tbnMenuCell > table > tbody > tr:first-child > td[bgcolor="#FF9900"] {display:none;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-head > td {padding:14px 16px 6px !important; font-size:13px; font-weight:bold; letter-spacing:1px;
+  color:#b06a00; background:#FFF6E3 !important; border-top:1px solid #F2D58A; border-bottom:1px solid #F2D58A;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-item > td {padding:10px 16px !important; font-size:16px; border-bottom:1px solid #f0f0f0;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-item a {color:#1d3c8f; text-decoration:none;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-item a:active {color:#ff9900;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-top > td {font-weight:bold;}
+body.tbn-menu-open #tbnMenuCell .tbn-m-dot {display:none;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-img > td {padding:4px 16px 10px !important; text-align:center;}
+body.tbn-menu-open #tbnMenuCell tr.tbn-m-note > td {padding:6px 16px !important; font-size:13px; color:#888; text-align:center; white-space:normal;}
+/* 1.5: banner animation v2 - gold comet runs round the island, colours flow inside it, a light sweeps across the banner */
+a.tbn-title-a {position:relative; display:inline-block; max-width:100%; line-height:0; vertical-align:top;}
+@property --tbnA {syntax:"<angle>"; inherits:false; initial-value:0deg;}
+.tbn-tw {position:absolute; left:1.542%; top:0; width:9.769%; height:100%; pointer-events:none;
+  animation:tbnTwGlow 4s ease-in-out infinite;}
+.tbn-tw > span {position:absolute; inset:0;
+  -webkit-mask:url("image/tw-ring2.png") 0 0/100% 100% no-repeat; mask:url("image/tw-ring2.png") 0 0/100% 100% no-repeat;
+  background:conic-gradient(from var(--tbnA) at 50% 52%, rgba(255,255,255,0) 0 50%, rgba(255,214,90,.9) 78%, #fff8d0 94%, #ffffff 100%), linear-gradient(135deg,#b8860b,#e3b12c 50%,#a8740a);
+  animation:tbnTwRun 4.5s linear infinite;}
+/* timing table: the light moves at an even speed along the coast (a plain rotation crawled past the B) */
+@keyframes tbnTwRun {0% {--tbnA:0deg;} 2.5% {--tbnA:7.1deg;} 5% {--tbnA:13.7deg;} 7.5% {--tbnA:18.8deg;} 10% {--tbnA:25.5deg;} 12.5% {--tbnA:32.4deg;} 15% {--tbnA:38.8deg;} 17.5% {--tbnA:40.8deg;} 20% {--tbnA:44.8deg;} 22.5% {--tbnA:48.9deg;} 25% {--tbnA:52.7deg;} 27.5% {--tbnA:61.3deg;} 30% {--tbnA:73.9deg;} 32.5% {--tbnA:92.8deg;} 35% {--tbnA:118deg;} 37.5% {--tbnA:142.5deg;} 40% {--tbnA:159.4deg;} 42.5% {--tbnA:174.2deg;} 45% {--tbnA:185.1deg;} 47.5% {--tbnA:189.5deg;} 50% {--tbnA:190.9deg;} 52.5% {--tbnA:194deg;} 55% {--tbnA:201.6deg;} 57.5% {--tbnA:206.6deg;} 60% {--tbnA:215.5deg;} 62.5% {--tbnA:225.4deg;} 65% {--tbnA:234.9deg;} 67.5% {--tbnA:245.5deg;} 70% {--tbnA:255.5deg;} 72.5% {--tbnA:265.3deg;} 75% {--tbnA:276.5deg;} 77.5% {--tbnA:288.7deg;} 80% {--tbnA:301.4deg;} 82.5% {--tbnA:307.1deg;} 85% {--tbnA:308.8deg;} 87.5% {--tbnA:319.7deg;} 90% {--tbnA:329.7deg;} 92.5% {--tbnA:335.6deg;} 95% {--tbnA:344.4deg;} 97.5% {--tbnA:352.8deg;} 100% {--tbnA:360deg;}}
+@keyframes tbnTwGlow {0%,100% {filter:drop-shadow(0 0 0 rgba(255,210,70,0));} 50% {filter:drop-shadow(0 0 2px rgba(255,215,80,.9));}}
+/* colours flow up through the island and slowly shift hue (TB letters stay on top) */
+.tbn-twf {position:absolute; left:1.542%; top:0; width:9.769%; height:100%; pointer-events:none;
+  -webkit-mask:url("image/tw-fill2.png") 0 0/100% 100% no-repeat; mask:url("image/tw-fill2.png") 0 0/100% 100% no-repeat;
+  background:linear-gradient(170deg,#0d7a3a 0%,#27b36a 14%,#12a3a6 28%,#2b7fe0 42%,#12a3a6 56%,#27b36a 70%,#0d7a3a 84%,#27b36a 100%);
+  background-size:100% 500%;
+  animation:tbnTwFlow 16s linear infinite, tbnTwHue 60s linear infinite;}
+@keyframes tbnTwFlow {from {background-position:0 0;} to {background-position:0 100%;}}
+@keyframes tbnTwHue {from {filter:hue-rotate(0deg);} to {filter:hue-rotate(360deg);}}
+/* a soft light sweeps across the whole banner every 9 seconds */
+a.tbn-title-a::after {content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(108deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 58%) no-repeat;
+  background-size:60% 100%; background-position:-160% 0;
+  animation:tbnTwSweep 9s ease-in-out infinite;}
+@keyframes tbnTwSweep {0% {background-position:-160% 0;} 22%,100% {background-position:260% 0;}}
+@media (prefers-reduced-motion: reduce) {.tbn-tw, .tbn-tw > span, .tbn-twf, a.tbn-title-a::after {animation:none;}}
+/* 1.5: plain paragraphs on pages with an orange title bar wrap at the bar's right edge */
+table.tbn-layout td:has(> table[style*="width:555px"]) > p {max-width:555px;}
+</style>
+<script>
+function tbnToggleMenu(force){
+  var b=document.body, open=(typeof force==='boolean')?force:!b.classList.contains('tbn-menu-open');
+  b.classList.toggle('tbn-menu-open',open);
+  var btn=document.getElementById('tbnMenuBtn'); if(btn) btn.innerHTML=open?'&#10005; 關閉':'&#9776; 選單';
+}
+window.addEventListener('resize',function(){ if(!window.matchMedia('(max-width: 767px)').matches) tbnToggleMenu(false); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') tbnToggleMenu(false); });
+// result lists: a long value that wraps lines up under the value, not under the label (招標單位 : / 招標案名 : ...)
+document.addEventListener('DOMContentLoaded',function(){
+  var cells=document.querySelectorAll('table.tbn-layout tr[bgcolor] > td[width="10"] + td');
+  for(var i=0;i<cells.length;i++){
+    var td=cells[i], parts=td.innerHTML.split(/<br\s*\/?>/i), out=[];
+    for(var j=0;j<parts.length;j++){
+      var p=parts[j]; if(!p.replace(/\s|&nbsp;/g,'')) continue;
+      var m=p.match(/^(\s*[^:：<>]{1,8}?\s*[:：]\s*)([\s\S]*)$/);
+      out.push(m ? '<div class="tbn-row"><span class="tbn-lbl">'+m[1]+'</span><span class="tbn-val">'+m[2]+'</span></div>' : '<div>'+p+'</div>');
+    }
+    td.innerHTML=out.join('');
+  }
+});
+// in the panel, menu links open in the whole window, not inside the panel
+document.addEventListener('DOMContentLoaded',function(){
+  if(!document.documentElement.classList.contains('tbn-in-panel')) return;
+  var m=document.getElementById('tbnMenuCell'); if(!m) return;
+  var a=m.getElementsByTagName('a'); for(var i=0;i<a.length;i++){ if(!a[i].target) a[i].target='_top'; }
+});
+// 1.5: tag the side-menu rows (separator / section header / link / note / picture) so the phone menu can style them
+document.addEventListener('DOMContentLoaded',function(){
+  var m=document.getElementById('tbnMenuCell'); if(!m) return;
+  var rows=[].filter.call(m.querySelectorAll('tr'),function(t){return !t.querySelector('table') && t.cells[0];});
+  var kind=[], first=true, DOT=/[‧·]/;
+  for(var i=0;i<rows.length;i++){
+    var td=rows[i].cells[0];
+    var txt=td.textContent.replace(/[\s ‧·]/g,'');
+    var imgs=[].filter.call(td.querySelectorAll('img'),function(x){return !x.closest('#InfoZone') && !/hr01|bb\.gif/.test(x.src);});
+    if(!txt) kind[i]=imgs.length?'img':(td.querySelector('img')?'sep':'');
+    else if(td.querySelector('a') && !imgs.length) kind[i]='item';
+    else if(!td.querySelector('a') && !imgs.length) kind[i]='text';
+    else kind[i]='';
+  }
+  for(var i=0;i<rows.length;i++){
+    var tr=rows[i], td=tr.cells[0], k=kind[i];
+    if(k==='text'){                       // a section title only when links follow it
+      var j=i+1; while(j<rows.length && (kind[j]==='sep'||kind[j]==='')) j++;
+      k=(kind[j]==='item')?'head':'note';
+    }
+    if(k) tr.className+=' tbn-m-'+k;
+    if(k==='item'){
+      if(first){ tr.className+=' tbn-m-top'; first=false; }
+      // wrap the leading "‧" so the phone menu can hide it (the desktop menu keeps it)
+      for(var n=td.firstChild; n && n.nodeType===3; n=n.nextSibling){
+        if(DOT.test(n.nodeValue)){
+          var p=n.nodeValue.search(DOT), s=document.createElement('span'); s.className='tbn-m-dot'; s.textContent=n.nodeValue.charAt(p);
+          var rest=n.splitText(p); rest.nodeValue=rest.nodeValue.slice(1); td.insertBefore(s,rest); break;
+        }
+      }
+    }
+  }
+});
+// 1.5: on wide screens enlarge the page a little (at most 125%) - 2026/11/13 toned down from up-to-220%, customers found it too big.
+// If the visitor zooms the browser himself (Ctrl + / Ctrl - / Ctrl + mouse wheel) we freeze our size and stop adjusting,
+// so his Ctrl + / Ctrl - works normally from there; Ctrl 0 (browser "reset zoom") turns the automatic size back on.
+(function () {
+  if (window.top !== window) return;               // pages inside our panel follow the parent
+  var KEY = 'tbnZoomFixed2', de = document.documentElement, dpr = window.devicePixelRatio, cur = 1;
+  try { localStorage.removeItem('tbnZoomFixed'); } catch (e) {}   // drop sizes saved by the old (too big) version
+  function getFixed() { try { return parseFloat(localStorage.getItem(KEY)) || 0; } catch (e) { return 0; } }
+  function setFixed(v) { try { if (v) localStorage.setItem(KEY, String(v)); else localStorage.removeItem(KEY); } catch (e) {} }
+  function apply(z) { cur = z; de.style.zoom = (z > 1.05) ? z : ''; }
+  function tbnZoom() {
+    var f = getFixed();
+    if (f) { apply(Math.max(1, Math.min(f, 1.25, (document.documentElement.clientWidth || window.innerWidth) / 800))); return; }   // visitor took over: keep his size (but never so big the page no longer fits)
+    var w = window.innerWidth, z = 1;
+    if (w >= 1600) z = Math.max(1, Math.min(1.25, Math.floor(0.6 * w / 730 * 20) / 20));   // 1600px and wider -> 125%
+    apply(z);
+  }
+  tbnZoom();
+  function freeze() { if (!getFixed()) setFixed(cur > 1.05 ? cur : 1); }
+  window.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') freeze();
+    else if (e.key === '0') { setFixed(0); setTimeout(function () { dpr = window.devicePixelRatio; tbnZoom(); }, 300); }
+  });
+  window.addEventListener('wheel', function (e) { if (e.ctrlKey) freeze(); }, { passive: true });
+  var t; window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      if (window.devicePixelRatio !== dpr) { dpr = window.devicePixelRatio; freeze(); return; }   // browser zoom changed (menu / pinch)
+      // 2026/11/20: an ordinary window resize no longer changes the size - it is decided once, when the page opens.
+      // Only exception: the window became too narrow for the enlarged page, then go back to normal size.
+      if (cur > 1.05 && window.innerWidth < 1000) apply(1);
+    }, 150);
+  });
+})();
+</script>
+</head>
+
+<body marginheight=0 topmargin=0  marginwidth=0 leftmargin=0>
+<button type="button" id="tbnMenuBtn" onclick="tbnToggleMenu()" aria-controls="tbnMenuCell">&#9776; 選單</button>
+<div id="tbnMenuBackdrop" onclick="tbnToggleMenu(false)"></div>
+<div align="center">
+    
+    <table class="tbn-layout" border="0" width="100%" cellspacing="0" cellpadding="0">
+    <center>
+      <tr>
+        <td width="100%" colspan="3">
+          <table border="0" width="100%" cellspacing="0" cellpadding="0">
+            <tr>
+              <td width="100%"><a href="default.asp" class="tbn-title-a"><img class="tbn-title" border="0" src="image/title01g.jpg" width="778" height="81" alt="台灣採購公報網首頁"><span class="tbn-twf" aria-hidden="true"></span><span class="tbn-tw" aria-hidden="true"><span></span></span></a><br>
+                               <img border="0" src="image/hr.gif" width="100%" height="8"><br>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      </center><tr><center>
+        <td width="150" valign="top" class="tbn-menu-cell" id="tbnMenuCell">
+		 
+<?xml version="1.0" encoding="utf-8"?>
+<table border="0" width="149" cellspacing="0" cellpadding="0" align="top" >
+  <tr>
+    <td width="100%" bgcolor="#FF9900">
+      <img border="0" src="image/bb.gif" width="4" height="5">
+    </td>
+  </tr>
+  <center>
+  <tr>
+    <td width="100%" background="image/bottombg.gif">
+      <div align="right">
+        <table border="0" width="147" cellspacing="0" cellpadding="0">
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center"> 
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              &nbsp;<a href=/>首頁</a>&nbsp; <a href="/" onclick="javascript:window.external.AddFavorite('https://www.taiwanbuying.com.tw','台灣採購公報網')">加入我的最愛</a>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;<a href="subscribe.asp">訂閱採購電子報</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;<a href="UnSubscribe.asp">取消訂閱電子報</a>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;採購資訊查詢
+            </td>
+          </tr>
+		      <center>
+          <tr>
+            <td>
+            &nbsp;‧<a href="Query_Date.ASP">依日期查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_Type.ASP">依採購屬性查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_Keyword.ASP">依關鍵字查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_Company.ASP">依採購單位查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_Area.ASP">依採購區域查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_Amount.ASP">依採購金額查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_TBNNo.ASP">依編號查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              &nbsp;‧<a href="Query_complex.ASP">依採購資訊綜合查詢</a>
+            </td>
+          </tr>
+		  <tr>
+            <td width="100%">
+              &nbsp;‧<a href="QueryKwsCondition.ASP">自訂查詢採購資訊</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryAC_Date.ASP">無法決標查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="CommonMonthlyStatement.ASP">招標資訊月報表</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="PostForm.asp">刊登採購訊息</a>
+            </td>
+          </tr>
+          </center>
+          <tr>
+            <td>
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;決標資訊查詢
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCC_Date.ASP">最新決標資訊</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCase_Ori.ASP">依招標單位查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCase.ASP">依決標廠商查詢</a>
+            </td>
+          </tr>
+           <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCase_Type.asp">依採購屬性查詢</a>
+            </td>
+          </tr>          
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCase_Terminate.ASP">決標公司資料庫</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCase_Keyword.ASP">案名關鍵字查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_TBNCCNo.asp">依決標編號查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryCloseCaseSpecial.ASP">特殊訂製查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="SupportQuery.ASP">共同供應契約查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="SubscribeMailListCC.ASP">訂閱「決標通報」</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="CloseCaseMonthlyStatement.ASP">決標資訊月報表</a>
+            </td>
+          </tr>
+          <tr>
+          <td>
+              &nbsp;‧<a href="PostFormCloseCase.asp">刊登決標訊息</a>
+            </td>
+          </tr>
+        <tr>
+            <td>
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;財物出租/變賣
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="QueryPTY_Date.asp ">依日期查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_PTYCompany.ASP">依機關單位查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_PTYArea.ASP">依標的區域查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_PTYKeyword.asp">案名關鍵字查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              &nbsp;‧<a href="Query_TBNPTYNo.ASP">依編號查詢</a>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center"> 
+            </td>
+          </tr>
+          <tr><td>&nbsp;廠商資料庫</td></tr>
+         
+          
+          <tr><td>&nbsp;‧<a href="CompanyProfileByCategory.ASP">供應商資料庫查詢</a></td></tr>
+          <tr><td>&nbsp;‧<a href="CompProfileByName.asp">依公司名稱查詢</a></td></tr>
+<!--                    <tr><td>&nbsp;‧<a href="CompProfileByAttribute.asp">依公司屬性查詢</a></td></tr>-->
+          <tr><td>&nbsp;‧<a href="CompanyProfileByProducts.asp">依產品名稱查詢</a></td></tr>
+          <tr><td>&nbsp;‧<a href="CompanyProfileEdit.ASP">刊登成為供應商</a></td></tr>
+          <tr><td>&nbsp;‧<a href="QueryEMCompany.ASP">優良廠商資料查詢</a></td></tr>
+          <tr><td>&nbsp;‧<a href="QueryRVCompany.ASP">拒絕往來廠商資料查詢</a></td></tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center"> 
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">					   
+				<div id='memberZone' style='display:inline-block'>
+					&nbsp;會員專區
+				</div>
+            </td>		 
+          </tr>
+          <tr>
+            <td width="100%">
+					
+					 &nbsp;‧會員 <a href="MemShowLogin.asp">登入</a> / 登出
+					
+            </td>
+          </tr>
+
+		  <!---->
+
+          <tr><td>&nbsp;‧<a href="MemberArea.ASP">會員基本資料</a></td></tr>
+          <tr><td>&nbsp;‧<a href="FollowListCalendar.asp">追縱標案行事曆</a></td></tr>
+          <tr><td>&nbsp;‧<a href="ManageFollowList.asp">追蹤標案管理</a></td></tr>
+          <tr><td>&nbsp;‧<a href="CaseCollectionList.asp">案件收藏清單</a></td></tr>
+          <tr><td>&nbsp;‧<a href="MessageList.asp">訊息紀錄列表</a></td></tr>
+          <tr><td>&nbsp;‧<a href="ManageCloseCaseIndex.ASP">合約保證金管理</a></td></tr>
+          <tr><td>&nbsp;‧<a href="CCCompanyStatistics.ASP">決標案件統計分析</a></td></tr>
+          <tr><td>&nbsp;‧<a href="ShowEInvoice.ASP">電子發票查詢</a></td></tr>
+          <tr><td>&nbsp;‧<a href="Msgedit.ASP">簡訊及Line通知服務</a></td></tr>
+          <tr><td>&nbsp;‧<a href="ModMemPWD.ASP">修改會員密碼</a></td></tr>
+          <tr><td>&nbsp;‧<a href="JoinMemberStep1.asp">免費會員申請</a></td></tr>
+          <tr><td>&nbsp;‧<a href="MemberAgreement.asp">會員服務條款</a></td></tr>
+          <tr><td>&nbsp;‧<a href="MemberPrivacy.asp">隱私權條款</a></td></tr>
+          <tr><td>&nbsp;‧<a href="PointsMainPage.asp">紅利點數查詢</a> / <a href="PointExchange.asp">兌換</a></td></tr>
+          <tr><td>&nbsp;‧<a href="Welcome.ASP">會員歡迎信</a></td></tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr><td width="100%">&nbsp;加值服務</td></tr>
+          <tr><td>&nbsp;‧<a href="payment.asp">付費加值服務</a></td></tr>
+          <tr><td>&nbsp;‧<a href="trial.asp">試用加值服務</a></td></tr>                    
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="5" align="center">
+            </td>
+          </tr>
+          <tr><td width="100%">&nbsp;Ｑ＆Ａ</td></tr>
+          <tr><td width="100%">&nbsp;‧<a href="Invfaq.asp">電子發票實施要點</a></td></tr>
+          <tr><td width="100%">&nbsp;‧<a href="faq.asp">常見問答集</a></td></tr>
+          <tr><td width="100%">&nbsp;‧<a href="NewBidder.asp">標案:新手上路</a></td></tr>
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          <tr>
+            <td>
+            <table border="0" align="center">
+            <tr>
+             <td width="100%" align="center">iOS APP</td>
+              <tr>           
+               <td align="center"><img src="image/iOSAPP.jpg" width="80px" height="80px"></td></tr>
+              </tr>
+            </tr>
+            <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="147" height="4" align="center">
+            </td>
+            </tr>
+   --         <tr>
+             <td width="100%" align="center">Android APP</td>
+              <tr>           
+               <td align="center"><img src="image/AndroidAPP.jpg" width="80px" height="80px"></td>
+              </tr>
+             </tr>
+            <tr> 
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="147" height="4" align="center">
+            </td>
+            </tr> 
+             <tr>
+             <td width="100%" align="center">Line 線上客服</td>
+              <tr>           
+               <td align="center"><img src='https://qr-official.line.me/L/3G_OJEMWP0.png' width="80px" height="80px"></td>
+              </tr>
+              <tr>           
+               <td align="center">ID:@taiwanbuying</td>
+              </tr>
+            </tr>
+            <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="147" height="4" align="center">
+            </td>
+          </tr>
+           </table>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              &nbsp;‧<a href="about.asp">關於本網</a>
+            </td>
+          </tr> 
+          <tr>
+            <td width="100%">
+              <img border="0" src="image/hr01.gif" width="148" height="4" align="center">
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              <p align="center"> 2026/12/20</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+              <p align="center">　</p>
+            </td>
+          </tr>
+          </center>
+        </table>
+      </div>
+    </td>
+  </tr>
+  </center>
+</table>
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<style type="text/css">
+	a:visited {color:#551a8b;}
+	#memberInfo {
+		position:absolute;
+		padding: 1px;
+		z-index:90;
+		display:block;			
+		background:#FFe0b3;
+		line-height:2px;
+		border-radius:12px;
+		transition:all 1s;
+		text-align:left;
+		font-size: 20px;
+		font-weight:bold;
+		box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16), 0 2px 10px 0 rgba(0,0,0,0.12);
+	}
+	#memberInfo td {
+		padding-top: 8px;
+		font-weight:bold;
+		font-size: 14px;
+		text-align:left;
+	}
+	/* 1.5: member icon pinned to the right end of the 會員專區 line (does not wrap onto the next row) */
+	td:has(> #memberZone) { position:relative; }
+	#InfoZone { position:absolute !important; top:2px; right:8px; width:18px !important; height:16px; margin:0 !important; }
+	/* 1.5: computer - the opened box is only as wide as its text, all lines left-aligned in the same style */
+	@media screen and (min-width: 993px) {
+		#memberInfo.is-expanded { width:max-content !important; max-width:calc(100vw - 200px); height:auto !important; padding:2px 6px 8px 10px !important; }
+		#memberInfo.is-expanded #mInfo table { width:auto; }
+		#memberInfo.is-expanded #mInfo td { text-align:left !important; white-space:nowrap; padding-right:12px; } #memberInfo.is-expanded #mInfo td { line-height:1.7; padding-top:4px; } #memberInfo.is-expanded #mInfo td:empty { display:none; }
+	}
+	#LastLogin { font-size:14px !important; text-align:left !important; }
+	#memberInfo .mi-br { display:none; }
+	.inlineblock{
+		display:inline-block;
+		margin-top:0px;
+	}
+
+/* --- 針對小螢幕 (RWD) 的強制修正 --- */
+	@media screen and (max-width: 992px) {
+		
+		/* 【新增這段】：限制在未展開前 (沒有 .is-expanded 時) 的小圖示尺寸與位置 */
+		#memberInfo:not(.is-expanded) {
+			width: 18px !important; 
+			height: 18px !important;
+			margin-left: 0px !important;
+		}
+
+		/* 2026/11/18: phone - the opened box is a tidy card in the middle of the screen:
+		   one text size (15px) for every line, 13px grey for the last-login line, thin lines between rows */
+		#memberInfo.is-expanded {
+			position: fixed !important;
+			top: 50% !important;
+			left: 50% !important;
+			transform: translate(-50%, -50%) !important;
+			width: 92vw !important;
+			max-width: 380px !important;
+			height: auto !important;
+			min-height: 0 !important;
+			max-height: 70vh !important;
+			overflow-y: auto !important;
+			box-sizing: border-box !important;
+			z-index: 9999 !important;
+			padding: 6px 16px !important;
+			margin: 0 !important;
+			line-height: normal !important;
+			background: #FFF8E6 !important;
+			border: 1px solid #F2D58A;
+			border-radius: 10px;
+			box-shadow: 0 10px 30px rgba(60,40,0,.30);
+			font-weight: normal;
+		}
+		#memberInfo.is-expanded #mInfo { display: block; }
+		#memberInfo.is-expanded table {
+			width: 100% !important;
+			border-collapse: collapse;
+		}
+		#memberInfo.is-expanded td {
+			white-space: normal !important;
+			word-break: break-word !important;
+			text-align: left !important;
+			font-size: 15px !important;
+			font-weight: normal !important;
+			line-height: 1.6 !important;
+			color: #333;
+			padding: 9px 0 !important;
+			border-top: 1px solid #f3e6c4;
+		}
+		#memberInfo.is-expanded tr:first-child td { border-top: 0; }
+		#memberInfo.is-expanded td:empty { display: none; } #memberInfo .mi-br { display: inline !important; }
+		#memberInfo.is-expanded td b, #memberInfo.is-expanded td font { font-size: 15px !important; font-weight: bold; }
+		#memberInfo.is-expanded td a { font-size: 15px !important; color: #e08a00 !important; font-weight: bold; text-decoration: none; }
+		#memberInfo.is-expanded #LastLogin { font-size: 13px !important; color: #8a7a50; }
+	}
+</style>
+
+<script type="text/javascript">
+	// 將變數拉到全域
+	var rName;
+	var hasMsg = false;
+	var div_open = false;
+	var is_auto = false; // 新增：用來保護首頁剛載入的 2 秒自動展示期
+
+	$(document).ready(function () {	
+		infoDtl();
+		
+		// 調整menu區塊大小
+		$("#memberZone").width("84%");
+		// 搬移動到該區塊之後
+		$("#InfoZone").insertAfter("#memberZone");
+		
+		//************************
+		//*****只要首頁時彈出*****
+		//************************
+		var getUrl = $(location).attr("href");
+		var currentUrlNo = getUrl.split("/").length - 1;
+		
+		if ((getUrl.split("/")[currentUrlNo].trim() == 'default.asp') || (getUrl.split("/")[currentUrlNo].trim() == "")) {
+			
+			is_auto = true;  // 開啟保護期：告訴系統現在是開場動畫
+			div_open = true; // 狀態同步：確實展開了
+			optionOpen();
+			
+			setTimeout(function () {
+				is_auto = false; // 2秒後解除保護期
+				
+				// 如果這 2 秒內使用者沒有把它關掉，時間到就自動收合
+				if (div_open) {
+					div_open = false;
+					optionClose();
+				}
+			}, 2000);
+		}
+
+		// ==========================================
+		// 點擊事件
+		// ==========================================
+		$("#InfoZone").on('click', function(e) {
+			e.stopPropagation(); 
+			if (div_open) {
+				div_open = false;
+				optionClose();
+			} else {
+				div_open = true;
+				optionOpen();
+			}
+		});
+
+		// 點擊展開的內容區域時，不要觸發自動關閉
+		$("#mInfo").on('click', function(e) {
+			e.stopPropagation(); 
+		});
+
+		// 點擊網頁其他空白處時，自動收合
+		$(document).on('click', function() {
+			if (div_open) {
+				div_open = false;
+				optionClose();
+			}
+		});
+	});
+
+	/* 滑鼠滾動就關閉 */
+	$(window).scroll(function(){
+		// 新增 !is_auto 條件：只有在「非開場動畫期間」，才允許因畫面滾動而關閉
+		if (div_open && !is_auto) {
+			div_open = false;
+			optionClose();
+		}
+	});
+
+	function infoDtl() {
+		hasMsg = false;
+		getMembInfo();
+		getMembPoint();
+		getMembMsg();
+	}
+
+	function optionOpen() {
+		// 1.5: on phones move the box to <body> while it is open - inside the scrolling side menu
+		//      iPhone Safari clips it to the menu width
+		var mi = document.getElementById('memberInfo');
+		if (mi && window.matchMedia('(max-width: 992px)').matches && mi.parentNode !== document.body) {
+			window.tbnMiHome = mi.parentNode;
+			document.body.appendChild(mi);
+		}
+		$("#memberInfo").addClass("is-expanded"); 
+		$("#memberInfo").width('700');
+		if (hasMsg) {
+			$("#memberInfo").height('100px');
+		} else {
+			$("#memberInfo").height('70px');
+		}
+		$("#infoPic").hide("fast");
+		setTimeout(function () {
+			$("#mInfo").show('fast');
+		}, 300);
+	}
+ 	
+	function optionClose() {
+		$("#memberInfo").removeClass("is-expanded"); 
+		$("#infoPic").show("normal");
+		$("#memberInfo").width('12px');
+		$("#memberInfo").height('12px');
+		$("#mInfo").hide('slow');
+		var mi = document.getElementById('memberInfo');
+		if (mi && window.tbnMiHome) { window.tbnMiHome.appendChild(mi); window.tbnMiHome = null; }   // 1.5: back next to the icon
+	}
+
+	function getMembInfo() {
+		$.ajax({   
+			type: "Get",
+			async: false, 
+			url: "GetMembInfo.asp",   
+			data: {'func':'GetInfo'},
+			success: function(data) {   
+				var arr_dt = data.split("｜");	
+				$("#exPire").append(arr_dt[2]);
+				rName = arr_dt[1];
+				$("#LastLogin").append("最近登入："+ arr_dt[3]);
+			}
+		})
+	}
+
+	function getMembPoint() {
+		$.ajax({   
+			type: "Get",
+			async: false,		
+			url: "GetMembInfo.asp",   
+			data: {'func':'getPoints'},
+			success: function(data) {   
+				var arr_dt = data.split("｜");	
+				$("#MembPoint").append(arr_dt[1]);
+			}
+		})
+	}
+
+	function getMembMsg() {
+		$.ajax({   
+			type: "Get",
+			async: false,   
+			url: "GetMembInfo.asp",   
+			data: {'func':'ShowMessageAlert'},
+			success: function(data) {   
+				var arr_dt = data.split("｜");
+				if((arr_dt.length > 1) && (arr_dt[1].toString().trim().length > 0)){
+					hasMsg = true;
+					$("#msgAlert").append('會員訊息：' + arr_dt[1]);
+				} else {
+					$("#msgAlert").hide();
+				};
+			}
+		})
+	}
+</script>
+
+  
+        </center>
+      </td>
+      <td class="tbn-menu-gap"><img src=/image/bb.gif width=20 border=0></td>
+      <td width="100%" valign="top">
+
+
+<link rel='icon' href='images/tbnicon.ico' type='image/x-icon'/>
+<meta property="fb:app_id" content="868670769858437"/>
+<meta property="fb:admins" content="100002953345891" />
+<meta property="og:description" content="國家教育研究院2024年公開招標案件列表"/>
+<meta property="og:image" content="https://www.taiwanbuying.com.tw/images/tb07.jpg"/>
+<meta property="og:site_name" content="台灣採購公報網"/>
+<meta property="og:title" content="國家教育研究院2024年招標案件列表"/>
+<meta property="og:type" content="article"/>
+<meta property="article:author" content="https://www.taiwanbuying.com.tw" />
+<meta property="article:publisher" content="https://www.taiwanbuying.com.tw" />
+<meta property="og:locale" content="zh_TW" />
+<meta name="description" content="國家教育研究院2024年公開招標案件列表" />
+<meta name="author" content="台灣採購公報網" />
+<meta name="copyright" content="台灣採購公報網" />
+<meta name="application-name" content="台灣採購公報網" />
+<meta name="keywords" content="國家教育研究院,2024,招標,決標,公開招標,統計,決標金額" />
+<title>國家教育研究院2024年招標案件列表</title>
+
+<!-- Load Facebook SDK for JavaScript -->
+<script type="text/javascript" src="FBsdk.js"></script>
+
+<br><table style='height:28px;width:555px;border-collapse:collapse;border:0px solid black'><tr><td style='text-align:left;vertical-align:middle;color:White;background:url("image/title15.gif")'><b>&nbsp;單位別年度招標決標統計表</b></td></tr></table>
+<div>
+    <table style="width:550px;margin-top:10px;margin-bottom:10px">
+        <tr>
+            <td style="width:90%;"><b><a href=ShowOrgStat.asp?orgid=22703>國家教育研究院</a></b> 2024年(民國113年) 公開招標案件列表 :</td>
+            <td><div style='vertical-align:middle' class='fb-share-button' data-href='https://www.taiwanbuying.com.tw:443/ShowOrgYearClose.ASP?OrgID=22703&Y=2024' data-layout='button_count'></div></td>
+        </tr>
+    </table>
+    <table class='listTable'><tr class='head'><td>案件名稱</td><td style='width:20%'>決標金額</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4729806')>中部辦公室遊覽車租賃服務</a></td><td class='alignR'>NT$730,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4731974')>中部辦公室水電設備操作維護保養</a></td><td class='alignR'>NT$1,237,956.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4732713')>三峽總院區113年度膳食委外經營</a></td><td class='alignR'>NT$4,363,320.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4732743')>中部辦公室環境清潔委外維護</a></td><td class='alignR'>NT$1,279,346.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4734823')>113年三峽總院區綠地草坪及庭園景觀修剪維護</a></td><td class='alignR'>NT$4,824,703.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4735781')>113年期刊美編、排版及校對委外服務</a></td><td class='alignR'>NT$970,200.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4740365')>113年愛學網網站功能維護營運管理案</a></td><td class='alignR'>NT$1,297,546.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4742985')>113年臺北院區辦公大樓洗地(毯)、上蠟、研磨、晶化 暨消毒及病媒防治</a></td><td class='alignR'>NT$703,758.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4743181')>人權教育課程研發與教學資源平臺建置計畫之Podcast節目手語翻譯影片製作委託專業服務案</a></td><td class='alignR'>NT$403,958.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4747637')>中文圖書</a></td><td class='alignR'>NT$1,000,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4754514')>113年推動兒少性教育調查資料蒐集作業勞務委外</a></td><td class='alignR'>NT$320,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4756809')>三峽總院區暨中部辦公室113年度空調設備維護保養</a></td><td class='alignR'>NT$1,292,160.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4759842')>臺北院區空調、機電監控系統更新</a></td><td class='alignR'>NT$1,268,988.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4764608')>三峽總院區良師園房間及交誼廳地板更新</a></td><td class='alignR'>NT$458,705.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4765742')>113年「臺灣學生英語力世代追蹤評量計畫」系統維運服務暨功能調校及擴增模組採購案</a></td><td class='alignR'>NT$3,649,522.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4770460')>「Walking Library電子雜誌」及「FUNDAY線上語言教育平臺」使用權採購案</a></td><td class='alignR'>NT$260,836.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4770469')>「iThenticate論文原創性比對系統」網路版1年期使用授權採購案</a></td><td class='alignR'>NT$516,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4770495')>中部辦公室113年度膳食委外服務</a></td><td class='alignR'>NT$3,949,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4771169')>113年三峽總院區臨時發電機租用</a></td><td class='alignR'>NT$943,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4771811')>國語辭典編輯專業服務委外承攬採購案</a></td><td class='alignR'>NT$8,380,052.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4772945')>113年三峽總院區地(壁)磚及地板修繕(開口契約)</a></td><td class='alignR'>NT$677,750.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4772951')>三峽總院區113年消防安全設備改善</a></td><td class='alignR'>NT$772,335.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4772962')>113年文薈堂西側道路污水下水道搶修繞道(S3-0人孔至S3人孔段)暨其他工程</a></td><td class='alignR'>NT$1,432,611.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4774774')>113年臺灣學生成就長期追蹤評量計畫施測系統維運採購案</a></td><td class='alignR'>NT$672,236.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4778054')>113年行政整合系統功能增修</a></td><td class='alignR'>NT$910,487.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4778254')>113年度行政整合系統維運採購案</a></td><td class='alignR'>NT$1,279,786.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4780869')>113年無線網路汰換及優化採購案</a></td><td class='alignR'>NT$10,950,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4781601')>研習暨活動系統維護管理採購案</a></td><td class='alignR'>NT$575,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4782589')>「全國中小學題庫網」113年度維護暨資通安全機制調整委外服務案</a></td><td class='alignR'>NT$174,358.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4782697')>113年愛學網網站系統功能擴充及優化案</a></td><td class='alignR'>NT$676,472.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4782889')>113年中英文全球資訊網功能增修採購案</a></td><td class='alignR'>NT$1,885,716.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4787722')>113年臺灣學生成就長期追蹤評量計畫「正式調查試務作業」採購案</a></td><td class='alignR'>NT$532,547.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4788586')>113年度全院通用性及研究性軟體</a></td><td class='alignR'>NT$463,250.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4791625')>113年資訊安全管理制度輔導驗證採購案</a></td><td class='alignR'>NT$2,900,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4793012')>113年傳習苑1F及仰喬樓3F性別友善廁所設置統包工程委託專案管理技術服務</a></td><td class='alignR'>NT$207,804.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4793393')>113年圖書與光碟美編、排版、校對及印製委外服務</a></td><td class='alignR'>NT$2,525,326.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4794045')>臺北院區北面外牆九樓以上填縫膠更新工程</a></td><td class='alignR'>NT$1,443,192.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4794649')>113年臺灣數位世代青少年的成長歷程追蹤研究「家庭及手足問卷試務作業」</a></td><td class='alignR'>NT$473,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4794693')>113年「臺灣學生英語力世代追蹤評量計畫」施測用耳機/麥克風</a></td><td class='alignR'>NT$378,840.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4794699')>113年三峽總院區0403震災搶修工程</a></td><td class='alignR'>NT$416,928.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4794742')>臺北院區11樓大禮堂雷射高階工程投影機更新</a></td><td class='alignR'>NT$335,844.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4795466')>三峽總院區中央空調主機及附屬設備改善委託規劃設計及監造技術服務</a></td><td class='alignR'>NT$1,094,931.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4798595')>電視台華語口語節目語音檔暨文字檔資料</a></td><td class='alignR'>NT$1,050,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4801390')>113年「臺灣學生英語力世代追蹤評量計畫」正式調查獎勵品「漁夫帽」</a></td><td class='alignR'>NT$253,825.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4806430')>臨時人員進用及管理系統維護委外服務</a></td><td class='alignR'>NT$364,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4808275')>臺北院區移動式視訊設備1式</a></td><td class='alignR'>NT$265,125.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4814355')>113年愛學網名人講堂影片製作、優質媒體徵集及線上影展案</a></td><td class='alignR'>NT$4,500,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4815016')>愛學網113年教育推廣活動勞務委外案</a></td><td class='alignR'>NT$2,960,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4819003')>HyLib自動化系統維護及館藏查詢系統使用權</a></td><td class='alignR'>NT$1,226,857.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4819011')>教育制度及政策研究中心113年資通安全管理制度（ISMS）委外輔導服務專案</a></td><td class='alignR'>NT$865,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4820663')>傳習苑教室桌椅汰舊換新</a></td><td class='alignR'>NT$1,000,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4828287')>三峽總院區遊覽車交通接駁服務</a></td><td class='alignR'>NT$2,086,711.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4832090')>三峽總院區蒸汽鍋爐及熱水系統委託操作維護保養</a></td><td class='alignR'>NT$1,371,156.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4834864')>《建置臺灣英語力語料庫與共同參考架構暨教材編輯輔助系統計畫》採購英語書面語語料</a></td><td class='alignR'>NT$200,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4837030')>113年伺服器、網路交換器等資訊設備</a></td><td class='alignR'>NT$8,990,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4840352')>三峽總院區被服洗滌</a></td><td class='alignR'>NT$477,317.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4842814')>113年傳習苑1F及仰喬樓3F性別友善廁所設置統包工程</a></td><td class='alignR'>NT$7,053,900.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4846096')>三峽總院區良師園宿舍管理及清潔委託勞務服務</a></td><td class='alignR'>NT$2,135,100.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4856651')>三峽總院區113年污水處理廠委外操作維護</a></td><td class='alignR'>NT$477,700.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4857109')>三峽總院區中央空調主機及附屬設備改善</a></td><td class='alignR'>NT$15,590,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4857320')>113年傳習苑1F及仰喬樓3F性別友善廁所設置統包工程委託監造技術服務</a></td><td class='alignR'>NT$236,500.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4858186')>113年臺灣學生成就長期追蹤評量計畫施測用耳機及耳機收納盒</a></td><td class='alignR'>NT$488,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4859584')>臺灣台客語新詞、專有名詞及學術名詞查詢系統建置</a></td><td class='alignR'>NT$1,152,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4863303')>113年數位世代下臺灣學生成就長期追蹤評量「數位試題製作」</a></td><td class='alignR'>NT$730,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4870397')>國有公用財產系統線上傳輸與功能增修</a></td><td class='alignR'>NT$485,657.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4870408')>公文線上簽核系統維護暨功能擴充服務</a></td><td class='alignR'>NT$1,132,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4871400')>臺中院區空調改善</a></td><td class='alignR'>NT$3,144,300.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4872632')>真平企業有限公司閩南語教科書PDF檔資料採購案</a></td><td class='alignR'>NT$486,411.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4873780')>三峽總院區單身宿舍電梯控制系統更新</a></td><td class='alignR'>NT$345,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4873921')>文薈堂廚房組合式冷藏冷凍庫汰舊換新</a></td><td class='alignR'>NT$610,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4873937')>113年高階筆記型電腦</a></td><td class='alignR'>NT$261,772.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4876109')>公文及檔案管理系統驗證委託服務</a></td><td class='alignR'>NT$380,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4878930')>三峽總院區小客車交通接駁服務</a></td><td class='alignR'>NT$1,434,814.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4882358')>教育部《成語典》臺灣學術網路正式版三版系統維護</a></td><td class='alignR'>NT$241,107.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4883772')>「113學年度國立高中學校連任、轉任暨新任校長研習」場地、餐飲及住宿</a></td><td class='alignR'>NT$370,260.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4884406')>教室報到刷卡設備</a></td><td class='alignR'>NT$462,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4887817')>資源探索服務系統使用權</a></td><td class='alignR'>NT$524,051.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4892064')>113年三峽總院區提升環境美感規劃設計委託技術服務</a></td><td class='alignR'>NT$2,270,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4901431')>113年三峽總院區電梯緊急求救雙向音訊對講機安裝</a></td><td class='alignR'>NT$562,863.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4901443')>臺中院區綠地草坪及庭園景觀修剪維護</a></td><td class='alignR'>NT$1,165,913.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4901897')>三峽總院區中央空調冰水水泵汰換</a></td><td class='alignR'>NT$3,045,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4909573')>114年圖書館營運勞務承攬</a></td><td class='alignR'>NT$3,550,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4911456')>三峽總院區火警受信總機汰換及火警系統回路重整</a></td><td class='alignR'>NT$438,127.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4913200')>臺中院區遊覽車租賃服務</a></td><td class='alignR'>NT$730,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4913891')>臺中院區小客車租賃服務</a></td><td class='alignR'>NT$428,576.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4913892')>臺北院區4樓室內裝修委託規劃設計及監造技術服務</a></td><td class='alignR'>NT$413,027.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4919308')>臺中院區被服洗滌</a></td><td class='alignR'>NT$603,225.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4919312')>「HyRead台灣全文資料庫」及「ERICdata-高等教育知識庫」1年期使用權</a></td><td class='alignR'>NT$169,456.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4919384')>114年資訊人力委外</a></td><td class='alignR'>NT$1,399,758.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4919889')>三峽總院區環境清潔維護勞務承攬</a></td><td class='alignR'>NT$2,493,847.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4921938')>臺灣華語文能力基準（TBCL）第六與第七級詞條內容資料</a></td><td class='alignR'>NT$1,099,950.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4926326')>美感旅曆設計製作</a></td><td class='alignR'>NT$574,359.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4927782')>AI課綱學習內容表現對齊分析先導系統建構</a></td><td class='alignR'>NT$750,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4927837')>愛學網系統向上集中作業委外服務案</a></td><td class='alignR'>NT$209,569.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4928349')>臺中院區114年度膳食委外服務</a></td><td class='alignR'>NT$3,949,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4930809')>臺北院區4樓室內裝修工程</a></td><td class='alignR'>NT$3,240,780.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4931399')>國家教育研究院電子報網站作業系統升級暨無障礙標章憑證申請委外服務</a></td><td class='alignR'>NT$304,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4931557')>教室桌椅汰舊換新</a></td><td class='alignR'>NT$1,028,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4933816')>「國家教育研究院學術期刊網站」系統建置</a></td><td class='alignR'>NT$2,330,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4937022')>114年全院資訊設備維運服務</a></td><td class='alignR'>NT$2,800,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4938127')>JSTOR電子期刊資料庫1年期使用權</a></td><td class='alignR'>NT$200,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4938268')>三峽總院區員工停車場高壓連鎖磚改善工程</a></td><td class='alignR'>NT$1,349,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4938270')>秘書室文書業務委外勞務承攬</a></td><td class='alignR'>NT$1,227,716.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4939248')>114-115年期刊美編、排版及校對委外服務</a></td><td class='alignR'>NT$1,869,459.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4940085')>臺中院區水電設備操作維護保養</a></td><td class='alignR'>NT$1,250,819.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4940909')>檔案清查補正暨數位化委外作業</a></td><td class='alignR'>NT$2,749,325.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4941821')>三峽總院區三部電梯維護保養</a></td><td class='alignR'>NT$511,200.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4942351')>114年網路電話系統設備維護及電信服務</a></td><td class='alignR'>NT$1,710,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4943133')>臺北院區114年度空調、機電設備維護保養</a></td><td class='alignR'>NT$1,519,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4943563')>臺中院區研習講義印刷裝訂</a></td><td class='alignR'>NT$294,600.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4944222')>臺中院區環境清潔委外維護</a></td><td class='alignR'>NT$1,282,338.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4948296')>114年圖書與光碟美編、排版、校對及印製委外服務</a></td><td class='alignR'>NT$2,500,324.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4949583')>三峽總院區114年度1月份膳食供應</a></td><td class='alignR'>NT$400,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4949661')>三峽總院區研習講義印刷裝訂</a></td><td class='alignR'>NT$428,740.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4949694')>中英文全球資訊網114年委外維護</a></td><td class='alignR'>NT$595,927.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=4969419')>114年臺北院區辦公大樓環境清潔服務委外</a></td><td class='alignR'>NT$3,150,000.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=5025259')>114年臺北院區郵件收發委外</a></td><td class='alignR'>NT$289,187.00</td></tr><tr><td><a href=javascript:openWin('ShowCCDetail.ASP?RecNo=5038768')>114年度教科用書審定資訊網維護</a></td><td class='alignR'>NT$198,986.00</td></tr><tr class='foot'><td class='alignR'>共118件</td><td class='alignR'>NT$187,060,097.00</td></tr></table>
+    <br /><br />
+    <p>* 本統計表所顯示之資訊以本公司所收集到的資料統計為主, 所有數據僅供參考用, 不足以代表該單位所有案件及確切數據.<br />
+    * 本統計表所列之數據可能有重覆、遺漏或數字錯誤等, 如需引用時, 請自行查證其正確性.<br />
+    * 本統計表版權屬本網站所有, 如有任何需要引用本表之數據, 請註明資料來源即可 : '台灣採購公報網 http://www.TaiwanBuying.com.tw' </p>
+</div>
+
+        </td>
+    </tr>
+  </table>
+</div>
+   <table border="0" width="98%" cellspacing="0" cellpadding="0">
+   <tr><td><br></td></tr>
+     <tr>
+       <td width="100%" background="image/hr03.gif"><img border="0" src="image/bb.gif" width="4" height="5"></td>
+     </tr>
+     <tr>
+       <td width="100%" align=center><font size=1>Copyright &copy; 1996-2026 All Rights Reserved UCS Inc. <br><br></td>
+     </tr>
+   </table>
+</body>
+</html>

@@ -1,0 +1,406 @@
+                                             Proceedings of the 13th Conference on Language Resources and Evaluation (LREC 2022), pages 1003–1008
+                                                                                                                         Marseille, 20-25 June 2022
+                                                                  © European Language Resources Association (ELRA), licensed under CC-BY-NC-4.0
+
+
+
+
+                       The Norwegian Parliamentary Speech Corpus
+                                          Per Erik Solberg, Pablo Ortiz
+                                     National Library of Norway, Telenor Research
+                                                     Oslo, Norway
+                                     per.solberg@nb.no, pablo.ortiz@telenor.com
+
+                                                          Abstract
+The Norwegian Parliamentary Speech Corpus (NPSC) is a speech dataset with recordings of meetings from Stortinget, the
+Norwegian parliament. It is the first, publicly available dataset containing unscripted, Norwegian speech designed for training
+of automatic speech recognition (ASR) systems. The recordings are manually transcribed and annotated with language
+codes and speakers, and there are detailed metadata about the speakers. The transcriptions exist in both normalized and
+non-normalized form, and non-standardized words are explicitly marked and annotated with standardized equivalents. To test
+the usefulness of this dataset, we have compared an ASR system trained on the NPSC with a baseline system trained on only
+manuscript-read speech. These systems were tested on an independent dataset containing spontaneous, dialectal speech. The
+NPSC-trained system performed significantly better, with a 22.9% relative improvement in word error rate (WER). Moreover,
+training on the NPSC is shown to have a “democratizing” effect in terms of dialects, as improvements are generally larger for
+dialects with higher WER from the baseline system.
+
+Keywords: Corpus, Less-Resourced Languages, Speech Recognition, Speech Resource, Validation of LRs
+
+
+                  1.    Introduction                              diverse, which makes ASR particularly challenging.
+The Norwegian Parliamentary Speech Corpus (NPSC)                  Firstly, Norwegian has many dialects, which differ lex-
+is an open dataset intended for acoustic modelling of             ically, grammatically and phonologically. There is no
+Norwegian unscripted speech (The National Library of              spoken standard of Norwegian, and speakers use di-
+Norway, 2021). It is developed and distributed by the             alects even in official settings (Røyneland, 2009). It
+Language Bank at the National Library of Norway. The              is likely that many speakers also use their dialect, or
+dataset consists of about 140 hours1 of recordings of             would prefer to use it, when speaking with speech as-
+meetings at Stortinget, the Norwegian parliament, in              sistants, smart-home devices, dictation software and
+2017 and 2018 with orthographic transcriptions in Nor-            other kinds of technology with a voice user interface.
+wegian Bokmål and Norwegian Nynorsk, the two offi-               High quality datasets for acoustic modelling of Norwe-
+cial written standards of the Norwegian language. The             gian therefore require speech data in different dialects,
+dataset is public domain (CC0), and there are, conse-             and should include transcriptions in both written stan-
+quently, no restrictions on its use.                              dards.
+While there exist some open, datasets with manuscript-
+read speech for Norwegian Bokmål, there are few, un-             Secondly, as mentioned, there are two official writ-
+scripted datasets suited for acoustic modelling of Nor-           ten standards of Norwegian, with somewhat different
+wegian. There is a lack of available speech data of both          inflection, vocabulary and spelling. Neither written
+kinds for Norwegian Nynorsk. The NPSC is intended                 standard corresponds exactly to any specific dialect.
+to fill this gap.                                                 Bokmål is, however, more similar to the dialects in ur-
+In the remainder of this section, we show why a dataset           ban areas, in particular in the south-eastern parts of the
+like the NPSC is needed and list some existing datasets           country, while Nynorsk is closer to dialects on the west
+for Norwegian ASR. In section 2, we explain what the              coast and in rural areas in other parts of the country.
+NPSC dataset contains. Section 3 lays out how the                 Norwegians tend to use one or the other standard con-
+NPSC was developed. Section 4 reports on an ASR                   sistently when writing, and ASR systems should also
+experiment where we have used the NPSC for training               transcribe consistently in one or the other standard.
+and testing. Finally, section 5 raises some points for
+discussion and suggests some avenues for further de-              Finally, the Bokmål and Nynorsk standards allow for a
+velopment, and section 6 concludes the paper.                     lot of options: many words have multiple alternative
+                                                                  spellings or inflectional variants, which usually cor-
+1.1.   Why Norwegian ASR is challenging                           respond to dialectal variation in the spoken language.
+Norwegian is the native language of most of Norway’s              When testing an ASR system, the predicted transcrip-
+5.3 million inhabitants. Even though the linguistic               tion and the gold-standard transcriptions may contain
+community is relatively small, the language is quite              different variants of the same word, e.g. vet and veit,
+                                                                  ‘know’. This will be counted as an error, but will not
+   1                                                              render the transcription less intelligible or be perceived
+     Including breaks. The speech amounts to about 126
+hours.                                                            as a grave error by users.
+
+                                                            1003
+1.2.   Existing Datasets for Norwegian ASR                                2.    The Content of the NPSC
+The Language Bank at the National Library of Nor-               2.1.    The Audio Files
+way is the largest provider of open-source datasets
+                                                                The NPSC consists of recordings of entire days of par-
+for Norwegian speech technology. There are several
+                                                                liamentary debates from 2017 and 2018, 41 in total.4
+speech datasets in the Language Bank. The largest
+                                                                The length of these recordings varies from less than an
+is the ASR dataset made by the defunct firm Nordisk
+                                                                hour to 6 hours and 10 minutes. In addition to the audio
+språkteknologi (NST) at the turn of the millennium
+                                                                files of the entire meetings, there are also segmented
+(Nordisk språkteknologi, 2020). This dataset consists
+                                                                audio files for each sentence in the corpus. The audio
+of 540 hours of recordings of close to 1000 informants
+                                                                files are in the wav format with two channels, a sam-
+reading from manuscripts. The manuscripts contain
+                                                                pling rate of 48 kHz, and a bit depth of 16 bits.5
+mostly sentences, but also sequences of numbers and
+repeated words. The corpus also includes a written ver-         2.2.    The Transcriptions
+sion of the manuscript sentences and metadata about             The audio files are transcribed sentence by sentence.
+the speakers (age, gender, region of birth and region of        Each sentence is annotated with a manually specified
+youth). While the NST dataset is well suited for funda-         start and end time, as well as the name and identifier of
+mental ASR of Norwegian, it has some limitations. Be-           the speaker, and is transcribed in Norwegian Bokmål
+ing a manuscript-read dataset, it only contains planned         or Norwegian Nynorsk. Every speaker in the corpus is
+speech, and consequently provides less evidence of              transcribed consistently in one written standard (unless
+hesitations, interruptions and other speech phenomena           the speaker is quoting something in the other standard).
+which are common in unscripted speech. Since the                We have not chosen the written standard on an inde-
+speakers read sentences in Bokmål, the dataset does not        pendent basis, but follow the official proceedings from
+contain, or contains to a very limited degree, dialec-          Stortinget, which, in turn, use the written standard each
+tal phenomena which deviate from the Bokmål norm.              speaker prefers. This gives a percentage of Norwegian
+ASR systems typically perform less well when ap-                Nynorsk of about 13%.
+plied to a dialect they have not been exposed to dur-           The transcriptions exist in different versions intended
+ing training (Elfeky et al., 2016). To train a general          for different purposes. For acoustic modelling, the
+purpose ASR system which handles dialects well, it              sentence-segmented, non-normalized version is the
+would be advantageous to supplement this dataset with           most suitable. Here, numbers, dates and years are
+transcribed recordings of unscripted speech of speak-           written with letters instead of digits, and abbrevia-
+ers from various parts of the country. Also, there are          tions are not used. There is a corresponding, word-
+no Nynorsk transcriptions in the dataset.                       tokenized version, where each word contains meta-
+Prior to the publication of the NPSC, the Language              data about whether or not it is standardized. If the
+Bank distributed one dataset with spontaneous speech:           word is not standardized, an equivalent, standardized
+Module 3 of the NB Tale dataset (Lingit, 2015). This            word is given in a separate field. This information
+module contains transcribed recordings of 365 speak-            may be used, e.g., for developing tools which correct
+ers, native and non-native, speaking for 2 minutes              non-standard language in ASR transcriptions. In addi-
+on a subject of their choice. The recordings of the             tion, there are also normalized sentence-tokenized and
+229 speakers with Norwegian as their native language            word-tokenized versions created by means of normal-
+amounts to 6.4 hours after removing pauses between              ization grammars, as well as a version where Bokmål
+sentences. While this dataset is rather small, it is valu-      transcriptions are translated into Nynorsk and Nynorsk
+able for testing the performance of ASR systems on              transcriptions into Bokmål using the open-source trans-
+dialects, as the speakers are divided into fine-grained         lation system Apertium (Forcada et al., 2011).
+dialect groups.2                                                A list of the speakers is also included with the NPSC
+Finally, the University of Oslo has made many of their          with metadata about their name, gender, date of birth,
+dialect corpora available for download.3 These corpora          place of birth, region of birth, electoral district, dialect,
+are not developed with speech technology in mind, and           written standard and Wikidata URI.
+to our knowledge, they have not yet been used for ASR           Table 1 lists some corpus statistics.
+development and testing. They could, however, be an
+interesting source of data.
+The aim of the NPSC project was to supplement the
+existing resources with a unscripted dataset for training
+and testing ASR systems.
+   2
+     The datasets mentioned here, as well as smaller speech
+                                                                   4
+datasets for speech synthesis and dictation, are found in the         If the debate lasts for more than 6 hours, the recording in
+repository of the Language Bank: https://www.nb.                the NPSC is cut at about 6 hours and 10 minutes.
+                                                                    5
+no/sprakbanken/en/resource-catalogue/?_                               Note, however, that the audio files are extracted from
+type=speech&_origin=language-bank                               Stortinget video files, which are compressed. We have not
+   3
+     http://tekstlab.uio.no/LIA/filer/                          been able to obtain uncompressed audio files.
+
+                                                            1004
+                   Bokmål      Nynorsk       Total         web-based transcription tool. After transcription, an-
+ Duration                                                   other transcriber reviewed the transcription. This re-
+                   -            -             140.3h
+ pauses incl.                                               view step was put in place to correct typos in the tran-
+ Duration                                                   scriptions, but also to ensure that all transcribers fol-
+                   110.5h       15.7h         126.2h
+ pauses excl.                                               lowed the guidelines in a consistent manner.
+ Word count        1.054M       144K          1.198M        There were 8 transcribers in the project, who were
+ Sentences         56.2K        8.3K          64.5K         all trained linguists or philologists. The transcription
+ Language                                                   guidelines were written by the core team of transcribers
+                   87.2%        12.8%         100%
+ distribution                                               during the first phase of the project (Huus et al., 2021).
+ Gender            F: 39.2%     F: 32.6%      F: 38.3%      The guidelines set up detailed procedures for handling
+ distribution      M: 60.8%     M: 67.4%      M: 61.7%      dialect words and other non-standard words. Whenever
+                                                            transcribers encountered such words, they wrote both
+                Table 1: Corpus statistics.                 the dialect word and a standardized equivalent, which
+                                                            can be found in the word-tokenized version of the tran-
+                                                            scriptions. They also maintained word lists of such in-
+             3.        Making the NPSC                      stances so that non-standard words were transcribed as
+                                                            consistently as possible.
+3.1.   Choice of Texts
+There are several advantages to using Stortinget data       3.3.      Postprocessing and Dialect Annotation
+for an open speech dataset for acoustic modelling.
+Firstly, the data are public domain, and can, therefore,    When all the meetings were transcribed, the transcripts
+be reshared without restrictions, unlike, e.g., broadcast   were run through a correction script that corrected com-
+audio, where copyright and privacy concerns makes re-       mon errors. Furthermore, they were processed with
+sharing challenging. Secondly, the speakers are public      normalization grammars that produced the normalized
+figures, and we have access to detailed metadata about      version of the transcriptions, as well as a machine trans-
+them from public sources. Thirdly, there are official       lation pipeline that produced the translated version.
+proceedings of the Stortinget meetings. These are not       We used the speaker names, added by the transcribers,
+verbatim transcriptions, but they render what is said in    to run queries with the Wikidata SPARQL endpoint7
+the meetings quite faithfully. They can, therefore, be      and extracted metadata about the speakers. A lin-
+used in the preprocessing of the transcriptions (see be-    guist on the team listened to the longest sentence of
+low). Finally, the representatives come from all over       each speaker and determined which region (East, West,
+the country and tend to use their dialect, so there is a    South, Trøndelag, North or unknown) their dialect
+good dialect distribution.                                  came from. This dialect classification is quite coarse-
+The Stortinget data have some disadvantages too.            grained. However, if users couple it with the metadata
+Some of what is said in the meetings is read from a         about place of birth, it is possible to make more fine-
+manuscript, so the corpus does not consist entirely of      grained assumptions, at least when the dialect region
+unplanned speech. Furthermore, parliamentary meet-          and the region of birth match.
+ings have a particular style and vocabulary which may
+differ from other domains. We have attempted to com-        3.4.      Data Splits
+pensate for this, at least to some degree, by working
+with the Stortinget stenographers to identify meetings      The dataset is split into a training, evaluation and test
+with a high amount of unplanned speech and varied vo-       set. We did not make a random selection of sentences
+cabulary.                                                   for each split, as is often done. Instead, entire meet-
+                                                            ings were selected for each split. The motivation for
+3.2.   Preprocessing and Transcription                      splitting the data in this way was to make it possi-
+Prior to manual transcription of a Stortinget meeting,      ble to train and test systems that use context beyond
+the audio file was run through Google Cloud Speech-         the sentence, such as (Ortiz and Burud, 2021), and to
+To-Text.6 A Python script compared the ASR tran-            minimize the overlap of topics, speakers and vocabu-
+scription with the official proceedings from Stortinget     lary across the splits, such that testing is more realis-
+and replaced words from the transcription with words        tic. We made an effort to get a similar distribution of
+at the same location in the proceedings with a short edit   Bokmål and Nynorsk and male and female speakers in
+distance from the ASR word. This improved the auto-         each split, and we also checked that each dialect region
+matic transcription noticeably. It also added Nynorsk       was reasonably represented across the splits. We tried
+words at appropriate places, despite the fact that the      to stay as close to a 80-10-10 percent split as possible.
+Google ASR only produces Bokmål. Transcribers then         There are 51278, 6838 and 6344 sentences in the train-
+corrected the automatic transcriptions in a tailor-made,    ing, evaluation and test splits respectively.
+
+  6
+    https://cloud.google.com/
+                                                                7
+speech-to-text                                                      https://query.wikidata.org/
+
+                                                         1005
+           4.    Evaluating the Dataset                         4.3.    Experiments and Results
+In this section we perform a set of ASR experiments             We test different combinations of the acoustic and lan-
+with two main purposes:                                         guage models described above. For that we use three
+                                                                different datasets: the test split of NPSC data, the full
+   • Benchmark Norwegian ASR models on “clean”                  Module 3 of NB Tale divided in sentences, and a ver-
+     data such as NST, and on more realistic data such          sion of the NST test split which only contains long,
+     as NPSC. With it we want to emphasize the need             fully grammatical sentences, denoted by NST’.
+     for more data of the same kind as NPSC.                    We remark that the objective is not to optimize the ab-
+                                                                solute performance on NB Tale. In that case, one would
+   • Measure the relative improvement of ASR models
+                                                                fine-tune the AM on a NB Tale training set, build spe-
+     after adding NPSC data when testing on sponta-
+                                                                cific LMs, and use more elaborated methods that in-
+     neous, dialectal speech such as that in NB Tale.
+                                                                clude speech context (Ortiz and Burud, 2021), as the
+In the following subsections we describe our ASR sys-           ASR models discussed here consider every utterance
+tem and the models used in the experiments. Then                independently of the context.
+we present the results obtained for different models,           For each experiment, we optimize the weights of lan-
+datasets and dialects.                                          guage model and word count terms on the evaluation
+                                                                split using Optuna (Akiba et al., 2019). We then use
+4.1.   Baseline ASR System                                      those parameters during test with a beam size of 512 to
+Our baseline ASR system is based on Deepspeech 2                calculate the average word error rate (WER) per utter-
+(Amodei et al., 2015), where the acoustic model (AM)            ance, which gives the results reported in Table 2.
+is combined with an n-gram language model (LM) dur-
+ing decoding. All the LMs described below are trained              Name  AM       LM      NST’ NPSC NB
+using the implementation of Kneser-Ney smoothed n-                  M1  NST      LMbase    2.9  40.6 48.4
+gram estimation from (Heafield et al., 2013)8 . We refer            M2 NPSCNST LMNST+NPSC   -   15.9 39.6
+the reader to (Ortiz and Burud, 2021, Section II) for a             M3 NPSCNST   LMbase     -   17.8 37.3
+detailed description of the architecture and code base              M4 NPSCNST  LMNPSC      -   17.1 41.5
+for the baseline model.
+We train the primary AM with a refined9 version of              Table 2: WER(%) obtained with different combina-
+NST data consisting of 394.5 hours, where 300h are              tions of models on our test sets NST’, NPSC and Mod-
+used as the training dataset. For the LM we use a 5-            ule 3 of NB Tale (NB).
+gram model trained with approximately 13 million sen-
+tences from a non-public corpus gathered by NST con-            Our results show that, while our primary model M1 is
+sisting of newspaper text, denoted by LMbase .10                suited for clean data (NST’), performance on more re-
+                                                                alistic datasets is severely damaged. By fine-tuning the
+4.2.   Models with NPSC Data                                    primary AM with NPSC data (M3 ), performance on
+We build an acoustic model including NPSC data by               NB Tale is improved by an absolute 11.1% in WER,
+fine-tuning the primary AM pre-trained with NST data            or a relative 22.9%. As expected, performance during
+described above. That is, we take the primary AM as             testing on NPSC is greatly boosted when fine-tuning
+a starting point and train it only on NPSC data. We             the primary AM on the same kind of data. Moreover,
+denote this acoustic model by NPSCNST .                         as argued above, further improvements on NPSC are
+As for the language models, in addition to LMbase , we          observed when applying smaller but more specialized
+also built a 3-gram model with NPSC training data,              LMs specific to NPSC data as in models M2 and M4 .
+LMNPSC , and another 3-gram model with NPSC train-              Last, for the first three tests on NB Tale11 , we evaluate
+ing data and the transcripts of the NST data used for the       performance on each of the 12 dialect groups featured
+acoustic model, LMNST+NPSC . We use those to bench-             in the dataset (Lingit, 2015), as shown in Table 3.
+mark performance on NPSC test data. Still, our main             The results in Table 3 show that after fine-tuning the
+objective is to test how the NPSC data aids when tran-          acoustic model with NPSC data (M2 , M3 ), perfor-
+scribing spontaneous, dialectal speech from an inde-            mance improves substantially across all dialect groups,
+pendent dataset, namely Module 3 of NB Tale.                    both when the language model is specific (M2 ) and
+                                                                when it is left unchanged (M3 ). Moreover, the relative
+   8                                                            improvement is generally larger for the dialects with
+      https://github.com/kpu/kenlm
+   9
+      We removed utterances with less than three words and      higher WER under the primary model without NPSC
+those containing only three repetitions of the same word,       data (M1 ). This means that the NPSC data has a “de-
+since those are more appropriate for dictation.                 mocratizing” effect in terms of dialects. Another way
+   10
+      We thank August Moum and Skjalg Winnerdal for pro-
+                                                                   11
+viding access to this model. It was trained with a version of       For the sake of simplicity, we do not test M4 on the se-
+the newspaper corpus curated at the Norwegian University of     parate dialect groups, as the results will be qualitatively the
+Science and Technology (NTNU) during the SVoG project in        same as those from M2 , only with slightly worse performance
+collaboration with other institutions.                          due to the smaller language model.
+
+                                                            1006
+ Dialect area              Nutt    M1      M2      M3        transcription quality fully disagrees with WER. Softer
+ Agder                     367    44.9     36.2    33.4      measures using word embeddings (Le et al., 2016) can
+ Brønnøysund               440    52.6     42.2    40.0      alleviate this discrepancy. However, a model trained
+ Finnmark                  314    42.9     36.1    34.2      on mixed transcriptions and less penalized for mixing
+ Møre og Romsdal           409    52.5     41.2    39.1      equivalent forms would produce a higher mixture of
+ Nordland                  311    49.1     39.7    38.0      these. We think this topic deserves further investiga-
+ Oslo                      394    39.0     33.9    31.3      tion as well.
+ Rogaland-Bergen           382    48.5     41.8    39.0      Last, we note that fillers and hesitations are present and
+ Rogaland-Hordaland        392    50.2     44.1    41.6      explicitly marked in NPSC. These events do not appear
+ Sogn og Fjordane          396    55.0     43.1    41.0      in other datasets with manuscript-read speech, which
+ Troms                     374    47.1     38.0    36.3      makes NPSC a useful resource for the study of such
+ Trøndelag                 383    55.8     42.9    41.4      acoustic events more typical of spontaneous speech.
+ Østlandet                 420    42.3     35.1    32.6
+ Weighted average          382    48.4     39.6    37.3                           6.   Conclusion
+ Standard deviation        38.1   5.28     3.54    3.67      In this paper we have presented the NPSC, an open
+ Rel. st. dev. (%)         9.97   10.89    8.94    9.81      speech dataset intended to improve ASR for Norwegian
+                                                             spontaneous speech and dialects. In our experiments,
+Table 3: WER(%) per dialect area in Module 3 of NB
+                                                             the NPSC-trained system performed significantly bet-
+Tale for the three combinations of models tested on
+                                                             ter than the baseline when tested on Module 3 of NB
+these data, see Table 2. The number of utterances per
+                                                             Tale, with a relative improvement of 22.9%. More-
+dialect area, Nutt , is used for the weighted average, and
+                                                             over, training on the NPSC has a beneficial effect on the
+the relative standard deviation is simply the standard
+                                                             recognition of dialects. There was not only a substan-
+deviation normalized by the average.
+                                                             tial improvement across all dialects compared to the
+                                                             baseline, but also the improvements were larger for di-
+to see this is by analyzing the relative standard devia-     alects with higher WER in the baseline results, i.e. the
+tion of the WER across dialect groups. While the varia-      relative difference across dialect groups was reduced.
+tion across dialects with M1 (10.89%) is larger than ex-     The NPSC is an important contribution to the Norwe-
+pected given the variation in sample sizes Nutt (9.97%),     gian ASR community, as it provides excellent training
+models with NPSC data reduce this variation by a rela-       material with notable variability in spoken and written
+tive 17.94% and 9.92%, respectively for M2 and M3 .          Norwegian. As such, it enables further research, de-
+                                                             velopment and application of ASR not only for Nor-
+                   5.   Discussion                           wegian, but also for many other languages affected
+                                                             by the phenomena we discussed here. Nevertheless,
+The NPSC models in the experiments reported above
+                                                             more open data of this kind would be beneficial to keep
+are trained on a mix of Bokmål and Nynorsk transcrip-
+                                                             bringing the applicability of low-resource ASR closer
+tions and hence produce a mix of the two written stan-
+                                                             to realistic situations.
+dards. With this setup, a proportion of Nynorsk of
+about 13% is reasonable, as it is about the same as it
+                                                                             7.   Acknowledgements
+is used in the population at large (Statistics Norway,
+2020). In other words, the models reflect the actual us-     We are grateful for useful discussions with Torbjørn
+age in the population. However, a system that produces       Svendsen and Knut Kvale. Thanks also to Andrea
+mixed transcriptions is not desirable in many real-life      Myklebust Huus, Håvard Østli, Marie Røsok and all the
+use-cases, where a transcription system is expected to       others who contributed to the NPSC project. This work
+produce one or the other written standard consistently.      has been partially supported by the Research Council of
+In both the NPSC and NB Tale, non-standard forms of          Norway through the IKTPLUSS grant for the SCRIBE
+words are explicitly marked, and an alternative, stan-       project12 (KSP21PD).
+dardized form is given. In the experiments reported
+here, transcriptions with non-standard vocabulary are                   8.   Bibliographical References
+used in the training and test data, and the standard-        Akiba, T., Sano, S., Yanase, T., Ohta, T., and Koyama,
+ized equivalents have been ignored. Consequently, the          M. (2019). Optuna: A next-generation hyperpa-
+system produces non-standard words. However, since             rameter optimization framework. In Proceedings of
+the NPSC provides extensive metadata on non-standard           the 25th ACM SIGKDD International Conference on
+forms, it is a valuable and useful resource for investi-       Knowledge Discovery & Data Mining, pages 2623–
+gating the mixture of spoken and written forms in ASR.         2631. Association for Computing Machinery.
+A different, but related issue is the treatment of stan-     Amodei, D., Anubhai, R., Battenberg, E., Case, C.,
+dardized variants of the same word during testing. The         Casper, J., Catanzaro, B., Chen, J., Chrzanowski,
+WER metric qualifies such equivalent written forms of          M., Coates, A., Diamos, G., Elsen, E., Engel, J. H.,
+the same word as a full error, e.g. WER(vet, veit) = 1
+                                                                 12
+(cf. section 1.1). In cases like this, human perception of            https://scribe-project.github.io/
+
+                                                          1007
+  Fan, L., Fougner, C., Han, T., Hannun, A. Y.,
+  Jun, B., LeGresley, P., Lin, L., Narang, S., Ng,
+  A. Y., Ozair, S., Prenger, R., Raiman, J., Satheesh,
+  S., Seetapun, D., Sengupta, S., Wang, Y., Wang,
+  Z., Wang, C., Xiao, B., Yogatama, D., Zhan, J.,
+  and Zhu, Z. (2015). Deep Speech 2: End-to-
+  End Speech Recognition in English and Mandarin.
+  CoRR, abs/1512.02595.
+Elfeky, M., Bastani, M., Velez, X., Moreno, P., and
+  Waters, A. (2016). Towards acoustic model unifica-
+  tion across dialects. In 2016 IEEE Spoken Language
+  Technology Workshop (SLT), pages 624–628.
+Forcada, M. L., Ginestı́-Rosell, M., Nordfalk, J.,
+  O’Regan, J., Ortiz-Rojas, S., Pérez-Ortiz, J. A.,
+  Sánchez-Martı́nez, F., Ramı́rez-Sánchez, G., and Ty-
+  ers, F. M. (2011). Apertium: a free/open-source
+  platform for rule-based machine translation. Ma-
+  chine translation, 25(2):127–144.
+Heafield, K., Pouzyrevsky, I., Clark, J. H., and Koehn,
+  P. (2013). Scalable Modified Kneser-Ney Language
+  Model Estimation. In Proceedings of the 51st An-
+  nual Meeting of the Association for Computational
+  Linguistics, pages 690–696. Association for Compu-
+  tational Linguistics.
+Huus, A. M., Østli, H., and Solberg, P. E. (2021).
+  Retningslinjer for transkripsjon av stortingsforhan-
+  lingene. Technical report, National Library of Nor-
+  way, Oslo.
+Le, N.-T., Servan, C., Lecouteux, B., and Besacier, L.
+  (2016). Better Evaluation of ASR in Speech Trans-
+  lation Context Using Word Embeddings. In INTER-
+  SPEECH.
+Lingit. (2015). Oversikt over innlesere i NB tale.
+  Technical report, National Library of Norway, Oslo.
+Ortiz, P. and Burud, S. (2021). BERT Attends the Con-
+  versation: Improving Low-Resource Conversational
+  ASR. CoRR, abs/2110.02267.
+Røyneland, U. (2009). Dialects in Norway: cathing up
+  with the rest of Europe? International Journal of the
+  Sociology of Language, 196-197:7–30.
+Statistics Norway. (2020). Table 03743: Pupils in pri-
+  mary and lower secondary school, by official form
+  of Norwegian (C) 2002 - 2020. https://www.
+  ssb.no/en/statbank/table/03743. Ac-
+  cessed: 2021-12-15.
+
+    9.    Language Resource References
+Lingit. (2015). NB Tale – Speech Database for Norwe-
+  gian. The Language Bank: oai:nb.no:sbr-31.
+Nordisk språkteknologi. (2020). NST Norwegian ASR
+  Database (16 kHz) – Reorganized. The Language
+  Bank: oai:nb.no:sbr-54.
+The National Library of Norway. (2021). Norwegian
+  Parliamentary Speech Corpus. The Language Bank:
+  oai:nb.no:sbr-58.
+
+
+
+
+                                                       1008
+

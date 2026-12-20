@@ -1,0 +1,323 @@
+                                                  Proceedings of the 12th Conference on Language Resources and Evaluation (LREC 2020), pages 3463–3467
+                                                                                                                             Marseille, 11–16 May 2020
+                                                                           c European Language Resources Association (ELRA), licensed under CC-BY-NC
+
+
+
+
+ Samrómur: Crowd-sourcing Data Collection for Icelandic Speech Recognition
+
+                  David Erik Mollberg, Ólafur Helgi Jónsson, Sunneva Þorsteinsdóttir,
+                   Steinþór Steingrímsson, Eydís Huld Magnúsdóttir, Jón Guðnason
+                                                     Reykjavik University
+                                                 Menntavegi 1, 102 Reykjavik
+                                  {de14, olafurhj, sunnevath, steinthor18, eydishm, jg}@ru.is
+                                                              Abstract
+This contribution describes an ongoing project of speech data collection, using the web application Samrómur which is built upon
+Common Voice, Mozilla Foundation’s web platform for open-source voice collection. The goal of the project is to build a large-scale
+speech corpus for Automatic Speech Recognition (ASR) for Icelandic. Upon completion, Samrómur will be the largest open speech
+corpus for Icelandic collected from the public domain. We discuss the methods used for the crowd-sourcing effort and show the
+importance of marketing and good media coverage when launching a crowd-sourcing campaign. Preliminary results exceed our
+expectations, and in one month we collected data that we had estimated would take three months to obtain. Furthermore, our
+initial dataset of around 45 thousand utterances has good demographic coverage, is gender-balanced and with proper age distribution.
+We also report on the task of validating the recordings, which we have not promoted, but have had numerous hours invested by volunteers.
+
+Keywords: Speech corpora, Icelandic, Crowd-sourcing
+
+
+                    1.    Introduction                                that goal one month into the effort. This work has two main
+We describe a work in progress aimed at collecting speech             contributions. It shows that a carefully structured and well-
+data employing crowd-sourcing. The work started in mid-               publicized crowd-sourcing campaign can obtain great re-
+2019 and a crowd-sourcing platform was launched in fall               sults. Furthermore, it gives us a large dataset for training
+the same year. It has been very well received and by the              speech recognition models that will continue to grow while
+end of the first month we had surpassed the data collection           the crowd-sourcing website remains up and running.
+goals set for the first three months of the project.
+                                                                         2.    Previous Speech Corpora in Icelandic
+Rapid development in recent years in voice-controlled con-
+sumer products has made the apparent stagnation of such               Previously, two efforts have been made to collect Icelandic
+solutions for Icelandic all the more noticeable.                      data for speech recognition from the general public. The
+This project started out as an effort to translate the Com-           first was the Hjal project, which launched in 2003. The goal
+mon Voice platform1 to Icelandic, in collaboration with De-           of Hjal was to collect sufficient material to train a speaker-
+loitte Iceland, a private company. The effort soon got in-            independent isolated word recognition system. Record-
+corporated into a larger program, a new national program              ings were collected by recruiting volunteers to call a cer-
+for language technology (LT), a five-year national LT pro-            tain phone number and repeat words or phrases. Almost
+gram launched in October (Nikulásdóttir et al., 2020). It             3,000 people participated, resulting in over 90,000 audio
+is funded by the government, managed by Almannarómur,                 files, which were then transcribed (Rögnvaldsson, 2004).
+an NGO, and executed by a consortium of universities, re-             The second effort was instigated by Google, when the com-
+search institutes and private enterprise. From the start all          pany decided to add Icelandic to its list of languages with
+facets of this crowd-sourcing effort to collect speech data           speech recognition support. In cooperation with Reykja-
+have been collaborative, which has been a vital part of its           vik University and the Icelandic Centre for Language Tech-
+success so far.                                                       nology, the Almannarómur data collection project was
+A report (Nikulásdóttir et al., 2017), written at the prepa-          launched (Guðnason et al., 2012). Data was collected by
+ration stage for the national LT program, describes neces-            asking people to donate their voice by reading prompts
+sary actions and requirements for building a well working             into Android G1 phones. They were asked to read for as
+LT infrastructure in Iceland and sets out goals for various           long as they could, up to a maximum of 30 minutes and/or
+core projects of the program. One of these core projects              350 utterances. This data was subsequently manually in-
+concerns building better speech recognition systems. To               spected by evaluators listening to all the segments, resulting
+this end, goals are set for collecting speech data for train-         in a speech corpus totaling in 136 hours of correctly tran-
+ing. The goals proposed in the report include collecting              scribed speech segments (Steingrímsson et al., 2017). An-
+200,000 utterances from adult speakers, 200,000 utterances            other speech corpus available in Icelandic, albeit built using
+from youth speakers and 100,000 utterances from individ-              other methods, is the Althingi Parliamentary Speech Cor-
+uals with Icelandic as their second language. For the first           pus (Helgadóttir et al., 2017). In the Icelandic parliament,
+milestone of our project, set three months after the launch           Althingi, all performed speeches are transcribed manually
+of the collection effort, we set out to collect 30,000 utter-         and published as text on Althingi’s web page. While work-
+ances of adult speakers. By utilizing a crowd-sourcing ef-            ing on building an automatic speech recognition system
+fort and a well thought-out marketing scheme, we achieved             specifically for the uses of Althingi, a speech corpus suit-
+                                                                      able for the training the parliamentary Automatic Speech
+   1
+       https://voice.mozilla.org/en                                   Recognition (ASR) system was build. Text and audio data
+
+                                                                 3463
+Figure 1: The layout for the recording process with Samrómur. The first image show where users are prompted to participate
+by donating their voice, the second image shows the card where participants are asked to input demographic information
+and the third image shows where participants are prompted to read out-loud a sentence from the script.
+
+
+of manually transcribed speeches were processed to build          In Table 1 the languages with the most data collected are
+an aligned, segmented corpus. This resulted in a corpus of        listed. These are much bigger speech communities than
+542 hours of speech.                                              Iceland. However, our initial results indicate we might well
+All these three corpora are distributed under an open CC          reach that list.
+BY 4.0 license on CLARIN2 .
+                                                                                  4.   Collection Settings
+          3.   Speech Collection Platforms                        To meet the data requirements needed to build ASR so-
+A few open-source platforms for building ASR corpora              lutions, crowd-sourcing can be an ideal method. It al-
+have been published, such as the one introduced by Hughes         lows for easy collection of vast amounts of voice record-
+et al. (2010). More mobile collection platforms such as           ings from numerous different speakers. It may also have
+Eyra (Guðnason et al., 2017; Petursson et al., 2016), aimed       its drawbacks, however, a common one being the over-
+at enabling under-resourced languages to collect ASR data,        representation of young individuals, as indicated by our ini-
+and Woefzela (De Vries et al., 2011), aimed for collections       tial collection, seen in Figure 4, and (Leemann et al., 2018).
+in the developing world, have also been reported. These
+platforms are built for collections on mobile phones with         4.1.      The Platform
+a laborious commitment needed from collectors. Some so-           The initiative as introduced in Iceland was given the name
+lutions have introduced apps that require installations by        Samrómur. It is built upon The Mozilla Common Voice
+the participants (Leemann et al., 2018) which is a step that      project, which is an open-source platform for crowd-
+might repell participants to commit to a crowd-sourcing           sourcing the recording of speech utterances. Using an open,
+collection.                                                       ready-made tool that has been tried and tested is both cost-
+As stated on the official web site, the Common Voice data         efficient and helps us avoid possible design pitfalls that
+collection initiative by Mozilla was set up with the aim          might hamper use and thus result in fewer voice samples
+to teach machines how real people speak. The Common               collected. When implementing our collection platform, we
+Voice platform can be accessed on most browsers on desk-          made some adaptations to Common Voice, most notably by
+top, through mobile with some browsers and through an             simplifying the interface; we also ask users for their demo-
+app for unsupported browsers. It includes quality control         graphic information more decisively. Layout examples are
+through a validation task performed by the participants.          shown in Figure 1. We initially direct all users to reading
+This makes true crowd-sourcing possible and easily acces-         prompts for recording, instead of having equal emphasis
+sible without time-consuming manual collections and en-           on recording and validation. This may result in a lag in
+sures quality control of the data.                                validation, but as seen in Figure 2, it has turned out that
+                                                                  a considerable amount of validation has been finished. Ex-
+                 Total      No. of        Gender                  tensive work was done to obtain full platform compatibility,
+   Language      hours     speakers    Male Female                a greater emphasis was put on collecting demographic in-
+    English      1,087      39,577     47%    11%                 formation from participants and the recording format was
+    German        350        5,007     68%    10%                 changed from MP3 to WAV. The code for Samrómur is
+    French        184        3,005     70%     9%                 available on GitHub3 .
+                                                                  An unknown factor in the process was the traffic due to
+Table 1: The three languages with the most collected utter-
+                                                                  simultaneous recordings during peak hours, such as right
+ances using the Common Voice initiative.
+                                                                  after the launch. Therefore, the website is hosted on Euro-
+The Common Voice initiative publishes information on the          pean AWS EC2 instances that are optimized for scalability
+status of collections for the languages using the platform.       and the data is stored on AWS S3.
+                                                                      3
+   2
+       https://clarin.is/                                                 https://github.com/aime-island/raddvefur
+
+
+                                                               3464
+A considerable amount of work went into making the con-
+sent form for participants, in order to make sure the col-
+lection was in line with the General Data Protection Reg-
+ulation (GDPR). All individuals under the age of 18 are
+required to have consent from a guardian to participate for
+GDPR compliance (European Commission, 2018).
+4.2.     Using Samrómur
+When participants enter the Samrómur website, as seen in
+the first image in Figure 1, they can choose to speak and
+record utterances or listen to and verify utterances recorded         Figure 2: The cumulative count of votes and utterances.
+by other participants. When participants choose to record             Each utterance can have more than one vote as it needs two
+an utterance into Samrómur for the first time, they are asked         positive votes to be considered valid and two negative votes
+to provide optional demographic information: gender, age              to be considered invalid.
+and their native language. Then they are prompted to read
+five random sentences from the script, one at a time. They
+                                                                      tained roughly a hundred thousand sentences, but is to be
+can review and re-record any or all of the sentences, stop
+                                                                      expanded as needed. Each sentence is only read once.
+the recording process at any time or report a sentence. Af-
+                                                                      Allowed characters in the script were limited to the Ice-
+ter completing five sentences, participants are optionally
+                                                                      landic alphabet, and a few symbols, numbers and abbrevi-
+asked to review the recordings. Finally, they are prompted
+                                                                      ations were expanded as best possible. In the collection,
+to give their consent to the terms of the project before sub-
+                                                                      the minimum length for a sentence is three words and the
+mitting. Upon finishing, they are prompted to optionally
+                                                                      maximum fourteen words. Random samples from the script
+record more utterances. The validation procedure is very
+                                                                      were reviewed but each of the prompts shown to users was
+similar; participants get five utterances at a time to listen to
+                                                                      not manually verified. The code for the text preprocessing
+and have to verify that the utterance is valid by pressing a
+                                                                      is available on GitHub5 .
+thumbs-up button, or a thumbs-down button if the recording
+is invalid. Short instructions of what makes a good record-
+                                                                      4.5.    Launch
+ing appear with every recording.
+                                                                      Samrómur launched at an event that contained short lec-
+4.3.     Validation                                                   tures on the status in Icelandic LT and upcoming projects.
+For an utterance to be considered valid, two separate par-            A number of high-profile individuals were asked to for-
+ticipants have to listen to the recording and verify that it          mally open the platform by recording the first sentences
+matches the given sentence. Likewise, if two separate par-            in the data collection. Amongst them were the President
+ticipants mark the sentence as unfit, it will be marked as            of Iceland and the Minister of Education, Science and Cul-
+invalid. All recordings, also the invalid ones, are stored and        ture. This generated a substantial amount of media cover-
+marked appropriately.                                                 age and contributed to creating a positive connection be-
+                                                                      tween the public and the data collection effort. A month
+4.4.     Script and Text Processing                                   later, another publicity launch was performed on Icelandic
+While there are two large text corpora available for Ice-             Language Day, when literary writers were asked to read
+landic, published under permissive licenses, the MIM cor-             into Samrómur while on a live broadcast.
+pus (Helgadóttir et al., 2012) and the Icelandic Gigaword
+Corpus (Steingrímsson et al., 2018), it is not straightfor-                                 5.   Results
+ward to adapt them for use in this kind of data collection.
+The prompts have to be grammatically correct and they                 We present the results of the data collection for the first
+cannot be overly complicated, to ensure they will not be              phase, spanning the period from launch on October 16,
+problematic for the readers. As the two corpora mentioned             2019 to November 22, 2019. During this period, two pub-
+above are composed of a variety of texts, choosing a ran-             licity events and some smaller pushes were instigated to
+dom sample from them would often result in prompts that               boost participation.
+are not appropriate for our purposes. For this reason, and
+                                                                      5.1.    First collection period
+to try to please and entertain our users in order to retain
+them, we gathered sentences from sources we deemed in-                Good publicity is an essential part of a successful crowd-
+teresting, the Icelandic Web of Science4 , the Icelandic part         sourcing collection. Figure 3 gives an example of this as
+of Wikipedia and a variety of novels that were freely do-             the impact of the first launch obviously gave great results
+nated by the writers. Furthermore, we generated a collec-             for the first day but diminishes dramatically and is down
+tion of sentences, by inserting Icelandic names, to a list of         to a few utterances per day after the third day. Evidently,
+common queries, both to a call center that answers ques-              the launch was still present in the minds of people, since
+tions about telephone numbers and what kind of service                one tweet was all it took to boost the collection noticeably
+is provided by various companies, and to a generic chat-              in the first days of November. The third publicity push,
+bot that crawls news texts for answers. The corpus con-
+                                                                          5
+                                                                         https://github.com/aime-island/
+   4
+       https://www.visindavefur.is/                                   text-extractor
+
+
+                                                                   3465
+              Figure 3: The count of utterances recorded each day from first launch until November 22, 2019.
+
+
+during Icelandic Language Day, gives a further peak in the           compared to the Samrómur collection, which may lead to
+data collection.                                                     the conclusion that females are more reluctant to give their
+The overall results for the first period of collections are          demographic information. Nevertheless, given these num-
+listed in Table 2. All aspects of the collection exceeded            bers, almost all of the 42% not providing information on
+our highest expectations. The number of contributed utter-           gender in the English collection would need to be female
+ances, validated recordings and number of participants give          to match our numbers. The number of contributions per
+us great hope for the continuation of the project. The table
+shows that the participants preferred the task of validation
+to that of donating speech (note that for each validated utter-
+ance, two validations are required). That is perhaps under-
+standable since the task of listening and judging recordings
+from other participants is much less effort than speaking
+out loud. This however suits our purposes well, since we
+need more validations than recorded utterances.
+As for the results of the validations, 53% of the recordings
+have been validated, out of those, 87.45% have been ap-
+proved by two validators and 12.55% have been rejected by
+two validators. From the rejected it still remains a possibil-
+ity to go over the pile to receive an even higher acceptance
+of utterances.                                                       Figure 4: Age groups and gender of all participants in the
+                                                                     collection
+          Speech                          Validation
+   Utterances    45,667              Validated       24,326          person is largely one or two rounds of five recordings, i.e.
+  Total hours       71              Total hours        40            93% of participants contribute 10 or fewer sentences to the
+    Speakers      5,718              Validators       3,917          collection. As the data we collect indicates the number of
+ Av. pr. speaker   7.98           Av. pr. validator   14.7           devices used for recording rather than the number of users,
+                                                                     the individuals behind this percentage might be even fewer
+Table 2: Collection results from the speech collection on            than the number in Table 3.
+the left and validation of speech recordings on the right.
+                                                                                      Utterances      Speakers
+                                                                                      5 or fewer       4,908
+5.2.   Participant Demographics                                                         6 to 10         411
+                                                                                       11 to 15         136
+It is optional for users to provide demographic information
+                                                                                       16 to 20          76
+when participating in the project. Nonetheless, in the first
+                                                                                       21 to 25          40
+phase of the project, 96% of participants have given their
+                                                                                       26 to 30          33
+demographic information.
+                                                                                       31 to 40          29
+Figure 4 gives insight into the demographics, as repre-                               41 or more         85
+sented by the the information provided by users. The bal-
+ance of male and female participants has been close to even          Table 3: Number of utterances read by participants in in-
+from the start of the effort. This is very different from the        crements of five for the period from the first launch October
+collections for other languages reported in the Common               16, 2019 until November 22, 2019. The average donation
+Voice project, where all of them show much less partici-             per speaker is roughly eight utterances.
+pation from females as opposed to males. For example, in
+the English collection, the ratio of participants confirming
+they are male is 47%, whereas only 11% of participants                                   6.   Availability
+confirm they are female, see Table 1. At the same time,              There are, however, a number of participants that have con-
+the reporting of demographic information is much lower               tributed vast amounts of utterances. Eighty-one users have
+
+                                                                  3466
+recorded 41 utterances or more. Out of these, the high-             European Commission. (2018). General data protection
+est score from one individual is 1,242 utterances, with 670           regulation (GDPR) – official legal text. Web page.
+utterances for the second place and 563 for the third. Hope-          https://gdpr-info.eu/.
+fully more participants will be willing to imitate the effort       Guðnason, J., Kjartansson, O., Jóhannsson, J., Carstens-
+of these superusers in the next stages of the collection.             dóttir, E., Vilhjálmsson, H. H., Loftsson, H., Helgadóttir,
+The speech corpus is published on the Icelandic LT web-               S., Jóhannsdóttir, K. M., and Rögnvaldsson, E. (2012).
+site Málföng under a permissive license (CC BY 4.0). The              Almannarómur: An Open Icelandic Speech Corpus. In
+recordings are made available for download as recorded, in            Proceedings of the Third International Workshop on Spo-
+16-bit, 48kHz WAV-format, accompanied by relevant meta-               ken Language Technologies for Under-Resourced Lan-
+data: hash key that connects the recording to the speaker,            guages, SLTU 2012, Cape Town, South Africa.
+duration of the recording, age, gender and native language          Guðnason, J., Pétursson, M., Kjaran, R., Klüpfel, S., and
+of speaker if available, prompt text and the type of record-          Nikulásdóttir, A. B. (2017). Building ASR Corpora Us-
+ing (validated, invalidated, graveyard). They will also be            ing Eyra. In Proceedings of Interspeech 2017, Stock-
+uploaded to a CLARIN repository and integrated into the               holm, Sweden.
+CLARIN Virtual Language Observatory6 .                              Helgadóttir, I. R., Kjaran, R., Nikulásdóttir, A. B., and Guð-
+The first version of the corpus will be released in March of          nason, J. (2017). Building an ASR Corpus Using Al-
+2020 and then periodically while the collection effort is on-         thingi’s Parliamentary Speeches. In Proceedings of In-
+going. Version numbers will constitute of year and month              terspeech 2017, Stockholm, Sweden.
+of release.                                                         Helgadóttir, S., Svavarsdóttir, A., Rögnvaldsson, E., Bjar-
+                                                                      nadóttir, K., and Loftsson, H. (2012). The Tagged Ice-
+        7.     Conclusion and further work                            landic Corpus (MÍM). In Proceedings of the Workshop
+The Icelandic LT program is split into multiple milestones            on Language Technology for Normalisation of Less-
+and the first one has been reached ahead of schedule, so              Resourced Languages — SaLTMiL 8 – AfLaT, Istanbul,
+preliminary work for the next milestones has begun. For               Turkey.
+the data collected so far we are particularly pleased with          Hughes, T., Nakajima, K., Ha, L., Vasu, A., Moreno, P., and
+the gender balance amongst participants. But presumably               LeBeau, M. (2010). Building Transcribed Speech Cor-
+we get disproportionately many samples from young adults,             pora Quickly and Cheaply for Many Languages. In Pro-
+which may be because the engagement with devices used                 ceedings of Interspeech 2010, Makuhari, Chiba, Japan.
+for the collection is less prominent amongst older people.          Leemann, A., Kolly, M.-J., and Britain, D. (2018). The
+For this first phase of the collection reported here, partici-        English Dialects App: The creation of a crowdsourced
+pation is limited to individuals over the age of 18. In the           dialect corpus. Ampersand, 5:1–17.
+following stages a collection aimed at minors under the age         Nikulásdóttir, A. B., Guðnason, J., and Steingrímsson, S.
+of 18 will be initiated in collaboration with primary and             (2017). Language Technology for Icelandic 2018-2022:
+comprehensive schools, where the plan is to have students             Project Plan. Mennta og menningarmálaráðuneytið,
+participate, e.g. during Icelandic language classes. Spe-             Reykjavík, Iceland.
+cial efforts will be made to reach underrepresented groups,         Nikulásdóttir, A. B., Guðnason, J., Ingason, A. K., Lofts-
+such as individuals with Icelandic as their second language.          son, H., Rögnvaldsson, E., Sigurðsson, E. F., and Stein-
+This effort is particularly important so that the ASR solu-           grímsson, S. (2020). Language Technology Programme
+tions based on the data will not discriminate against this            for Icelandic 2019–2023. In Proceedings of the Twelfth
+growing group of the Icelandic population.                            International Conference on Language Resources and
+After monitoring the setup of the web so far, there is one            Evaluation, LREC 2020, Marseille, France.
+significant change that would have been useful to include           Petursson, M., Klüpfel, S., and Gudnason, J. (2016). Eyra
+from the beginning. At the moment, the average user do-               – speech data acquisition system for many languages.
+nates roughly eight utterances, which is a rather low count,          Procedia Computer Science, 81:53–60.
+and any measures to increase that count would be very valu-         Rögnvaldsson, E. (2004). The Icelandic Speech Recogni-
+able. In an effort to remedy this, the first reading session          tion Project Hjal. pages 239–242. Museum Tusculanums
+will be the same as before but upon completing that, the              Forlag, University of Copenhagen, Denmark.
+participants will be prompted with a choice of ex. 15, 20           Steingrímsson, S., Guðnason, J., Helgadóttir, S., and Rögn-
+or 30 utterances in the next session, instead of only 5. This         valdsson, E. (2017). Málrómur: A Manually Verified
+might have a positive anchoring bias effect.                          Corpus of Recorded Icelandic Speech. In Proceedings of
+                                                                      the 21st Nordic Conference on Computational Linguis-
+          8.    Bibliographical References                            tics, pages 237–240, Gothenburg, Sweden, May. Associ-
+De Vries, N. J., Badenhorst, J., Davel, M. H., Barnard, E.,           ation for Computational Linguistics.
+  and De Waal, A. (2011). Woefzela - An Open-Source                 Steingrímsson, S., Helgadóttir, S., Rögnvaldsson, E.,
+  Platform for ASR Data Collection in the Developing                  Barkarson, S., and Guðnason, J. (2018). Risamálheild:
+  World. In Proceedings of Interspeech, Interspeech 2011,             A Very Large Icelandic Text Corpus. In Proceedings of
+  Florence, Italy.                                                    the Eleventh International Conference on Language Re-
+                                                                      sources and Evaluation, LREC 2018, Miyazaki, Japan.
+   6
+   https://www.clarin.eu/content/
+virtual-language-observatory-vlo
+
+
+                                                                 3467
+

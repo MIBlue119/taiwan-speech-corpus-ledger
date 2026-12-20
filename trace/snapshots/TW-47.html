@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" xmlns="http://www.w3.org/1999/xhtml" xmlns:og="http://ogp.me/ns#" xmlns:fb="http://www.facebook.com/2008/fbml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=11">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="關於本站｜原住民族語言資料庫。財團法人原住民族語言發展基金會（原語會）依據《原住民族語言發展法》建置「原住民族語言資料庫」平臺，收錄口語語料（各式自然口語語料，如各地語言推動人員調查之語料、族語新聞或族語節目、族語文學創作、族語文本）、書面語料（公文雙語書寫）、典藏資料。"/>
+    <meta name="keywords" content="原住民族語言資料庫, 口語語料, 自然口語語料, 族語新聞, 族語節目, 族語文學創作, 族語文本, 書面語料, 公文雙語書寫, 語料地圖, 學習者語料庫"/>
+
+    <!-- 把 charset 的 meta tag 調到最前面 -->
+    <title>關於本站｜原住民族語言資料庫</title>
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="原住民族語言資料庫"/>
+    <meta property="og:locale" content="zh_TW"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="關於本站｜原住民族語言資料庫"/>
+    <meta property="og:description" content="關於本站｜原住民族語言資料庫。財團法人原住民族語言發展基金會（原語會）依據《原住民族語言發展法》建置「原住民族語言資料庫」平臺，收錄口語語料（各式自然口語語料，如各地語言推動人員調查之語料、族語新聞或族語節目、族語文學創作、族語文本）、書面語料（公文雙語書寫）、典藏資料。"/>
+    <meta property="og:url" content="https://ailt.ilrdf.org.tw/about"/>
+    <meta property="og:image" content="https://ailt.ilrdf.org.tw/images/banner_xxl.png"/>
+    <meta property="og:image:width" content="1920"/>
+    <meta property="og:image:height" content="600"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="關於本站｜原住民族語言資料庫"/>
+    <meta name="twitter:description" content="關於本站｜原住民族語言資料庫。財團法人原住民族語言發展基金會（原語會）依據《原住民族語言發展法》建置「原住民族語言資料庫」平臺，收錄口語語料（各式自然口語語料，如各地語言推動人員調查之語料、族語新聞或族語節目、族語文學創作、族語文本）、書面語料（公文雙語書寫）、典藏資料。"/>
+    <link rel="canonical" href="https://ailt.ilrdf.org.tw/about"/>
+    <link href="/images/ic_ilrdf.ico" rel="shortcut icon" />
+    <link href="/front/css/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/front/css/bootstrap_custom.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/jquery/jquery-ui.min.css">
+    <link rel="stylesheet" href="/css/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pretty-checkbox.min.css">
+    <link rel="stylesheet" href="/front/css/fancybox/jquery.fancybox.css">
+    <link rel="stylesheet" href="/js/sweetalert/sweetalert2.css">
+    <script type="text/javascript" src="/js/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/js/jquery/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/front/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/js/sweetalert/sweetalert2.min.js"></script>
+    <script type="text/javascript" src="/js/parsley/parsley.min.js"></script>
+    <script type="text/javascript" src="/js/parsley/i18n/zh_tw.js"></script>
+    <script type="text/javascript">
+        var appRoot = '',
+            isPhoneDevice = '';
+        
+            // ajax response 字串
+            var globalAjaxResponse = "";
+
+            function setGlobalAjaxResponse(res) {
+                globalAjaxResponse = res;
+                return true;
+            }
+
+            function globalFilterHtml(html) {
+                var parsed = $.parseHTML(html);
+                var filteredHtml = $('<div/>').append(parsed).html();
+                return filteredHtml;
+            }
+
+            function globalHtmlEncode(value) {
+                // 建立一個暫存的div元素，並使用text()將內容存成html編碼文字後再用html()取出
+                if (value) {
+                    return $('<div/>').text(value).html();
+                } else {
+                    return '';
+                }
+            }
+
+            function globalFilterXss(str) {
+                str = str.replace(">", "");
+                str = str.replace("<", "");
+                return str;
+            }
+
+            function globalGetObjectVal(obj) {
+                return obj.val();
+            }
+
+            function globalGetObjectText(obj) {
+                return obj.text();
+            }
+
+            function globalSetObjectText(obj, txt) {
+                return obj.text(txt);
+            }
+
+            function globalSetObjectHtml(obj, html) {
+                return obj.html(html);
+            }
+
+            function globalGetObjectHtml(obj) {
+                return obj.html();
+            }
+
+            function globalGetObjectAttr(obj, attrName, doFilterXss = 1) {
+                if (obj.length >= 1) {
+                    if (doFilterXss != 1) {
+                        return obj.attr(attrName);
+                    }
+                    return globalFilterXss(obj.attr(attrName));
+                } else {
+                    return undefined;
+                }
+            }
+
+            function globalGetObjectProp(obj, propName, doFilterXss = 1) {
+                if (doFilterXss != 1) {
+                    return obj.prop(propName);
+                }
+                return globalFilterXss(obj.prop(propName));
+            }
+
+            function globalAssignObjectHref(obj, url, doFilterXss = 1) {
+                if (doFilterXss != 1) {
+                    obj.href = url;
+                } else {
+                    obj.href = globalFilterXss(url);
+                }
+                return obj;
+            }
+
+            function globalGetObjectUrl(res) {
+                return window.URL.createObjectURL(res);
+            }
+
+            function doAppendObject(objA, objB) {
+                return objA.append(objB);
+            }
+
+            function doAppendChildObject(objA, objB) {
+                return objA.appendChild(objB);
+            }
+
+            function doInsertAfterObject(objA, objB) {
+                return objA.insertAfter(objB);
+            }
+
+            /*
+         * 一般javascript的屬性值
+         */
+            function globalGetObjectProperty(obj, propName, doFilterXss = 1) {
+                if (doFilterXss != 1) {
+                    return obj[propName];
+                }
+                return globalFilterXss(obj[propName]);
+            }
+
+            function globalGetLocationObject() {
+                return location;
+            }
+
+        
+    </script>
+    <!-- Google Tag Manager -->
+    
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PMWLPS6');</script>
+    
+    <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMWLPS6"
+    height="0" width="0" style="display:none;visibility:hidden" title="noscript googletagmanager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<style>
+    
+        .bg-header-links {
+            background: #ECECEA;
+        }
+
+        .bg-header-logo {
+            background-image: url("/front/images/bg_header_xxl.png");
+        }
+
+        .bg-search,#keyword {
+            background: #ECECEA;
+        }
+
+        .bg-login {
+            background: #EADFCB;
+        }
+
+        .bg-none {
+            background: none;
+        }
+
+        #navbarSupportedContent .nav-link {
+            font-size: 1.125rem;
+            color: #614F15;
+            line-height: 1.5rem;
+        }
+
+        .search-icon-color {
+            color: #614F15;
+        }
+
+        .login-icon-color {
+            color: #614F15;
+        }
+
+        .co-menu {
+            background: #FFFFFF;
+            border: 2px solid #9B6E00;
+            border-radius: 10px;
+        }
+
+        .co-menu li:not(:last-child) {
+            border-bottom: 1px solid #E3E1E1;
+        }
+
+        .co-menu li>a {
+            color: #585858;
+        }
+
+        .menu-icon-color {
+            font-size: 1.1rem;
+            color: #9B6E00;
+            font-weight: bold;
+        }
+
+        .mw-25 {
+            max-width: 25%!important;
+        }
+
+        .miw-auto {
+            min-width: auto;
+        }
+
+        .mw-col-7 {
+            max-width: 58.33333333%;
+        }
+
+        .custom_shadow:focus {
+            border-color: rgb(155 110 0 / 50%);
+            box-shadow: 0 0 0 0.25rem rgb(155 110 0 / 50%);
+            outline: initial;
+        }
+
+        /* 列表卡片以內含的 stretched-link 取得焦點，焦點框改由卡片本身呈現 */
+        .card.custom_shadow:focus-within {
+            border-color: rgb(155 110 0 / 50%);
+            box-shadow: 0 0 0 0.25rem rgb(155 110 0 / 50%);
+        }
+        .card.custom_shadow .stretched-link:focus {
+            outline: none;
+        }
+
+        /*SearchModal*/        
+        .modal-backdrop.show {
+            opacity:0.6;
+        }
+
+        .modal-dialog-searchcustom {
+            max-width: 95%;
+            margin-top: 8em;
+        }
+
+        .overlay-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor:pointer;
+        }
+
+        .overlay-close:before, 
+        .overlay-close:after {
+            width: 3px;
+            height: 1.2rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: rotate(45deg) translate(-50%, -50%);
+            background-color: #FFFFFF;
+            transform-origin: top left;
+            content: '';
+        }
+        .overlay-close:after {
+            transform: rotate(-45deg) translate(-50%, -50%);
+        }
+
+        .overlay-close:hover {
+            opacity: 0.7;
+        }
+
+        .rounded-left-0 {
+            border-top-left-radius: 0!important;
+            border-bottom-left-radius: 0!important;
+        }
+
+        .rounded-right-0 {
+            border-top-right-radius: 0!important;
+            border-bottom-right-radius: 0!important;
+        }
+
+        #header-links {
+            background: #ECECEA;
+        }
+
+        #header-links ul>li>a {
+            font-size: 1rem;
+            color: #614F15;
+            line-height: 1.5rem;
+        }
+
+        .co-header-area {
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1140px;
+        }
+
+        .form-control[readonly]:focus {
+            border-color: initial;
+            box-shadow: unset;
+        }
+
+        /* 登入的Modal */
+        .modalLoginStyle .modal-content {
+            background: transparent;
+            border: 0px;
+        }
+
+        .modalLoginStyle .modal-header {
+            background: transparent;
+            border: 0px;
+        }
+
+        .modalLoginStyle .btn-close {
+            background: transparent;
+            font-size: 2rem;
+            color: #FFFFFF;
+            margin-bottom: 0rem;
+        }
+
+        .modalLoginStyle .btn-close:focus {
+            outline: 0;
+            box-shadow: unset;
+            opacity: 1;
+        }
+
+        .modalLoginStyle .modal-body {
+            background: #FFFFFF;
+            border-radius: 15px;
+            border: 0px;
+            padding-bottom: 2rem;
+        }
+
+        .modalLoginStyle .form-control {
+            border-radius: 20px;
+        }
+
+        #btnLoginSubmit, #btnRegisterSubmit, #btnForgetSubmit {
+            background: #9B6E00;
+            font-size: 1.125rem;
+            color: #FFFFFF;
+            letter-spacing: 0;
+            text-align: center;
+            font-weight: 400;
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        #btnRegister, #btnForget {
+            font-size: 1.125rem;
+            color: #676767;
+            letter-spacing: 0;
+            text-align: center;
+            line-height: 18px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        #btnRegister i, #btnForget i{
+            font-size: 1.125rem;
+            color: #9B6E00;
+            letter-spacing: 0;
+            text-align: center;
+            line-height: 18px;
+            font-weight: 900;
+        }
+
+        /* 註冊的Modal */
+        #registerModal .divHeaderLabel {
+            background-image: url(/images/pic_course_sore_more_xxl.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 300px;
+            text-align: center;
+        }
+
+        #registerModal .divHeaderLabel span {
+            font-size: 2rem;
+            color: #626262;
+            text-align: center;
+            line-height: 3rem;
+            font-weight: 700;
+        }
+
+        #registerModal  label {
+            font-size: 1rem;
+            color: #626262;
+            letter-spacing: 0;
+            line-height: 24px;
+            font-weight: 400;
+            line-height: 2.25rem;
+            text-align: center;
+        }
+
+        #registerModal .regnotes {
+            font-size: 1rem;
+            color: #626262;
+            line-height: 1.5rem;
+            font-weight: 400;
+        }
+
+        #registerModal .regnotes a{
+            font-size: 1rem;
+            color: #1579C1;
+            line-height: 1.5rem;
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        /* 忘記密碼 modal */
+        #forgetModal .divHeaderLabel {
+            background-image: url(/images/pic_course_sore_more_xxl.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 300px;
+            text-align: center;
+        }
+
+        #forgetModal .divHeaderLabel span {
+            font-size: 2rem;
+            color: #626262;
+            text-align: center;
+            line-height: 3rem;
+            font-weight: 700;
+        }
+
+        #forgetModal  label {
+            font-size: 1rem;
+            color: #626262;
+            letter-spacing: 0;
+            line-height: 24px;
+            font-weight: 400;
+            line-height: 2.25rem;
+            text-align: center;
+        }
+
+        .modalLoginStyle .input-error-tooltip {
+            padding-left: 1rem;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        .modalLoginStyle .input-error-tooltip.active {
+            display: block;
+        }
+
+        span.must {
+            font-size: 1rem;
+            color: #9B3622;
+            letter-spacing: 0;
+            font-weight: 400;
+            margin-right: 0.5rem;
+        }
+
+        /*>lg*/
+        @media screen and (min-width:992px) {
+            .rounded-lg-left-0 {
+                border-top-left-radius: 0!important;
+                border-bottom-left-radius: 0!important;
+            }
+
+            .rounded-lg-right-0 {
+                border-top-right-radius: 0!important;
+                border-bottom-right-radius: 0!important;
+            }
+        }
+
+        /*md*/
+        @media screen and (min-width:576px) and (max-width:768px) {
+            .bg-header-logo {
+                background-image: url("/front/images/bg_header_md.png");
+            }
+        }
+
+        /*xs*/
+        @media screen and (max-width:576px) {
+            .bg-header-links {
+                background: #F2F2F2;
+            }
+            .bg-header-logo {
+                background-image: url("/front/images/bg_header_xs.png");
+            }
+
+            .nav-item-border-bottom {
+                border-bottom: 1px solid #BCBCBC;
+            }
+
+            #registerModal  label {
+                text-align: left;
+            }
+
+            #forgetModal label {
+                text-align: left;
+            }
+        }
+    
+</style>
+<header>
+    <a href="#content" id="gotocenter" title="跳到主要內容區塊" tabindex="1" class="sr-only sr-only-focusable">跳到主要內容區塊</a>
+    <a accesskey="U" href="#top" name="top" id="top" title="上方區域" tabindex="2" class="sr-only sr-only-focusable"> ::: </a>
+    <nav class="navbar navbar-expand-sm navbar-light py-0 flex-column-reverse flex-sm-column">
+                <div class="container-fluid bg-header-links px-sm-4">
+            <div class="collapse navbar-collapse text-center mw-100" id="navbarSupportedContent">
+                <ul class="navbar-nav d-sm-none">
+                    <div class="row justify-content-around mx-0 py-3">
+                                                <button class="btn btn-lg border-0 rounded-pill bg-login custom_shadow px-4 w-auto btnLogin" type="button" tabindex="3">                             <i class="fas fa-sign-in-alt login-icon-color"></i>&nbsp;登入</i>
+                        </button>
+                                            </div>
+                </ul>
+                <ul class="navbar-nav me-auto">
+                                        <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/about" tabindex="3">關於本站</a></li>
+                    <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/sitemap" tabindex="3">網站導覽</a></li>
+                    <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/colloquial/index" tabindex="3">口語語料</a></li>
+                    <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/document/index" tabindex="3">書面語料</a></li>
+                    <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/collection/index" tabindex="3">典藏資料</a></li>
+                                                            <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="colloquialDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="3">語料庫&nbsp;</a>
+                        <ul class="dropdown-menu dropdown-menu-end mb-3 co-menu miw-auto text-center" aria-labelledby="colloquialDropdown">
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=1">阿美語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=2">泰雅語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=3">排灣語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=4">布農語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=5">卑南語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=6">魯凱語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=7">鄒語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=8">賽夏語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=9">雅美語(達悟)語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=10">邵語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=11">噶瑪蘭語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=12">太魯閣語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=13">撒奇萊雅語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=14">賽德克語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=15">拉阿魯哇語語料庫</a></li>
+                                                        <li><a class="nav-link text-black text-nowrap fw-bold" href="/ethnicity/search?lang=16">卡那卡那富語語料庫</a></li>
+                                                    </ul>
+                    </li>
+                    <li class="nav-item nav-item-border-bottom"><a class="nav-link" href="/learner/search" tabindex="3">學習者語料庫</a></li>
+                                    </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe"></i>&nbsp;中文-語別切換&nbsp;</a>
+                        <ul class="dropdown-menu dropdown-menu-end mb-3 co-menu miw-auto text-center" aria-labelledby="navbarDropdown">
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="0">中文-語別切換</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="1">Amis / Pangcah</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="2">Atayal-Squliq</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="3">Paiwan</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="4">Bunun-Bubukun</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="5">Pinuyumayan-Katratratripulr</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="6">drekay-ngudradrekay</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="7">Cou</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="8">SaySiyat</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="9">Tao</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="10">Thao</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="11">kebalan</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="12">Truku</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="13">sakizaya</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="14">Seediq-Tgdaya</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="15">hla'alua</a></li>
+                                                        <li><a class="dropdown-item doSwitchLang" href="#" data-language="16">kanakanavu</a></li>
+                                                    </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container-fluid bg-header-logo justify-content-center">
+            <noscript>您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態</noscript>
+        </div>
+                <div class="container-fluid bg-header-logo px-3 px-md-4 px-lg-5 pt-4 pb-3">
+                                    <a class="navbar-brand" href="/" tabindex="3">
+                <div style="margin: 0;">
+                    <img class="d-block d-sm-none" src="/front/images/logo_xs.png" alt="原住民族語言資料庫logo" style="width:100%;max-width:240px;">
+                    <img class="d-none d-sm-block d-md-none" src="/front/images/logo_md.png" alt="原住民族語言資料庫logo" style="width:100%;max-width:254px;">
+                    <img class="d-none d-md-block" src="/front/images/logo_xxl.png" alt="原住民族語言資料庫logo" style="width:100%;max-width:418px;">
+                </div>
+            </a>
+            <div class="d-flex justify-content-end">
+                <div class="input-group rounded-pill w-auto mx-1">
+                    <label for="navbar_keyword" class="sr-only">關鍵字</label>
+                    <input class="form-control border-0 rounded-pill rounded-lg-right-0 bg-search custom_shadow d-none d-lg-block ps-lg-3" type="search" placeholder="請輸入關鍵字" id="navbar_keyword" name="keyword" tabindex="3">
+                    <span class="input-group-append">
+                        <button class="btn btn-lg border-0 rounded-pill rounded-lg-left-0 bg-search custom_shadow searchBtn" type="button" data-form="navbar" tabindex="3">
+                            <i class="fa fa-search search-icon-color"></i><span class="sr-only">搜尋</span>
+                        </button>
+                    </span>
+                </div>
+
+                                <button class="btn btn-lg border-0 rounded-pill bg-search custom_shadow advsearchBtn d-none d-sm-block mx-1" type="button" tabindex="3">
+                    <i class="fas fa-sliders-h search-icon-color"></i><span class="sr-only">進階搜尋</span>
+                </button>
+
+                
+                <button class="btn btn-lg border-0 rounded-pill bg-login custom_shadow text-nowrap d-none d-sm-block mx-1 btnLogin" type="button" tabindex="3">                     <i class="fas fa-sign-in-alt login-icon-color"></i>&nbsp;登入</i>
+                </button>
+
+                <button class="navbar-toggler custom-navbar border-0 custom_shadow" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" tabindex="3">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="modal" id="SearchModal" aria-hidden="true" aria-labelledby="box_keyword" tabindex="-1">
+        <span class="overlay-close" data-bs-dismiss="modal" aria-label="Close"></span>
+        <div class="modal-dialog modal-dialog-searchcustom">
+            <div class="modal-content flex-row border-0 bg-none">
+                <div class="input-group rounded-pill w-auto mx-1 flex-grow-1">
+                    <label for="box_keyword" class="sr-only">關鍵字</label>
+                    <input class="form-control border-0 shadow-none rounded-pill rounded-right-0 bg-search ps-lg-3" type="search" placeholder="請輸入關鍵字" id="box_keyword" name="keyword">
+                    <span class="input-group-append">
+                        <button class="btn btn-lg border-0 shadow-none rounded-pill rounded-left-0 bg-search searchBtn" type="button" data-form="box">
+                            <i class="fa fa-search search-icon-color"></i><span class="sr-only">搜尋</span>
+                        </button>
+                    </span>
+                </div>
+                                <button class="btn btn-lg advsearchBtn border-0 shadow-none rounded-pill bg-search mx-1" type="button">
+                    <i class="fas fa-sliders-h search-icon-color"></i><span class="sr-only">進階搜尋</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="modalLoginStyle modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form class="login_box" method="post" action="" id="loginForm" name="loginForm" autocomplete="off" style="width: 80%; margin: auto;">
+                    <input type="hidden" name="csrfToken" value="a0b72b436e5f30462583fc3cf013ecf8">
+                    <input type="hidden" name="reurl" value="">
+                    <input type="hidden" name="login_key" value="">
+                    <input type="hidden" name="encrypt_pwd" value="">
+                    <div id="loginByAccount" class="row">
+                        <div class="col-12 my-3">
+                            <img class="img-fluid" src="/front/images/logo_xxl.png" alt="原住民族語言資料庫logo" />
+                        </div>
+                        <div id="loginErrorMsg" class="input-error-tooltip col-12 text-center text-danger mb-3"><i class="fas fa-exclamation-circle"></i>&nbsp;<span>&nbsp;</span></div>
+                        <div class="text-center"><p>所有欄位皆為必填欄位，請務必填寫</p></div>
+                        <div class="col-12">
+                            <label for="username" class="sr-only">帳號</label>
+                            <input type="text" class="form-control" name="username" id="username" placeholder="請輸入帳號(例: abc@ilrdf.org.tw)" aria-required="true">
+                        </div>
+                        <div class="col-12" style="margin-top: 8px;">
+                            <label for="password" class="sr-only">密碼</label>
+                            <input type="password" class="form-control" name="password" id="password" placeholder="請輸入密碼" aria-required="true">
+                        </div>
+                        <div class="col-12" style="margin-top: 8px;">
+                            <label for="code" class="sr-only">驗證碼</label>
+                            <input type="text" class="form-control" name="captcha" id="captcha" maxlength="4" title="驗證碼" placeholder="請輸入驗證碼" aria-required="true">
+                        </div>
+                        <div class="col-12 text-center" style="margin-top: 20px;">
+                            <img id="captchaImage" src="/captcha?1797735589" alt="驗證碼" style="width:160px;height:62px;">
+                            <button type="button" id="changecode" style="font-size: 0.8rem;color: #454545;letter-spacing: 0; line-height: 24px; background: #FFF; border: 0;">更新驗證碼</button>
+                            <button type="button" class="btn btn-primary captcha_play" aria-label="語音撥放驗證碼"><i class="fas fa-volume-up"></i></button>
+                        </div>
+                        <div class="col-12" style="margin-top: 20px;">
+                            <button type="button" class="btn btn-block btn-primary" id="btnLoginSubmit">登入</button>
+                        </div>
+                        <div class="col-12" style="margin-top: 20px;">
+                            <div class="row">
+                                <div class="col-6 text-center">
+                                    <div id="btnRegister" tabindex="0"><i class="fas fa-user-alt"></i>&nbsp;註冊</div>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <div id="btnForget" tabindex="0"><i class="fas fa-unlock"></i>&nbsp;忘記密碼</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modalLoginStyle modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form class="login_box" method="post" action="" id="registerForm" name="registerForm" autocomplete="off" style="width: 84%; margin: auto;">
+                    <input type="hidden" name="csrfToken" value="a0b72b436e5f30462583fc3cf013ecf8">
+                    <div id="loginByAccount" class="row">
+                        <div class="divHeaderLabel col-12 my-3">
+                            <span>註冊</span>
+                        </div>
+                        <div class="text-center"><p>所有欄位皆為必填欄位，請務必填寫</p></div>
+                        <div class="col-12">
+                            <div class="mb-3 row gx-0">
+                                <label for="regUsername" class="col-lg-3 col-md-4 col-12">帳號</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="text" class="form-control" name="regUsername" id="regUsername" placeholder="請輸入電子信箱(例: abc@ilrdf.org.tw)" aria-required="true">
+                                    <div class="input-error-tooltip" for="regUsername"><span class="must"><i class="fas fa-exclamation-circle"></i>&nbsp;此帳號已存在</span></div>
+                                </div>
+                            </div>
+                            <div class="mb-3 row gx-0">
+                                <label for="regPassword" class="col-lg-3 col-md-4 col-12">密碼</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="password" class="form-control" name="regPassword" id="regPassword" placeholder="請輸入密碼" aria-required="true">
+                                </div>
+                            </div>
+                            <div class="mb-3 row gx-0">
+                                <label for="regPassword1" class="col-lg-3 col-md-4 col-12">確認密碼</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="password" class="form-control" name="regPassword1" id="regPassword1" placeholder="請再次輸入密碼" aria-required="true">
+                                    <div class="input-error-tooltip" for="regPassword1"><span class="must"><i class="fas fa-exclamation-circle"></i>&nbsp;密碼錯誤</span></div>
+                                </div>
+                            </div>
+                                                        <div class="mb-3 row gx-0">
+                                <label for="regCode" class="col-lg-3 col-md-4 col-12">驗證碼</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="text" class="form-control" name="regCode" id="regCode" placeholder="請輸入驗證碼" aria-required="true">
+                                </div>
+                            </div>
+                            <div class="mb-3 row gx-0">
+                                <div class="col-12 text-center">
+                                    <img id="captchaImage1" src="/captcha?1797735589" alt="驗證碼" style="width:160px;height:62px;">
+                                    <button type="button" id="changecode1" style="font-size: 0.8rem;color: #454545;letter-spacing: 0; line-height: 24px; background: #FFF; border: 0;">更新驗證碼</button>
+                                    <button type="button" class="btn btn-primary captcha_play" aria-label="語音撥放驗證碼"><i class="fas fa-volume-up"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12" style="margin-top: 20px;">
+                            <button type="button" class="btn btn-block btn-primary" id="btnRegisterSubmit">註冊</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modalLoginStyle modal fade" id="forgetModal" tabindex="-1" aria-labelledby="forgetModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form class="login_box" method="post" action="" id="forgetForm" name="forgetForm" autocomplete="off" style="width: 84%; margin: auto;">
+                    <input type="hidden" name="csrfToken" value="a0b72b436e5f30462583fc3cf013ecf8">
+                    <div id="loginByAccount2" class="row">
+                        <div class="divHeaderLabel col-12 my-3">
+                            <span>忘記密碼</span>
+                        </div>
+                        <div class="text-center"><p>所有欄位皆為必填欄位，請務必填寫</p></div>
+                        <div class="col-12">
+                            <div class="mb-3 row gx-0">
+                                <label for="forgetUsername" class="col-lg-3 col-md-4 col-12">帳號</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="text" class="form-control" name="forgetUsername" id="forgetUsername" placeholder="請輸入電子信箱(例: abc@ilrdf.org.tw)" aria-required="true">
+                                    <div class="input-error-tooltip" for="forgetUsername"><span class="must"><i class="fas fa-exclamation-circle"></i>&nbsp;此帳號不存在</span></div>
+                                </div>
+                            </div>
+                            <div class="mb-3 row gx-0">
+                                <label for="regCode4forget" class="col-lg-3 col-md-4 col-12">驗證碼</label>
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <input type="text" class="form-control" name="regCode4forget" id="regCode4forget" placeholder="請輸入驗證碼" aria-required="true">
+                                </div>
+                            </div>
+                            <div class="mb-3 row gx-0">
+                                <div class="col-12 text-center">
+                                    <img id="captchaImage2" src="/captcha?1797735589" alt="驗證碼" style="width:160px;height:62px;">
+                                    <button type="button" id="changecode2" style="font-size: 0.8rem;color: #454545;letter-spacing: 0; line-height: 24px; background: #FFF; border: 0;">更新驗證碼</button>
+                                    <button type="button" class="btn btn-primary captcha_play" aria-label="語音撥放驗證碼"><i class="fas fa-volume-up"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12" style="margin-top: 20px;">
+                            <button type="button" class="btn btn-block btn-primary" id="btnForgetSubmit">寄重設密碼信</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script language="javascript" src="/js/base64.js"></script>
+<script language="javascript" src="/js/des.js"></script>
+<script language="javascript" src="/js/md5.js"></script>
+<script>
+    var err1 = "驗證碼輸入錯誤";
+    var err2 = "輸入的帳號或密碼不正確";
+    var err3 = "您的帳號因連續錯誤3次已被鎖定，請稍後再試";
+    var err4 = "您的帳號尚未確認啟用，請收確認信啟用帳號";
+    var captcha = 0;
+    var audioPlayer = document.createElement('audio');
+
+    
+    function validateEmail(email) {
+        var re = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(email);
+    }
+    function changecode() {
+        var tt = new Date().getTime();
+        $("#captchaImage").attr("src", "/captcha?"+tt);
+    }
+    function changecode1() {
+        var tt = new Date().getTime();
+        $("#captchaImage1").attr("src", "/captcha?"+tt);
+    }
+    function changecode2() {
+        var tt = new Date().getTime();
+        $("#captchaImage2").attr("src", "/captcha?"+tt);
+    }
+    function playRandomFile() {
+        if(captcha >= 0 && captcha < 4){
+            audioPlayer.setAttribute('src', "/captcha_voice?captcha_no="+captcha);
+            audioPlayer.load();
+            audioPlayer.play();
+            captcha++;
+        }
+    }
+    function doKeywordSearch(val) {
+        if (val.trim() == "") {
+            Swal.fire({
+                icon: 'error',
+                title: '操作錯誤',
+                text: '請輸入搜尋的關鍵字。',
+                timer: 1500
+            }).then((result) => {
+                setTimeout(function(){$("#navbar_keyword").focus();},500);
+                return false;
+            });
+        } else {
+            document.location.href = "/search/result?k=" + encodeURIComponent(val);
+        }
+    }
+    $(document).ready(function () {
+        $('.searchBtn').click(function(){
+            var myModal = new bootstrap.Modal(document.getElementById('SearchModal'), {backdrop: 'static'});
+            var form = $(this).attr("data-form");
+            if (form == "navbar") {
+                if ($('#navbar_keyword').css('display') == "none") {
+                    // 彈出
+                    //$('#SearchOverlay').show();
+                    myModal.toggle();
+                } else {
+                    // 送出搜尋
+                    doKeywordSearch($("#"+form+"_keyword").val());
+                }
+            } else if (form == "box") {
+                // 送出搜尋
+                doKeywordSearch($("#"+form+"_keyword").val());
+            }
+        });
+
+        $("input[name='keyword']").on('keydown',function(e) {
+            if(e.which == 13) {
+                doKeywordSearch($(this).val().trim());
+            }
+        });
+
+        $(".advsearchBtn").click(function(){
+            document.location.href = "/search";
+        });
+
+        $(".btnLogin").click(function(){
+            changecode();
+            $("#loginModal").modal("show");
+        });
+
+        $(".btnLogout").click(function(){
+            document.location.href = '/auth/logout';
+        });
+
+        $("#btnRegister").click(function(){
+            changecode1();
+            $("#loginModal").modal("hide");
+            $("#registerModal").modal("show");
+        });
+
+        $("#btnRegister").on('keydown',function(e) {
+            if(e.which == 13) {
+                $(this).click();
+            }
+        });
+
+        $("#btnForget").click(function(){
+            changecode2();
+            $("#loginModal").modal("hide");
+            $("#forgetModal").modal("show");
+        });
+
+        $("#btnForget").on('keydown',function(e) {
+            if(e.which == 13) {
+                $(this).click();
+            }
+        });
+
+        $("#btnLoginSubmit").click(function () {
+            var node = document.getElementById("loginForm");
+            if (node == null) return false;
+
+            if (node.username.value == "") {
+                alert("請輸入帳號");
+                $("#username").focus();
+                return false;
+            }
+            if (node.password.value == "") {
+                alert("請輸入密碼");
+                $("#password").focus();
+                return false;
+            }
+            if (node.captcha.value == "") {
+                alert("請輸入驗證碼");
+                $("#captcha").focus();
+                return false;
+            }
+
+            $.ajax({
+                url	: "/auth/login",
+                type	: "POST",
+                data	: {
+                    username : node.username.value,
+                    password : node.password.value,
+                    captcha	: node.captcha.value
+                },
+                success	: function(code){
+                    if (code == "OK") {
+                        document.location.reload();
+                    }else{
+                        var errmsg = "登入失敗";
+                        if (code == "err1") {
+                            errmsg = err1;
+                        }else if (code == "err2") {
+                            errmsg = err2;
+                        }else if (code == "err3") {
+                            errmsg = err3;
+                        }else if (code == "err4") {
+                            errmsg = err4;
+                        }
+
+                        var node = document.getElementById("loginForm");
+                        node.username.value = "";
+                        node.password.value = "";
+                        node.captcha.value = "";
+
+                        $("#loginErrorMsg").find("span").text(errmsg);
+                        $("#loginErrorMsg").addClass("active");
+                        setTimeout(function(){
+                            changecode();
+                            $("#loginErrorMsg").removeClass("active");
+                        }, 3000);
+                    }
+                }
+            });
+        });
+
+        $("#btnRegisterSubmit").click(function () {
+            $(".input-error-tooltip").removeClass("active");
+            var node = document.getElementById("registerForm");
+            if (node == null) return false;
+
+            if (node.regUsername.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請輸入電子信箱",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regUsername").focus();
+                });
+                return false;
+            }
+
+            if (!validateEmail(node.regUsername.value)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: "電子信箱格式不正確，請重新填寫",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regUsername").focus();
+                });
+                return false;
+            }
+
+            if (node.regPassword.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請輸入密碼",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regPassword").focus();
+                });
+                return false;
+            }
+
+            if (node.regPassword1.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請再次輸入密碼",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regPassword1").focus();
+                });
+                return false;
+            }
+
+            if (node.regPassword.value != node.regPassword1.value) {
+                node.regPassword.value = "";
+                node.regPassword1.value = "";
+                Swal.fire({
+                    icon: 'error',
+                    title: "所輸入的密碼不一致，請重新輸入",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regPassword").focus();
+                });
+                return false;
+            }
+
+            if (node.regCode.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請輸入驗證碼",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regCode").focus();
+                });
+                return false;
+            }
+
+            $.ajax({
+                url	: "/register",
+                type	: "POST",
+                data	: {
+                    username : node.regUsername.value,
+                    password : node.regPassword.value,
+                    captcha	: node.regCode.value
+                },
+                success	: function(code){
+                    if (code == "OK") {
+                        document.location.reload();
+                        Swal.fire({
+                            icon: 'success',
+                            title: "註冊成功",
+                            text: "請到註冊的信箱，點選確認信進行帳號確認",
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                    }else{
+                        var errmsg = "註冊失敗";
+                        var node = document.getElementById("registerForm");
+                        node.regCode.value = "";
+                        if (code == "err10") {
+                            errmsg = "驗證碼錯誤";
+                        }else if (code == "err11") {
+                            errmsg = "註冊Email格式錯誤";
+                            node.regUsername.value = "";
+                            node.regPassword.value = "";
+                            node.regPassword1.value = "";
+                        }else if (code == "err12") {
+                            errmsg = "註冊Email已存在，請直接登入。";
+                            node.regUsername.value = "";
+                            node.regPassword.value = "";
+                            node.regPassword1.value = "";
+                            Swal.fire({
+                                icon: 'error',
+                                title: '註冊失敗',
+                                text: errmsg
+                            });
+                            $("#registerModal").modal("hide");
+                            return false;
+                        }else if (code == "err13") {
+                            errmsg = "註冊資料寫入有誤，請稍候再試。";
+                            Swal.fire({
+                                icon: 'error',
+                                title: '註冊失敗',
+                                text: errmsg
+                            });
+                            $("#registerModal").modal("hide");
+                            return false;
+                        }else if (code == "err14") {
+                            errmsg = "註冊確認信無法發送。";
+                        }
+                        changecode1();
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: '註冊失敗',
+                            text: errmsg
+                        });
+                    }
+                }
+            });
+        });
+
+        $("#btnForgetSubmit").click(function () {
+            $(".input-error-tooltip").removeClass("active");
+            var node = document.getElementById("forgetForm");
+            if (node == null) return false;
+
+            if (node.forgetUsername.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請輸入電子信箱",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#forgetUsername").focus();
+                });
+                return false;
+            }
+
+            if (!validateEmail(node.forgetUsername.value)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: "電子信箱格式不正確，請重新填寫",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#forgetUsername").focus();
+                });
+                return false;
+            }
+
+            if (node.regCode4forget.value == "") {
+                Swal.fire({
+                    icon: 'error',
+                    title: "請輸入驗證碼",
+                    showConfirmButton: false,
+                    returnFocus: false,
+                    timer: 1500
+                }).then(()=>{
+                    $("#regCode4forget").focus();
+                });
+                return false;
+            }
+
+            $.ajax({
+                url	: "/resetmail",
+                type	: "POST",
+                data	: {
+                    username : node.forgetUsername.value,
+                    captcha	: node.regCode4forget.value
+                },
+                dataType: "JSON",
+                success	: function(res){
+                    if (parseInt(res.code) == 0) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: "信件已寄出",
+                            text: "請到註冊的信箱，點選密碼更改的信件進行。",
+                            showConfirmButton: false,
+                            timer: 2000
+                        }).then(()=>{
+                            $("#forgetModal").modal("hide");
+                        });
+                    }else{
+                        var errmsg = res.message;
+                        Swal.fire({
+                            icon: 'error',
+                            title: "操作失敗",
+                            text: errmsg,
+                            showConfirmButton: false,
+                            returnFocus: false,
+                            timer: 1500
+                        });
+                        $("#regCode4forget").val("");
+                        changecode2();
+                    }
+                }
+            });
+        });
+        
+        $(".doSwitchLang").click(function(){
+            console.log();
+            $.ajax({
+                url	: "/ajax/user",
+                type	: "POST",
+                data	: {
+                    action : "change_lang",
+                    lang : parseInt($(this).attr("data-language"))
+                },
+                dataType: "JSON",
+                success	: function(res){
+                    if (res.code == "0") {
+                        document.location.reload();
+                    }else{
+                        var errmsg = res.error;
+                        Swal.fire({
+                            icon: 'error',
+                            title: '切換語言失敗',
+                            text: errmsg
+                        });
+                    }
+                }
+            });
+        });
+
+        // 驗證碼 B
+        $("#changecode").on('click',function(e) {
+            changecode();
+        });
+
+        $("#changecode").on('keydown',function(e) {
+            if(e.which == 13) {
+                $(this).click();
+            }
+        });
+
+        $("#changecode1").on('click',function(e) {
+            changecode1();
+        });
+        
+        $("#changecode1").on('keydown',function(e) {
+            if(e.which == 13) {
+                $(this).click();
+            }
+        });
+
+        $("#changecode2").on('click',function(e) {
+            changecode2();
+        });
+        
+        $("#changecode2").on('keydown',function(e) {
+            if(e.which == 13) {
+                $(this).click();
+            }
+        });
+
+        // 驗證碼播放
+        $('.captcha_play').click(function(){
+            captcha = 0;
+            playRandomFile();
+        });
+
+        // 驗證碼播放循環
+        audioPlayer.addEventListener("ended", playRandomFile);
+        
+        // 驗證碼 E
+    });
+    
+</script>
+<style>
+#main-wrap.full-width {
+    max-width: initial;
+    padding: 0px;
+}
+
+#page-header-outer {
+    margin-top: 0rem;
+    background-image: url("/images/bg-title_xxl.png");
+}
+
+#page-header {
+    margin-top: 0rem;
+    height: 160px;
+    background-image: url("/images/bg-title-top-right.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: right;
+}
+
+.header-section-top-border {
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.00) 59%);
+}
+
+.header-section {
+    padding-top: 2rem;
+}
+
+.header-section .breadcrumb-item a{
+    font-size: 1rem;
+    color: #9B6E00;
+    font-weight: 400;
+    text-decoration:none;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    font-family: "Font Awesome 5 Free"; font-weight: 600; content: "\f054";
+}
+
+#page-title-name {
+    font-family: "微軟正黑體", Arial, Helvetica, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #626262;
+    padding-left: 0;
+    line-height: 3rem;
+    margin: 0.75rem 0;
+}
+
+#page-title-name h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #626262;
+    padding-left: 0;
+    line-height: 3rem;
+}
+
+#page-subtitle {
+    font-family: "微軟正黑體", Arial, Helvetica, sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: #855F00;
+    padding-left: 0;
+}
+
+#page-subtitle-notes {
+    font-family: "微軟正黑體", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    color: #333333;
+    padding-left: 0;
+    margin-top: 1rem;
+    line-height: 1.25rem;
+}
+
+
+#page-content {
+    padding: 2rem 0;
+}
+
+#main-content-container {
+    width: 100%;
+}
+
+@media screen and (max-width:576px) {
+    #page-title-name h1 {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+}
+
+</style>
+
+
+
+
+<!--Main Layout start -->
+<main class="">
+    <!-- main wrap -- start -->
+    <div id="main-wrap" class="full-width">
+        <div id="page-header-outer">
+            <div id="page-header">
+                <div class="header-section-top-border">&nbsp;</div>
+                <section class="header-section container">
+                                            <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/" tabindex="4"><i class="fas fa-home"></i>&nbsp;首頁</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">關於本站</li>
+                            </ol>
+                        </nav>
+                                                <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://ailt.ilrdf.org.tw/"},{"@type":"ListItem","position":2,"name":"關於本站"}]}</script>
+                        <div id="page-title-name"><h1>關於本站</h1></div>
+                                    </section>
+            </div>
+        </div>
+        <!-- page-content start -->
+        <div id="page-content">
+            <!-- main-content-container start -->
+            <div id="main-content-container">
+
+
+<style>
+    .div-tabs-outer {
+
+    }
+
+    .div-tabs-outer .tabButton {
+        background-color: #f2f2f2;
+        color: #606060;
+        font-size: 16px;
+        text-align: center;
+        font-weight: 400;
+        line-height: 3rem;
+        cursor: pointer;
+    }
+
+    .div-tabs-outer .tabButton.active {
+        background-color: #9B6E00;
+        color: #FFFFFF;
+        font-weight: 700;
+    }
+
+    .div-tabs-outer .tabButton.first {
+        border-top-left-radius: 15px;
+    }
+
+    .div-tabs-outer .tabButton.last {
+        border-top-right-radius: 15px;
+    }
+
+    .div-tabs-outer .tabButton-arrow {
+        display: none;
+        text-align: center;
+    }
+
+    .div-tabs-outer .tabButton-arrow.active {
+        display: block;
+    }
+
+    .div-tabs-outer .tabButton-arrow.active i{
+        font-size: 1.25rem;
+        position: relative;
+        top: -1rem;
+        color: #9B6E00;
+        transform: rotate(45deg);
+    }
+
+    .div-tabcontent {
+        display: none;
+        border: 1px solid #BCBCBC;
+        background-color: #FFFFFF;
+        font-size: 16px;
+        color: #606060;
+        text-align: justify;
+        line-height: 24px;
+        font-weight: 400;
+        padding: 2rem;
+    }
+
+    .div-tabcontent.active{
+        display: block;
+    }
+
+    .div-tabcontent h3 {
+        font-size: 24px;
+        color: #626262;
+        line-height: 24px;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .Treant { position: relative; overflow: hidden; padding: 0 !important; }
+    .Treant > .node,
+    .Treant > .pseudo { position: absolute; display: block; visibility: hidden; }
+    .Treant.Treant-loaded .node,
+    .Treant.Treant-loaded .pseudo { visibility: visible; }
+    .Treant > .pseudo { width: 0; height: 0; border: none; padding: 0; }
+    .Treant .collapse-switch { width: 3px; height: 3px; display: block; border: 1px solid black; position: absolute; top: 1px; right: 1px; cursor: pointer; }
+    .Treant .collapsed .collapse-switch { background-color: #868DEE; }
+    .Treant > .node img {	border: none; float: left; }
+    .node {
+        border: 2px solid #C8C8C8;
+        border-radius: 3px;
+    }
+    .node-title {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    @media screen  and (max-width:768px) {
+    
+    }
+
+    @media screen and (max-width:576px) {
+        .Treant {overflow: auto;}
+    }
+
+</style>
+
+<div class="container">
+    <a accesskey="C" href="#content" name="content" id="content" title="主要內容區塊" class="sr-only sr-only-focusable position-absolute"> ::: </a>
+    <div class="div-tabs-outer">
+        <div class="row gx-0">
+            <div class="col-3 tabButtonBlock">
+                <div class="tabButton first active" tab-id="1" tabindex="0">任務及簡介</div>
+                <div class="tabButton-arrow active"><i class="fas fa-square-full"></i></div>
+            </div>
+            <div class="col-3 tabButtonBlock">
+                <div class="tabButton" tab-id="2" tabindex="0">歷史沿革</div>
+                <div class="tabButton-arrow"><i class="fas fa-square-full"></i></div>
+            </div>
+            <div class="col-3 tabButtonBlock">
+                <div class="tabButton" tab-id="3" tabindex="0">組織</div>
+                <div class="tabButton-arrow"><i class="fas fa-square-full"></i></div>
+            </div>
+            <div class="col-3 tabButtonBlock">
+                <div class="tabButton last" tab-id="4" tabindex="0">使用指南</div>
+                <div class="tabButton-arrow"><i class="fas fa-square-full"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="div-tab-contents">
+        <div class="div-tabcontent active" tab-id="1">
+            <div class="container-fluid">
+                <h3>簡介</h3>
+                <p>聯合國教科文組織（UNESCO）2009年公布了「世界瀕危語言地圖」，其中台灣有5種語言被列入極度瀕危，10種語言被列入滅絕等級。因此除了進行語言振興之外，亦需要積極的保存語言。Crystal（2010:349）提到保存語言的方式，最基本的是從語言記錄開始，從錄音（聲音與影像）、分析、以文字記錄，這些都是為了教育。而這些調查的語料也應該要有一個平臺可以收錄。</p>
+                <p>我們查詢國內外族語保存相關的資料庫發現，國外早已有像是AILLA、PARADISEC這種網站，是提供收集多媒體語言資料、檔案的平臺，一般人都可以將所持有的語言保存資料提供給該網，就會數位化的被建置，甚至有分級訪問權限的制度，因此吸引許多研究人員或是族人願意提供資料。而這些資料也歡迎其他研究者協助分析、轉譯，讓資料庫收錄的越來越豐富。反觀國內，目前尚未有這種形式的資料庫，因此這也是我們努力的方向。</p>
+                <p>從歷史的角度來檢視，原住民族的語言開始有文字的記錄約莫是從荷據時期的「新港文書」開始，到日據時期之後有多位日本語言學者如小川尚義、淺井惠倫、土田滋、森口恒一、月田尚美、野島本泰為台灣南島語言研究貢獻良多（李壬癸，2009）。而1968年基督教聖經公會也以羅馬拼音將聖經翻譯成族語版，1992年則由教育部出版，委託由中央研究院李壬癸教授編訂台灣南島語言的語音符號系統。台灣原住民族語言雖因口傳方式保存不易，所幸尚有外來的傳教士、學者的記錄，使許多珍貴的語料尚得留存至今，但由於早年影音記錄及保存的技術尚不發達，可能造成部分資料因此損壞或遺失，十分可惜。</p>
+                <p>綜上所述，如何應用現代技術，將族語記錄及保存，是首要之務，財團法人原住民族語言發展基金會（原語會）即依據《原住民族語言發展法》於111年完成原住民族語言資料庫平臺之建置，另亦配合111年至115年施行之「國家語言整體發展方案」，積極保存原住民族語料，以利後續研究或教學使用。</p><br>
+                <h3>宗旨任務：</h3>
+                <p>為保存原住民族語言，原語會依據《原住民族語言發展法》第9條建置「原住民族語言資料庫」平臺，將收錄下列資料：</p>
+                <ul>
+                    <li><p>典藏資料：未經轉譯之族語典藏資料，含各式文本圖檔或未處理之音檔。</p></li>
+                    <li>
+                        <p>典藏語料：包含經文字轉譯之口語語料或有文字檔之書面語料</p>
+                        <ol>
+                            <li><p>各式自然口語語料，如各地語言推動人員調查之語料。</p></li>
+                            <li><p>族語新聞或族語節目等語料。</p></li>
+                            <li><p>族語文學創作、族語文本等書面語料。</p></li>
+                            <li><p>公文雙語書寫書面語料。</p></li>
+                        </ol>
+                    </li>
+                    <li><p>平行語料庫（目前僅先開發阿美語語料庫）。</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="div-tabcontent" tab-id="2">
+            <div class="container-fluid">
+                <h3>成立依據</h3>
+                <p>依《原住民族語言發展法》第9條：「需建置原住民族語言資料庫，積極保存原住民族語料」，由原住民族委員會於2017年委託原住民族語言研究發展中心（語發中心）開始規劃，2018年開始進行第一期資料庫建置，後經財團法人原住民族語言發展基金會（原語會）承接本案，於2022年改版為「原住民族語言資料庫」平臺。</p>
+                <ul>
+                    <li>2017年由語發中心規劃</li>
+                    <li>2018年開始建置「數位族語資料庫」</li>
+                    <li>2020年開始規劃發展「原住民族語言資料庫」平臺</li>
+                    <li>2021年開始建置</li>
+                    <li>2022年「原住民族語言資料庫」建置完成</li>
+                </ul>
+            </div>
+        </div>
+        <div class="div-tabcontent" tab-id="3">
+            <div class="container-fluid">
+                <p>本計畫由原住民族委員會（Conucil of Indigenous Peoples）指導，並由財團法人原住民族語言研究發展基金會（Indigenous Languages Research and Development Foundation）執行。</p>
+            </div>
+        </div>
+        <div class="div-tabcontent" tab-id="4">
+            <div class="container-fluid">
+                <p>請參考使用手冊(製作中)。</p>
+                            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+$(document).ready( function() {
+    $(".tabButton").click(function(){
+        if (!$(this).hasClass("active")) {
+            // 隱藏前一個頁籤
+            $(".tabButton.active").removeClass("active");
+            $(".tabButton-arrow.active").removeClass("active");
+            $(".div-tabcontent.active").removeClass("active");
+
+            $(this).toggleClass("active");
+            $(this).closest(".tabButtonBlock").find(".tabButton-arrow").toggleClass("active");
+            var tabId = parseInt($(this).attr("tab-id"));
+            $(".div-tabcontent[tab-id='"+tabId+"']").addClass("active");
+        }
+    });
+
+    $(".tabButton").on('keydown',function(e) {
+        if(e.which == 13) {
+            $(this).click();
+        }
+    });
+});
+</script>
+
+
+            </div>
+            <!-- main-content-container end -->
+        </div>
+        <!-- page-content end -->
+    </div>
+    <!-- main wrap end -->
+</main>
+<!--Main Layout end --><style type="text/css">
+
+    .footer {
+        background: #EBEBEB;
+        height: auto;
+        border-top: 2px dotted #CCCCCC;
+        padding-top: 3rem;
+        padding-bottom: 2rem;
+
+        font-size: 0.875rem;
+        color: #626262;
+        letter-spacing: 0;
+        text-align: justify;
+        line-height: 1.65rem;
+        font-weight: 700;
+    }
+
+    .footer .infourl {
+        display: inline-block;
+        height: 40px;
+        line-height: 40px;
+        word-break: keep-all;
+        font-size: 0.938rem;
+        color: #614F15;
+        letter-spacing: 0;
+        text-align: justify;
+        line-height: 20px;
+        font-weight: 400;
+    }
+
+    .footer a {
+        color: #614F15;
+        text-decoration:none;
+    }
+
+    .footer .copyright {
+        font-size: 1rem;
+        color: #333333;
+        letter-spacing: 0;
+    }
+
+    .footer-link {
+        display: block;
+        color:#333333;
+        text-align: left;
+        min-height: 3rem;
+    }
+
+    .footer .unitlogo {
+        background-image: url("/images/pic_logo_footer_xxl.png");
+        height: 4rem;
+        background-size: contain;
+        background-repeat: no-repeat;
+        max-width: 388px;
+    }
+
+    .footer .aa-mark {
+        background-image: url("/images/AA_xxl.png");
+        height: 55px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: 100%;
+        background-position: right;
+    }
+
+    .div-flat-foot-switch{
+        width: 160px;
+        background-color: #044545;
+        color: #FFFFFF;
+        text-align: center;
+        line-height: 2rem;
+        font-size: 1rem;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        margin-bottom: 3rem;
+        letter-spacing: 0.15rem;
+        cursor: pointer;
+    }
+
+    /*手機尺寸*/
+    @media (max-width: 767px) {
+        .footer {
+            min-width: 320px;
+            height: auto;
+        }
+    }
+
+    /*平板直向、平板橫向*/
+    @media (min-width: 768px) and (max-width: 992px) {
+        .footer {
+            min-width: 320px;
+        }
+    }
+
+
+</style>
+<footer class="footer fixed">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="footer-link">
+                                        <div class="infourl">
+                        <a href="/link">
+                            <span>相關連結</span>
+                        </a>
+                        <span style="color: rgba(0,0,0,0.20);">&nbsp;|&nbsp;</span>
+                    </div>
+                                    </div>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="unitlogo">&nbsp;</div>
+                    </div>
+                </div>
+                <div>地址：100029 台北市中正區羅斯福路一段 63 號</div>
+                <div>電話： (02)2341-8508       傳真: (02)2341-8256</div>
+                                <div>原住民族語言研究發展基金會© 版權所有</div>
+                <div>Copyright &copy; 2022 Council of Indigenous Peoples.</div>
+                <div>All Right Reserved.</div>
+            </div>
+            <div class="col-md-6">
+                <div class="text-end">
+                    <a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20220921173357" title="無障礙網站">
+                        <img src="/images/AA_xxl.png" border="0" height="55" alt="通過AA檢測等級無障礙網頁檢測" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script type="text/javascript">
+var homepage = 0;
+
+var prevWindowWidth = -1;
+function fixSideBarSize() {
+    var windowOuterHeight = $(window).outerHeight();
+    var headerOuterHeight = $("header").outerHeight();
+    var footerOuterHeight = $("footer").outerHeight();
+    var minHeight = windowOuterHeight-headerOuterHeight-footerOuterHeight-2;
+    $('#main-wrap').css("min-height",minHeight+"px");
+}
+
+function onlyInputNumber(event) {
+    return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57;
+}
+
+function onlyInputEnglishNumber(event) {
+    return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : ((event.charCode >= 48 && event.charCode <= 57) || (event.charCode >= 65 && event.charCode <= 90) || (event.charCode >= 97 && event.charCode <= 122));
+}
+
+$(document).ready(function() {
+    $(".div-flat-foot-switch").on("click", function(){
+        if ($(this).hasClass("open")) {
+            $(this).find("span").html('&nbsp;<i class="fas fa-plus"></i>');
+            $(this).removeClass("open");
+            $("#div-flat-foot").hide();
+            if (homepage) {
+                $("body").css("background-position-y","calc(100% - 468px), 0%");
+            }
+        }else{
+            $(this).find("span").html('&nbsp;<i class="fas fa-minus"></i>');
+            $(this).addClass("open");
+            $("#div-flat-foot").show();
+            if (homepage) {
+                $("body").css("background-position-y","calc(100% - 950px), 0%");
+            }
+        }
+    });
+    fixSideBarSize();
+});
+
+$(window).resize(function() {
+    fixSideBarSize();
+});
+
+</script>

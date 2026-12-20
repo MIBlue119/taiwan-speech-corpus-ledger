@@ -1,0 +1,208 @@
+
+Lacuna Fund Natural Language Processing (NLP) Program (2026) | Granted AI
+Home
+/
+Grants
+/
+Lacuna Fund
+/
+Lacuna Fund Natural Language Processing (NLP) Program
+Not accepting applications
+This opportunity is not accepting applications.
+Lacuna Fund runs periodic domain-specific RFPs (Agriculture, Language/NLP, Health, Climate); no NLP-specific call is open right now.
+Status last checked
+July 10, 2026
+.
+See live grants you can apply to now
+This listing may be outdated. Verify details at the official source before applying.
+Find similar grants
+Active
+Lacuna Fund
+ · 
+2026
+Lacuna Fund Natural Language Processing (NLP) Program
+Open now
+Live grants you can apply to now
+Open opportunities with upcoming or rolling deadlines, checked against our link and acceptance signals.
+Browse all open grants
+Lacuna Fund (Multi-funder collaboration including Google.org, Rockefeller Foundation, Bill & Melinda Gates Foundation; managed by the African Centre for Technology Studies [ACTS] and Masakhane)
+Discovered
+Active
+Lacuna Fund (Language Domain Grants)
+Lacuna Fund (Language Domain Grants) is sponsored by Lacuna Fund (Multi-funder collaboration including Google.org, Rockefeller Foundation, Bill & Melinda Gates Foundation; managed by the African Centre for Technology Studies [ACTS] and Masakhane). Explicitly built to finance the creation, expansion, maintenance, and opening of text and speech datasets (such as automatic speech recognition and machine translation corpora) tailored to underrepresented or low-resource languages. It ensures locally owned and openly accessible data infrastructure to make machine learning models more equitable.
+Varies by open call cycle (typically ranges from $30,000 to $100,000+)
+Deadline: Check Source
+Lacuna Fund (hosted by Charities Aid Foundation America / managed collaboratively with-and-supported by private foundations and corporate donors like Rockefeller Foundation, Google.org, etc.)
+Discovered
+Active
+Lacuna Fund
+Lacuna Fund is sponsored by Lacuna Fund (hosted by Charities Aid Foundation America / managed collaboratively with-and-supported by private foundations and corporate donors like Rockefeller Foundation, Google.org, etc.). The Lacuna Fund provides grants to address critical gaps in training data for machine learning, heavily prioritizing the Global South and underrepresented languages, including African languages. It supports local communities, researchers, and nonprofits in building, curating, and publishing open-access language datasets.
+Varies by call (typically ranges from $50,000 to $150,000+)
+Deadline: Check Source
+Lacuna Fund (hosted by Charities Aid Foundation America / managed globally with philanthropic backing)
+Discovered
+Active
+Lacuna Fund (Language Domain)
+Lacuna Fund (Language Domain) is sponsored by Lacuna Fund (hosted by Charities Aid Foundation America / managed globally with philanthropic backing). The Lacuna Fund provides grants explicitly to mobilize funding for training and evaluation data that solve urgent problems, with a major focus on the Language domain. It finances the creation, augmentation, and opening of text and speech datasets (such as automatic speech recognition and machine translation corpora) tailored to under-represented or low-resource languages, ensuring locally owned and openly accessible data infrastructure.
+Varies by open call cycle (typically structured for dataset generation projects).
+Deadline: Check Source
+Lacuna Fund (Google.org, Rockefeller Foundation, IDRC, GIZ on behalf of BMZ, and partners)
+🌍
+Global
+Discovered
+Active
+Lacuna Fund for Machine Learning Datasets in Agriculture Climate Health and Languages for the Global South
+Lacuna Fund is a multi-funder, multi-stakeholder collaboration formed in 2020 to fill gaps in data used to train Machine Learning (ML) models, making ML and AI more representative, accurate, equitable, and accessible to underserved communities globally. The fund issues thematic calls for dataset creation across four priority domains: (1) Agriculture - datasets supporting AI for smallholder farming, crop monitoring, livestock health, pest detection, and food security in low-resource regions; (2) Climate - datasets enabling AI for climate adaptation, biodiversity monitoring, environmental change detection, and disaster response; (3) Health - datasets for AI in disease surveillance, diagnostic tools, maternal/child health, and health systems in low and middle income countries; and (4) Natural Language Processing - datasets advancing AI in low-resource and African languages. To date, Lacuna Fund has enabled creation of over 75 new ML datasets including 18 newly published datasets in 2025. Funders include Google.org, Rockefeller Foundation, International Development Research Centre (IDRC), GIZ on behalf of the German Federal Ministry for Economic Cooperation and Development (BMZ), and additional supporters. Calls are issued on rolling thematic schedule with secretariat-managed application cycles.
+Grant awards typically range from USD $50,000 to $400,000 per project for dataset creation, labeling, and stewardship. Lacuna Fund has cumulatively awarded over USD $7.7 million across 42 projects in agriculture, climate, health, and natural language processing, with new funding rounds annually across thematic calls.
+Deadline: Check Source
+Lacuna Fund (with African Center for Technology Studies and Centro Nacional de Inteligencia Artificial as Hubs)
+Discovered
+Active
+Lacuna Fund Grants for Labeled Machine Learning Datasets by and for the Global South
+Lacuna Fund supports the creation, expansion, and maintenance of open, labeled datasets that enable robust and equitable machine learning in and for low- and middle-income communities. Funding domains span agriculture, language, health, and climate and energy, with an emphasis on equitable outcomes across Africa, South and Southeast Asia, and Latin America. Datasets produced are locally developed and owned and made openly accessible while adhering to ethics and privacy best practices. Regional grantmaking is managed through Lacuna Fund Hubs, which disseminate requests for proposals during open RFP periods.
+Grants typically range from approximately $25,000 to $150,000.
+Deadline: Check Source
+Lacuna Fund (multi-funder collaboration: Google.org, Rockefeller Foundation, IDRC, Bill & Melinda Gates Foundation; managed by ACTS, CENIA, Masakhane, and University of Pretoria DSI)
+🌍
+Global
+Discovered
+Active
+Lacuna Fund Datasets for Machine Learning in Underserved Communities
+Lacuna Fund is a first-of-its-kind multi-funder collaboration formed in 2020 (and transferred to Global South leadership in July 2025) to fill gaps in data used to train Machine Learning models, making ML and AI more representative, accurate, equitable, and accessible to underserved communities worldwide. The Fund supports grantees to create high-quality, openly accessible machine-learning datasets that serve urgent problems in Africa, Asia, and Latin America across four thematic areas: agriculture (crop monitoring, smallholder farming, soil and weather datasets); language (low-resource language NLP datasets, including text, speech, and machine translation across 29+ African languages and indigenous Latin American languages); health (clinical AI datasets, disease surveillance, epidemiology); and climate (climate adaptation, weather prediction, ecosystem monitoring). Following the July 2025 leadership transition, the Fund is now governed by ACTS (African Centre for Technology Studies), CENIA (Chile's National Centre for AI), Masakhane, and the University of Pretoria's Data Science for Social Impact Research Group — putting Global South institutions firmly in control of priorities, calls, and grantmaking decisions. Calls are issued in cohorts by thematic area; the 2026 cohort emphasizes climate datasets and continued investment in African language NLP.
+Individual grant awards typically $100,000 to $300,000 USD per project, with cohort-level investments of $1M+ across thematic focus areas. Lacuna Fund has invested over $10 million since 2020 enabling creation of 75+ new ML datasets across Africa, Asia, and Latin America.
+Deadline: Check Source
+Quick Facts
+Agency
+Lacuna Fund
+Funding
+Approximately $1 million USD total, 6-8 smaller projects up to $100k, 2-3 larger projects $100-250k
+Deadline
+Check Source
+Status
+Active
+Funding Cycle
+Periodic
+Eligibility
+Nonprofit entities, research institutions, for-profit social enterprises, or teams of such organizations. Individuals must apply through an institutional sponsor. Partnerships are strongly encouraged.
+Geographic Scope
+International
+See What AI Writes For You
+Save
+Verified
+Source link checked by AI review
+About This Grant
+Lacuna Fund Natural Language Processing (NLP) Program is sponsored by Lacuna Fund. Supports the creation and augmentation of AI training datasets for underserved populations and languages, focusing on low-resource languages in Africa and Latin America.
+Applications are closed for this listing.
+The apply links have been removed.
+See live grants you can apply to now
+.
+Apply directly with the funder: Granted is not the funder and can't accept applications or documents.
+Get a weekly digest of new grants like this
+A free weekly digest of new foundation and federal funding opportunities as they're added to Granted. Unsubscribe anytime.
+Subscribe
+Or search similar grants →
+Opportunity Details
+Extracted from an opportunity page that may no longer be available. Verify current details with the funder.
+Timely and accurate access to information – spoken or written – in one’s own language is a must to enable full participation in the digital world. Translations, the ability to understand and synthesize speech, and many other AI-enabled applications in the field of natural language processing (NLP) require training and evaluation data that does not exist for many languages, some spoken by millions of people around the world.
+The ability to communicate and be understood in one’s own language is a prerequisite to digital and societal inclusion. Natural language processing (NLP) techniques have enabled critical applications to achieve this—to improve education, financial inclusion, healthcare, agriculture, communication, and disaster response, among many other areas.
+However,a gap in openly accessible datasets outside of English and other Indo-European languageshas prevented breakthroughs based on NLP technologies. Labeled data and speech corpora remain a key element of this gap, as well as the availability of corpora that can be used in transfer learning or semi-supervised approaches.
+## NaijaVoices: Curation of Speech Datasets in Igbo, Hausa, and Yoruba Lacuna Fund’s efforts in NLP build on a recent groundswell of momentum to create better and more open NLP tools in underserved languages from ML community members, including recent academic workshops, volunteer collaborations, innovative academic programs, and other efforts.
+To complement and support these efforts, Lacuna Fund supports open training and evaluation datasets for NLP in underserved languages. OurTechnical Advisory Panel(TAP), who is responsible for identifying data gaps, developing the RFP, and reviewing and selecting proposals, has identified needs for labeled datasets in the following areas.
+However, Lacuna Fund RFPs are intentionally open, to encourage new and innovative ideas that we may not have identified.
+**The TAP sees a need for datasets that enable better execution of core NLP tasks in African languages,including but not limited to the following:** * Speech corpora, particularly enabling automated voice recognition that allows illiterate or otherwise underprivileged groups of persons to access information and/or services; * Labeled and unlabeled text corpora for use as training data; * Parallel corpora for machine translation; * Corpora to support fundamental NLP tasks, such as named entity recognition (NER), part of speech tagging, embeddings, etc.; * Datasets for key downstream NLP tasks, such as question answering and conversational AI, sentiment analysis datasets, or technology for language education; * Datasets to improve the performance of NLP tasks on code-switched text or speech.
+#### **More broadly, there is also a need for:** * Augmentation of existing datasets in all areas to decrease bias (such as gender bias or other types of bias or discrimination) or increase the usability of NLP technology in low- and middle-income contexts; * More benchmark data for NLP tasks in underserved languages or to inform multilingual models; * Innovative datasets, such as video or audio captioning or other image-text interactions; * Domain-specific creation or augmentation of text and speech datasets, such as digit datasets, place names, or specific word pairs or sentences, that enable applications with significant social impact.
+Eligibility Requirements
+Nonprofit entities, research institutions, for-profit social enterprises, or teams of such organizations. Individuals must apply through an institutional sponsor. Partnerships are strongly encouraged.
+Frequently Asked Questions
+Who can apply for Lacuna Fund Natural Language Processing (NLP) Program?
+According to the current listing, eligibility includes: Nonprofit entities, research institutions, for-profit social enterprises, or teams of such organizations. Individuals must apply through an institutional sponsor. Partnerships are strongly encouraged. Confirm the full requirements in the official notice before applying.
+How much funding does Lacuna Fund Natural Language Processing (NLP) Program offer?
+The current listing shows approximately $1 million USD total, 6-8 smaller projects up to $100k, 2-3 larger projects $100-250k. Verify award ceilings, matching requirements, and allowable costs in the official notice.
+When is the deadline for Lacuna Fund Natural Language Processing (NLP) Program?
+Applications for Lacuna Fund Natural Language Processing (NLP) Program are closed for this listing, so there is no current deadline to plan around. Check the official notice for the next application window.
+Who funds Lacuna Fund Natural Language Processing (NLP) Program?
+Lacuna Fund Natural Language Processing (NLP) Program is funded by Lacuna Fund. Verify program details on the funder's official page before applying.
+Is Lacuna Fund Natural Language Processing (NLP) Program open internationally?
+This listing is flagged as international in scope. Check the official notice for country-specific restrictions before applying.
+How do I apply for Lacuna Fund Natural Language Processing (NLP) Program?
+Applications for Lacuna Fund Natural Language Processing (NLP) Program are closed for this listing, so this page has no application link. Check the official notice for the next application window. Apply directly with the funder: Granted is not the funder and can't accept applications or documents.
+Competitive Intelligence
+Past winners and funding trends for this program
+Full analysis
+Funder Profile
+Report an issue with this listing
+Ready to start your proposal?
+Granted drafts, reviews, and strengthens your grant application — saving weeks of work. Professional members win a grant in 12 months or get a full refund.
+See What AI Writes For You
+Browse More Grants
+Backed by the 
+Granted Guarantee
+Granted is making fundraising less tedious, more accessible, and more successful for everyone.
+Product
+AI Grant Writing
+Features
+Technology
+Data Coverage
+Data API
+Security
+Pricing
+FAQ
+Solutions
+For Researchers
+For Nonprofits
+For K-12 Schools
+For Environmental Orgs
+For SBIR Applicants
+For Farmers & Agriculture
+First-Time Applicants
+Compare
+vs. Candid
+vs. Instrumentl
+vs. ChatGPT
+vs. Grant Writers
+vs. Grantable
+vs. GrantBoost
+Free Tools
+Find Grants
+Readiness Quiz
+Deadline Calendar
+Cost Calculator
+News
+Blog
+Learning Center
+Templates
+Browse Foundations
+Nonprofit Directory
+Grants by State
+Competitive Intel
+Foundation Maps
+Federal Awards
+Funded Research
+NIH Funding Rates
+Grant Success Rates
+Clinical Trials
+World Bank Projects
+EU Erasmus+
+Research
+Research & Data
+Grants per Resident by State
+Grants to Charities in FY2025
+Share Reaching Charities
+Charity Share by Year
+Top Charity Recipients
+The Two-Speed Grant Economy
+Foundation Wealth Concentration
+20 Biggest Grant Programs
+Federal Grant Concentration
+Median Grant Size by Agency
+© 
+2026
+ Granted AI
+About
+Press
+Editorial Policy
+Methodology
+Contact
+Privacy
+Terms
+@GrantedAI

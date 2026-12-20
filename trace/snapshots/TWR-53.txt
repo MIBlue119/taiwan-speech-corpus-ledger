@@ -1,0 +1,96 @@
+
+NickWeng/tat-moe · Datasets at Hugging Face
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ Models
+ Datasets
+ Spaces
+ Buckets
+ Docs
+ Enterprise
+Pricing
+More
+Website
+Tasks
+HuggingChat
+Container Repos
+Kernels
+Collections
+Organizations
+Community
+Blog
+Posts
+Daily Papers
+Hardware
+Learn
+Discord
+Forum
+GitHub
+Solutions
+Team & Enterprise
+Hugging Face PRO
+Enterprise Support
+Inference Providers
+Inference Endpoints
+Storage Buckets
+Log In
+Sign Up
+Datasets:
+NickWeng
+/
+tat-moe
+Like
+1
+Modalities:
+Audio
+Text
+Formats:
+parquet
+Languages:
+Chinese
+Size:
+100K - 1M
+Libraries:
+Datasets
+Dask
+Polars
++ 1
+License:
+unknown
+Dataset card
+Data Studio
+Files
+Files and versions
+ Xet 
+Community
+1
+Access requires agreeing to non-commercial research use only.</p>\n","classNames":"hf-sanitized hf-sanitized-NiZi017F_wH8MfBT37Eba"},"gated":"manual","profileSharing":{"username":true,"email":true},"isLoggedIn":false,"repoId":"NickWeng/tat-moe","repoType":"dataset","requiresPaidPlan":false}">
+You need to agree to share your Hugging Face information to access this dataset
+This repository is publicly accessible, but 
+you have to accept the conditions to access its files and content
+.
+Access requires agreeing to non-commercial research use only.
+Log in
+ or 
+Sign Up
+ to review the conditions and access this dataset content.
+README.md exists but content is empty. 
+ Copy to bucket
+More actions
+Downloads last month
+151
+Total file size:
+245 GB
+ System theme
+Company
+TOS
+Privacy
+About
+Careers
+Website
+Models
+Datasets
+Spaces
+Pricing
+Docs

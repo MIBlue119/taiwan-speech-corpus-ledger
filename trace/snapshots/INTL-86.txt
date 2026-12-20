@@ -1,0 +1,370 @@
+Interspeech 2025
+17-21 August 2025, Rotterdam, The Netherlands
+
+
+
+                               From Scarcity to Sufficiency:
+                   Speech Recognition Pipeline for Zero-resource Language
+ Nikolay Karpov1 , Sofia Kostandian1 , Nune Tadevosyan1 , Alexan Ayrapetyan1 , Andrei Andrusenko1 ,
+                        Ara Yeroyan2 , Mher Yerznkanyan3 , Vitaly Lavrukhin1
+                                                1
+                                                    NVIDIA, Armenia and USA
+                                                        2
+                                                          Plat.ai, Armenia
+                                                       3
+                                                         Buymie, Armenia
+                                                       nkarpov@nvidia.com
+                          Abstract                                         (MCV) [10] and 7 hours from FLEURS [11].
+                                                                                The scarcity of public speech corpora for zero-resource lan-
+     The quality of Automatic Speech Recognition (ASR) sys-                guages (including Armenian) is primarily due to the challenges
+tems largely depends on the availability of training data, which           and high costs of recruiting native speakers, compounded by
+is predominantly accessible for either high-resource or low-               the limited availability of modern public text corpora for con-
+resource languages. In contrast, languages such as Armenian                tributions on platforms such as MCV. Moreover, the popular
+face significant challenges due to the almost zero availability            Whisper model performs poorly for such languages, rendering
+of public speech and text corpora. In this paper, we introduce             it unsuitable for initial model training. In such scenarios, it be-
+a comprehensive framework that elevates data availability for              comes imperative to collect a sufficient quantity of high-quality
+a zero-resource language to a new level, thereby enabling the              transcribed speech data to establish a reliable baseline. For in-
+development of a fully operational online ASR model. Our                   stance, the ASR model for Northern Sámi was initially trained
+approach involves data collection and processing through di-               using at least 27 hours of labeled speech, with further expansion
+verse resources, including audiobooks, paid crowdsourcing, and             by incorporating 99 hours of pseudo-labeled data [12].
+leveraging the volunteer platform to assemble a labeled dataset                 Despite limited training data, several studies have already
+totaling 149 hours. This data made it possible to apply pseudo-            focused on developing ASR systems for the Armenian language
+labeling techniques on additional 145 hours of public audio                [13–16]. Previous efforts to assemble an Armenian speech cor-
+data, achieving a new state-of-the-art Word Error Rate (WER)               pus include the ArmSpeech corpus [17, 18], which was com-
+of 9.90% on Common Voice test. All datasets and ASR models                 piled by sourcing high-quality audio samples from freely avail-
+are open-sourced.                                                          able audiobooks and real-life speech scenarios, yielding a total
+Index Terms: Automatic Speech Recognition, Low-resource                    of 15.7 hours of data. However, the ArmSpeech corpus remains
+languages, data collection, Armenian language                              private and is not publicly accessible.
+                                                                                In this paper, we demonstrate the transition of data avail-
+                    1. Introduction                                        ability for a zero-resource language to a new level, enabling the
+Automatic speech recognition (ASR) systems have become                     development of a fully operational online ASR model for Arme-
+ubiquitous in everyday life. However, their stable and accu-               nian language. The proposed pipeline does not depend on the
+rate operation requires large amounts of training data (labeled            previous amount of data and could be applied even with zero
+speech) that are predominantly available for high-resource lan-            starting data. We detail our process for data collection and pro-
+guages such as Chinese, Spanish, English, Hindi, etc. In con-              cessing from diverse sources, including audiobooks, MCV plat-
+trast, many low-resource languages suffer from a scarcity of               form, and paid crowdsourcing initiatives. Our efforts yielded
+high-quality speech data in the public domain, severely limit-             a dataset comprising 149 hours of labeled Armenian speech,
+ing the development of reliable ASR systems. For instance, the             which we used to train a stable ASR model. This initial model
+multilingual speech collection MOSEL includes only 17 hours                further enabled the generation of pseudo-labels from public au-
+of Irish and 20 hours of Danish labeled speech [1].                        dio data, ultimately allowing us to obtain new ASR models that
+     One approach to increasing training datasets is to incorpo-           significantly outperform existing baselines and achieve a new
+rate unlabeled speech. In [2], the authors collected podcasts              state-of-the-art word error rate of 9.9%. All labeled datasets
+for the Greek language and subsequently generated pseudo-                  and ASR models have been released into open source.
+labels using WhisperX pipeline [3]. Similarly, other studies for                The primary contributions of this work are as follows:
+low-resource languages have demonstrated the effectiveness of              • Labeled Armenian speech data (149 hours), along with text
+leveraging existing ASR models to produce pseudo-labels, arti-                corpora under an open license and the associated data prepa-
+ficial data augmentation, and the use of text-to-speech (TTS)                 ration pipelines.
+systems [4–7]. [8] showed that low-resource languages can                  • Open-sourced state-of-the-art ASR model for the Armenian
+be integrated into pretrained multilingual ASR for unbalanced                 language.1
+datasets using language-weighted dynamic cross-entropy and                 • Comprehensive evaluation of the costs and benefits associ-
+data augmentation. In [9] authors focused on adding new lan-                  ated with different audio data sources for ASR training.
+guages into pretrained Whisper for the ASR task.                                We believe that our work will be of significant value to the
+     This challenge is further exacerbated in zero-data scenario,          community, as it not only enhances resources for the Armenian
+where available public data is insufficient to train an initial            language but also offers efficient tools and insights for scal-
+ASR model. The Armenian language exemplifies this issue:
+at the time of starting this work, only 10 hours of open data                1 https://huggingface.co/nvidia/stt_hy_
+were available comprising 3 hours from Mozilla Common Voice                fastconformer_hybrid_large_pc
+
+
+
+
+                                                                    4303                             10.21437/Interspeech.2025-950
+ing datasets in other low-resource languages. By systematically
+evaluating various data collection strategies and their impact on
+ASR performance, our approach offers a replicable framework
+for addressing data scarcity in speech recognition research.
+
+                    2. Data Collection
+The main difficulty in creating speech recognition technology
+for zero-resource languages usually lies in the small number of
+speakers of these languages. This leads to a scarcity of digi-
+tal resources accessible online and a limited pool of individuals
+capable of labeling data, whether on a voluntary basis or for
+compensation.
+     The Armenian Wikipedia corpus had already been incorpo-
+rated into the MCV text corpus, and no additional texts or la-               Figure 1: Illustration of the proposed ASR pipeline for data and
+beled audio datasets were available under a permissive license.              model preparation.
+Moreover, Armenian is not part of any major language fam-
+ily and possesses distinct acoustic features, adding further chal-
+lenges to the development process.
+                                                                             hour corpus5 for the Armenian speech, costing about one month
+                                                                             of scientist’s work.
+2.1. Volunteer Crowdsourcing
+When we started developing Armenian ASR, the Common                          2.3. Paid Crowdsourcing
+Voice corpus had just 5 hours of Armenian data, with only 3                  After leveraging volunteer crowdsourcing and audiobooks, we
+hours validated. To address this, we first increased the number              still had a lack of data. Therefore, we decided to use a crowd-
+of texts available there by taking text from old books with per-             sourcing platform. For this, as described in previous work [21],
+missive licenses. Then we organized two data collection events               we first need to obtain some texts and then vocalize them. Dur-
+at the two largest universities in Armenia. Participants were in-            ing the volunteer crowdsourcing, we were relying on old books,
+vited to read aloud and record texts from Common Voice, or                   which could be outdated. Instead, we have found a partner -
+to validate the labeled data submitted by other contributors. To             Yerevan City Magazine, which agreed to share with the pub-
+encourage participation, we offered certificates and exclusive               lic their texts. We helped them to do it as part of the Yerevan
+custom merchandise.                                                          Magazine Open Texts collection6 .
+     During the two events, an additional 48 hours of speech                       Next, we processed these texts and used Toloka7 platform
+data were collected, of which 47 hours were validated by the                 for crowd-sourced reading. We implemented three stages: start,
+SDP2 . The organizational expenses amounted to approximately                 validate, and download using SDP pipelines8 .
+$1,000, and it took about a month of a manager’s work to com-                • Start by creating pool of workers who passed initial language
+plete the preparations.                                                         test and submit them task to vocalize provided text.
+     These offline events were costly but are likely the most sus-
+                                                                             • Validate the correctness of recorded utterances by ASR
+tainable way to grow the dataset, as they raised awareness of the
+                                                                                model and block dishonest workers.
+Common Voice platform for future contributions.
+                                                                             • Download resulted audios with labels and convert them into
+                                                                                needed format.
+2.2. Open Audiobooks
+                                                                             Reading correctness was validated automatically with our ASR
+The use of audiobooks as a means to extend our dataset is in-                model, trained on MCV and FLEURS datasets. The entire
+spired by their success in a major speech recognition corpora                process took two months cost, around $150, and required one
+such as LibriSpeech [19], which originates from the Gutenberg                month of engineering work. Ultimately, this cost-effective ap-
+Project [20]. However, there are inherent challenges associated              proach added 69.23 hours of verified speech data to our dataset.
+with audiobooks as they feature lengthy audio chapters, in con-
+trast to ASR preferred segmented speech (for instance from 1 to              2.4. Pseudo-labeling
+20 seconds long audio).
+     We used open-source package vac_aligner3 previously pro-                To enhance the diversity and volume of speech data for ASR
+posed for Armenian audio-text pairs [16] to align and segment                training, we identified suitable public Armenian audio content.
+the long-duration Grqaser’s4 audiobooks into manageable seg-                 We curated high-quality data, focusing on interviews, shows,
+ments suitable for ASR training. This processing involved seg-               and podcasts for their clarity and minimal noise, distributed un-
+menting long audio chunks at punctuation marks and merging                   der a permissive Creative Commons (CC BY) license.
+very short segments while ensuring smooth transitions through                     The processing pipeline, implemented based on NeMo
+window functions and silence detection, preventing abrupt "au-               SDP9 , begins with converting source audio files into single-
+dio shifts" or unnatural pauses. These books mostly contain                  channel 16,000 Hz WAV files. Once formatted, language iden-
+classical literature, including famous novels, fairy tales, and              tification [22] is performed to remove non-Armenian content
+folk tales. This approach enabled us to create an additional 22-                5 https://www.openslr.org/154
+                                                                                6 https://www.openslr.org/153/
+   2 https://github.com/NVIDIA/NeMo-speech-data-processor                       7 https://toloka.ai/
+   3 VAC’s package - https://pypi.org/project/vac-aligner/                      8 https://github.com/NVIDIA/NeMo-speech-data-processor/pull/64
+   4 A digital library of Armenian audiobooks - https://grqaser.org             9 https://github.com/NVIDIA/NeMo-speech-data-processor
+
+
+
+
+                                                                      4304
+                                                    Costs                         MCV test                         FLEURS test
+  #    Training subset           Size, h
+                                            Man-hour        Extra, $   WER       WER noPC        PER      WER       WER noPC        PER
+  1    FLEURS + MCV5                 12             0             0    65.39        64.59        62.90    83.67        82.38        53.43
+  2    FLEURS + Crowd                77       1 month           150    23.49        19.87        44.98    18.31        12.84        35.27
+  3    FLEURS + Audiobooks           29       1 month             0    41.71        38.26        56.53    26.03        20.12        41.53
+  4    FLEURS + MCV50                57       1 month         1,000    13.41        10.59        15.48    19.26        13.14        15.64
+  5    Pseudo-labeled               145       1 month             0      -            -            -        -            -            -
+  6    All available data           294      4 months         1,150    9.90          7.09        15.68    12.32         6.72        15.95
+Table 1: Comparison of the collected datasets in terms of costs (Man-hour and extra cash payments) and the obtained speech recogni-
+tion accuracy (WER, WER noPC, and PER in %) using FastConformer ASR models (RNN-T head).
+
+
+
+and voice activity detection (VAD) using the Marblenet [23]               after RNN-T head. PER metric was recently proposed by Meis-
+model to isolate speech segments. Then NeMo’s force aligner               ter et al. [24] to focus only on a predetermined subset of tokens,
+is used for word-level predictions of border timestamps with              specifically punctuation marks:
+our ASR model, trained on labeled datasets. This allows us to                                           IP + DP + SP
+segment into chunks up to 20-seconds with intact sentences and                              P ER =                                      (1)
+                                                                                                     IP + DP + SP + CP
+words. Thus, silent and music segments were deleted, retain-
+ing only relevant speech data for ASR pseudo-labeling. This               where each operation is related to the group of punctuation to-
+process yielded a cleaned dataset of 145 hours useful for self-           kens only. DP , IP , SP - instances where a token from the
+training, costing us about one month of an engineering effort.            target group is deleted, inserted, or substituted relative to the
+In the Table 1 and 2 we call this subset as Pseudo-labeled.               reference sequence. CP - instances where tokens from the tar-
+                                                                          get group exist at identical positions in both the reference and
+                   3. Training Setup                                      hypothesis sequences.
+                                                                               For each pair of WER values in Table 1 and 2 we calcu-
+All models were trained with NeMo framework and parameters                lated a pairwise confidence interval and determined the proba-
+from the standard configuration file10 . To enhance the training          bility of improvement (POI) as defined by M. Bisani [25]. All
+process and achieve optimal results, some settings (listed be-            POI values exceeded the 95% threshold, except for the pair cor-
+low) were adapted for the Armenian language.                              responding to row 3 versus row 5 in Table 2, where the POI is
+     Key training parameters are 1,024 global batch size, 40              approximately 0.85, which is still acceptable.
+warmup steps, an initial learning rate of 0.005-0.006 with a
+cosine annealing scheduler, and training across 8 GPUs for                                  4. Experiment Results
+200 epochs. The initial model, pre-trained on English, is Fast-
+Conformer Hybrid Large with around 114M parameters, which                 4.1. Volunteer Crowdsourcing
+combines both RNN-T and CTC decoders, where the RNN-T                     First, we developed models using datasets FLEURS and Com-
+head typically outperforms CTC as it is more context-aware and            mon Voice with 50 hours - MCV50. A comparison with the
+better suited for handling real-world speech data. We selected            previous version of MCV5 - about 5 hours, demonstrates dras-
+FastConformer Hybrid since it is the lightweight version of the           tic improvement from 65.39 and 83.67 to 13.41 on MCV and
+top-ranked parakeet-rnnt-0.6b11 and our goal is to develop ac-            19.26 on FLEURS test. Row MCV50 + FLEURS in Table 2 is
+curate online model. Well-known Whisper based models are                  considered a baseline to count relative improvements for further
+significantly larger and are considered as offline. Using such            experiments.
+large models for low-resource languages risks overfitting and
+inefficient resource use during training and inference.                   4.2. Open Audiobooks
+     Each labeled subset is utilized with capital letters
+and following Armenian and common punctuation marks:                      Audiobooks tend to be recordings of professional speakers in
+                                                                          clean environments and speech with specific prosody, intona-
+                    . This improves the perception of the text
+                                                                          tion, and style that differ from ordinary native speakers. So,
+and simplifies the inference pipeline since this eliminates the
+                                                                          training on that and evaluating using MCV and FLEURS is def-
+need for a separate model to predict them.
+                                                                          initely a huge domain shift. Unsurprisingly, you can find low
+     To ensure reliable evaluation and avoid inflated perfor-             performance of corresponding model Audiobooks + FLEURS
+mance metrics, we carefully preprocess all datasets by remov-             in Table 1. Combining Audiobooks with a small MCV50 set,
+ing extra characters and any overlap between training and test-           as noted in [16], reduces the model’s performance on the MCV
+ing splits for MCV and FLEURS datasets. After training, we                test set.
+average the weights of the five best checkpoints.                              In our experiments, we used a bigger training corpus with
+     The model quality we measure using three metrics: Word               two extra sources - FLEURS and Crowd. Adding Audiobooks
+Error Rate (WER), WER without punctuation marks and capi-                 helped to decrease the test WER values - Table 2 row MCV50
+talized letters (WER noPC), and Punctuation Error Rate (PER)              + FLEURS + Crowd versus row MCV50 + FLEURS + Crowd
+  10 https://github.com/NVIDIA/NeMo/blob/                                 + Audiobooks. This demonstrates that audiobooks themselves
+main/examples/asr/conf/fastconformer/hybrid_                              are valid and relevant sources, just need an appropriate amount
+transducer_ctc                                                            of mixed data to reach better generalization.
+  11 https://huggingface.co/spaces/hf-audio/open_                              For a better illustration, we conducted one more experiment
+asr_leaderboard                                                           with vs without using Audiobooks. Looking into Table 2 row
+
+
+
+
+                                                                   4305
+                                                                                        MCV test                       FLEURS test
+  #   Training subset                                                Size, h
+                                                                               WER      WER noPC       PER     WER     WER noPC       PER
+  1   FLEURS + MCV50                                                     57    13.41       7.09       15.48    19.26       13.14      15.64
+  2   FLEURS + MCV50 + Pseudo-labeled                                   202    12.81       9.85       15.38    16.17       9.70       17.05
+  3   FLEURS + MCV50 + Crowd                                            127    10.83       8.04       15.78    14.56       8.80       16.01
+  4   FLEURS + MCV50 + Crowd + Pseudo-labeled                           272    10.62       9.03       15.63    13.67       8.17        15.9
+  5   FLEURS + MCV50 + Crowd + Audiobooks                               149    10.80       7.39       14.96    13.03       7.40       15.54
+  6   FLEURS + MCV50 + Crowd + Audiobooks + Pseudo-labeled              294    9.90        7.09       15.68    12.32       6.72       15.95
+  7   Whisper_Large_v3                                                         54.17       50.84      23.32    45.60       40.75      33.62
+Table 2: Cumulative data extension of the training set and its impact on WER, WER noPC, and PER values (in %) for FastConformer
+ASR models (RNN-T head)
+
+
+
+MCV50 + FLEURS + Crowd + Audiobooks + Pseudo-labeled,                       4.5. Costs and Benefits Evaluation
+where we added Audiobooks on top of the training dataset used
+in row MCV50 + FLEURS + Crowd + Pseudo-labeled - we                         Finally, let us evaluate the costs and benefits of various audio
+observe a notable enhancement evidenced by a significant 21%                data sources, including public audiobooks, volunteer-based and
+decrease from 10.62 to 9.9 WER on the MCV and a 17% de-                     paid crowdsourcing, as well as pseudo-labeling. We spent ap-
+crease from 13.67 to 12.32 WER on the FLEURS test sets.                     proximately the same amount of time on each data source -
+    Hence, the Audiobooks helped to improve the results on                  about one month of working a full-time specialist, but received
+MCV test (dataset from other domain), yielding the best results             various amounts of the audio from 22 to 70 hours. This leaded
+among all the experiments, through a better model generaliza-               us to various quality of ASR ranging from 18.31 to 26.03 of
+tion. Therefore, we helped the authors from Grqaser to make                 FLEURS WER % (Table 1). For the crowdsourcing, we in-
+the constructed dataset (21.96 hours of audio-text pairs) acces-            curred additional costs of $1,000 and $150.
+sible to the general public via publishing in OpenSLR.                           From our experience, the best price-quantity ratio can be
+                                                                            achieved by using the paid crowdsourcing method (70 hours).
+4.3. Paid Crowdsourcing                                                     Together with the following self-training by iterative pseudo-
+                                                                            labeling technique (Table 2), it demonstrates the best WER
+A model training results on the almost 70 hours of crowd-
+                                                                            score on the FLEURS test set. Surprisingly, volunteer crowd-
+sourced data, which is the biggest part of our labeled set, can be
+                                                                            sourcing showed a higher cost for less data (47 hours). The
+seen in Table 1 as Crowd + FLEURS. It demonstrates the best
+                                                                            audiobooks processing is easily scalable; however, in our case,
+FLEURS WER value among lines from 1 to 4 (single training
+                                                                            it yielded a smaller amount of data (22 hours), primarily due to
+set). We attribute this high performance not only to the substan-
+                                                                            the limited availability of resources in the specific language. As
+tial data size but also to the high quality of speech produced by
+                                                                            anticipated, merging all data sources results in the best perfor-
+modern text and the advanced data preparation pipeline.
+                                                                            mance with respect to WER values.
+     Mixing this data with the Common Voice training set
+MCV50 + FLEURS + Crowd in Table 2 improved WER val-                             By utilizing the proposed pipeline, the reader can select the
+ues for both the MCV test from 13.41 to 10.83, which is a 19%               most suitable data source for the target language and effectively
+relative improvement, and the FLEURS test from 19.26 to 14.56               expand the dataset to a size large enough to train an ASR model
+(24% relatively).                                                           with high accuracy.
+
+4.4. Pseudo-labeling                                                                               5. Conclusion
+We applied three experiments to explore how iterative pseudo-
+labeling (IPL) [26] algorithm with unlabeled data could im-                 Our work addresses the scarcity of Armenian ASR datasets by
+prove ASR performance. Each experiment utilizing the same                   developing a scalable pipeline that combines multiple data col-
+amount of Pseudo-labeled data but gradually increasing the size             lection strategies — volunteer and paid crowdsourcing, audio-
+of labeled set MCV50 + FLEURS from 57 hours to MCV50 +                      books, and pseudo-labeling. This approach resulted in a high-
+FLEURS + Crowd + Audiobooks set with 149 hours. Rela-                       quality 149-hour labeled dataset and a state-of-the-art ASR
+tive improvement on MCV have gradually increased with the                   model with a 9.90% WER, significantly improving Armenian
+size of data from 4% to 26% and on FLEURS from 16% to                       ASR performance. Beyond its immediate impact, our findings
+36%. These results clearly demonstrate that the ratio of labeled            offer a replicable framework for other zero-resource languages
+and unlabeled data has significantly affected the WER improve-              by systematically evaluating the trade-offs between cost, scala-
+ment, emphasizing its effectiveness in leveraging unlabeled data            bility, and model accuracy.
+for low-resource languages.                                                      We moved the Armenian language from zero-resource to
+     It is expected that the best WER scores was achieved on the            low-resource category and evaluated it against a proprietary
+largest labeled set along with the unlabeled portion. Moreover,             model, Whisper Large v3, in a zero-shot manner without any
+the PER metric for setups with Pseudo-labeled data was con-                 fine-tuning to establish baselines. This revealed the limita-
+sistently worse than for those without it on the FLEURS test                tions of current methods for low-resource languages. Further
+set. This is due to the significant differences between punctua-            steps could be to finetune these models using newly collected
+tion of snatches of phrases from Pseudo-labeled and complete                data and apply data augmentation techniques suitable for low-
+expressions from FLEURS.                                                    resource languages.
+
+
+
+
+                                                                     4306
+                        6. References                                              [19] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, “Lib-
+                                                                                        rispeech: an asr corpus based on public domain audio books,”
+ [1] M. Gaido, S. Papi, L. Bentivogli, A. Brutti, M. Cettolo, R. Gretter,               in 2015 IEEE international conference on acoustics, speech and
+     M. Matassoni, M. Nabih, and M. Negri, “Mosel: 950,000 hours                        signal processing (ICASSP). IEEE, 2015, pp. 5206–5210.
+     of speech data for open-source speech foundation model training
+     on eu languages,” arXiv preprint arXiv:2410.01036, 2024.                      [20] B. Stroube, “Literary freedom: Project gutenberg,” XRDS: Cross-
+                                                                                        roads, The ACM Magazine for Students, vol. 10, no. 1, pp. 3–3,
+ [2] G. Paraskevopoulos, C. Tsoukala, A. Katsamanis, and V. Kat-                        2003.
+     souros, “The greek podcast corpus: Competitive speech models
+     for low-resourced languages with weakly supervised data,” in In-              [21] N. Karpov, A. Denisenko, and F. Minkin, “Golos: Russian Dataset
+     terspeech 2024, 2024, pp. 3969–3973.                                               for Speech Research,” in Proc. Interspeech 2021, 2021, pp. 1419–
+                                                                                        1423.
+ [3] M. Bain, J. Huh, T. Han, and A. Zisserman, “Whisperx:
+     Time-accurate speech transcription of long-form audio,” INTER-                [22] F. Jia, N. R. Koluguri, J. Balam, and B. Ginsburg, “Ambernet:
+     SPEECH 2023, 2023.                                                                 A compact end-to-end model for spoken language identification,”
+                                                                                        arXiv preprint arXiv:2210.15781, 2022.
+ [4] M. Bartelds, N. San, B. McDonnell, D. Jurafsky, and M. Wieling,
+     “Making more of little data: Improving low-resource automatic                 [23] F. Jia, S. Majumdar, and B. Ginsburg, “Marblenet: Deep 1d time-
+     speech recognition using data augmentation,” arXiv preprint                        channel separable convolutional neural network for voice activity
+     arXiv:2305.10951, 2023.                                                            detection,” in ICASSP 2021-2021 IEEE International Conference
+                                                                                        on Acoustics, Speech and Signal Processing (ICASSP). IEEE,
+ [5] A. Laptev, A. Andrusenko, I. Podluzhny, A. Mitrofanov,                             2021, pp. 6818–6822.
+     I. Medennikov, and Y. N. Matveev, “Dynamic acoustic unit aug-
+     mentation with bpe-dropout for low-resource end-to-end speech                 [24] A. Meister, M. Novikov, N. Karpov, E. Bakhturina, V. Lavrukhin,
+     recognition,” Sensors (Basel, Switzerland), 2021.                                  and B. Ginsburg, “Librispeech-pc: Benchmark for evaluation of
+                                                                                        punctuation and capitalization capabilities of end-to-end asr mod-
+ [6] A. Ullah, A. Ragano, and A. Hines, “Reduce, reuse, recycle: Is                     els,” in 2023 IEEE Automatic Speech Recognition and Under-
+     perturbed data better than other language augmentation for low                     standing Workshop (ASRU). IEEE, 2023, pp. 1–7.
+     resource self-supervised speech models,” in Interspeech 2024,
+     2024, pp. 77–81.                                                              [25] M. Bisani and H. Ney, “Bootstrap estimates for confidence inter-
+                                                                                        vals in asr performance evaluation,” in 2004 IEEE International
+ [7] K. S. Bhogale, D. Mehendale, N. Parasa, T. Javed, P. Kumar,                        Conference on Acoustics, Speech, and Signal Processing, vol. 1.
+     M. M. Khapra et al., “Empowering low-resource language asr via                     IEEE, 2004, pp. I–409.
+     large-scale pseudo labeling,” arXiv preprint arXiv:2408.14026,
+                                                                                   [26] T. Likhomanenko, Q. Xu, J. Kahn, G. Synnaeve, and R. Collobert,
+     2024.
+                                                                                        “slimipl: Language-model-free iterative pseudo-labeling,” arXiv
+ [8] A. Piñeiro-Martín, C. García-Mateo, L. Docio-Fernandez, M. del                     preprint arXiv:2010.11524, 2020.
+     Carmen López-Pérez, and G. Rehm, “Weighted cross-entropy for
+     low-resource languages in multilingual speech recognition,” in In-
+     terspeech 2024, 2024, pp. 1235–1239.
+ [9] M. Qian, S. Tang, R. Ma, K. M. Knill, and M. J. Gales, “Learn and
+     don’t forget: Adding a new language to asr foundation models,”
+     in Interspeech 2024, 2024, pp. 2544–2548.
+[10] R. Ardila, M. Branson, K. Davis, M. Henretty, M. Kohler,
+     J. Meyer, R. Morais, L. Saunders, F. M. Tyers, and G. Weber,
+     “Common voice: A massively-multilingual speech corpus,” arXiv
+     preprint arXiv:1912.06670, 2019.
+[11] A. Conneau, M. Ma, S. Khanuja, Y. Zhang, V. Axelrod, S. Dalmia,
+     J. Riesa, C. Rivera, and A. Bapna, “Fleurs: Few-shot learning
+     evaluation of universal representations of speech,” 2022 IEEE
+     Spoken Language Technology Workshop (SLT), pp. 798–805,
+     2022.
+[12] Y. Getman, T. Grosz, K. Hiovain-Asikainen, and M. Kurimo, “Ex-
+     ploring adaptation techniques of large speech foundation models
+     for low-resource asr: a case study on northern sámi,” in Inter-
+     speech 2024, 2024, pp. 2539–2543.
+[13] A. Vardanyan, “Noise-robust speech recognition system for ar-
+     menian language,” Ph.D. dissertation, Master’s thesis, American
+     University of Armenia, 2016.
+[14] S. Chakmakjian and I. Wang, “Towards a unified asr system for
+     the armenian standards,” in DIGITAM, 2022.
+[15] V. Baghdasaryan, “Armenian speech recognition system: Acous-
+     tic and language models,” International Journal Of Scientific Ad-
+     vances, 2022.
+[16] A. Yeroyan and N. Karpov, “Enabling asr for low-resource lan-
+     guages: A comprehensive dataset creation approach,” arXiv
+     preprint arXiv:2406.01446, 2024.
+[17] V. H. Baghdasaryan, “Armspeech: Armenian spoken language
+     corpus,” International Journal of Scientific Advances, vol. 3,
+     no. 3, pp. 454–459, 2022.
+[18] V. Baghdasaryan, “Extended armspeech: Armenian spoken lan-
+     guage corpus,” International Journal Of Scientific Advances,
+     2022.
+
+
+
+
+                                                                            4307
+
