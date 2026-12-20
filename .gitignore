@@ -6,3 +6,4 @@ site/.astro/
 *.log
 .gstack/
 review/*.raw
+site/.cloudflare/

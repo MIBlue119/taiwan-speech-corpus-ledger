@@ -9,7 +9,7 @@
 
 轉載、改作或引用數字時，請附上這一行：
 
-> 資料來源：台灣語音語料，政府投入多少？（MIBlue119），https://github.com/MIBlue119/taiwan-speech-corpus-ledger ，CC BY 4.0，資料核對日 2026-12-20。
+> 資料來源：台灣語音語料，政府投入多少？（MIBlue119），https://taiwan-speech-ledger.miblue119.workers.dev ，資料與原始碼 https://github.com/MIBlue119/taiwan-speech-corpus-ledger ，CC BY 4.0，資料核對日 2026-12-20。
 
 只引用單一數字時，請一併寫出該數字的來源編號（例如 `TW-01`），讓讀者能回查原文。
 
