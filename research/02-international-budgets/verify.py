@@ -41,15 +41,21 @@ for s in src:
         if cov<0.85:
             missing_quotes+=1; bad(f"{s['ref']} quote coverage {cov:.2f}: {frag[:70]}")
 notes=open('research/02-international-budgets/notes.md',encoding='utf-8').read()
-for r in sorted(set(re.findall(r'\[(INTL-\d\d)\]',notes))):
-    if r not in refs: bad(f"notes cites unknown {r}")
+allrefs=set(refs)
+if os.path.exists('data/references.json'):
+    allrefs|={x['ref'] for x in json.load(open('data/references.json',encoding='utf-8'))}
+for r in sorted(set(re.findall(r'\[([A-Z]+-\d+)\]',notes))):
+    if r not in allrefs: bad(f"notes cites unknown {r}")
 intl=json.load(open('data/international.json',encoding='utf-8'))
 FX={"USD":33.1,"EUR":35.4,"JPY":0.205,"KRW":0.0247,"GBP":42.3,"SGD":25.4,"INR":0.357,"NZD":17.7,"AUD":21.4,"CAD":22.9,"HKD":4.23,"CNY":4.93,"NOK":3.31,"ISK":0.259,"CHF":38.1}
 for rec in intl:
     for r in rec['refs']:
         if r not in refs: bad(f"{rec['id']} cites unknown {r}")
-    for k in ("id","country","programme","body","period","amount_original","currency","amount_twd_approx","fx_note","scope","hours","cost_per_hour_twd_est","derivation","open_access","access_terms","confidence","refs"):
+    for k in ("id","country","programme","body","period","amount_original","currency","amount_twd_approx","fx_note","scope","hours","cost_per_hour_twd_est","derivation","open_access","access_terms","confidence","refs","awarding_unit","contractor","joint_members","contractor_note"):
         if k not in rec: bad(f"{rec['id']} missing field {k}")
+    # CONTRACTOR_REQUIREMENT.md: awarding unit never empty; contractor null only with a note
+    if not rec.get("awarding_unit"): bad(f"{rec['id']} awarding_unit empty")
+    if rec.get("contractor") is None and not rec.get("contractor_note"): bad(f"{rec['id']} contractor null without contractor_note")
 # arithmetic spot checks (values as written in notes.md)
 checks={
  "CGN €4.9M/800h":(4.9e6*35.4/800,216825),

@@ -90,6 +90,36 @@ NSC 第一版 2,000 小時以上正寫轉寫的朗讀語音，第二版再加 1,
 
 **美國。** Fisher 語料在 DARPA EARS 計畫下 11 個月蒐集 2,742 小時電話對話，精細轉寫 20 倍實時，快速轉寫 6 倍實時 [INTL-53]。
 
+## 發包機關與承包單位
+
+依 `research/CONTRACTOR_REQUIREMENT.md`，引用外國政府採購或委託時也要寫出發包機關與承包單位的全名，名稱都要能在快照裡找到。下表只列查得到名稱的案例；查不到的寫「未查得」並說明原因。欄位同步放在 `data/international.json` 的 `awarding_unit`、`contractor`、`joint_members`、`contractor_note`。
+
+| 記錄 | 發包／出資機關 | 承包／受補助單位 | 來源 |
+|---|---|---|---|
+| I02 韓國 AI Hub 語音資料集 | 한국지능정보사회진흥원 (NIA)，主管 과학기술정보통신부 | 솔트룩스（방언 경상도）、NHN다이퀘스트（자유대화）、티맥스소프트（강의 음성）、㈜코테크시스템（소음 환경），皆為各頁面「수행기관(주관)」原文；參與機關如 ㈜비투엔、크라우드웍스、셀바스AI、나무기술(주) | [INTL-09][INTL-10][INTL-17][INTL-11] |
+| I05 KsponSpeech | 한국전자통신연구원 (ETRI) 政府出資課題 | 한국전자통신연구원（自建） | [INTL-18][INTL-13] |
+| I06 CSJ | 文部科学省 科学技術振興調整費 | 国立国語研究所、通信総合研究所（今 NICT）、東京工業大学 共同研究 | [INTL-20][INTL-22] |
+| I08 COJADS | 日本学術振興会（科研費 16H01933） | 大学共同利用機関法人人間文化研究機構国立国語研究所 | [INTL-26] |
+| I11 文化廳語料庫事業 | 文部科学省・文化庁 | 国立国語研究所（交付先） | [INTL-30] |
+| I12 產總研語音基盤模型 | 国立研究開発法人新エネルギー・産業技術総合開発機構 (NEDO) 委託 | 国立研究開発法人産業技術総合研究所 | [INTL-31] |
+| I16 IndicVoices | Ministry of Electronics and Information Technology (MeitY) Bhashini；EkStep Foundation；Nilekani Philanthropies | AI4Bharat（Indian Institute of Technology Madras） | [INTL-41][INTL-45] |
+| I18 Papa Reo | Ministry of Business, Innovation and Employment (MBIE) | Te Hiku Media，合作 Dragonfly Data Science | [INTL-46] |
+| I20 NRC ILT | Government of Canada 2017 年預算 | National Research Council Canada（自行執行） | [INTL-49] |
+| I21 CUSENT | Industry Department, Hong Kong SAR Government（Industrial Support Fund）；Research Grants Council | The Chinese University of Hong Kong | [INTL-50] |
+| I23 Fisher | Defense Advanced Research Projects Agency (DARPA)，EARS | Linguistic Data Consortium, University of Pennsylvania | [INTL-53] |
+| I24 ABAIR | Department of Rural and Community Development and the Gaeltacht | Trinity College Dublin | [INTL-55] |
+| I25 威爾斯語音科技 | Welsh Government | Bangor University | [INTL-56][INTL-57] |
+| I26 Lahjoita puhetta | Vake Oy（國有開發公司）；Yleisradio Oy | University of Helsinki（Kielipankki），合作 Aalto University、University of Turku、Solita | [INTL-60] |
+| I27 挪威語言模型撥款 | Kultur- og likestillingsdepartementet | Nasjonalbiblioteket（含 Språkbanken） | [INTL-62] |
+| I28 CGN | 荷蘭與法蘭德斯政府、NWO | 專案聯盟，協調站 Nijmegen 與 Ghent（頁面未列法人全名） | [INTL-64] |
+| I29 AINA | Generalitat de Catalunya；西班牙政府 PERTE | Barcelona Supercomputing Center (BSC) | [INTL-66][INTL-67] |
+| I30 STT4SG-350 | Swiss National Science Foundation | University of Applied Sciences and Arts Northwestern Switzerland (FHNW)、Zurich University of Applied Sciences (ZHAW) | [INTL-69] |
+| I32 冰島語言科技計畫 | Menningar- og viðskiptaráðuneytið | Almannarómur（管理）；Samstarf um íslenska máltækni (SÍM) 聯盟（開發） | [INTL-73] |
+| I33 歐盟語言資料空間 | European Commission DG CONNECT | DFKI、ELDA、TILDE、Athena Institute 聯盟 | [INTL-76] |
+| I34 蓋爾語字幕；BNC2014 | Scottish Government；ESRC CASS 與 Cambridge University Press | University of Edinburgh、University of Glasgow；Lancaster University | [INTL-78][INTL-77] |
+
+未查得的案例：韓國整體計畫（I01）是數百個公募案的總和，不列單一承包者 [INTL-01]；國立國語院 2020 日常對話語料的承包單位，文體部標案附件無法取得 [INTL-14]；總務省兩期多語翻譯計畫的受託民間企業，評價書只寫「受託機関である民間企業」[INTL-27][INTL-28]；新加坡 NSC 的錄音與轉寫承包商未在任何公開文件列名 [INTL-35][INTL-39]；澳洲 AusTalk 的主辦大學不在 ARC 補助頁面文字內 [INTL-47]；中國語保工程有 350 多家參與機構，無單一承包者 [INTL-52]。
+
 ## 每小時語音語料建置成本區間（表）
 
 所有美元、歐元換新臺幣用 [INTL-99] 的匯率。「包含什麼」決定數字能比什麼，請看最後一欄。
@@ -126,12 +156,17 @@ NSC 第一版 2,000 小時以上正寫轉寫的朗讀語音，第二版再加 1,
 
 ## 和台灣的對照
 
-台灣方面的數字來自 `raw/source-site/index.txt`（資料核對日 2026-12-19），由 tw-contracts 小組另行核對，這裡只做數量級對照，不下結論。
+台灣數字改引本專案一手來源（決標公告與機關業務報告），不再用舊網站。每小時數字都是「合約金額 ÷ 小時數」的粗略相除，標為上限或粗估；各案合約還包含平台、工具、文字語料等非錄音轉寫工作，所以只能看數量級。
 
-- 台灣 2021–2026 年 24 件主案合約與決標金額合計新臺幣 2.88 億元（raw/source-site/index.txt）。韓國同一期間整個 AI 資料計畫實際編列 1 兆 6,359 億韓元，約新臺幣 404 億元 [INTL-01][INTL-99]；若語音加自然語言佔 23%（2020 年度種數比例）[INTL-08]，語音相關約 93 億元，仍是台灣總額的 30 倍以上，但這是用種數比例推的，不是金額比例。
-- 冰島人口約 40 萬，第一期語言科技計畫五年實支 2,255 百萬克朗，約新臺幣 5.84 億元 [INTL-73][INTL-99]，是台灣六年語音語料總額的 2 倍，而且涵蓋全部語言科技。人口數本研究沒有取得一手來源，不計算每人金額。
-- 每小時對照：客委會 4 案 1 億 2,465 萬元對應 HAT 976 小時，上限約 12.8 萬元／小時（含田野典藏案與合成錄音，待核）；教育部與國教院 11 案 7,616 萬元對應台語 6,136 小時蒐集量，約 1.2 萬元／小時（含華語電視採購，且 6,136 小時未必全部轉寫，待核）；文化部 3 案 2,578 萬元對應馬祖語 73 小時口語，約 35 萬元／小時（含書面語料與平台，待核）（以上皆引自 raw/source-site/index.txt 的粗算）。這三個台灣數字分別落在國際表的「政府委託推估」「商業錄音加轉寫」「國家級完整標註」三個區間，差異主要來自各案包含的工作不同，不能直接說誰貴誰便宜。
-- 占 AI 預算比例與每人金額：各國都沒有可直接引用的語音語料佔比數字，台灣也沒有，本節不列。
+**客委會臺灣客語語音資料庫。** 四件決標：「建置臺灣客語語音資料庫」29,000,000 元（2021，華碩雲端股份有限公司）[TW-01]、「客家珍貴語音採集暨典藏」9,250,000 元（2021，國立中央大學）[TW-02]、「112-114年臺灣客語語音資料庫建置暨維運」57,800,000 元（2023，華碩雲端股份有限公司）[TW-03]、「115-117年臺灣客語語音資料庫建置暨維運」28,600,000 元（2026，華碩雲端股份有限公司）[TW-04]，合計 124,650,000 元 [TW-01][TW-02][TW-03][TW-04]。成果至 2024 年 8 月：語音辨識語料四縣腔 396 小時、海陸腔 300 小時、大埔腔 120 小時，語音合成語料四縣與海陸各 60 小時，媒體資料四縣腔 280 小時 [TW-52]；官網目前列出四縣、海陸各 300 小時辨識與各 60 小時合成語料 [TW-45]。以辨識加媒體 396 + 300 + 280 = 976 小時 [TW-52] 粗略相除：四案合計 124,650,000 ÷ 976 ≈ 127,715 元／小時（上限，含田野典藏案與 2026 年尚未交付的第四案）；只算兩件語音資料庫建置案 29,000,000 + 57,800,000 = 86,800,000 ÷ 976 ≈ 88,934 元／小時（仍含合成語料、平台維運與辭庫）[TW-01][TW-03][TW-52]。
+
+**教育部臺灣台語語料庫。** 教育部 114 年度決算列「教育部閩南語語料庫建置計畫」委辦國立陽明交通大學 64,000,000 元 [TW-05]；教育部業務報告稱累積文字語料 4,300 萬字、口語語料 6,136 小時，並建置語音轉文字與對譯工具 [TW-59]。粗略相除：64,000,000 ÷ 6,136 ≈ 10,430 元／小時 [TW-05][TW-59]。這個數字偏低的原因是 6,136 小時是「蒐集完成」的口語量，未必全部人工轉寫，且分母不含文字語料與 AI 工具；它落在國際表「商業錄音加轉寫」區間附近。
+
+**文化部馬祖語語料及語音庫。** 三期藝文採購均由哈瑪星科技股份有限公司得標：第 1 期 9,784,800 元 [TW-22]、第 2 期 7,000,000 元 [TW-23]、第 3 期 9,000,000 元 [TW-24]，合計 25,784,800 元。至 2026 年 10 月底收錄口語語料 73 小時、書面語料 13,874 詞 [TW-54]。粗略相除：25,784,800 ÷ 73 ≈ 353,216 元／小時（上限：含書面語料、語音庫平台與第 3 期尚在履約）[TW-22][TW-23][TW-24][TW-54]。這個級距與 CGN 的全標註國家語料庫（約 21.7 萬元／小時）同一數量級 [INTL-64]，但馬祖語是瀕危語言、語者極少，成本結構不同。
+
+**原語會族語錄音報酬。** 財團法人原住民族語言研究發展基金會「112-114年族語AI翻譯計畫」（意傳科技有限公司承辦）招募錄音人員，完成 60 分鐘音檔付新台幣 2,500 元 [TW-51]。即語者報酬 2,500 元／錄音小時，和瑞士 STT4SG-350 的約 2,781 元 [INTL-69]、日本 CEJC 的約 5,319 元 [INTL-24] 同一級距，高於英國 BNC2014 的 761 元 [INTL-77]。
+
+**國家層級總額。** 韓國 2020–2025 年整個 AI 資料計畫實際編列 1 兆 6,359 億韓元，約新臺幣 404 億元 [INTL-01][INTL-99]；若以 2020 年度種數比例 39/170 粗估語音與自然語言份額 [INTL-08]，約新臺幣 93 億元，仍是上述台灣四個機關語音語料合約合計（124,650,000 + 64,000,000 + 25,784,800 ≈ 2.14 億元）[TW-01][TW-02][TW-03][TW-04][TW-05][TW-22][TW-23][TW-24] 的 40 倍以上，但這是種數比例推算，不是金額比例。冰島第一期語言科技計畫五年實支 2,255 百萬克朗，約新臺幣 5.84 億元 [INTL-73][INTL-99]，約為上述台灣合計的 2.7 倍，且涵蓋全部語言科技。人口數本研究未取得一手來源，不算每人金額；各國都沒有可直接引用的語音語料佔 AI 預算比例，本節不列。
 
 ## 資料缺口
 
@@ -156,4 +191,4 @@ NSC 第一版 2,000 小時以上正寫轉寫的朗讀語音，第二版再加 1,
 - IndicVoices 的 500–600 萬美元來自 Inc42「據報導」，未經 MeitY 或 AI4Bharat 證實 [INTL-45]。
 - Bhashini 平台小時數的 PDF 表格抽取後欄位錯位，12,974.18 與 13,171.34 對應的欄名是人工判讀 [INTL-40]。
 - 冰島第二期 2,080 百萬克朗是 (360+160) × 4 的推算，公告原文寫「rúmlega 2 ma.kr.」[INTL-72]。
-- 台灣對照一節的三個每小時數字直接用網站草稿的總額除以小時數，沒有扣掉非語音項目，只能當數量級。
+- 台灣對照一節的每小時數字是決標金額直接除以小時數，沒有扣掉平台、工具、文字語料等非錄音轉寫項目，只能當上限或數量級 [TW-01][TW-05][TW-22]。

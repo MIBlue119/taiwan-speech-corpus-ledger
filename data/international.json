@@ -9,7 +9,7 @@
   "amount_original": "1조 6,359억 원（2020–2025 實際編列合計；原規劃 2조 4,972억 원）。逐年：3,315 / 3,705 / 5,797 / 2,628 / 558 / 356 억 원",
   "currency": "KRW",
   "amount_twd_approx": 40406730000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "全部 AI 訓練資料（文字、語音、影像、醫療、交通等），實際建置 924 種（原訂 1,320 種）。2020 年度 150 種中語音目標 6 萬小時；2020 年度 170 種中「語音·自然語言」39 種。語音專屬金額官方未拆分。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -27,7 +27,11 @@
    "INTL-15",
    "INTL-16",
    "INTL-19"
-  ]
+  ],
+  "awarding_unit": "과학기술정보통신부（主管）；한국지능정보사회진흥원 (NIA)（執行機關）",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "整體計畫，非單一標案；各資料集由 NIA 另行公募，承包者見 I02、I05。來源 INTL-01、INTL-16。"
  },
  {
   "id": "I02",
@@ -39,7 +43,7 @@
   "amount_original": "每種資料集補助：2023 年公告 13.5억~17억 원／年；2024 年單價 7.2억 원／種；2020 年度平均 3,315억 ÷ 170 種 ≈ 19.5억 원／種（推算）",
   "currency": "KRW",
   "amount_twd_approx": 33345000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "韓語方言語音（慶尚、全羅、忠清、江原、濟州各 3,000 小時以上、2,000 名以上語者，含轉寫文本 50 萬句）、自由對話 4,000 小時、講課 4,000 小時、噪音環境 8,069 小時等。",
   "hours": 3000,
   "cost_per_hour_twd_est": 13500,
@@ -54,7 +58,15 @@
    "INTL-10",
    "INTL-11",
    "INTL-17"
-  ]
+  ],
+  "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
+  "contractor": "솔트룩스（한국어 방언 발화 경상도，수행기관(주관)）；NHN다이퀘스트（자유대화 음성 일반남여）；티맥스소프트（한국어 강의 음성）；㈜코테크시스템（소음 환경 음성인식）",
+  "joint_members": [
+   "㈜비투엔（경상도 참여）",
+   "크라우드웍스、셀바스AI（자유대화 참여）",
+   "나무기술(주)（강의 참여）"
+  ],
+  "contractor_note": "名稱照 AI Hub 各資料集頁面「수행기관(주관)」欄原文 [INTL-09][INTL-10][INTL-17][INTL-11]；法定全名（주식회사 等）AI Hub 未列。各案個別契約金額未公開。"
  },
  {
   "id": "I03",
@@ -66,7 +78,7 @@
   "amount_original": "150억 6,600만 원（實際投入；規劃 163억 6,700만 원）",
   "currency": "KRW",
   "amount_twd_approx": 372130200,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "現代韓語語料 9,316 萬詞節，其中口語 466 萬詞節（轉寫文本為主）；含電子辭典、標準化等，不是語音語料庫專案。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -76,7 +88,11 @@
   "confidence": "high",
   "refs": [
    "INTL-12"
-  ]
+  ],
+  "awarding_unit": "문화관광부（今 문화체육관광부）／국립국어원",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "十年計畫由國立國語院自辦並分年委託多所大學與機構，承包單位清單不在 INTL-12 內。"
  },
  {
   "id": "I04",
@@ -98,7 +114,11 @@
   "confidence": "medium",
   "refs": [
    "INTL-14"
-  ]
+  ],
+  "awarding_unit": "국립국어원",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "2020 年「일상 대화 말뭉치 구축」承包單位未查得：國語院報告清單與文體部標案頁附件（HWP）均無法取得 [INTL-14]。"
  },
  {
   "id": "I05",
@@ -121,7 +141,11 @@
   "refs": [
    "INTL-13",
    "INTL-18"
-  ]
+  ],
+  "awarding_unit": "한국전자통신연구원 (ETRI)（自行建置，政府出資課題 20ZS1140）",
+  "contractor": "한국전자통신연구원",
+  "joint_members": [],
+  "contractor_note": "研究機構自建，非對外發包；AI Hub 頁面「수행기관(주관) : 한국전자통신연구원」[INTL-18]。"
  },
  {
   "id": "I06",
@@ -147,7 +171,11 @@
    "INTL-22",
    "INTL-23",
    "INTL-33"
-  ]
+  ],
+  "awarding_unit": "文部科学省（科学技術振興調整費）",
+  "contractor": "国立国語研究所、通信総合研究所（今 国立研究開発法人情報通信研究機構）、東京工業大学（共同研究）",
+  "joint_members": [],
+  "contractor_note": "補助金制度，三機關共同執行，非採購 [INTL-20][INTL-22]。"
  },
  {
   "id": "I07",
@@ -159,7 +187,7 @@
   "amount_original": "僅知語者謝禮：12 万円 × 40 名 = 480 万円（推算）；相關科研費 17H00914 4,342 万円",
   "currency": "JPY",
   "amount_twd_approx": 984000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "公開 200 小時（577 段會話、862 名語者、240 萬語），40 名協力者各錄約 15 小時（約 600 小時原始錄音）再選出 185 小時；全 200 小時人工校正。",
   "hours": 200,
   "cost_per_hour_twd_est": 5319,
@@ -171,7 +199,11 @@
    "INTL-23",
    "INTL-24",
    "INTL-25"
-  ]
+  ],
+  "awarding_unit": "大学共同利用機関法人人間文化研究機構国立国語研究所（機関拠点型基幹研究プロジェクト，運營費交付金）；相關科研費 17H00914 由 日本学術振興会 核撥",
+  "contractor": "国立国語研究所（自建）；科研費 17H00914 研究機関：千葉大学",
+  "joint_members": [],
+  "contractor_note": "自建語料，非發包；KAKEN 頁面「研究機関 千葉大学」[INTL-25]。語者謝禮付給 40 名個人協力者，依規則不列姓名。"
  },
  {
   "id": "I08",
@@ -183,7 +215,7 @@
   "amount_original": "40,560 千円（科研費配分額，含方言研究，非純語料建置）",
   "currency": "JPY",
   "amount_twd_approx": 8314800,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "80 小時各地方言談話資料，音源為文化廳 1977–1985 年「各地方言収集緊急調査」錄音，本計畫做轉寫、標準語對譯與公開。",
   "hours": 80,
   "cost_per_hour_twd_est": 103935,
@@ -193,7 +225,11 @@
   "confidence": "medium",
   "refs": [
    "INTL-26"
-  ]
+  ],
+  "awarding_unit": "日本学術振興会（科学研究費補助金 16H01933）",
+  "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所",
+  "joint_members": [],
+  "contractor_note": "KAKEN 頁面「研究機関」欄原文 [INTL-26]。"
  },
  {
   "id": "I09",
@@ -205,7 +241,7 @@
   "amount_original": "5,519 百万円（總事業費：1,362 / 1,262 / 1,397 / 699 / 799）",
   "currency": "JPY",
   "amount_twd_approx": 1131395000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "多語音聲翻譯研發與實證，計畫層級；NICT 對 15 語各建數百至數千小時語音語料，但語料費未拆分。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -216,7 +252,11 @@
   "refs": [
    "INTL-27",
    "INTL-29"
-  ]
+  ],
+  "awarding_unit": "総務省",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "事後評価書只寫「実施主体 民間企業、国立研究開発法人」與「受託機関である民間企業」，未具名 [INTL-27]。國立研究開發法人為 NICT [INTL-29]。"
  },
  {
   "id": "I10",
@@ -228,7 +268,7 @@
   "amount_original": "8,553 百万円（總事業費：1,317 / 1,371 / 1,255 / 2,743 / 1,867）",
   "currency": "JPY",
   "amount_twd_approx": 1753365000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "同上，含同步口譯研發；語料費未拆分。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -238,7 +278,11 @@
   "confidence": "high",
   "refs": [
    "INTL-28"
-  ]
+  ],
+  "awarding_unit": "総務省",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "同 I09，評価書未具名受託民間企業 [INTL-28]。"
  },
  {
   "id": "I11",
@@ -250,7 +294,7 @@
   "amount_original": "危機言語・方言 84 百万円（前年 23 百万円）；現代日語語料庫擴充 54 百万円（前年 121 百万円，另 R7 補正 193 百万円）",
   "currency": "JPY",
   "amount_twd_approx": 17220000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "危機語言／方言的記錄與活化（含錄音檔案）；語料庫擴充項目是書面語 BCCWJ 1 億語增至 2 億語，不是語音。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -260,7 +304,11 @@
   "confidence": "high",
   "refs": [
    "INTL-30"
-  ]
+  ],
+  "awarding_unit": "文部科学省・文化庁",
+  "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所（デジタル基盤整備事業 交付先）",
+  "joint_members": [],
+  "contractor_note": "預算說明書寫交付先為國立國語研究所；危機語言事業為公募補助，受補助者未列 [INTL-30]。"
  },
  {
   "id": "I12",
@@ -283,7 +331,11 @@
   "refs": [
    "INTL-31",
    "INTL-32"
-  ]
+  ],
+  "awarding_unit": "国立研究開発法人新エネルギー・産業技術総合開発機構 (NEDO)（委託事業）",
+  "contractor": "国立研究開発法人産業技術総合研究所",
+  "joint_members": [],
+  "contractor_note": "委託研發，非語料採購 [INTL-31]。ReazonSpeech 為民間自建，無發包。"
  },
  {
   "id": "I13",
@@ -307,7 +359,11 @@
    "INTL-35",
    "INTL-36",
    "INTL-39"
-  ]
+  ],
+  "awarding_unit": "Infocomm Media Development Authority (IMDA)",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "NSC 由 IMDA 自辦，錄音與轉寫承包商未在論文或官網列名 [INTL-35][INTL-39]。"
  },
  {
   "id": "I14",
@@ -319,7 +375,7 @@
   "amount_original": "S$70 million",
   "currency": "SGD",
   "amount_twd_approx": 1778000000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "多模態大型語言模型研發（SEA-LION、MERaLiON），計畫層級；語音資料份額未公開。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -330,7 +386,11 @@
   "refs": [
    "INTL-37",
    "INTL-36"
-  ]
+  ],
+  "awarding_unit": "National Research Foundation, Singapore（出資）；Infocomm Media Development Authority (IMDA)（主責）",
+  "contractor": "Agency for Science, Technology and Research (A*STAR)（MERaLiON 執行團隊，依技術報告作者單位）",
+  "joint_members": [],
+  "contractor_note": "計畫補助，非採購；OECD.AI 頁面只列 IMDA 與 NRF [INTL-37]，A*STAR 來自 INTL-36 作者單位。"
  },
  {
   "id": "I15",
@@ -342,7 +402,7 @@
   "amount_original": "₹450 crore（2020 年提案值）；另有新聞稱核定 ₹495.51 crore，未能開啟原始 PIB 頁面",
   "currency": "INR",
   "amount_twd_approx": 1606500000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "翻譯、ASR、TTS 全平台；平台匯集 ASR 標註 12,974 小時、未標註 13,171 小時、TTS 475 小時（2024-12）。",
   "hours": 12974,
   "cost_per_hour_twd_est": null,
@@ -353,7 +413,11 @@
   "refs": [
    "INTL-43",
    "INTL-40"
-  ]
+  ],
+  "awarding_unit": "Ministry of Electronics and Information Technology (MeitY)，執行單位 Digital India Corporation 之 Digital India BHASHINI Division",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "平台層級；各資料集來自多個受補助單位 [INTL-40][INTL-43]。"
  },
  {
   "id": "I16",
@@ -365,7 +429,7 @@
   "amount_original": "US$5–6 million（新聞「據報導」，Bhashini 對 AI4Bharat 的資料蒐集經費）",
   "currency": "USD",
   "amount_twd_approx": 182050000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "7,348 小時、16,237 名語者、22 語、145 縣；1,639 小時已轉寫。",
   "hours": 7348,
   "cost_per_hour_twd_est": 24776,
@@ -376,7 +440,11 @@
   "refs": [
    "INTL-41",
    "INTL-45"
-  ]
+  ],
+  "awarding_unit": "Ministry of Electronics and Information Technology (MeitY) Bhashini（補助）；另有 EkStep Foundation、Nilekani Philanthropies",
+  "contractor": "AI4Bharat（Indian Institute of Technology Madras）",
+  "joint_members": [],
+  "contractor_note": "補助對象依 arXiv 論文作者單位與新聞 [INTL-41][INTL-45]；金額為新聞轉述。"
  },
  {
   "id": "I17",
@@ -398,7 +466,11 @@
   "confidence": "high",
   "refs": [
    "INTL-42"
-  ]
+  ],
+  "awarding_unit": "Google（民間出資，非政府）",
+  "contractor": "Indian Institute of Science (IISc) / ARTPARK",
+  "joint_members": [],
+  "contractor_note": "非政府採購 [INTL-42]。"
  },
  {
   "id": "I18",
@@ -410,7 +482,7 @@
   "amount_original": "NZ$13 million",
   "currency": "NZD",
   "amount_twd_approx": 230100000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "毛利語 NLP 平台（含 ASR），平台層級，非僅語料。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -420,7 +492,13 @@
   "confidence": "high",
   "refs": [
    "INTL-46"
-  ]
+  ],
+  "awarding_unit": "Ministry of Business, Innovation and Employment (MBIE), New Zealand",
+  "contractor": "Te Hiku Media",
+  "joint_members": [
+   "Dragonfly Data Science（合作夥伴，依新聞稿）"
+  ],
+  "contractor_note": "新聞稿原文 [INTL-46]。"
  },
  {
   "id": "I19",
@@ -432,7 +510,7 @@
   "amount_original": "A$650,000",
   "currency": "AUD",
   "amount_twd_approx": 13910000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "設計 1,000 名語者各 3 小時影音（約 3,000 小時）澳洲英語；多所大學實物投入未計。",
   "hours": 3000,
   "cost_per_hour_twd_est": 4637,
@@ -443,7 +521,11 @@
   "refs": [
    "INTL-47",
    "INTL-48"
-  ]
+  ],
+  "awarding_unit": "Australian Research Council（LIEF 補助 LE100100211）",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "ARC 補助給大學聯盟（Chief Investigators 含 Catherine T. Best 等），主辦大學名稱不在 Research Data Australia 頁面文字中 [INTL-47]，依規則不猜。"
  },
  {
   "id": "I20",
@@ -455,7 +537,7 @@
   "amount_original": "C$6 million",
   "currency": "CAD",
   "amount_twd_approx": 137400000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "六個子計畫（含語音轉寫、文字預測、機器翻譯等）；語音轉寫完成 Inuktut 80.9 h、East Cree 102 h、Innu 3.4 h、Denesuline 4.35 h。",
   "hours": 190,
   "cost_per_hour_twd_est": null,
@@ -465,7 +547,11 @@
   "confidence": "high",
   "refs": [
    "INTL-49"
-  ]
+  ],
+  "awarding_unit": "Government of Canada（2017 年聯邦預算撥款）",
+  "contractor": "National Research Council Canada (NRC)（自行執行）",
+  "joint_members": [],
+  "contractor_note": "政府研究機構內部計畫，非採購 [INTL-49]。"
  },
  {
   "id": "I21",
@@ -488,7 +574,11 @@
   "refs": [
    "INTL-50",
    "INTL-51"
-  ]
+  ],
+  "awarding_unit": "Industry Department, Hong Kong SAR Government（Industrial Support Fund）；Hong Kong Research Grants Council",
+  "contractor": "The Chinese University of Hong Kong",
+  "joint_members": [],
+  "contractor_note": "論文致謝 [INTL-50]。"
  },
  {
   "id": "I22",
@@ -510,7 +600,11 @@
   "confidence": "medium",
   "refs": [
    "INTL-52"
-  ]
+  ],
+  "awarding_unit": "教育部、国家语委",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "350 多家高校與科研機構參與，無單一承包者 [INTL-52]。"
  },
  {
   "id": "I23",
@@ -519,14 +613,14 @@
   "body": "DARPA 出資，LDC 執行",
   "period": "2003–2004",
   "basis": "文獻記載單價",
-  "amount_original": "計畫金額未公開；轉寫單價 US$150/小時（2004）",
+  "amount_original": "計畫總金額未公開；文獻記載轉寫單價 US$150／小時（2004）",
   "currency": "USD",
-  "amount_twd_approx": 4965,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "amount_twd_approx": null,
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "2,742 小時電話對話，11 個月蒐集；快速轉寫 6 倍實時（精細轉寫 20 倍）。",
   "hours": 2742,
   "cost_per_hour_twd_est": 4965,
-  "derivation": "US$150/h × 33.1 = 4,965 TWD/h，只含轉寫，不含電話錄音蒐集費。",
+  "derivation": "無總額可填：Fisher 的 DARPA EARS 計畫金額未公開 [INTL-53]。cost_per_hour_twd_est 4,965 = US$150/h × 33.1，只含轉寫單價 [INTL-80]，不含電話錄音蒐集費。",
   "open_access": "partial",
   "access_terms": "LDC 會員制，非會員付費授權。",
   "confidence": "high",
@@ -534,7 +628,11 @@
    "INTL-53",
    "INTL-80",
    "INTL-81"
-  ]
+  ],
+  "awarding_unit": "Defense Advanced Research Projects Agency (DARPA)，EARS 計畫",
+  "contractor": "Linguistic Data Consortium, University of Pennsylvania",
+  "joint_members": [],
+  "contractor_note": "論文作者單位與內文 [INTL-53]。"
  },
  {
   "id": "I24",
@@ -546,7 +644,7 @@
   "amount_original": "€2 million（5 年）",
   "currency": "EUR",
   "amount_twd_approx": 70800000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "愛爾蘭語語音合成、辨識（ÉIST）、語音資源，計畫層級。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -556,7 +654,11 @@
   "confidence": "high",
   "refs": [
    "INTL-55"
-  ]
+  ],
+  "awarding_unit": "Department of Rural and Community Development and the Gaeltacht, Ireland",
+  "contractor": "Trinity College Dublin",
+  "joint_members": [],
+  "contractor_note": "TCD 新聞稿 [INTL-55]。"
  },
  {
   "id": "I25",
@@ -568,7 +670,7 @@
   "amount_original": "GBP 77,703 + 239,997 + 20,000 + 347,950 = GBP 685,650（加總）",
   "currency": "GBP",
   "amount_twd_approx": 29002995,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "威爾斯語 ASR／助理軟體開發，附帶群眾錄音：2020 年 8 月 85 小時、1,285 人；Common Voice 威爾斯語 2024 年 156 小時。",
   "hours": 156,
   "cost_per_hour_twd_est": null,
@@ -580,7 +682,11 @@
    "INTL-56",
    "INTL-57",
    "INTL-58"
-  ]
+  ],
+  "awarding_unit": "Welsh Government（Cymraeg 2050 grant fund 等）",
+  "contractor": "Bangor University",
+  "joint_members": [],
+  "contractor_note": "REF2021 案例研究 §3 補助清單 [INTL-56]；gov.wales [INTL-57]。"
  },
  {
   "id": "I26",
@@ -592,7 +698,7 @@
   "amount_original": "預算未公開；商業授權價 €5,000／1,600 轉寫小時",
   "currency": "EUR",
   "amount_twd_approx": 177000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "3,600 小時（修剪後 3,270）、2 萬多名語者；1,600 小時外包轉寫。",
   "hours": 3600,
   "cost_per_hour_twd_est": null,
@@ -604,7 +710,15 @@
    "INTL-59",
    "INTL-60",
    "INTL-61"
-  ]
+  ],
+  "awarding_unit": "Vake Oy（芬蘭國有開發公司，後併入 Ilmastorahasto Oy）；合作 Yleisradio Oy (Yle)",
+  "contractor": "University of Helsinki（Kielipankki）",
+  "joint_members": [
+   "Aalto University",
+   "University of Turku",
+   "Solita"
+  ],
+  "contractor_note": "官方頁面列合作方，未註明金流 [INTL-60]；1,600 小時轉寫外包公司未具名 [INTL-59]。"
  },
  {
   "id": "I27",
@@ -616,7 +730,7 @@
   "amount_original": "20 mill. kroner／年（語言模型）；另 45 mill. 報紙授權",
   "currency": "NOK",
   "amount_twd_approx": 66200000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "國家圖書館訓練挪威語與薩米語語言模型；Språkbanken 建置 NPSC 國會語音 140 小時（2019–2021），無獨立科目。",
   "hours": 140,
   "cost_per_hour_twd_est": null,
@@ -627,7 +741,11 @@
   "refs": [
    "INTL-62",
    "INTL-63"
-  ]
+  ],
+  "awarding_unit": "Kultur- og likestillingsdepartementet, Norway",
+  "contractor": "Nasjonalbiblioteket（含 Språkbanken，自行執行）",
+  "joint_members": [],
+  "contractor_note": "撥款函 [INTL-62]。"
  },
  {
   "id": "I28",
@@ -639,7 +757,7 @@
   "amount_original": "約 €4.9 million（期中評估時為 4.7 million）",
   "currency": "EUR",
   "amount_twd_approx": 173460000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "近 900 萬詞、800 小時荷語口語（原訂 1,000 小時），全部正寫轉寫，加詞性、詞元、部分句法與音素標註。",
   "hours": 800,
   "cost_per_hour_twd_est": 216825,
@@ -650,7 +768,11 @@
   "refs": [
    "INTL-64",
    "INTL-65"
-  ]
+  ],
+  "awarding_unit": "荷蘭與法蘭德斯政府、Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO)",
+  "contractor": "CGN 專案聯盟，國家協調站為 Nijmegen（荷蘭）與 Ghent（法蘭德斯）",
+  "joint_members": [],
+  "contractor_note": "專案頁面只寫協調站城市，未列法人全名 [INTL-64]。"
  },
  {
   "id": "I29",
@@ -662,7 +784,7 @@
   "amount_original": "€12 million（每年 3 million，加泰政府）＋ €3 million（西班牙政府 2022）",
   "currency": "EUR",
   "amount_twd_approx": 531000000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "加泰語語言模型與語音技術整體計畫；Common Voice 加泰語 2022 年已錄 2,400 小時（新聞）。",
   "hours": 2400,
   "cost_per_hour_twd_est": null,
@@ -673,7 +795,11 @@
   "refs": [
    "INTL-66",
    "INTL-67"
-  ]
+  ],
+  "awarding_unit": "Generalitat de Catalunya（Departament de Polítiques Digitals）；西班牙政府 PERTE Nueva Economía de la Lengua",
+  "contractor": "Barcelona Supercomputing Center (BSC)",
+  "joint_members": [],
+  "contractor_note": "新聞原文 [INTL-66][INTL-67]。"
  },
  {
   "id": "I30",
@@ -685,7 +811,7 @@
   "amount_original": "計畫金額未列；語者報酬 CHF 110 ／ 1.5 小時錄音",
   "currency": "CHF",
   "amount_twd_approx": 2781,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "STT4SG-350 343 小時（7 個方言區，朗讀標準德語句）；SDS-200 200 小時、4,000 名語者（群眾競賽）。",
   "hours": 343,
   "cost_per_hour_twd_est": 2781,
@@ -696,7 +822,11 @@
   "refs": [
    "INTL-68",
    "INTL-69"
-  ]
+  ],
+  "awarding_unit": "Swiss National Science Foundation（研究補助）",
+  "contractor": "University of Applied Sciences and Arts Northwestern Switzerland (FHNW)；Zurich University of Applied Sciences (ZHAW)",
+  "joint_members": [],
+  "contractor_note": "論文作者單位與致謝 [INTL-69]。"
  },
  {
   "id": "I31",
@@ -708,7 +838,7 @@
   "amount_original": "€5 million（2026 年）；語言計畫另 €10 million",
   "currency": "EUR",
   "amount_twd_approx": 177000000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "語言科技整體（含語音與文字語料），非語音專屬。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -718,7 +848,11 @@
   "confidence": "medium",
   "refs": [
    "INTL-70"
-  ]
+  ],
+  "awarding_unit": "Haridus- ja Teadusministeerium, Estonia",
+  "contractor": null,
+  "joint_members": [],
+  "contractor_note": "預算策略層級，執行單位未列 [INTL-70]。"
  },
  {
   "id": "I32",
@@ -730,7 +864,7 @@
   "amount_original": "第一期實支 1,713 + 542 = 2,255 m.kr.（規劃 2,2 ma.kr.）；第二期規劃 (360+160) m.kr./年 × 4 ≈ 2,080 m.kr.",
   "currency": "ISK",
   "amount_twd_approx": 584045000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "整體語言科技（ASR、TTS、MT、拼寫檢查、資源）；語音部分含 Samrómur 群眾錄音、Málrómur 152 小時、國會 550 小時。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -744,7 +878,11 @@
    "INTL-73",
    "INTL-74",
    "INTL-79"
-  ]
+  ],
+  "awarding_unit": "Menningar- og viðskiptaráðuneytið（原 Mennta- og menningarmálaráðuneytið）, Iceland",
+  "contractor": "Almannarómur（sjálfseignarstofnun，計畫管理）；核心開發由 Samstarf um íslenska máltækni (SÍM) 聯盟執行",
+  "joint_members": [],
+  "contractor_note": "回顧報告原文 [INTL-73]；SÍM 成員機構清單不在引文範圍內。"
  },
  {
   "id": "I33",
@@ -756,7 +894,7 @@
   "amount_original": "LDS €6 million 採購合約；ELE 第二期 €1 million",
   "currency": "EUR",
   "amount_twd_approx": 247800000,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "多語多模態語言資料平台與語言平等策略研究，非語音專屬。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -767,7 +905,11 @@
   "refs": [
    "INTL-75",
    "INTL-76"
-  ]
+  ],
+  "awarding_unit": "European Commission, DG CONNECT（DIGITAL Work Programme 2021-2022 採購）",
+  "contractor": "DFKI、ELDA、TILDE、Athena Institute（聯盟）",
+  "joint_members": [],
+  "contractor_note": "簡報原文「Consortium: DFKI, ELDA, TILDE, Athena Institute」[INTL-76]；法人全名未列。ELE 第二期得標者不在招標文件內 [INTL-75]。"
  },
  {
   "id": "I34",
@@ -779,7 +921,7 @@
   "amount_original": "£225,000（蓋爾語）；BNC2014 每小時錄音付 £18",
   "currency": "GBP",
   "amount_twd_approx": 9517500,
-  "fx_note": "匯率表 [INTL-99] 2026-12-20：1 USD=33.1、1 EUR=35.4、1 JPY=0.205、1 KRW=0.0247、1 GBP=42.3、1 SGD=25.4、1 INR=0.357、1 NZD=17.7、1 AUD=21.4、1 CAD=22.9、1 NOK=3.31、1 ISK=0.259、1 CHF=38.1 TWD。歷年名目金額一律以此表換算，未調整物價。",
+  "fx_note": "見 INTL-99 匯率表（2026-12-20；完整表列於 notes.md「方法與匯率」）",
   "scope": "蓋爾語 ASR 字幕；BNC2014 英語口語語料以 £18／小時向大眾徵集錄音。",
   "hours": null,
   "cost_per_hour_twd_est": null,
@@ -790,6 +932,10 @@
   "refs": [
    "INTL-77",
    "INTL-78"
-  ]
+  ],
+  "awarding_unit": "Scottish Government；ESRC（CASS）與 Cambridge University Press",
+  "contractor": "University of Edinburgh、University of Glasgow（蓋爾語）；Lancaster University CASS（BNC2014）",
+  "joint_members": [],
+  "contractor_note": "新聞稿與計畫公告 [INTL-78][INTL-77]。"
  }
 ]
