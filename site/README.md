@@ -18,7 +18,7 @@ npm run verify     # 用 astro preview 起一個臨時伺服器，curl 檢查 20
 
 ## 資料從哪裡來
 
-- `../data/contracts.json` 等檔案由研究 agent 產出，格式見 `../data/SCHEMA.md`。
+- `../data/contracts.json` 等檔案由研究 agent 產出，格式見 `../data/SCHEMA.md`。「誰承包」一節讀 `contractors.json` 與 `contractors_summary.json`（由 `tools/build_contractors.py` 產生），呈現規則見 `../research/CONTRACTOR_REQUIREMENT.md` §5；兩檔缺席時改由 contracts.json 逐筆彙整並標示。
 - `npm run seed` 只在檔案「不存在」時，用 `../raw/source-site` 的舊版網站資料補一份種子檔（`contractor: null`、`verified: "unverified"`、`refs: []`）。它永遠不覆寫既有檔案。
 - 要用另一個資料夾測試（例如 fixture），設 `LEDGER_DATA_DIR=/path/to/dir npm run build`。
 

@@ -39,10 +39,28 @@ export interface OssCase {
   cost_per_hour_twd_est: number | null | [number, number]; cost_per_hour_twd_low?: number | null; cost_per_hour_twd_high?: number | null;
   derivation: string; confidence: string; refs: string[];
 }
-export interface ContractorRow { contractor: string; contractor_type: string | null; contracts: string[]; total_twd: number; agencies: string[]; share_of_main_total: number; refs: string[]; note?: string }
+export interface ContractorRow {
+  contractor: string; contractor_key?: string; contractor_id?: string | null; contractor_type: string | null;
+  name_variants?: string[]; contracts: string[]; contract_count?: number; total_twd: number; share_of_main_total: number;
+  agencies: string[]; awarding_units?: string[]; agency_count?: number; cross_agency?: boolean; years?: number[];
+  basis_mix?: Record<string, number>; amount_missing?: string[]; joint_partners?: string[]; refs: string[]; note?: string;
+}
+export interface ContractorSummary {
+  generated_at?: string; main_total_twd: number; contract_count: number;
+  unknown: { contract_count: number; total_twd: number; share_of_main_total: number };
+  by_type: { contractor_type: string; contractor_count: number; contract_count: number; total_twd: number; share_of_main_total: number }[];
+  cross_agency: { contractor: string; agencies: string[]; awarding_units?: string[]; contracts?: string[]; total_twd: number }[];
+  top_n_share?: Record<string, number>; warnings?: string[];
+}
 export interface Reference {
   ref: string; title: string; publisher: string; url: string; date_published: string | null; accessed: string;
   language: string; type: string; quote?: string; snapshot: string | null; snapshot_note?: string; confidence?: string;
+}
+
+function loadObject<T>(name: string): T | null {
+  const p = path.join(DATA_DIR, `${name}.json`);
+  if (!fs.existsSync(p)) return null;
+  return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
 }
 
 function load<T>(name: string): T[] | null {
@@ -61,6 +79,8 @@ export const settlementOther = load<SettlementRow>('settlement_other');
 export const international = load<Intl>('international');
 export const ossCases = load<OssCase>('oss_cases');
 export const contractorsFile = load<ContractorRow>('contractors');
+export const contractorsSummary = loadObject<ContractorSummary>('contractors_summary');
+export const UNKNOWN_CONTRACTOR = '未查得';
 /**
  * references.json is merged by the coordinator from research/STAR/sources.jsonl.
  * Until that file exists, fall back to reading the sources.jsonl files directly
@@ -108,8 +128,14 @@ export function sumBy<T>(rows: T[], key: (r: T) => string, amount: (r: T) => num
 /** Contractors: from contractors.json if present, otherwise grouped from contracts.json. */
 export function contractorStats(): { rows: ContractorRow[]; derived: boolean; unknownCount: number; unknownTotal: number } {
   if (contractorsFile && contractorsFile.length) {
-    const unknown = contracts.filter((c) => !c.contractor);
-    return { rows: [...contractorsFile].sort((a, b) => b.total_twd - a.total_twd), derived: false, unknownCount: unknown.length, unknownTotal: unknown.reduce((a, c) => a + c.amount_twd, 0) };
+    const known = contractorsFile.filter((r) => r.contractor !== UNKNOWN_CONTRACTOR).sort((a, b) => b.total_twd - a.total_twd);
+    const unknownRow = contractorsFile.find((r) => r.contractor === UNKNOWN_CONTRACTOR);
+    const unknownContracts = contracts.filter((c) => !c.contractor);
+    return {
+      rows: known, derived: false,
+      unknownCount: unknownRow?.contract_count ?? unknownRow?.contracts.length ?? unknownContracts.length,
+      unknownTotal: unknownRow?.total_twd ?? unknownContracts.reduce((a, c) => a + c.amount_twd, 0),
+    };
   }
   const known = contracts.filter((c) => c.contractor);
   const unknown = contracts.filter((c) => !c.contractor);
@@ -130,6 +156,22 @@ export const AGENCY_FULL: Record<string, string> = {
   客委會: '客家委員會', 教育部: '教育部', 國教院: '國家教育研究院', 原語會: '財團法人原住民族語言研究發展基金會', 文化部: '文化部',
   數產署: '數位發展部數位產業署', 司法院: '司法院', 原民會: '原住民族委員會', 公視: '財團法人公共電視文化事業基金會',
 };
+
+/** Slug for in-page anchors (#contractor-xxx). */
+export const slug = (s: string) => encodeURIComponent(s.replace(/\s+/g, '').replace(/[（）()]/g, ''));
+
+/** The award notice reference for a contract: award_ref if present, else the first tender-type ref, else the first ref. */
+export function awardRef(c: Contract & { award_ref?: string | null }): Reference | null {
+  const idx = refIndex();
+  if (c.award_ref && idx.has(c.award_ref)) return idx.get(c.award_ref)!;
+  const found = (c.refs ?? []).map((r) => idx.get(r)).filter(Boolean) as Reference[];
+  return found.find((r) => r.type === 'tender') ?? found[0] ?? null;
+}
+let _refIndex: Map<string, Reference> | null = null;
+export function refIndex(): Map<string, Reference> {
+  if (!_refIndex) _refIndex = new Map((references ?? []).map((r) => [r.ref, r]));
+  return _refIndex;
+}
 
 /** Years spanned by a contract: from `period` ("2021-08-26 ~ 2023-10-31") or ROC ranges in the title ("112–114 年"). */
 export function spansYears(c: Contract): boolean {

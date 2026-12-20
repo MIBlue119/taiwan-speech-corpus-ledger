@@ -1,63 +1,109 @@
 ---
-import { contracts, contractorStats, mainTotal, sumBy } from '../lib/data';
+import { contracts, contractorStats, contractorsSummary, mainTotal, sumBy, slug, UNKNOWN_CONTRACTOR, type Contract } from '../lib/data';
 import { fmtTwd, fmtInt, pct } from '../lib/format';
 import Chart from './Chart.astro';
 import Cite from './Cite.astro';
 const { rows, derived, unknownCount, unknownTotal } = contractorStats();
-const byType = sumBy(rows, (r) => r.contractor_type ?? '未分類', (r) => r.total_twd);
-const crossAgency = rows.filter((r) => r.agencies.length > 1);
-const chartItems = rows.slice(0, 12).map((r) => ({ label: r.contractor, value: r.total_twd, sub: `${r.contracts.length} 件 · ${r.agencies.join('、')}`, cls: '' }));
-if (unknownCount) chartItems.push({ label: '得標廠商待查證', value: unknownTotal, sub: `${unknownCount} 件`, cls: 'bar--muted' });
+const summary = contractorsSummary;
+const TYPE_ORDER = ['大學', '公司', '法人', '研究機構', '其他'];
+const byType = summary
+  ? [...summary.by_type].sort((a, b) => TYPE_ORDER.indexOf(a.contractor_type) - TYPE_ORDER.indexOf(b.contractor_type))
+  : sumBy(rows, (r) => r.contractor_type ?? '未分類', (r) => r.total_twd).map((g) => ({ contractor_type: g.key, contractor_count: g.count, contract_count: g.rows.reduce((a, r) => a + r.contracts.length, 0), total_twd: g.total, share_of_main_total: mainTotal ? g.total / mainTotal : 0 }));
+const crossAgency = summary ? summary.cross_agency : rows.filter((r) => r.agencies.length > 1).map((r) => ({ contractor: r.contractor, agencies: r.agencies, contracts: r.contracts, total_twd: r.total_twd }));
+const merged = rows.filter((r) => (r.name_variants?.length ?? 0) > 1);
+const statTotal = rows.reduce((a, r) => a + r.total_twd, 0) + unknownTotal;
+const chartItems = rows.map((r) => ({
+  label: r.contractor, value: r.total_twd,
+  note: `${pct(r.share_of_main_total, 1)} · ${r.contracts.length} 件 · ${r.agencies.join('、')}`,
+  sub: `${r.contracts.length} 件 · ${r.agencies.join('、')} · 占主案 ${pct(r.share_of_main_total, 1)}`,
+  href: `#contractor-${slug(r.contractor)}`, cls: '',
+}));
+if (unknownCount) chartItems.push({ label: UNKNOWN_CONTRACTOR, value: unknownTotal, note: `${pct(unknownTotal / mainTotal, 1)} · ${unknownCount} 件`, sub: `${unknownCount} 件尚未查到得標單位`, href: '#contractor-unknown', cls: 'bar--muted' });
+const byId = new Map(contracts.map((c) => [c.id, c]));
 const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
 ---
 <div class="prose">
-  {unknownCount > 0 && rows.length > 0 && (
-    <div class="callout callout--warn" role="note">
-      <h4>有 {unknownCount} 件主案的得標廠商還在查證</h4>
-      <p>合計 {fmtInt(unknownTotal)} 元（占主案 {pct(unknownTotal / mainTotal)}）。下方的廠商統計只涵蓋已查到得標廠商的案件，比例分母仍是全部主案金額。
-      {derived ? '統計由 contracts.json 逐筆彙整；contractors.json 產出後會改用研究整理的版本。' : ''}</p>
-    </div>
-  )}
   {rows.length > 0 && (
     <div class="stat-row">
-      <div class="stat"><b class="tnum">{rows.length}</b><span>個得標單位</span></div>
-      {byType.slice(0, 3).map((t) => <div class="stat"><b class="tnum">{fmtTwd(t.total)}</b><span>{t.key} · {t.count} 個單位</span></div>)}
+      <div class="stat"><b class="tnum">{rows.length}</b><span>個得標單位{unknownCount ? `，另 ${unknownCount} 件未查得` : ''}</span></div>
+      {byType.slice(0, 3).map((t) => <div class="stat"><b class="tnum">{fmtTwd(t.total_twd)}</b><span>{t.contractor_type} · {t.contractor_count} 個單位 · {pct(t.share_of_main_total)}</span></div>)}
     </div>
+  )}
+  {summary?.top_n_share && rows.length > 0 && (
+    <p>金額最高的一個單位拿到主案的 {pct(summary.top_n_share.top1)}，前三個單位合計 {pct(summary.top_n_share.top3)}，前五個 {pct(summary.top_n_share.top5)}<Cite refs={refs.slice(0, 3)} />。集中不一定是壞事，但代表這些單位的授權條款、維運能力與退場安排，會直接影響國家語言資料的可用性。</p>
   )}
 </div>
 <div class="wide">
   {rows.length > 0 ? (
-    <Chart type="bars-h" data={{ items: chartItems, unit: 'twd', maxLabel: 16 }} caption={`各得標單位承接的主案金額合計，依金額排序。灰色為尚未查到得標廠商的案件。${refs.length ? '' : ''}`} />
+    <Chart type="bars-h" data={{ items: chartItems, unit: 'twd', maxLabel: 18 }} caption={`各得標單位承接的主案決標／合約金額合計，依金額排序，條旁標出占主案總額的百分比、案件數與主管機關。點任一條可跳到該單位的案件清單。${unknownCount ? `灰色為尚未查到得標單位的案件（${unknownCount} 件，${fmtInt(unknownTotal)} 元）。` : '目前所有主案都已查到得標單位。'}金額為決標或合約金額，不是實際支出。${merged.length ? `學校合併依承繼後的法人歸組：${merged.map((r) => `${r.contractor}（含 ${r.name_variants!.filter((v) => v !== r.contractor).join('、')}）`).join('；')}。` : ''}`} />
   ) : (
-    <div class="missing"><b>目前 {unknownCount} 件主案都還沒有查到得標廠商</b>（合計 {fmtInt(unknownTotal)} 元）。研究完成後，這裡會顯示各廠商、大學與法人承接的金額與比例，以及同一廠商跨機關承接的情形。</div>
+    <div class="missing"><b>目前 {unknownCount} 件主案都還沒有查到得標單位</b>（合計 {fmtInt(unknownTotal)} 元）。研究完成後，這裡會顯示各廠商、大學與法人承接的金額與比例，以及同一單位跨機關承接的情形。</div>
   )}
+
   {rows.length > 0 && (
-    <div class="tbl tbl--cards">
-      <table>
-        <thead><tr><th>得標單位</th><th>類型</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>決標機關</th><th>案件</th><th>來源</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr>
-              <td data-h="得標單位"><b>{r.contractor}</b>{r.note && <div class="muted small">{r.note}</div>}</td>
-              <td data-h="類型">{r.contractor_type ?? '—'}</td>
-              <td data-h="件數" class="r tnum">{r.contracts.length}</td>
-              <td data-h="金額" class="r tnum">{fmtInt(r.total_twd)}</td>
-              <td data-h="占比" class="r tnum">{pct(r.share_of_main_total, 1)}</td>
-              <td data-h="決標機關">{r.agencies.join('、')}</td>
-              <td data-h="案件" class="small">{r.contracts.join('、')}</td>
-              <td data-h="來源"><Cite refs={r.refs} /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <h3 id="contractor-types" style="margin-top:2rem">依單位類型</h3>
+      <div class="tbl tbl--cards" style="max-width:48rem">
+        <table>
+          <thead><tr><th>類型</th><th class="r">單位數</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th></tr></thead>
+          <tbody>
+            {byType.map((t) => (
+              <tr><td data-h="類型">{t.contractor_type}</td><td data-h="單位數" class="r tnum">{t.contractor_count}</td><td data-h="件數" class="r tnum">{t.contract_count}</td><td data-h="金額" class="r tnum">{fmtInt(t.total_twd)}</td><td data-h="占主案" class="r tnum">{pct(t.share_of_main_total, 1)}</td></tr>
+            ))}
+            {unknownCount > 0 && <tr><td data-h="類型">未查得</td><td data-h="單位數" class="r tnum">—</td><td data-h="件數" class="r tnum">{unknownCount}</td><td data-h="金額" class="r tnum">{fmtInt(unknownTotal)}</td><td data-h="占主案" class="r tnum">{pct(unknownTotal / mainTotal, 1)}</td></tr>}
+          </tbody>
+          <tfoot><tr><td data-h="合計" class="span">合計（應等於主案總額 {fmtInt(mainTotal)} 元）</td><td class="r tnum" data-h="單位數">{rows.length}</td><td class="r tnum" data-h="件數">{rows.reduce((a, r) => a + r.contracts.length, 0) + unknownCount}</td><td class="r tnum" data-h="金額" id="contractor-total" data-total={statTotal}>{fmtInt(statTotal)}</td><td class="r tnum" data-h="占主案">{pct(statTotal / mainTotal)}</td></tr></tfoot>
+        </table>
+      </div>
+
+      <h3 id="contractor-list" style="margin-top:2rem">各單位承接的案件</h3>
+      <div class="tbl tbl--cards">
+        <table>
+          <thead><tr><th>得標單位</th><th>類型</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>主管機關／招標單位</th><th>案件</th><th>來源</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr id={`contractor-${slug(r.contractor)}`}>
+                <td data-h="得標單位"><b>{r.contractor}</b>{r.contractor_id && <span class="muted small"> 統編 {r.contractor_id}</span>}
+                  {(r.name_variants?.length ?? 0) > 1 && <div class="muted small">含合併前之 {r.name_variants!.filter((v) => v !== r.contractor).join('、')}</div>}
+                  {(r.joint_partners?.length ?? 0) > 0 && <div class="muted small">共同投標：{r.joint_partners!.join('、')}</div>}
+                  {r.note && <div class="muted small">{r.note}</div>}</td>
+                <td data-h="類型">{r.contractor_type ?? '—'}</td>
+                <td data-h="件數" class="r tnum">{r.contracts.length}</td>
+                <td data-h="金額" class="r tnum">{fmtInt(r.total_twd)}{r.basis_mix && Object.keys(r.basis_mix).length > 1 && <div class="muted small">{Object.entries(r.basis_mix).map(([k, v]) => `${k} ${fmtTwd(v)}`).join('、')}</div>}</td>
+                <td data-h="占比" class="r tnum">{pct(r.share_of_main_total, 1)}</td>
+                <td data-h="機關">{r.agencies.join('、')}{r.awarding_units && <div class="muted small">{r.awarding_units.join('、')}</div>}</td>
+                <td data-h="案件" class="small">{r.contracts.map((id, i) => { const c = byId.get(id) as Contract | undefined; return <><a href={`#${id}`} title={c ? `${c.year} ${c.title}（${fmtInt(c.amount_twd)} 元）` : id}>{id}</a>{i < r.contracts.length - 1 ? '、' : ''}</>; })}</td>
+                <td data-h="來源"><Cite refs={r.refs} /></td>
+              </tr>
+            ))}
+            {unknownCount > 0 && (
+              <tr id="contractor-unknown">
+                <td data-h="得標單位"><b>未查得</b><div class="muted small">各案的查證紀錄見逐案查帳表的得標單位欄</div></td>
+                <td data-h="類型">—</td>
+                <td data-h="件數" class="r tnum">{unknownCount}</td>
+                <td data-h="金額" class="r tnum">{fmtInt(unknownTotal)}</td>
+                <td data-h="占比" class="r tnum">{pct(unknownTotal / mainTotal, 1)}</td>
+                <td data-h="機關">—</td>
+                <td data-h="案件" class="small">{contracts.filter((c) => !c.contractor).map((c, i, arr) => <><a href={`#${c.id}`}>{c.id}</a>{i < arr.length - 1 ? '、' : ''}</>)}</td>
+                <td data-h="來源"></td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
   )}
 </div>
 <div class="prose">
+  <h3 id="contractor-cross" style="margin-top:2rem">同一單位跨機關承包</h3>
   {crossAgency.length > 0 ? (
-    <p style="margin-top:1.5rem"><b>同一廠商跨機關。</b>{crossAgency.map((r) => `${r.contractor}同時承接${r.agencies.join('與')}的案件（${r.contracts.join('、')}）`).join('；')}。
-      跨機關承接本身不是問題，但代表同一批人力與技術在不同語言上重複投入，語料格式與授權條件卻由各機關分別訂定。</p>
+    <ul>
+      {crossAgency.map((x) => <li><a href={`#contractor-${slug(x.contractor)}`}>{x.contractor}</a>：{x.agencies.join('、')}，{x.contracts ? `${x.contracts.length} 件、` : ''}合計 {fmtInt(x.total_twd)} 元{x.contracts ? <span class="muted small">（{x.contracts.join('、')}）</span> : null}</li>)}
+    </ul>
   ) : rows.length > 0 ? (
-    <p style="margin-top:1.5rem">目前查到的得標單位沒有跨機關承接的情形。</p>
+    <p>目前查到的得標單位沒有跨主管機關承接的情形。</p>
   ) : null}
+  {crossAgency.length > 0 && <p>跨機關承接本身不是問題，但代表同一批人力與技術在不同語言上重複投入，語料格式與授權條件卻由各機關分別訂定。這些單位也成了多個語言資料的單一窗口，退場或改約時影響不只一個機關。</p>}
+  {derived && <p class="fig-note">本節由 contracts.json 逐筆彙整；contractors.json 產出後會改用研究整理的版本（含名稱正規化與學校合併規則）。</p>}
+  {summary?.warnings?.length ? <p class="fig-note">資料產生器警告：{summary.warnings.join('；')}</p> : null}
 </div>

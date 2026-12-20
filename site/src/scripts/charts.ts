@@ -6,7 +6,7 @@ import { axisBottom, axisLeft } from 'd3-axis';
 import { max, min } from 'd3-array';
 import { fmtTwd, fmtInt } from '../lib/format';
 
-interface BarItem { label: string; value: number; low?: number | null; high?: number | null; sub?: string; cls?: string; href?: string; id?: string }
+interface BarItem { label: string; value: number; low?: number | null; high?: number | null; sub?: string; note?: string; cls?: string; href?: string; id?: string }
 interface BarsData { items: BarItem[]; unit?: 'twd' | 'int' | 'twd-hour'; maxLabel?: number }
 interface StackedData { years: number[]; series: { key: string; values: Record<string, number>; cls?: string }[] }
 interface DotsData { items: { label: string; value: number; sub?: string; cls?: string }[]; unit?: 'twd' }
@@ -30,7 +30,8 @@ function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
   const narrow = width < 480;
   const labelW = narrow ? 0 : Math.min(220, Math.max(90, (data.maxLabel ?? 14) * 11));
   const rowH = narrow ? 44 : 30;
-  const m = { top: 6, right: narrow ? 70 : 96, bottom: 24, left: labelW };
+  const hasNote = items.some((d) => d.note);
+  const m = { top: 6, right: narrow ? 70 : hasNote ? 250 : 96, bottom: 24, left: labelW };
   const h = m.top + m.bottom + items.length * rowH;
   const svg = select(host).html('').append('svg').attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img');
   const vals = items.flatMap((d) => [d.value, d.high ?? d.value]);
@@ -45,13 +46,18 @@ function barsH(fig: HTMLElement, host: HTMLElement, data: BarsData) {
     .append('rect').attr('class', (d) => `bar ${d.cls ?? ''}`).attr('x', (d) => x(d.low!)).attr('y', barY + barH * 0.2).attr('height', barH * 0.6).attr('width', (d) => Math.max(2, x(d.high!) - x(d.low!))).attr('opacity', 0.9);
   g.filter((d) => !(d.low != null && d.high != null && d.high !== d.low))
     .append('rect').attr('class', (d) => `bar ${d.cls ?? ''}`).attr('x', x(0)).attr('y', barY).attr('height', barH).attr('width', (d) => Math.max(1.5, x(d.value) - x(0)));
-  g.append('text').attr('class', 'label').attr('x', (d) => x(d.high ?? d.value) + 6).attr('y', barY + barH / 2).attr('dy', '0.35em')
-    .text((d) => (d.low != null && d.high != null && d.high !== d.low ? `${fmtTwd(d.low)}–${fmtTwd(d.high)}` : fmt(d.value, data.unit)));
+  const valueText = g.append('text').attr('class', 'label').attr('x', (d) => x(d.high ?? d.value) + 6).attr('y', barY + barH / 2).attr('dy', '0.35em');
+  valueText.append('tspan').text((d) => (d.low != null && d.high != null && d.high !== d.low ? `${fmtTwd(d.low)}–${fmtTwd(d.high)}` : fmt(d.value, data.unit)));
+  if (!narrow) valueText.filter((d) => !!d.note).append('tspan').attr('class', 'label--muted').attr('dx', 8).text((d) => d.note!);
   if (narrow) g.append('text').attr('class', 'label').attr('x', 0).attr('y', barY - 6).text((d) => d.label);
   else g.append('text').attr('class', 'label').attr('x', m.left - 8).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 16 ? d.label.slice(0, 15) + '…' : d.label));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.bottom})`).call(axisBottom(x).ticks(4).tickFormat((v) => fmtTwd(v as number)).tickSizeOuter(0));
   g.append('rect').attr('x', 0).attr('y', -2).attr('width', width).attr('height', y.bandwidth() + 4).attr('fill', 'transparent')
-    .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.label}</b><br>${d.low != null && d.high != null ? `${fmtInt(d.low)}–${fmtInt(d.high)} 元` : fmtFull(d.value, data.unit)}${d.sub ? `<br>${d.sub}` : ''}`, px, py); })
+    .style('cursor', (d) => (d.href ? 'pointer' : 'default'))
+    .attr('tabindex', (d) => (d.href ? 0 : null)).attr('role', (d) => (d.href ? 'link' : null)).attr('aria-label', (d) => (d.href ? `${d.label}，查看案件` : null))
+    .on('click', (_e: MouseEvent, d) => { if (d.href) location.hash = d.href; })
+    .on('keydown', (e: KeyboardEvent, d) => { if (d.href && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = d.href; } })
+    .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.label}</b><br>${d.low != null && d.high != null ? `${fmtInt(d.low)}–${fmtInt(d.high)} 元` : fmtFull(d.value, data.unit)}${d.sub ? `<br>${d.sub}` : ''}${d.href ? '<br><span style="opacity:.7">點擊查看案件</span>' : ''}`, px, py); })
     .on('mouseleave', t.hide);
   svg.attr('aria-label', `長條圖：${items.map((d) => `${d.label} ${fmt(d.value, data.unit)}`).join('，')}`);
 }

@@ -1,5 +1,5 @@
 ---
-import { contracts, type Contract } from '../lib/data';
+import { contracts, awardRef, REPO_URL, type Contract } from '../lib/data';
 import { fmtInt, VERIFIED_LABEL } from '../lib/format';
 import Cite from './Cite.astro';
 const rows = [...contracts].sort((a, b) => a.id.localeCompare(b.id));
@@ -36,10 +36,10 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
         <tr>
           <th data-sort="id">編號</th>
           <th data-sort="agency">機關</th>
-          <th>決標機關</th>
+          <th>招標單位<span class="th-sub">決標機關</span></th>
           <th data-sort="year">年度</th>
           <th data-sort="title">案名</th>
-          <th data-sort="contractor">得標廠商</th>
+          <th data-sort="contractor">得標單位<span class="th-sub">得標廠商</span></th>
           <th class="r" data-sort="amount">金額（元）</th>
           <th>口徑</th>
           <th data-sort="verified">驗證</th>
@@ -48,10 +48,10 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
       </thead>
       <tbody>
         {rows.map((c) => (
-          <tr data-id={c.id} data-agency={c.agency_short} data-year={c.year} data-category={c.category} data-contractor={c.contractor ?? '__null__'} data-amount={c.amount_twd} data-title={c.title} data-verified={c.verified} data-q={`${c.title} ${c.tender_no ?? ''} ${c.contractor ?? ''} ${c.awarding_unit}`.toLowerCase()}>
+          <tr id={c.id} data-id={c.id} data-agency={c.agency_short} data-year={c.year} data-category={c.category} data-contractor={c.contractor ?? '__null__'} data-amount={c.amount_twd} data-title={c.title} data-verified={c.verified} data-q={`${c.title} ${c.tender_no ?? ''} ${c.contractor ?? ''} ${c.awarding_unit}`.toLowerCase()}>
             <td data-h="編號" class="tnum nowrap">{c.id}</td>
             <td data-h="機關" class="nowrap">{c.agency_short}</td>
-            <td data-h="決標機關">{c.awarding_unit}</td>
+            <td data-h="招標單位">{c.awarding_unit}</td>
             <td data-h="年度" class="tnum">{c.year}</td>
             <td data-h="案名">
               {c.title}
@@ -59,8 +59,20 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
               {c.category === '族語 AI' ? <span class="badge badge--ai">族語 AI</span> : null}
               {c.notes && <div class="muted small">{c.notes}</div>}
             </td>
-            <td data-h="得標廠商">
-              {c.contractor ? <>{c.contractor}{c.contractor_type && <span class="muted small">（{c.contractor_type}）</span>}</> : <span class="pending" title={c.contractor_note ?? ''}>{c.contractor_note ? '' : '—'}</span>}
+            <td data-h="得標單位">
+              {c.contractor ? (() => { const a = awardRef(c); const snap = a?.snapshot ? `${REPO_URL}/blob/main/${a.snapshot}` : null; return (
+                <>
+                  {snap ? <a href={snap} rel="noopener" title={`決標公告存檔（${a!.ref}）`}>{c.contractor}</a> : c.contractor}
+                  {c.contractor_type && <span class="muted small">（{c.contractor_type}）</span>}
+                  {a?.url && <div class="small"><a href={a.url} rel="noopener" class="muted">原始公告</a></div>}
+                  {c.contractor_note && <div class="muted small">{c.contractor_note}</div>}
+                </>
+              ); })() : (
+                <details class="unknown">
+                  <summary title={c.contractor_note ?? '未留下查證紀錄'}>未查得</summary>
+                  <div class="small muted">{c.contractor_note ?? '這筆紀錄沒有留下查證說明。'}</div>
+                </details>
+              )}
             </td>
             <td data-h="金額" class="r tnum">{fmtInt(c.amount_twd)}</td>
             <td data-h="口徑" class="nowrap">{c.basis}</td>
@@ -124,7 +136,7 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
     const data = JSON.parse(document.getElementById('ledger-data')!.textContent || '[]') as Record<string, unknown>[];
     const visible = new Set(rows.filter((r) => !r.hidden).map((r) => r.dataset.id));
     const cols = ['id', 'agency', 'awarding_unit', 'year', 'title', 'tender_no', 'contractor', 'amount_twd', 'basis', 'category', 'verified', 'refs', 'notes'];
-    const head = ['編號', '機關', '決標機關', '年度', '案名', '案號', '得標廠商', '金額（元）', '口徑', '類別', '驗證', '參考資料', '備註'];
+    const head = ['編號', '機關', '招標單位（決標機關）', '年度', '案名', '案號', '得標單位（得標廠商）', '金額（元）', '口徑', '類別', '驗證', '參考資料', '備註'];
     const esc = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const csv = '﻿' + [head.join(','), ...data.filter((d) => visible.has(d.id as string)).map((d) => cols.map((c) => esc(d[c])).join(','))].join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = '台灣語音語料_主案逐筆.csv'; a.click(); URL.revokeObjectURL(a.href);

@@ -257,3 +257,15 @@ dl.defs dd { margin: 0 0 0.75rem; color: var(--ink-2); font-size: 0.95rem; }
 .q-list li { position: relative; padding-left: 2.5rem; margin-bottom: 1.25rem; }
 .q-list li::before { counter-increment: q; content: counter(q, decimal-leading-zero); position: absolute; left: 0; top: 0.1rem; font-family: var(--serif); color: var(--red); font-weight: 700; font-size: 1.1rem; }
 .q-list h4 { margin-bottom: 0.2rem; }
+
+/* ---------- contractor / ledger additions ---------- */
+.th-sub { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.7rem; letter-spacing: 0.02em; }
+details.unknown summary { cursor: pointer; list-style: none; display: inline-block; font-size: 0.78rem; color: var(--ink-2); border: 1px dashed var(--rule-2); padding: 0 0.45em; border-radius: 2px; }
+details.unknown summary::-webkit-details-marker { display: none; }
+details.unknown summary::after { content: ' ▸'; color: var(--ink-3); }
+details.unknown[open] summary::after { content: ' ▾'; }
+details.unknown > div { margin-top: 0.35rem; max-width: 24rem; }
+tbody tr:target { background: var(--red-soft); }
+tbody tr:target td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+tbody tr { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.chart svg tspan.label--muted { fill: var(--ink-3); font-size: 11px; }

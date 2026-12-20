@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const present = [];
 const missing = [];
-const expected = ['contracts', 'excluded_items', 'resources', 'budget_plan', 'moe_settlement', 'settlement_other', 'international', 'oss_cases', 'contractors', 'references'];
+const expected = ['contracts', 'excluded_items', 'resources', 'budget_plan', 'moe_settlement', 'settlement_other', 'international', 'oss_cases', 'contractors', 'contractors_summary', 'references'];
 for (const name of expected) {
   const src = path.join(DATA, `${name}.json`);
   if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(OUT, `${name}.json`)); present.push(name); }

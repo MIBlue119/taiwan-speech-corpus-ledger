@@ -23,7 +23,17 @@ try {
   for (const id of sections) check(`section #${id} present`, html.includes(`id="${id}"`));
   check('hero total matches contracts.json sum', html.includes(total.toLocaleString('en-US')), `expected ${total.toLocaleString('en-US')}`);
   check('every contract id rendered in ledger', contracts.every((c) => html.includes(`data-id="${c.id}"`)));
-  check('ledger shows 決標機關 and 得標廠商 columns', html.includes('決標機關') && html.includes('得標廠商'));
+  check('ledger shows 招標單位(決標機關) and 得標單位(得標廠商) columns', ['招標單位', '決標機關', '得標單位', '得標廠商'].every((t) => html.includes(t)));
+  const nullContractors = contracts.filter((c) => !c.contractor);
+  check('null contractors render as 未查得 with a note', nullContractors.length === 0 || ((html.match(/<summary[^>]*>未查得<\/summary>/g) || []).length >= nullContractors.length), `${nullContractors.length} null`);
+  const contractorsPath = path.join(SITE, 'public/data/contractors.json');
+  if (fs.existsSync(contractorsPath)) {
+    const m = html.match(/id="contractor-total" data-total="(\d+)"/);
+    check('誰承包 total equals main total (CONTRACTOR_REQUIREMENT §6.7)', !!m && Number(m[1]) === total, m ? `${Number(m[1]).toLocaleString('en-US')} vs ${total.toLocaleString('en-US')}` : 'no contractor-total cell');
+    const rows = JSON.parse(fs.readFileSync(contractorsPath, 'utf8'));
+    check('every contractor row has an anchor target', rows.filter((r) => r.contractor !== '未查得').every((r) => html.includes(`id="contractor-${encodeURIComponent(r.contractor.replace(/\s+/g, '').replace(/[（）()]/g, ''))}"`)));
+  }
+  check('ledger rows have id anchors for cross-links', contracts.every((c) => html.includes(`<tr id="${c.id}"`)));
   check('citation anchors present', /id="cite-[A-Z]+-\d+-\d+"|cite--todo/.test(html));
   // numbering must follow DOM order: the first numbered cite in the page is [1], the k-th distinct ref is [k]
   const cites = [...html.matchAll(/<a class="cite__a[^"]*" data-ref="([^"]+)" id="[^"]+" href="[^"]+" title="[^"]*">\[(\d+)\]<\/a>/g)].map((m) => ({ ref: m[1], n: Number(m[2]) }));

@@ -8,16 +8,16 @@ const rows = excludedItems ?? [];
 {excludedItems === null ? <Missing file="excluded_items" what="另列項目（協議變更、一般語料庫、跨域母案等）" /> : (
 <div class="tbl tbl--cards">
   <table>
-    <thead><tr><th>編號</th><th>機關</th><th>決標機關</th><th>年度</th><th>項目</th><th>得標廠商</th><th class="r">金額（元）</th><th>另列原因</th><th>來源</th></tr></thead>
+    <thead><tr><th>編號</th><th>機關</th><th>招標單位<span class="th-sub">決標機關</span></th><th>年度</th><th>項目</th><th>得標單位<span class="th-sub">得標廠商</span></th><th class="r">金額（元）</th><th>另列原因</th><th>來源</th></tr></thead>
     <tbody>
       {rows.map((c) => (
         <tr>
           <td data-h="編號" class="tnum nowrap">{c.id}</td>
           <td data-h="機關" class="nowrap">{c.agency_short}</td>
-          <td data-h="決標機關">{c.awarding_unit}</td>
+          <td data-h="招標單位">{c.awarding_unit}</td>
           <td data-h="年度" class="tnum">{c.year}</td>
           <td data-h="項目">{c.title}{c.notes && <div class="muted small">{c.notes}</div>}</td>
-          <td data-h="得標廠商">{c.contractor ?? <span class="pending"></span>}</td>
+          <td data-h="得標單位">{c.contractor ? <>{c.contractor}{c.contractor_note && <div class="muted small">{c.contractor_note}</div>}</> : <details class="unknown"><summary title={c.contractor_note ?? ''}>未查得</summary><div class="small muted">{c.contractor_note ?? '這筆紀錄沒有留下查證說明。'}</div></details>}</td>
           <td data-h="金額" class="r tnum">{fmtInt(c.amount_twd)}</td>
           <td data-h="另列原因">{c.exclusion_reason}</td>
           <td data-h="來源">
