@@ -30,7 +30,7 @@ $CHECKLIST
 P
 )
 mkdir -p "$ROOT/review"
-cd "$ROOT" && codex exec --skip-git-repo-check -s read-only -m gpt-6.3-astra -C "$ROOT" "$PROMPT" > "$OUT.raw" 2>&1
+cd "$ROOT" && codex exec --skip-git-repo-check -s read-only -m gpt-6.3-astra -C "$ROOT" "$PROMPT" < /dev/null > "$OUT.raw" 2>&1
 # codex exec prints the final answer last; keep everything but strip hook noise
 grep -v -E '^hook: |^tokens used|^[0-9,]+$' "$OUT.raw" > "$OUT"
 echo "wrote $OUT"
