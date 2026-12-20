@@ -1289,7 +1289,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-05.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-45"
  },
  {
   "ref": "TWR-06",
@@ -1327,7 +1328,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-07.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-49"
  },
  {
   "ref": "TWR-08",
@@ -1612,7 +1614,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-22.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-56"
  },
  {
   "ref": "TWR-23",
@@ -1631,7 +1634,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-23.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-48"
  },
  {
   "ref": "TWR-24",
@@ -1669,7 +1673,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-25.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-47"
  },
  {
   "ref": "TWR-26",
@@ -1728,7 +1733,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-28.pdf",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-54"
  },
  {
   "ref": "TWR-29",
@@ -1843,7 +1849,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-34.pdf",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-05"
  },
  {
   "ref": "TWR-35",
@@ -1862,7 +1869,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-35.pdf",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-33"
  },
  {
   "ref": "TWR-36",
@@ -1881,7 +1889,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-36.html",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-52"
  },
  {
   "ref": "TWR-37",
@@ -1920,7 +1929,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-38.pdf",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-59"
  },
  {
   "ref": "TWR-39",
@@ -1977,7 +1987,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/TWR-41.pdf",
-  "source_file": "research/01b-taiwan-resources/sources.jsonl"
+  "source_file": "research/01b-taiwan-resources/sources.jsonl",
+  "alias_of": "TW-55"
  },
  {
   "ref": "TWR-42",
@@ -4852,7 +4863,8 @@
   "fx_note": "open.er-api.com TWD base, 2026-12-20 00:02 UTC: 1 USD=33.12, 1 EUR=35.35, 1 GBP=42.30, 1 NZD=17.72, 1 INR=0.357, 1 ISK=0.2594 [GEN-06]",
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-02.html",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-95"
  },
  {
   "ref": "OSS-03",
@@ -5081,7 +5093,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-14.html",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-41"
  },
  {
   "ref": "OSS-15",
@@ -5138,7 +5151,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-17.html",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-42"
  },
  {
   "ref": "OSS-18",
@@ -5252,7 +5266,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-23.html",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-60"
  },
  {
   "ref": "OSS-24",
@@ -5385,7 +5400,8 @@
   "fx_note": "open.er-api.com TWD base, 2026-12-20 00:02 UTC: 1 USD=33.12, 1 EUR=35.35, 1 GBP=42.30, 1 NZD=17.72, 1 INR=0.357, 1 ISK=0.2594 [GEN-06]",
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-30.pdf",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-56"
  },
  {
   "ref": "OSS-31",
@@ -5423,7 +5439,8 @@
   "fx_note": "open.er-api.com TWD base, 2026-12-20 00:02 UTC: 1 USD=33.12, 1 EUR=35.35, 1 GBP=42.30, 1 NZD=17.72, 1 INR=0.357, 1 ISK=0.2594 [GEN-06]",
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-32.html",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-66"
  },
  {
   "ref": "OSS-33",
@@ -5480,7 +5497,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-35.pdf",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-68"
  },
  {
   "ref": "OSS-36",
@@ -5898,7 +5916,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/OSS-57.pdf",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-59"
  },
  {
   "ref": "OSS-58",
@@ -6051,7 +6070,8 @@
   "fx_note": null,
   "confidence": "high",
   "snapshot": "trace/snapshots/GEN-06.json",
-  "source_file": "research/03-opensource-cost/sources.jsonl"
+  "source_file": "research/03-opensource-cost/sources.jsonl",
+  "alias_of": "INTL-99"
  },
  {
   "ref": "GEN-08",

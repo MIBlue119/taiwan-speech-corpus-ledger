@@ -33,6 +33,21 @@ def sort_key(r):
         n = 10**6
     return (order.get(prefix, 9), n, r)
 out = [refs[k] for k in sorted(refs, key=sort_key)]
+# Same URL under two IDs (different teams): keep both IDs so existing citations resolve,
+# but mark the later one as an alias so the site numbers and lists the source once.
+def norm(u):
+    return u.strip().rstrip("/").replace("&amp;", "&")
+canon = {}
+aliases = 0
+for r in out:
+    key = norm(r["url"])
+    if key in canon:
+        r["alias_of"] = canon[key]
+        aliases += 1
+    else:
+        canon[key] = r["ref"]
+        r.pop("alias_of", None)
+print(f"aliases: {aliases}")
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
 with open(os.path.join(ROOT, "data", "references.json"), "w", encoding="utf-8") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)
