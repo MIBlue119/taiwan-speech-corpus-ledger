@@ -42,7 +42,7 @@ Rules and full field list: research/CONTRACTOR_REQUIREMENT.md §4.
 { "contractor":"國立陽明交通大學", "contractor_key":"...", "contractor_id":null, "contractor_type":"大學",
   "name_variants":["國立陽明交通大學"], "contracts":["C05"], "contract_count":1, "total_twd":64000000,
   "share_of_main_total":0.2225, "agencies":["教育部"], "awarding_units":["教育部"], "agency_count":1,
-  "cross_agency":false, "years":[2022], "basis_mix":{"合約":64000000}, "amount_missing":[],
+  "parent_agencies":["教育部"], "cross_agency":false, "years":[2022], "basis_mix":{"合約":64000000}, "amount_missing":[],
   "joint_partners":[], "refs":[...] }
 contractor null 的案件歸入 "contractor":"未查得"，排最後。
 

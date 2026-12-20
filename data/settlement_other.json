@@ -115,13 +115,16 @@
   "amount_twd": null,
   "doc": "114 年度文化部單位決算書 p.59",
   "refs": [
-   "TWR-84"
+   "TWR-84",
+   "TW-22"
   ],
   "note": "決算書載「已完成」，未列金額",
   "awarding_unit": "文化部",
-  "contractor": null,
-  "contractor_type": null,
-  "contractor_note": "114 年度文化部單位決算書只列案名與保留數，未載得標廠商；本研究未查政府電子採購網（屬 contracts 同事範圍）。公視 2025 報導稱臺灣手語語料庫由國立中正大學語言學研究所團隊建置（TWR-57），得標全名待決標公告核對。"
+  "contractor": "哈瑪星科技股份有限公司",
+  "contractor_type": "公司",
+  "contractor_note": "廠商名稱取自決標公告，見 contracts C22/C23",
+  "contractor_id": "16825747",
+  "award_ref": "TW-22"
  },
  {
   "agency": "文化部",
@@ -131,12 +134,15 @@
   "amount_twd": 1400000,
   "doc": "114 年度文化部單位決算書 p.200",
   "refs": [
-   "TWR-84"
+   "TWR-84",
+   "TW-23"
   ],
   "awarding_unit": "文化部",
-  "contractor": null,
-  "contractor_type": null,
-  "contractor_note": "114 年度文化部單位決算書只列案名與保留數，未載得標廠商；本研究未查政府電子採購網（屬 contracts 同事範圍）。公視 2025 報導稱臺灣手語語料庫由國立中正大學語言學研究所團隊建置（TWR-57），得標全名待決標公告核對。"
+  "contractor": "哈瑪星科技股份有限公司",
+  "contractor_type": "公司",
+  "contractor_note": "廠商名稱取自決標公告，見 contracts C22/C23",
+  "contractor_id": "16825747",
+  "award_ref": "TW-23"
  },
  {
   "agency": "文化部",
@@ -146,13 +152,16 @@
   "amount_twd": null,
   "doc": "114 年度文化部單位決算書 p.66",
   "refs": [
-   "TWR-84"
+   "TWR-84",
+   "TW-38"
   ],
   "note": "載「已完成」",
   "awarding_unit": "文化部",
-  "contractor": null,
-  "contractor_type": null,
-  "contractor_note": "114 年度文化部單位決算書只列案名與保留數，未載得標廠商；本研究未查政府電子採購網（屬 contracts 同事範圍）。公視 2025 報導稱臺灣手語語料庫由國立中正大學語言學研究所團隊建置（TWR-57），得標全名待決標公告核對。"
+  "contractor": "捷徑文化出版事業有限公司",
+  "contractor_type": "公司",
+  "contractor_note": "廠商名稱取自決標公告，見 excluded X10/X11",
+  "contractor_id": "28475978",
+  "award_ref": "TW-38"
  },
  {
   "agency": "文化部",
@@ -162,12 +171,15 @@
   "amount_twd": 1080000,
   "doc": "114 年度文化部單位決算書 p.198",
   "refs": [
-   "TWR-84"
+   "TWR-84",
+   "TW-39"
   ],
   "awarding_unit": "文化部",
-  "contractor": null,
-  "contractor_type": null,
-  "contractor_note": "114 年度文化部單位決算書只列案名與保留數，未載得標廠商；本研究未查政府電子採購網（屬 contracts 同事範圍）。公視 2025 報導稱臺灣手語語料庫由國立中正大學語言學研究所團隊建置（TWR-57），得標全名待決標公告核對。"
+  "contractor": "捷徑文化出版事業有限公司",
+  "contractor_type": "公司",
+  "contractor_note": "廠商名稱取自決標公告，見 excluded X10/X11",
+  "contractor_id": "28475978",
+  "award_ref": "TW-39"
  },
  {
   "agency": "文化部",
@@ -177,16 +189,19 @@
   "amount_twd": 600000,
   "doc": "114 年度文化部單位決算書 p.204",
   "refs": [
-   "TWR-84"
+   "TWR-84",
+   "TW-39"
   ],
   "awarding_unit": "文化部",
-  "contractor": null,
-  "contractor_type": null,
-  "contractor_note": "114 年度文化部單位決算書只列案名與保留數，未載得標廠商；本研究未查政府電子採購網（屬 contracts 同事範圍）。公視 2025 報導稱臺灣手語語料庫由國立中正大學語言學研究所團隊建置（TWR-57），得標全名待決標公告核對。"
+  "contractor": "捷徑文化出版事業有限公司",
+  "contractor_type": "公司",
+  "contractor_note": "廠商名稱取自決標公告，見 excluded X10/X11",
+  "contractor_id": "28475978",
+  "award_ref": "TW-39"
  },
  {
   "agency": "文化部",
-  "programme": "補助丁立芬「臺灣手語語料彙整與數位典藏」",
+  "programme": "補助個人「臺灣手語語料彙整與數位典藏」（姓名略）",
   "year": 2025,
   "field": "決算數（補助）",
   "amount_twd": 400000,
@@ -195,9 +210,9 @@
    "TWR-85"
   ],
   "awarding_unit": "文化部",
-  "contractor": "丁立芬",
+  "contractor": "個人（補助，姓名略）",
   "contractor_type": "其他",
-  "contractor_note": "補助個人，名稱照 114 年度文化部單位決算附表（審定本）p.193 抄錄；非採購案"
+  "contractor_note": "補助個人，姓名依團隊決定不公開；原文見 114 年度文化部單位決算附表（審定本）p.193（TWR-85 引文）；非採購案"
  },
  {
   "agency": "原民會",

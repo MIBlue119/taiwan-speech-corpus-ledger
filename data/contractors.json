@@ -22,6 +22,9 @@
       "客家委員會"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "客委會"
+    ],
     "cross_agency": false,
     "years": [
       2021,
@@ -64,6 +67,9 @@
       "教育部"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2022
@@ -100,6 +106,9 @@
       "財團法人原住民族語言研究發展基金會"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "原民會"
+    ],
     "cross_agency": false,
     "years": [
       2023,
@@ -144,6 +153,10 @@
       "財團法人原住民族語言研究發展基金會"
     ],
     "agency_count": 2,
+    "parent_agencies": [
+      "原民會",
+      "文化部"
+    ],
     "cross_agency": true,
     "years": [
       2024,
@@ -187,6 +200,9 @@
       "財團法人原住民族語言研究發展基金會"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "原民會"
+    ],
     "cross_agency": false,
     "years": [
       2021,
@@ -226,6 +242,9 @@
       "教育部"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2019
@@ -261,6 +280,9 @@
       "客家委員會"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "客委會"
+    ],
     "cross_agency": false,
     "years": [
       2021
@@ -303,6 +325,9 @@
       "國家教育研究院"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2019,
@@ -351,6 +376,9 @@
       "教育部"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2024
@@ -388,6 +416,9 @@
       "國家教育研究院"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2023,
@@ -429,6 +460,9 @@
       "國家教育研究院"
     ],
     "agency_count": 1,
+    "parent_agencies": [
+      "教育部"
+    ],
     "cross_agency": false,
     "years": [
       2026
