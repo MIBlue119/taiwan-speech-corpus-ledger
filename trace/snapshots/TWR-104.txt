@@ -1,0 +1,39 @@
+
+FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?
+All
+FAQ
+Guides
+Newsroom
+Talks
+About
+Stories
+Careers
+FAQ
+FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?
+Common Voice datasets are exclusively available through Mozilla Data Collective.
+Mozilla Data Collective
+19 Aug 2025
+—
+ 1 min read
+                        Share
+We have no plans to host Mozilla community datasets through third parties at this time, as it makes governance and stewardship extremely challenging. For example, when someone chooses to revoke their consent to be included in a dataset, we need a way to remove them from the dataset and update the data listings. When a given dataset is mirrored and hosted in multiple places, it becomes difficult to respect these requests and ensure that available versions of the dataset exclude those individuals. Mozilla community datasets, including Mozilla Common Voice datasets are exclusively available through MDC for this reason. Our new terms reflect this. Some of our contributors’ open datasets are available in other places. 
+We want to make sure that those of you who enjoy Hugging Face’s great model and training features can still use them easily, so we’ve published an 
+API reference page
+ with instructions on how to create access credentials and download datasets programmatically. 
+Read more
+Common Voice Scripted Speech v28 and Spontaneous Speech v6 are here
+Common Voice v28 and Spontaneous Speech v6 are now available, representing 296 languages, 32 million voice clips and over 42,000 hours of read speech. 
+15 Dec 2026
+Mozilla Data Collective Pro is here!
+Get 20 AI dataset downloads a day with Mozilla Data Collective Pro, for US$70/month. Pro funds the platform, so there's always a free tier.
+Whether you're training a model, testing an idea or building a product, we want MDC to keep up with you. 
+07 Dec 2026
+From Scam Detection to Language Learning: How Builders Are Using Mozilla Data Collective Datasets
+What happens after someone downloads a dataset from Mozilla Data Collective?
+For some AI builders, that data becomes part of a product already reaching users. For others, it plays an equally important role much earlier in development, helping them test an idea, improve a model or identify problems before a
+11 Nov 2026
+What Does a More Representative AI Dataset Actually Look Like?  Inside Sony’s FHIBE
+Building AI that works for more people starts with the datasets behind it. But representation isn’t simply a matter of collecting more. It means thinking intentionally about who is represented, how those contributions are collected and whether builders have what they need to understand how their technology performs across
+05 Nov 2026
+                Powered by 
+Ghost

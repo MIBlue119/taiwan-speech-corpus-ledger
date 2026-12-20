@@ -1,5 +1,5 @@
 ---
-import { international, mainTotal } from '../lib/data';
+import { international, mainTotal, contracts } from '../lib/data';
 import { fmtTwd, fmtInt, OPEN_LABEL } from '../lib/format';
 import Chart from './Chart.astro';
 import Cite from './Cite.astro';
@@ -11,25 +11,46 @@ const range = (r: { cost_per_hour_twd_est: any; cost_per_hour_twd_low?: number |
   if (typeof r.cost_per_hour_twd_est === 'number') return { low: r.cost_per_hour_twd_est, high: r.cost_per_hour_twd_est, mid: r.cost_per_hour_twd_est };
   return null;
 };
-const budgetItems = [
-  ...rows.filter((r) => r.amount_twd_approx && r.amount_twd_approx > 0).map((r) => ({ label: `${r.country} · ${r.programme}`, value: r.amount_twd_approx as number, sub: `${r.period} · ${r.amount_original}`, cls: '' })),
-  { label: '台灣 · 本頁 24 件主案合計', value: mainTotal, sub: '2021–2026 決標與合約金額', cls: 'tw' },
-];
+// 金額層級（推定）：有時數可對應的視為語料層級；只有計畫總額、拆不出語音的視為計畫層級。
+const level = (r: (typeof rows)[number]) => (r.hours && r.hours > 0 ? 'corpus' : 'programme');
+const LEVEL_LABEL: Record<string, string> = { corpus: '語料層級', programme: '計畫層級（未拆語音）' };
+const CONF_LABEL: Record<string, string> = { high: '高', medium: '中', low: '低' };
+const nProgramme = rows.filter((r) => level(r) === 'programme' && r.amount_twd_approx).length;
+const nCorpus = rows.filter((r) => level(r) === 'corpus' && r.amount_twd_approx).length;
+const nLow = rows.filter((r) => r.confidence === 'low').length;
 // A shared exchange-rate note repeated on every row is shown once under the table instead.
 const fxCounts = new Map<string, number>();
 for (const r of rows) if (r.fx_note) fxCounts.set(r.fx_note, (fxCounts.get(r.fx_note) ?? 0) + 1);
 const sharedFx = [...fxCounts.entries()].sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 3)?.[0] ?? null;
-const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map(({ r, rg }) => ({ label: `${r.country} · ${r.programme}`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: '' }));
+const budgetItems = [
+  ...rows.filter((r) => r.amount_twd_approx && r.amount_twd_approx > 0).map((r) => ({
+    label: `${r.country} · ${r.programme}`, value: r.amount_twd_approx as number,
+    sub: `${r.period} · ${r.amount_original} · ${LEVEL_LABEL[level(r)]} · 信心 ${CONF_LABEL[r.confidence] ?? r.confidence}`,
+    cls: `${level(r) === 'programme' ? 'dot--programme' : ''} ${r.confidence === 'low' ? 'dot--low' : ''}`.trim(),
+  })),
+  { label: `台灣 · 本頁 ${contracts.length} 件主案合計`, value: mainTotal, sub: '決標與合約金額合計 · 語料層級', cls: 'tw' },
+];
+const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map(({ r, rg }) => ({
+  label: `${r.country} · ${r.programme}`, value: rg!.mid, low: rg!.low, high: rg!.high,
+  sub: `${r.derivation} · 信心 ${CONF_LABEL[r.confidence] ?? r.confidence}`,
+  note: r.confidence === 'low' ? '低信心推估' : '', cls: r.confidence === 'low' ? 'bar--low' : '',
+}));
 ---
 {international === null ? <Missing file="international" what="日本、韓國等地的語料計畫預算與每小時成本" /> : (
 <>
+  <div class="prose">
+    <p>這張表裡有兩種金額，不能放在同一個分母上比。一種是<b>語料層級</b>：能對應到多少小時錄音的經費，例如荷蘭的 CGN 或日本的 CSJ，這類數字才能和台灣主案比較，也才能算每小時成本。另一種是<b>計畫層級</b>：整個資料計畫或語言科技計畫的總額，語音只是其中一部分、官方沒有拆分，例如韓國的 AI 學習用資料建置事業或新加坡的多模態大型語言模型計畫。{nProgramme} 筆是計畫層級、{nCorpus} 筆是語料層級<Cite refs={[...new Set(rows.flatMap((r) => r.refs ?? []))].slice(0, 2)} />。計畫層級的數字只能說明該國願意為整個領域投入的規模，不能推論語音語料花了多少。</p>
+    <p>每小時成本只對研究者能寫出算式的計畫計算，表中「推估方式」欄是分子與分母。{nLow > 0 ? `有 ${nLow} 筆標為低信心，圖上以虛線外框標示，表中信心欄為「低」；這些數字來自新聞轉述、單價乘時數的粗估或二手整理，只能當參考。` : ''}</p>
+  </div>
   <div class="wide">
-    <Chart type="dots-log" data={{ items: budgetItems }} caption="各國語音語料計畫的經費換算成新臺幣，對數尺度。紅點是本頁台灣主案合計。這些計畫的年期、語言數與是否含標註都不同，點的位置只能看數量級。" />
-    {hourItems.length > 0 && <Chart type="bars-h" data={{ items: hourItems, unit: 'twd-hour', maxLabel: 18 }} caption="推估的每小時語料成本（新臺幣）。橫條表示範圍，單點表示只有一個推估值。算式見下表「推估方式」欄。" />}
+    <Chart type="dots-log" data={{ items: budgetItems }} caption={`各國語音語料相關經費換算成新臺幣，對數尺度。紅點是本頁台灣主案合計。實心藍點是能對應到語料時數的「語料層級」金額（${nCorpus} 筆）；空心藍點是整個計畫的總額、拆不出語音部分的「計畫層級」金額（${nProgramme} 筆），只能看數量級，不能與台灣主案直接比。虛線外框表示研究者標為低信心的數字。`}>
+      <div class="chart__legend"><span><i style="background:#a3241b"></i>台灣主案合計</span><span><i style="background:#2b5f8c"></i>語料層級</span><span><i style="background:#fff;border:2px solid #2b5f8c"></i>計畫層級（未拆語音）</span><span><i style="background:#fff;border:2px dashed #9a6b00"></i>低信心</span></div>
+    </Chart>
+    {hourItems.length > 0 && <Chart type="bars-h" data={{ items: hourItems, unit: 'twd-hour', maxLabel: 18 }} caption="推估的每小時語料成本（新臺幣），只列研究者能寫出算式的計畫。橫條表示範圍，單點表示只有一個推估值。淡色加虛線外框為低信心推估。算式見下表「推估方式」欄。" />}
     <div class="tbl tbl--cards">
       <table>
-        <colgroup><col style="min-width:5rem" /><col style="min-width:14rem" /><col style="min-width:6rem" /><col style="min-width:7rem" /><col style="min-width:12rem" /><col /><col style="min-width:16rem" /><col /><col style="min-width:12rem" /><col /><col /><col style="min-width:6rem" /></colgroup>
-        <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>口徑</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>
+        <colgroup><col style="min-width:5rem" /><col style="min-width:14rem" /><col style="min-width:6rem" /><col style="min-width:7rem" /><col style="min-width:7rem" /><col style="min-width:12rem" /><col /><col style="min-width:16rem" /><col /><col style="min-width:12rem" /><col /><col /><col style="min-width:6rem" /></colgroup>
+        <thead><tr><th>國家</th><th>計畫／主辦</th><th>期間</th><th>口徑</th><th>層級</th><th>原幣金額</th><th class="r">約新臺幣</th><th>範圍</th><th class="r">時數</th><th>每小時推估</th><th>開放</th><th>信心</th><th>來源</th></tr></thead>
         <tbody>
           {rows.map((r) => { const rg = range(r); return (
             <tr>
@@ -37,13 +58,14 @@ const hourItems = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg).map
               <td data-h="計畫"><b>{r.programme}</b><div class="muted small">{r.body}</div></td>
               <td data-h="期間" class="tnum">{r.period}</td>
               <td data-h="口徑" class="small">{(r as any).basis ?? '—'}</td>
+              <td data-h="層級" class="small">{r.amount_twd_approx ? <span class={`badge ${level(r) === 'programme' ? 'badge--unclear' : 'badge--open-weights'}`}>{LEVEL_LABEL[level(r)]}</span> : '—'}</td>
               <td data-h="原幣" class="tnum">{r.amount_original}{r.fx_note && r.fx_note !== sharedFx && <div class="muted small">{r.fx_note}</div>}</td>
               <td data-h="新臺幣" class="r tnum">{r.amount_twd_approx ? fmtTwd(r.amount_twd_approx) : '—'}</td>
               <td data-h="範圍" class="small">{r.scope}{r.access_terms && <div class="muted">{r.access_terms}</div>}</td>
               <td data-h="時數" class="r tnum">{r.hours ? fmtInt(r.hours) : '—'}</td>
               <td data-h="每小時" class="tnum">{rg ? (rg.low === rg.high ? `${fmtInt(rg.low)} 元` : `${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : '—'}{r.derivation && <div class="muted small">推估方式：{r.derivation}</div>}</td>
               <td data-h="開放">{OPEN_LABEL[r.open_access] ?? r.open_access}</td>
-              <td data-h="信心">{r.confidence}</td>
+              <td data-h="信心"><span class={`badge badge--conf-${r.confidence}`}>{CONF_LABEL[r.confidence] ?? r.confidence}</span></td>
               <td data-h="來源"><Cite refs={r.refs} /></td>
             </tr>
           ); })}

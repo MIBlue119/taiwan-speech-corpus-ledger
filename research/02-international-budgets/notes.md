@@ -99,7 +99,7 @@ NSC 第一版 2,000 小時以上正寫轉寫的朗讀語音，第二版再加 1,
 | I02 韓國 AI Hub 語音資料集 | 한국지능정보사회진흥원 (NIA)，主管 과학기술정보통신부 | 솔트룩스（방언 경상도）、NHN다이퀘스트（자유대화）、티맥스소프트（강의 음성）、㈜코테크시스템（소음 환경），皆為各頁面「수행기관(주관)」原文；參與機關如 ㈜비투엔、크라우드웍스、셀바스AI、나무기술(주) | [INTL-09][INTL-10][INTL-17][INTL-11] |
 | I05 KsponSpeech | 한국전자통신연구원 (ETRI) 政府出資課題 | 한국전자통신연구원（自建） | [INTL-18][INTL-13] |
 | I06 CSJ | 文部科学省 科学技術振興調整費 | 国立国語研究所、通信総合研究所（今 NICT）、東京工業大学 共同研究 | [INTL-20][INTL-22] |
-| I08 COJADS | 日本学術振興会（科研費 16H01933） | 大学共同利用機関法人人間文化研究機構国立国語研究所 | [INTL-26] |
+| I08 COJADS | 独立行政法人日本学術振興会（科研費 基盤研究(A) 16H01933；交付機關依文科省說明與 JSPS 公募種目推定，KAKEN 頁未直接記載） | 大学共同利用機関法人人間文化研究機構国立国語研究所 | [INTL-26][INTL-82][INTL-34] |
 | I11 文化廳語料庫事業 | 文部科学省・文化庁 | 国立国語研究所（交付先） | [INTL-30] |
 | I12 產總研語音基盤模型 | 国立研究開発法人新エネルギー・産業技術総合開発機構 (NEDO) 委託 | 国立研究開発法人産業技術総合研究所 | [INTL-31] |
 | I16 IndicVoices | Ministry of Electronics and Information Technology (MeitY) Bhashini；EkStep Foundation；Nilekani Philanthropies | AI4Bharat（Indian Institute of Technology Madras） | [INTL-41][INTL-45] |

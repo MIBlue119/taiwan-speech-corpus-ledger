@@ -60,13 +60,14 @@
    "INTL-17"
   ],
   "awarding_unit": "한국지능정보사회진흥원 (NIA)，主管部會 과학기술정보통신부",
-  "contractor": "솔트룩스（한국어 방언 발화 경상도，수행기관(주관)）；NHN다이퀘스트（자유대화 음성 일반남여）；티맥스소프트（한국어 강의 음성）；㈜코테크시스템（소음 환경 음성인식）",
+  "contractor": "솔트룩스、NHN다이퀘스트、티맥스소프트、㈜코테크시스템",
   "joint_members": [
-   "㈜비투엔（경상도 참여）",
-   "크라우드웍스、셀바스AI（자유대화 참여）",
-   "나무기술(주)（강의 참여）"
+   "㈜비투엔",
+   "크라우드웍스",
+   "셀바스AI",
+   "나무기술(주)"
   ],
-  "contractor_note": "名稱照 AI Hub 各資料集頁面「수행기관(주관)」欄原文 [INTL-09][INTL-10][INTL-17][INTL-11]；法定全名（주식회사 等）AI Hub 未列。各案個別契約金額未公開。"
+  "contractor_note": "名稱照 AI Hub 各資料集頁面原文。수행기관(주관)：솔트룩스＝한국어 방언 발화(경상도) [INTL-09]；NHN다이퀘스트＝자유대화 음성(일반남여) [INTL-10]；티맥스소프트＝한국어 강의 음성 [INTL-17]；㈜코테크시스템＝소음 환경 음성인식 [INTL-11]。수행기관(참여)：㈜비투엔（경상도）[INTL-09]；크라우드웍스、셀바스AI（자유대화）[INTL-10]；나무기술(주)（강의 음성）[INTL-17]。法定全名（주식회사 等）AI Hub 未列；各案個別契約金額未公開。"
  },
  {
   "id": "I03",
@@ -198,12 +199,14 @@
   "refs": [
    "INTL-23",
    "INTL-24",
-   "INTL-25"
+   "INTL-25",
+   "INTL-34",
+   "INTL-82"
   ],
-  "awarding_unit": "大学共同利用機関法人人間文化研究機構国立国語研究所（機関拠点型基幹研究プロジェクト，運營費交付金）；相關科研費 17H00914 由 日本学術振興会 核撥",
-  "contractor": "国立国語研究所（自建）；科研費 17H00914 研究機関：千葉大学",
+  "awarding_unit": "大学共同利用機関法人人間文化研究機構国立国語研究所",
+  "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所",
   "joint_members": [],
-  "contractor_note": "自建語料，非發包；KAKEN 頁面「研究機関 千葉大学」[INTL-25]。語者謝禮付給 40 名個人協力者，依規則不列姓名。"
+  "contractor_note": "自建語料（機関拠点型基幹研究プロジェクト，運營費交付金），非對外發包 [INTL-23][INTL-24]。amount_original 的 480 万円只是語者謝禮推算。相關科研費 17H00914 基盤研究(A) 43,420千円 的研究機関為千葉大学（研究代表者 傳康晴），交付機關推定為 独立行政法人日本学術振興会 [INTL-25][INTL-82][INTL-34]，該筆是 CEJC 周邊研究經費，不是語料建置預算，故不另立記錄。語者謝禮付給 40 名個人協力者，依規則不列姓名。"
  },
  {
   "id": "I08",
@@ -224,12 +227,14 @@
   "access_terms": "線上公開檢索。",
   "confidence": "medium",
   "refs": [
-   "INTL-26"
+   "INTL-26",
+   "INTL-34",
+   "INTL-82"
   ],
-  "awarding_unit": "日本学術振興会（科学研究費補助金 16H01933）",
+  "awarding_unit": "独立行政法人日本学術振興会（科研費 基盤研究(A)；交付機關依 INTL-82、INTL-34 推定，KAKEN 頁面本身未記載）",
   "contractor": "大学共同利用機関法人人間文化研究機構国立国語研究所",
   "joint_members": [],
-  "contractor_note": "KAKEN 頁面「研究機関」欄原文 [INTL-26]。"
+  "contractor_note": "承包單位照 KAKEN 頁面「研究機関」欄原文 [INTL-26]。交付機關：KAKEN 頁只寫研究種目「基盤研究(A)」與「配分区分 補助金」[INTL-26]；文科省頁面寫「科研費についての審査・交付は、独立行政法人日本学術振興会…でも行っています」[INTL-82]，JSPS 科研費網站把基盤研究（A・B・C）列為其公募種目 [INTL-34]，故推定為日本学術振興会；未找到逐字寫明本課題交付機關的文件。"
  },
  {
   "id": "I09",
@@ -907,9 +912,9 @@
    "INTL-76"
   ],
   "awarding_unit": "European Commission, DG CONNECT（DIGITAL Work Programme 2021-2022 採購）",
-  "contractor": "DFKI、ELDA、TILDE、Athena Institute（聯盟）",
+  "contractor": "DFKI、ELDA、TILDE、Athena Institute",
   "joint_members": [],
-  "contractor_note": "簡報原文「Consortium: DFKI, ELDA, TILDE, Athena Institute」[INTL-76]；法人全名未列。ELE 第二期得標者不在招標文件內 [INTL-75]。"
+  "contractor_note": "四者為同一採購合約的聯盟，簡報原文「Consortium: DFKI, ELDA, TILDE, Athena Institute」[INTL-76]；法人全名未列。ELE 第二期得標者不在招標文件內 [INTL-75]。"
  },
  {
   "id": "I34",

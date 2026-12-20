@@ -108,7 +108,11 @@ function dotsLog(fig: HTMLElement, host: HTMLElement, data: DotsData) {
   const t = tip(fig);
   const g = svg.append('g').selectAll('g').data(items).join('g').attr('transform', (d) => `translate(0,${y(d.label)! + (narrow ? y.bandwidth() - 10 : y.bandwidth() / 2)})`);
   g.append('line').attr('x1', m.left).attr('x2', (d) => x(d.value)).attr('stroke', '#e4e0d9');
-  g.append('circle').attr('cx', (d) => x(d.value)).attr('r', 6).attr('fill', (d) => (d.cls === 'tw' ? '#a3241b' : '#2b5f8c'));
+  g.append('circle').attr('cx', (d) => x(d.value)).attr('r', 6)
+    .attr('class', (d) => `dot ${d.cls ?? ''}`)
+    .attr('fill', (d) => (d.cls === 'tw' ? '#a3241b' : /dot--programme/.test(d.cls ?? '') ? '#fff' : '#2b5f8c'))
+    .attr('stroke', (d) => (d.cls === 'tw' ? '#a3241b' : /dot--low/.test(d.cls ?? '') ? '#9a6b00' : '#2b5f8c'))
+    .attr('stroke-width', 2).attr('stroke-dasharray', (d) => (/dot--low/.test(d.cls ?? '') ? '3 2' : null));
   g.append('text').attr('class', 'label').attr('x', (d) => x(d.value) + 10).attr('dy', '0.35em').text((d) => fmtTwd(d.value));
   if (narrow) g.append('text').attr('class', 'label').attr('x', m.left).attr('y', -16).text((d) => d.label);
   else g.append('text').attr('class', 'label').attr('x', m.left - 10).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => (d.label.length > 20 ? d.label.slice(0, 19) + '…' : d.label));

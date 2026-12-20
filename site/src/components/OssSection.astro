@@ -12,11 +12,19 @@ const range = (r: { cost_per_hour_twd_est: any; cost_per_hour_twd_low?: number |
   return null;
 };
 const METHOD: Record<string, string> = { crowdsourced: '群眾錄音', 'paid recording': '付費錄音', 'found data': '既有素材整理', mixed: '混合' };
+const isProgrammeLevel = (r: any) => !!r.funding_scope && /programme|institution/i.test(r.funding_scope);
+const nScope = rows.filter(isProgrammeLevel).length;
+const CONF_LABEL: Record<string, string> = { high: '高', medium: '中', low: '低' };
 const withCost = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg);
 const items = withCost.sort((a, b) => a.rg!.mid - b.rg!.mid).map(({ r, rg }) => ({ label: `${r.name}（${METHOD[r.method] ?? r.method}）`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: r.method === 'crowdsourced' ? 'bar--blue' : '' }));
 ---
 {ossCases === null ? <Missing file="oss_cases" what="開源語料計畫的時數、經費與每小時成本" /> : (
 <>
+  {nScope > 0 && (
+    <div class="prose">
+      <p>{rows.length} 個案例裡有 {nScope} 個的經費是計畫或機構層級的總額，不是建語料本身的花費，卡片上以黃色框標示。這些計畫把募集錄音、平台開發、模型訓練甚至補助轉發都算在同一筆錢裡，所以不能拿它們的金額除以時數當成錄音單價；研究者只對能分離出語料成本的案例寫算式。</p>
+    </div>
+  )}
   <div class="wide">
     <div class="cards cards--3">
       {rows.map((r) => { const rg = range(r); return (
@@ -24,15 +32,17 @@ const items = withCost.sort((a, b) => a.rg!.mid - b.rg!.mid).map(({ r, rg }) => 
           <h3>{r.name}</h3>
           <div class="meta">{r.org} · {r.languages}</div>
           <dl>
-            <dt>時數</dt><dd class="tnum">{r.hours ? `${fmtInt(r.hours)} 小時` : '—'}</dd>
-            <dt>經費</dt><dd class="tnum">{r.funding_amount_original || '—'}{r.funding_twd_approx ? <span class="muted small">（約 {fmtTwd(r.funding_twd_approx)}）</span> : null}</dd>
+            <dt>時數</dt><dd class="tnum">{r.hours ? `${fmtInt(r.hours)} 小時` : '—'}{(r as any).hours_note && <div class="muted small">{(r as any).hours_note}</div>}</dd>
+            <dt>經費</dt><dd class="tnum">{r.funding_amount_original || '—'}{r.funding_twd_approx ? <span class="muted small">（約 {fmtTwd(r.funding_twd_approx)}）</span> : null}
+              {isProgrammeLevel(r) && <span class="scope-warn"><b>計畫層級經費。</b>{(r as any).funding_scope}</span>}
+              {(r as any).fx_note && <div class="muted small">{(r as any).fx_note}</div>}</dd>
             <dt>出資</dt><dd>{r.funders || '—'}</dd>
             <dt>人力</dt><dd>{r.effort || '—'}</dd>
             <dt>方法</dt><dd>{METHOD[r.method] ?? r.method}</dd>
             <dt>授權</dt><dd>{r.licence}</dd>
             <dt>每小時</dt><dd class="tnum">{rg ? (rg.low === rg.high ? `約 ${fmtInt(rg.low)} 元` : `約 ${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : '無法推估'}{r.derivation && <div class="muted small">{r.derivation}</div>}</dd>
           </dl>
-          <p class="muted small" style="margin-top:0.6rem">信心：{r.confidence} <Cite refs={r.refs} /></p>
+          <p class="muted small" style="margin-top:0.6rem">信心：<span class={`badge badge--conf-${(r.confidence || '').split(/[（(／\/]/)[0].trim()}`}>{CONF_LABEL[(r.confidence || '').split(/[（(／\/]/)[0].trim()] ?? r.confidence}</span>{/[（(／\/]/.test(r.confidence || '') ? <span> {r.confidence}</span> : null} <Cite refs={r.refs} /></p>
         </article>
       ); })}
     </div>

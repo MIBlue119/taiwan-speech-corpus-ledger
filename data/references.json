@@ -3723,6 +3723,25 @@
   "source_file": "research/02-international-budgets/sources.jsonl"
  },
  {
+  "ref": "INTL-34",
+  "title": "科学研究費助成事業（科研費）トップページ",
+  "publisher": "独立行政法人日本学術振興会 (JSPS)",
+  "url": "https://www.jsps.go.jp/j-grantsinaid/",
+  "date_published": null,
+  "accessed": "2026-12-20",
+  "language": "ja",
+  "type": "official",
+  "quote": "公募情報 公募要領・計画調書等 特別推進研究・基盤研究（Ｓ） 基盤研究（Ａ・Ｂ・Ｃ）・挑戦的研究・若手研究 研究活動スタート支援",
+  "claim": "日本学術振興会的科研費網站把基盤研究（A・B・C）列為其辦理公募的研究種目之一（支持 16H01933、17H00914 基盤研究(A) 的交付機關為 JSPS，但頁面未逐字寫「交付」）",
+  "currency": null,
+  "amount_original": "",
+  "amount_twd_approx": 0,
+  "fx_note": "",
+  "confidence": "medium",
+  "snapshot": "trace/snapshots/INTL-34.html",
+  "source_file": "research/02-international-budgets/sources.jsonl"
+ },
+ {
   "ref": "INTL-35",
   "title": "Building the Singapore English National Speech Corpus (Interspeech 2019)",
   "publisher": "ISCA Archive (Koh et al., IMDA)",
@@ -4559,6 +4578,25 @@
   "confidence": "high",
   "snapshot": "trace/snapshots/INTL-81.pdf",
   "snapshot_note": "ldc.upenn.edu 對 curl 回 403；PDF 透過 WebFetch 取得後存檔",
+  "source_file": "research/02-international-budgets/sources.jsonl"
+ },
+ {
+  "ref": "INTL-82",
+  "title": "科学研究費助成事業－科研費－",
+  "publisher": "文部科学省",
+  "url": "https://www.mext.go.jp/a_menu/shinkou/hojyo/main5_a5.htm",
+  "date_published": null,
+  "accessed": "2026-12-20",
+  "language": "ja",
+  "type": "official",
+  "quote": "科研費についての審査・交付は、 独立行政法人日本学術振興会 （※日本学術振興会科研費ホームページへリンク）でも行っています。",
+  "claim": "文科省說明科研費的審查與交付也由獨立行政法人日本学術振興会辦理（未按研究種目區分）",
+  "currency": null,
+  "amount_original": "",
+  "amount_twd_approx": 0,
+  "fx_note": "",
+  "confidence": "medium",
+  "snapshot": "trace/snapshots/INTL-82.html",
   "source_file": "research/02-international-budgets/sources.jsonl"
  },
  {
