@@ -289,3 +289,4 @@ tr.sub td:first-child { padding-left: 1.25rem; }
 .donut__name { color: var(--ink); }
 .donut__val { color: var(--ink-2); white-space: nowrap; }
 .donut__val small { color: var(--ink-3); }
+.chart .bar--ratio { fill: var(--grey-bar); opacity: 0.6; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }

@@ -16,6 +16,11 @@ const isProgrammeLevel = (r: any) => !!r.funding_scope && /programme|institution
 const nScope = rows.filter(isProgrammeLevel).length;
 const CONF_LABEL: Record<string, string> = { high: '高', medium: '中', low: '低' };
 const withCost = rows.map((r) => ({ r, rg: range(r) })).filter((x) => x.rg);
+// ratio_twd_per_hour is a programme-level budget ÷ hours "demonstration ratio", NOT a cost; drawn separately and faded.
+const ratioRows = rows.filter((r: any) => typeof r.ratio_twd_per_hour === 'number' && r.ratio_twd_per_hour > 0) as any[];
+const ratioItems = ratioRows.map((r) => ({ label: `${r.name}（${METHOD[r.method] ?? r.method}）`, value: r.ratio_twd_per_hour as number, sub: r.ratio_label ?? '計畫層級比值，非成本', note: '計畫層級比值，非成本', cls: 'bar--ratio' }));
+const pay = (r: any) => r.participant_pay_per_recorded_hour ?? null;
+const nPay = rows.filter((r) => pay(r)).length;
 const items = withCost.sort((a, b) => a.rg!.mid - b.rg!.mid).map(({ r, rg }) => ({ label: `${r.name}（${METHOD[r.method] ?? r.method}）`, value: rg!.mid, low: rg!.low, high: rg!.high, sub: r.derivation, cls: r.method === 'crowdsourced' ? 'bar--blue' : '' }));
 ---
 {ossCases === null ? <Missing file="oss_cases" what="開源語料計畫的時數、經費與每小時成本" /> : (
@@ -40,13 +45,20 @@ const items = withCost.sort((a, b) => a.rg!.mid - b.rg!.mid).map(({ r, rg }) => 
             <dt>人力</dt><dd>{r.effort || '—'}</dd>
             <dt>方法</dt><dd>{METHOD[r.method] ?? r.method}</dd>
             <dt>授權</dt><dd>{r.licence}</dd>
-            <dt>每小時</dt><dd class="tnum">{rg ? (rg.low === rg.high ? `約 ${fmtInt(rg.low)} 元` : `約 ${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : '無法推估'}{r.derivation && <div class="muted small">{r.derivation}</div>}</dd>
+            <dt>每小時成本</dt><dd class="tnum">{rg ? (rg.low === rg.high ? `約 ${fmtInt(rg.low)} 元` : `約 ${fmtInt(rg.low)}–${fmtInt(rg.high)} 元`) : <span class="muted">無可辯護的推估</span>}{r.derivation && <div class="muted small">{r.derivation}</div>}</dd>
+            {typeof (r as any).ratio_twd_per_hour === 'number' && <><dt class="muted">計畫層級比值</dt><dd class="tnum muted"><span class="badge badge--unclear">非成本</span> 約 {fmtInt((r as any).ratio_twd_per_hour)} 元／小時<div class="small">{(r as any).ratio_label}</div></dd></>}
+            {pay(r) && <><dt>語者報酬</dt><dd class="tnum">{typeof pay(r) === 'number' ? `約 ${fmtInt(pay(r))} 元／錄音小時` : pay(r)}<div class="muted small">每錄音小時付給語者的報酬，不含招募、審核、轉寫與平台成本。</div></dd></>}
           </dl>
           <p class="muted small" style="margin-top:0.6rem">信心：<span class={`badge badge--conf-${(r.confidence || '').split(/[（(／\/]/)[0].trim()}`}>{CONF_LABEL[(r.confidence || '').split(/[（(／\/]/)[0].trim()] ?? r.confidence}</span>{/[（(／\/]/.test(r.confidence || '') ? <span> {r.confidence}</span> : null} <Cite refs={r.refs} /></p>
         </article>
       ); })}
     </div>
-    {items.length > 0 && <Chart type="bars-h" data={{ items, unit: 'twd-hour', maxLabel: 20 }} caption="依方法比較每小時成本（新臺幣）。藍色為群眾錄音，紅色為其他方法。群眾錄音的數字只算平台與營運經費，志工時間未計價。" />}
+    {items.length > 0 ? <Chart type="bars-h" data={{ items, unit: 'twd-hour', maxLabel: 20 }} caption="依方法比較可辯護的每小時成本（新臺幣），只畫 cost_per_hour_twd_est 有值的案例。藍色為群眾錄音，紅色為其他方法。" /> : (
+      <p class="fig-note">目前 {rows.length} 個案例沒有一個能寫出可辯護的每小時成本：公開的金額都是計畫或機構層級的總額，或缺少對應的時數。</p>
+    )}
+    {ratioItems.length > 0 && (
+      <Chart type="bars-h" data={{ items: ratioItems, unit: 'twd-hour', maxLabel: 20 }} caption={`計畫層級比值，非成本。這些數字是整個計畫預算除以語料時數得到的示範比值（${ratioRows.map((r) => r.name).join('、')}），分子包含平台、模型、補助轉發等與錄音無關的支出，分母的時數也可能來自不同時點，所以以淡色虛線呈現，只用來看數量級，不能當成每小時成本。`} />
+    )}
   </div>
 </>
 )}
