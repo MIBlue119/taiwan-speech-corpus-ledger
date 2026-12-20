@@ -40,7 +40,8 @@
 ## 圖表慣例（`src/scripts/charts.ts`）
 
 - D3 v7 只用 selection、scale、axis、array 模組，客戶端繪製，`<figure class="chart" data-chart="…">` 內用 `<script type="application/json">` 帶資料。無 JS 時顯示「圖表需要 JavaScript，數字見下表」，每張圖旁都有同資料的表格。
-- 三種圖型：`bars-h`（橫條，支援 low/high 範圍）、`stacked-year`（年度堆疊）、`dots-log`（對數尺度點圖）。
+- 四種圖型：`bars-h`（橫條，支援 low/high 範圍與 note 標籤、href 點擊跳轉）、`stacked-year`（年度堆疊）、`dots-log`（對數尺度點圖，空心＝計畫層級、虛線＝低信心）、`donut`（甜甜圈，中間放合計；片段 ≥3% 才在圖上標百分比，弧度夠大再加金額，<3% 只在圖例標示；寬度 <560px 時圖例改直排）。
+- 資料可帶 `variants: { all, corpus }`，由 figure 的 `data-variant` 選一組；「錢花在哪」的口徑 chip 就是靠這個切換。
 - 金額一律 `fmtTwd`（億／萬），tooltip 顯示整數元。
 - 台灣資料用紅，國外或對照用藍，待查證用灰。色彩順序：紅、藍、灰、黃、綠。
 - 無動畫；`prefers-reduced-motion` 時關閉平滑捲動與 transition。

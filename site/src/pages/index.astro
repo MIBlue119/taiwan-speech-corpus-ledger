@@ -142,6 +142,10 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
           <button type="button" class="chip" data-scope="corpus" aria-pressed="false">{SCOPE_LABEL.corpus}</button>
           <span class="result-count tnum" id="where-total" data-total-all={scopeTotal.all} data-total-corpus={scopeTotal.corpus}>合計 {fmtInt(scopeTotal.all)} 元（排除族語 AI {ai.length} 件後 {fmtInt(scopeTotal.corpus)} 元）</span>
         </div>
+        <Chart type="donut" data={{ variants: {
+          all: { items: G.all.parent.map((g) => ({ label: g.label, value: g.total, sub: `${g.count} 件` })), center: fmtTwd(scopeTotal.all), centerLabel: `全部 ${contracts.length} 件` },
+          corpus: { items: G.corpus.parent.map((g) => ({ label: g.label, value: g.total, sub: `${g.count} 件` })), center: fmtTwd(scopeTotal.corpus), centerLabel: `僅語料與資料庫 ${corpus.length} 件` },
+        } }} caption="各上層機關體系占主案金額的比例，中間為所選口徑的合計。小於 3% 的片段只在圖例標示。" />
         {(['parent', 'raw'] as const).map((view) => (
           <div data-view-panel={view} hidden={view !== 'parent'}>
             <Chart type="bars-h" data={{ variants: { all: barsFor('all')[view], corpus: barsFor('corpus')[view] } }} caption={view === 'parent' ? '各上層機關體系的主案金額合計（新臺幣）。教育部體系含國家教育研究院辦理的採購；原民會體系為原住民族委員會捐助的財團法人原住民族語言研究發展基金會所辦理的案件。口徑切到「僅語料與資料庫」時排除族語 AI 案。' : '各決標機關的主案金額合計（新臺幣），未歸入上層機關。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。口徑切到「僅語料與資料庫」時排除族語 AI 案。'} />

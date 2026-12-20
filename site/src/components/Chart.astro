@@ -1,6 +1,6 @@
 ---
 /** Server shell for a client-drawn D3 chart; data is inlined as JSON. */
-interface Props { type: 'bars-h' | 'stacked-year' | 'dots-log'; data: unknown; caption?: string; fallback?: string; id?: string }
+interface Props { type: 'bars-h' | 'stacked-year' | 'dots-log' | 'donut'; data: unknown; caption?: string; fallback?: string; id?: string }
 const { type, data, caption, fallback, id } = Astro.props;
 ---
 <figure class="chart" data-chart={type} id={id}>

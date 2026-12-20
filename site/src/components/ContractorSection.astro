@@ -45,6 +45,13 @@ const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
   {rows.length > 0 && (
     <>
       <h3 id="contractor-types" style="margin-top:2rem">依單位類型</h3>
+      <Chart type="donut" data={{
+        items: [
+          ...byType.map((t) => ({ label: t.contractor_type, value: t.total_twd, sub: `${t.contractor_count} 個單位 · ${t.contract_count} 件` })),
+          ...(unknownCount > 0 ? [{ label: UNKNOWN_CONTRACTOR, value: unknownTotal, cls: 'muted', sub: `${unknownCount} 件` }] : []),
+        ],
+        center: fmtTwd(statTotal), centerLabel: `主案合計 ${contracts.length} 件`,
+      }} caption={`承包單位類型占主案金額的比例${summary ? '（contractors_summary.json）' : ''}。灰色為尚未查到得標單位的案件。金額為決標／合約金額，不是實際支出。`} />
       <div class="tbl tbl--cards" style="max-width:48rem">
         <table>
           <thead><tr><th>類型</th><th class="r">單位數</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th></tr></thead>

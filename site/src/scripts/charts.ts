@@ -3,12 +3,14 @@
 import { select } from 'd3-selection';
 import { scaleLinear, scaleBand, scaleLog, scaleOrdinal } from 'd3-scale';
 import { axisBottom, axisLeft } from 'd3-axis';
-import { max, min } from 'd3-array';
+import { max, min, sum as d3sum } from 'd3-array';
+import { arc as d3arc, pie as d3pie } from 'd3-shape';
 import { fmtTwd, fmtInt } from '../lib/format';
 
 interface BarItem { label: string; value: number; low?: number | null; high?: number | null; sub?: string; note?: string; cls?: string; href?: string; id?: string }
 interface BarsData { items: BarItem[]; unit?: 'twd' | 'int' | 'twd-hour'; maxLabel?: number }
 interface StackedData { years: number[]; series: { key: string; values: Record<string, number>; cls?: string }[] }
+interface DonutData { items: { label: string; value: number; color?: string; cls?: string; sub?: string }[]; center?: string; centerLabel?: string; minLabelShare?: number }
 interface DotsData { items: { label: string; value: number; sub?: string; cls?: string }[]; unit?: 'twd' }
 
 const COLORS = ['#a3241b', '#2b5f8c', '#7a7670', '#c9a227', '#4f8a5b', '#b8b3aa'];
@@ -122,7 +124,42 @@ function dotsLog(fig: HTMLElement, host: HTMLElement, data: DotsData) {
   svg.attr('aria-label', `對數尺度點圖：${items.map((d) => `${d.label} 約 ${fmtTwd(d.value)}`).join('，')}`);
 }
 
-const RENDER: Record<string, (fig: HTMLElement, host: HTMLElement, data: any) => void> = { 'bars-h': barsH, 'stacked-year': stackedYear, 'dots-log': dotsLog };
+function donut(fig: HTMLElement, host: HTMLElement, data: DonutData) {
+  const items = data.items.filter((d) => d.value > 0);
+  const total = d3sum(items, (d) => d.value) || 1;
+  const width = host.clientWidth || 600;
+  const narrow = width < 560;
+  const size = narrow ? Math.min(width, 340) : 360;
+  const r = size / 2;
+  const minShare = data.minLabelShare ?? 0.03;
+  const color = (d: DonutData['items'][number], i: number) => d.color ?? (d.cls === 'muted' ? '#b8b3aa' : COLORS[i % COLORS.length]);
+  host.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = `donut${narrow ? ' donut--stack' : ''}`; host.appendChild(wrap);
+  const svgHost = document.createElement('div'); svgHost.className = 'donut__svg'; wrap.appendChild(svgHost);
+  const svg = select(svgHost).append('svg').attr('viewBox', `0 0 ${size} ${size}`).attr('role', 'img').style('max-width', `${size}px`);
+  const g = svg.append('g').attr('transform', `translate(${r},${r})`);
+  const pie = d3pie<DonutData['items'][number]>().value((d) => d.value).sort(null).padAngle(0.01);
+  const arcs = pie(items);
+  const arcGen = d3arc<any>().innerRadius(r * 0.62).outerRadius(r * 0.92).cornerRadius(2);
+  const labelArc = d3arc<any>().innerRadius(r * 0.77).outerRadius(r * 0.77);
+  const t = tip(fig);
+  g.selectAll('path').data(arcs).join('path').attr('d', arcGen).attr('fill', (d, i) => color(d.data, i)).attr('stroke', '#fff').attr('stroke-width', 1.5)
+    .on('mousemove', (e: MouseEvent, d) => { const [px, py] = rel(fig, e); t.show(`<b>${d.data.label}</b><br>${fmtInt(d.data.value)} 元 · ${((d.data.value / total) * 100).toFixed(1)}%${d.data.sub ? `<br>${d.data.sub}` : ''}`, px, py); })
+    .on('mouseleave', t.hide);
+  // in-slice labels only for slices at or above the threshold; smaller ones are labelled in the legend
+  const big = arcs.filter((d) => d.data.value / total >= minShare && (d.endAngle - d.startAngle) > 0.28);
+  const lbl = g.selectAll('text').data(big).join('text').attr('transform', (d) => `translate(${labelArc.centroid(d)})`).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 11).attr('font-weight', 600);
+  lbl.append('tspan').attr('x', 0).attr('dy', '-0.2em').text((d) => `${((d.data.value / total) * 100).toFixed(d.data.value / total >= 0.1 ? 0 : 1)}%`);
+  lbl.filter((d) => (d.endAngle - d.startAngle) > 0.6).append('tspan').attr('x', 0).attr('dy', '1.2em').attr('font-weight', 400).text((d) => fmtTwd(d.data.value));
+  const center = g.append('text').attr('text-anchor', 'middle').attr('fill', '#1c1b19');
+  center.append('tspan').attr('x', 0).attr('dy', '-0.1em').attr('font-size', narrow ? 20 : 24).attr('font-weight', 700).attr('font-family', "'Noto Serif TC', serif").text(data.center ?? fmtTwd(total));
+  center.append('tspan').attr('x', 0).attr('dy', '1.6em').attr('font-size', 11).attr('fill', '#7a7670').text(data.centerLabel ?? '合計');
+  const legend = document.createElement('ul'); legend.className = 'donut__legend'; wrap.appendChild(legend);
+  legend.innerHTML = arcs.map((d, i) => `<li><i style="background:${color(d.data, i)}"></i><span class="donut__name">${d.data.label}</span><span class="donut__val tnum">${((d.data.value / total) * 100).toFixed(1)}% · ${fmtTwd(d.data.value)}${d.data.value / total < minShare ? ' <small>(&lt;3%)</small>' : ''}</span></li>`).join('');
+  svg.attr('aria-label', `甜甜圈圖，合計 ${fmtInt(total)} 元：${items.map((d) => `${d.label} ${((d.value / total) * 100).toFixed(1)}%`).join('，')}`);
+}
+
+const RENDER: Record<string, (fig: HTMLElement, host: HTMLElement, data: any) => void> = { 'bars-h': barsH, 'stacked-year': stackedYear, 'dots-log': dotsLog, donut };
 
 function draw(fig: HTMLElement) {
   const type = fig.dataset.chart!;
