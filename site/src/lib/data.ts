@@ -16,9 +16,10 @@ export interface Contract {
   id: string; agency_short: string; awarding_unit: string; year: number; title: string;
   tender_no: string | null; amount_twd: number; basis: string; category: string;
   contractor: string | null; contractor_type: string | null; contractor_note: string | null;
-  period: string | null; deliverables: string | null; language: string | null;
+  period: string | null; period_estimated?: boolean; deliverables: string | null; language: string | null;
   verified: Verified; notes: string; refs: string[]; seed_sources?: string[];
-  exclusion_reason?: string;
+  contractor_display?: string | null; contractor_id?: string | null; award_ref?: string | null; amount_ref?: string | null;
+  joint_members?: string[]; exclusion_reason?: string;
 }
 export interface Resource {
   id: string; name: string; holder: string; language: string; hours: number | null; content: string;
@@ -187,6 +188,20 @@ export const parentOf = (agencyShort: string) => _parentMap.get(agencyShort) ?? 
 export const parentMapKnown = _parentMap.size > 0;
 /** Agencies whose parent differs from themselves, e.g. [['國教院','教育部'],['原語會','原民會']]. */
 export const parentRegroupings = [..._parentMap.entries()].filter(([a, p]) => a !== p);
+
+/**
+ * Display name for a contractor: contracts.json carries the award notice's verbatim name in
+ * `contractor` (may include an English name in parentheses) and the Chinese legal name in
+ * `contractor_display`. contractors.json has no display field, so look the verbatim name up in
+ * contracts.json; as a last resort strip a trailing ASCII parenthetical.
+ */
+const _displayByVerbatim = new Map<string, string>();
+for (const c of contracts) if (c.contractor && c.contractor_display) _displayByVerbatim.set(c.contractor, c.contractor_display);
+export function displayName(nameOrRow: string | { contractor: string | null; contractor_display?: string | null } | null | undefined): string {
+  if (!nameOrRow) return '';
+  if (typeof nameOrRow !== 'string') return nameOrRow.contractor_display ?? displayName(nameOrRow.contractor);
+  return _displayByVerbatim.get(nameOrRow) ?? nameOrRow.replace(/\s*[（(][A-Za-z0-9][^（）()]*[)）]\s*$/, '').trim();
+}
 
 /** Slug for in-page anchors (#contractor-xxx). */
 export const slug = (s: string) => encodeURIComponent(s.replace(/\s+/g, '').replace(/[（）()]/g, ''));

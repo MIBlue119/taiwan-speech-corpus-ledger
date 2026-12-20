@@ -33,6 +33,11 @@ try {
     const rows = JSON.parse(fs.readFileSync(contractorsPath, 'utf8'));
     check('every contractor row has an anchor target', rows.filter((r) => r.contractor !== '未查得').every((r) => html.includes(`id="contractor-${encodeURIComponent(r.contractor.replace(/\s+/g, '').replace(/[（）()]/g, ''))}"`)));
   }
+  const contractorCells = [...html.matchAll(/<td data-h="得標單位">([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+  // only the first line of the cell (the display name) must be free of an English parenthetical; the verbatim notice name may follow as a sub-line
+  const firstLine = (cell) => cell.replace(/<(div|details|summary|br)[^>]*>/g, '\n').replace(/<[^>]+>/g, '').trim().split('\n')[0];
+  const leakedEnglish = contractorCells.filter((cell) => /\([A-Z][^)]*(CO\.|LTD|Corporation|Inc)/i.test(firstLine(cell)));
+  check('得標單位 cells lead with the Chinese legal name (contractor_display)', contractorCells.length > 0 && leakedEnglish.length === 0, `${contractorCells.length} cells, ${leakedEnglish.length} leak`);
   check('ledger rows have id anchors for cross-links', contracts.every((c) => html.includes(`<tr id="${c.id}"`)));
   check('citation anchors present', /id="cite-[A-Z]+-\d+-\d+"|cite--todo/.test(html));
   // numbering must follow DOM order: the first numbered cite in the page is [1], the k-th distinct ref is [k]

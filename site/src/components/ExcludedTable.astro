@@ -1,5 +1,5 @@
 ---
-import { excludedItems } from '../lib/data';
+import { excludedItems, displayName } from '../lib/data';
 import { fmtInt } from '../lib/format';
 import Cite from './Cite.astro';
 import Missing from './Missing.astro';
@@ -16,8 +16,8 @@ const rows = excludedItems ?? [];
           <td data-h="機關" class="nowrap">{c.agency_short}</td>
           <td data-h="招標單位">{c.awarding_unit}</td>
           <td data-h="年度" class="tnum">{c.year}</td>
-          <td data-h="項目">{c.title}{c.notes && <div class="muted small">{c.notes}</div>}</td>
-          <td data-h="得標單位">{c.contractor ? <>{c.contractor}{c.contractor_note && <div class="muted small">{c.contractor_note}</div>}</> : <details class="unknown"><summary title={c.contractor_note ?? ''}>未查得</summary><div class="small muted">{c.contractor_note ?? '這筆紀錄沒有留下查證說明。'}</div></details>}</td>
+          <td data-h="項目">{c.title}{c.category && c.category !== '語料與資料庫' ? <span class={`badge ${c.category === '族語 AI' ? 'badge--ai' : 'badge--cat'}`}>{c.category}</span> : null}{c.notes && <div class="muted small">{c.notes}</div>}</td>
+          <td data-h="得標單位">{c.contractor ? <>{displayName(c)}{displayName(c) !== c.contractor && <div class="muted small">{c.contractor}</div>}{c.contractor_note && <div class="muted small">{c.contractor_note}</div>}</> : <details class="unknown"><summary title={c.contractor_note ?? ''}>未查得</summary><div class="small muted">{c.contractor_note ?? '這筆紀錄沒有留下查證說明。'}</div></details>}</td>
           <td data-h="金額" class="r tnum">{fmtInt(c.amount_twd)}</td>
           <td data-h="另列原因">{c.exclusion_reason}</td>
           <td data-h="來源">

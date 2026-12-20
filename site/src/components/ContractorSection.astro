@@ -1,5 +1,5 @@
 ---
-import { contracts, contractorStats, contractorsSummary, mainTotal, sumBy, slug, UNKNOWN_CONTRACTOR, type Contract } from '../lib/data';
+import { contracts, contractorStats, contractorsSummary, mainTotal, sumBy, slug, displayName, UNKNOWN_CONTRACTOR, type Contract } from '../lib/data';
 import { fmtTwd, fmtInt, pct } from '../lib/format';
 import Chart from './Chart.astro';
 import Cite from './Cite.astro';
@@ -10,10 +10,12 @@ const byType = summary
   ? [...summary.by_type].sort((a, b) => TYPE_ORDER.indexOf(a.contractor_type) - TYPE_ORDER.indexOf(b.contractor_type))
   : sumBy(rows, (r) => r.contractor_type ?? '未分類', (r) => r.total_twd).map((g) => ({ contractor_type: g.key, contractor_count: g.count, contract_count: g.rows.reduce((a, r) => a + r.contracts.length, 0), total_twd: g.total, share_of_main_total: mainTotal ? g.total / mainTotal : 0 }));
 const crossAgency = summary ? summary.cross_agency : rows.filter((r) => r.agencies.length > 1).map((r) => ({ contractor: r.contractor, agencies: r.agencies, contracts: r.contracts, total_twd: r.total_twd }));
-const merged = rows.filter((r) => (r.name_variants?.length ?? 0) > 1);
+// variants that differ only by an English parenthetical are the same legal name, not a merger
+const otherVariants = (r: (typeof rows)[number]) => [...new Set((r.name_variants ?? []).map((v) => displayName(v)))].filter((v) => v !== displayName(r.contractor));
+const merged = rows.filter((r) => otherVariants(r).length > 0);
 const statTotal = rows.reduce((a, r) => a + r.total_twd, 0) + unknownTotal;
 const chartItems = rows.map((r) => ({
-  label: r.contractor, value: r.total_twd,
+  label: displayName(r.contractor), value: r.total_twd,
   note: `${pct(r.share_of_main_total, 1)} · ${r.contracts.length} 件 · ${r.agencies.join('、')}`,
   sub: `${r.contracts.length} 件 · ${r.agencies.join('、')} · 占主案 ${pct(r.share_of_main_total, 1)}`,
   href: `#contractor-${slug(r.contractor)}`, cls: '',
@@ -35,7 +37,7 @@ const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
 </div>
 <div class="wide">
   {rows.length > 0 ? (
-    <Chart type="bars-h" data={{ items: chartItems, unit: 'twd', maxLabel: 18 }} caption={`各得標單位承接的主案決標／合約金額合計，依金額排序，條旁標出占主案總額的百分比、案件數與主管機關。點任一條可跳到該單位的案件清單。${unknownCount ? `灰色為尚未查到得標單位的案件（${unknownCount} 件，${fmtInt(unknownTotal)} 元）。` : '目前所有主案都已查到得標單位。'}金額為決標或合約金額，不是實際支出。${merged.length ? `學校合併依承繼後的法人歸組：${merged.map((r) => `${r.contractor}（含 ${r.name_variants!.filter((v) => v !== r.contractor).join('、')}）`).join('；')}。` : ''}`} />
+    <Chart type="bars-h" data={{ items: chartItems, unit: 'twd', maxLabel: 18 }} caption={`各得標單位承接的主案決標／合約金額合計，依金額排序，條旁標出占主案總額的百分比、案件數與主管機關。點任一條可跳到該單位的案件清單。${unknownCount ? `灰色為尚未查到得標單位的案件（${unknownCount} 件，${fmtInt(unknownTotal)} 元）。` : '目前所有主案都已查到得標單位。'}金額為決標或合約金額，不是實際支出。${merged.length ? `學校合併依承繼後的法人歸組：${merged.map((r) => `${displayName(r.contractor)}（含 ${otherVariants(r).join('、')}）`).join('；')}。` : ''}`} />
   ) : (
     <div class="missing"><b>目前 {unknownCount} 件主案都還沒有查到得標單位</b>（合計 {fmtInt(unknownTotal)} 元）。研究完成後，這裡會顯示各廠商、大學與法人承接的金額與比例，以及同一單位跨機關承接的情形。</div>
   )}
@@ -63,8 +65,9 @@ const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
           <tbody>
             {rows.map((r) => (
               <tr id={`contractor-${slug(r.contractor)}`}>
-                <td data-h="得標單位"><b>{r.contractor}</b>{r.contractor_id && <span class="muted small"> 統編 {r.contractor_id}</span>}
-                  {(r.name_variants?.length ?? 0) > 1 && <div class="muted small">含合併前之 {r.name_variants!.filter((v) => v !== r.contractor).join('、')}</div>}
+                <td data-h="得標單位"><b>{displayName(r.contractor)}</b>{r.contractor_id && <span class="muted small"> 統編 {r.contractor_id}</span>}
+                  {displayName(r.contractor) !== r.contractor && <div class="muted small" title="決標公告原文">{r.contractor}</div>}
+                  {otherVariants(r).length > 0 && <div class="muted small">含合併前之 {otherVariants(r).join('、')}</div>}
                   {(r.joint_partners?.length ?? 0) > 0 && <div class="muted small">共同投標：{r.joint_partners!.join('、')}</div>}
                   {r.note && <div class="muted small">{r.note}</div>}</td>
                 <td data-h="類型">{r.contractor_type ?? '—'}</td>
@@ -98,7 +101,7 @@ const refs = [...new Set(rows.flatMap((r) => r.refs ?? []))];
   <h3 id="contractor-cross" style="margin-top:2rem">同一單位跨機關承包</h3>
   {crossAgency.length > 0 ? (
     <ul>
-      {crossAgency.map((x) => <li><a href={`#contractor-${slug(x.contractor)}`}>{x.contractor}</a>：{x.agencies.join('、')}，{x.contracts ? `${x.contracts.length} 件、` : ''}合計 {fmtInt(x.total_twd)} 元{x.contracts ? <span class="muted small">（{x.contracts.join('、')}）</span> : null}</li>)}
+      {crossAgency.map((x) => <li><a href={`#contractor-${slug(x.contractor)}`}>{displayName(x.contractor)}</a>：{x.agencies.join('、')}，{x.contracts ? `${x.contracts.length} 件、` : ''}合計 {fmtInt(x.total_twd)} 元{x.contracts ? <span class="muted small">（{x.contracts.join('、')}）</span> : null}</li>)}
     </ul>
   ) : rows.length > 0 ? (
     <p>目前查到的得標單位沒有跨主管機關承接的情形。</p>

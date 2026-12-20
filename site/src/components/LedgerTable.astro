@@ -1,5 +1,5 @@
 ---
-import { contracts, awardRef, REPO_URL, type Contract } from '../lib/data';
+import { contracts, awardRef, displayName, REPO_URL, type Contract } from '../lib/data';
 import { fmtInt, VERIFIED_LABEL } from '../lib/format';
 import Cite from './Cite.astro';
 const rows = [...contracts].sort((a, b) => a.id.localeCompare(b.id));
@@ -7,9 +7,9 @@ const uniq = (f: (c: Contract) => string | null) => [...new Set(rows.map(f).filt
 const agencies = uniq((c) => c.agency_short);
 const years = uniq((c) => String(c.year)).sort();
 const categories = uniq((c) => c.category);
-const contractors = uniq((c) => c.contractor).sort();
+const contractors = uniq((c) => (c.contractor ? displayName(c) : null)).sort();
 const total = rows.reduce((a, c) => a + c.amount_twd, 0);
-const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_unit: c.awarding_unit, year: c.year, title: c.title, tender_no: c.tender_no, contractor: c.contractor, amount_twd: c.amount_twd, basis: c.basis, category: c.category, verified: c.verified, refs: (c.refs ?? []).join(' '), notes: c.notes }));
+const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_unit: c.awarding_unit, year: c.year, title: c.title, tender_no: c.tender_no, contractor: c.contractor ? displayName(c) : null, contractor_verbatim: c.contractor, period: c.period, amount_twd: c.amount_twd, basis: c.basis, category: c.category, verified: c.verified, refs: (c.refs ?? []).join(' '), notes: c.notes }));
 ---
 <div class="ledger" id="ledger-app">
   <div class="controls" role="group" aria-label="篩選主案">
@@ -48,7 +48,7 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
       </thead>
       <tbody>
         {rows.map((c) => (
-          <tr id={c.id} data-id={c.id} data-agency={c.agency_short} data-year={c.year} data-category={c.category} data-contractor={c.contractor ?? '__null__'} data-amount={c.amount_twd} data-title={c.title} data-verified={c.verified} data-q={`${c.title} ${c.tender_no ?? ''} ${c.contractor ?? ''} ${c.awarding_unit}`.toLowerCase()}>
+          <tr id={c.id} data-id={c.id} data-agency={c.agency_short} data-year={c.year} data-category={c.category} data-contractor={c.contractor ? displayName(c) : '__null__'} data-amount={c.amount_twd} data-title={c.title} data-verified={c.verified} data-q={`${c.title} ${c.tender_no ?? ''} ${c.contractor ?? ''} ${displayName(c)} ${c.awarding_unit}`.toLowerCase()}>
             <td data-h="編號" class="tnum nowrap">{c.id}</td>
             <td data-h="機關" class="nowrap">{c.agency_short}</td>
             <td data-h="招標單位">{c.awarding_unit}</td>
@@ -56,13 +56,15 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
             <td data-h="案名">
               {c.title}
               {c.tender_no && <span class="muted small"> 案號 {c.tender_no}</span>}
-              {c.category === '族語 AI' ? <span class="badge badge--ai">族語 AI</span> : null}
+              {c.category === '族語 AI' ? <span class="badge badge--ai">族語 AI</span> : c.category && c.category !== '語料與資料庫' ? <span class="badge badge--cat">{c.category}</span> : null}
+              {c.period && <div class="muted small tnum">履約 {c.period}{c.period_estimated && !/預估/.test(c.period) ? '（預估）' : ''}</div>}
               {c.notes && <div class="muted small">{c.notes}</div>}
             </td>
             <td data-h="得標單位">
               {c.contractor ? (() => { const a = awardRef(c); const snap = a?.snapshot ? `${REPO_URL}/blob/main/${a.snapshot}` : null; return (
                 <>
-                  {snap ? <a href={snap} rel="noopener" title={`決標公告存檔（${a!.ref}）`}>{c.contractor}</a> : c.contractor}
+                  {snap ? <a href={snap} rel="noopener" title={`決標公告存檔（${a!.ref}）`}>{displayName(c)}</a> : displayName(c)}
+                  {c.contractor && displayName(c) !== c.contractor && <div class="muted small" title="決標公告原文">{c.contractor}</div>}
                   {c.contractor_type && <span class="muted small">（{c.contractor_type}）</span>}
                   {a?.url && <div class="small"><a href={a.url} rel="noopener" class="muted">原始公告</a></div>}
                   {c.contractor_note && <div class="muted small">{c.contractor_note}</div>}
@@ -79,6 +81,7 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
             <td data-h="驗證"><span class={`badge badge--${c.verified}`}>{VERIFIED_LABEL[c.verified] ?? c.verified}</span></td>
             <td data-h="來源" class="nowrap">
               {(c.refs?.length ?? 0) > 0 ? <Cite refs={c.refs} /> : null}
+              {c.amount_ref && <div class="muted small" title="決標公告頁面未顯示金額，金額取自此來源">金額<Cite refs={[c.amount_ref]} /></div>}
               {(c.refs?.length ?? 0) === 0 && (c.seed_sources?.length ?? 0) > 0
                 ? c.seed_sources!.map((u, i) => <a href={u} rel="noopener" class="small" title="前版網站引用的來源，尚未重新核對">{i === 0 ? '查證' : `補充 ${i}`}</a>).reduce((acc: any[], el, i) => (i ? [...acc, ' ', el] : [el]), [])
                 : null}
@@ -135,8 +138,8 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
   document.getElementById('ledger-csv')!.addEventListener('click', () => {
     const data = JSON.parse(document.getElementById('ledger-data')!.textContent || '[]') as Record<string, unknown>[];
     const visible = new Set(rows.filter((r) => !r.hidden).map((r) => r.dataset.id));
-    const cols = ['id', 'agency', 'awarding_unit', 'year', 'title', 'tender_no', 'contractor', 'amount_twd', 'basis', 'category', 'verified', 'refs', 'notes'];
-    const head = ['編號', '機關', '招標單位（決標機關）', '年度', '案名', '案號', '得標單位（得標廠商）', '金額（元）', '口徑', '類別', '驗證', '參考資料', '備註'];
+    const cols = ['id', 'agency', 'awarding_unit', 'year', 'title', 'tender_no', 'contractor', 'contractor_verbatim', 'period', 'amount_twd', 'basis', 'category', 'verified', 'refs', 'notes'];
+    const head = ['編號', '機關', '招標單位（決標機關）', '年度', '案名', '案號', '得標單位（得標廠商）', '得標單位（公告原文）', '履約期間', '金額（元）', '口徑', '類別', '驗證', '參考資料', '備註'];
     const esc = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const csv = '﻿' + [head.join(','), ...data.filter((d) => visible.has(d.id as string)).map((d) => cols.map((c) => esc(d[c])).join(','))].join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = '台灣語音語料_主案逐筆.csv'; a.click(); URL.revokeObjectURL(a.href);
