@@ -1,5 +1,5 @@
 ---
-import { budgetPlan, moeSettlement, settlementOther } from '../lib/data';
+import { budgetPlan, moeSettlement, settlementOther, displayName } from '../lib/data';
 import { fmtWan, fmtInt } from '../lib/format';
 import Cite from './Cite.astro';
 import Missing from './Missing.astro';
@@ -76,12 +76,14 @@ const moeByProg = [...new Set(moe.map((r) => r.programme))].map((p) => ({ progra
     <h3 id="budget-other" style="margin-top:2.5rem">其他機關的審定決算（單位：元）</h3>
     <div class="tbl tbl--cards">
       <table>
-        <thead><tr><th>機關</th><th>科目／計畫</th><th>年度</th><th>欄位</th><th class="r">金額（元）</th><th>出處</th><th>來源</th></tr></thead>
+        <thead><tr><th>機關</th><th>科目／計畫</th><th>招標單位<span class="th-sub">決標機關</span></th><th>得標單位<span class="th-sub">得標廠商</span></th><th>年度</th><th>欄位</th><th class="r">金額（元）</th><th>出處</th><th>來源</th></tr></thead>
         <tbody>
-          {other.map((r) => (
+          {other.map((r: any) => (
             <tr>
               <td data-h="機關">{r.agency}</td>
-              <td data-h="科目">{r.programme}{r.note && <div class="muted small">{r.note}</div>}</td>
+              <td data-h="科目">{r.programme}{(r.tender_no || r.contract_id) && <div class="muted small tnum">{r.tender_no ? `案號 ${r.tender_no}` : ''}{r.tender_no && r.contract_id ? '・' : ''}{r.contract_id ? `契約 ${r.contract_id}` : ''}</div>}{r.note && <div class="muted small">{r.note}</div>}</td>
+              <td data-h="招標單位">{r.awarding_unit ?? '—'}</td>
+              <td data-h="得標單位">{r.contractor ? <>{displayName(r)}{displayName(r) !== r.contractor && <div class="muted small">{r.contractor}</div>}{r.contractor_type && <span class="muted small">（{r.contractor_type}）</span>}{r.contractor_note && <div class="muted small">{r.contractor_note}</div>}</> : <details class="unknown"><summary title={r.contractor_note ?? ''}>未查得</summary><div class="small muted">{r.contractor_note ?? '這筆紀錄沒有留下查證說明。'}</div></details>}</td>
               <td data-h="年度" class="tnum">{r.year}</td>
               <td data-h="欄位">{r.field}</td>
               <td data-h="金額" class="r tnum">{fmtInt(r.amount_twd)}</td>

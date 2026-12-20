@@ -26,6 +26,10 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
       <select data-filter="contractor"><option value="">全部</option>{contractors.map((c) => <option value={c}>{c}</option>)}<option value="__null__">待查證</option></select>
     </label>
     <label>搜尋 <input type="search" data-filter="q" placeholder="案名、案號" /></label>
+    <span class="chips" style="margin:0" role="group" aria-label="主案口徑">
+      <button type="button" class="chip" data-scope="all" aria-pressed="true" title={`全部 ${rows.length} 件，${fmtInt(total)} 元`}>全部 {rows.length} 件</button>
+      <button type="button" class="chip" data-scope="corpus" aria-pressed="false" title={`排除族語 AI ${rows.filter((c) => c.category === '族語 AI').length} 件後 ${fmtInt(rows.filter((c) => c.category !== '族語 AI').reduce((a, c) => a + c.amount_twd, 0))} 元`}>僅語料與資料庫 {rows.filter((c) => c.category !== '族語 AI').length} 件</button>
+    </span>
     <button class="btn" type="button" id="ledger-csv">匯出 CSV</button>
     <span class="result-count" id="ledger-count" aria-live="polite"></span>
   </div>
@@ -109,13 +113,15 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
   const count = document.getElementById('ledger-count')!;
   const sumEl = document.getElementById('ledger-sum')!;
   let sortKey = 'id', sortDir = 1;
+  let scope = 'all';
+  const scopeChips = [...app.querySelectorAll<HTMLButtonElement>('.chip[data-scope]')];
 
   const apply = () => {
     const f: Record<string, string> = {};
     for (const el of filters) f[el.dataset.filter!] = el.value.trim();
     let shown = 0, sum = 0;
     for (const r of rows) {
-      const ok = (!f.agency || r.dataset.agency === f.agency) && (!f.year || r.dataset.year === f.year) && (!f.category || r.dataset.category === f.category)
+      const ok = (scope === 'all' || r.dataset.category !== '族語 AI') && (!f.agency || r.dataset.agency === f.agency) && (!f.year || r.dataset.year === f.year) && (!f.category || r.dataset.category === f.category)
         && (!f.contractor || r.dataset.contractor === f.contractor) && (!f.q || r.dataset.q!.includes(f.q.toLowerCase()));
       r.hidden = !ok;
       if (ok) { shown++; sum += Number(r.dataset.amount); }
@@ -134,6 +140,7 @@ const csvRows = rows.map((c) => ({ id: c.id, agency: c.agency_short, awarding_un
     app.querySelectorAll('th[data-sort]').forEach((th) => { const h = th as HTMLElement; if (h.dataset.sort === key) h.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending'); else h.removeAttribute('aria-sort'); });
   };
   filters.forEach((el) => el.addEventListener('input', apply));
+  scopeChips.forEach((chip) => chip.addEventListener('click', () => { scope = chip.dataset.scope!; scopeChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip))); apply(); }));
   app.querySelectorAll<HTMLElement>('th[data-sort]').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.sort!; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'amount' ? -1 : 1; } sort(); }));
   document.getElementById('ledger-csv')!.addEventListener('click', () => {
     const data = JSON.parse(document.getElementById('ledger-data')!.textContent || '[]') as Record<string, unknown>[];

@@ -30,6 +30,7 @@ const verifiedCount = contracts.filter((c) => c.verified === 'verified').length;
       <div class="bignum__label">{contracts.length} 件主案的決標與合約金額合計</div>
       <div class="bignum__value tnum">{big}<small>{unit}</small></div>
       <div class="bignum__sub tnum">新臺幣 {fmtInt(mainTotal)} 元 <Cite refs={heroRefs.slice(0, 3)} /></div>
+      {ai.length > 0 && <div class="bignum__sub tnum" style="margin-top:0.35rem">其中 {ai.length} 件族語 AI 案 {fmtInt(sum(ai))} 元（{ai.map((c) => c.id).join('、')}），排除後為 {fmtInt(sum(corpus))} 元。</div>}
       <div class="bignum__split">
         <div><span class="muted">語料、典藏與資料庫 {corpus.length} 件</span><b class="tnum">{fmtTwd(sum(corpus))}</b></div>
         <div><span class="muted">族語 AI {ai.length} 件</span><b class="tnum">{fmtTwd(sum(ai))}</b></div>

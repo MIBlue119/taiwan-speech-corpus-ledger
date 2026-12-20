@@ -129,7 +129,12 @@ function draw(fig: HTMLElement) {
   const host = fig.querySelector<HTMLElement>('.chart__svg');
   const script = fig.querySelector<HTMLScriptElement>('script[type="application/json"]');
   if (!host || !script || !RENDER[type]) return;
-  try { RENDER[type](fig, host, JSON.parse(script.textContent || '{}')); fig.querySelector('.chart-fallback')?.remove(); }
+  try {
+    let data = JSON.parse(script.textContent || '{}');
+    // Optional per-scope variants: { variants: { all: {...}, corpus: {...} } }; the figure's data-variant picks one.
+    if (data && data.variants) { const keys = Object.keys(data.variants); data = data.variants[fig.dataset.variant && data.variants[fig.dataset.variant] ? fig.dataset.variant : keys[0]]; }
+    RENDER[type](fig, host, data); fig.querySelector('.chart-fallback')?.remove();
+  }
   catch (err) { console.error('chart failed', type, err); }
 }
 const figs = [...document.querySelectorAll<HTMLElement>('figure.chart[data-chart]')];

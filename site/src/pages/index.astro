@@ -61,8 +61,24 @@ const moeRefs = [...new Set((moeSettlement ?? []).flatMap((r) => r.refs ?? []))]
 const moeProgs = new Set((moeSettlement ?? []).map((r) => r.programme)).size;
 const excludedTotal = sum(excludedItems ?? []);
 
-const agencyBars = byAgencyDesc.map((g) => ({ label: g.key, value: g.total, sub: `${g.count} 件 · ${AGENCY_FULL[g.key] ?? ''}` }));
-const parentBars = byParent.map((g) => ({ label: g.label, value: g.total, sub: `${g.count} 件 · ${g.children.map((c) => `${c} ${fmtTwd(byAgency.find((a) => a.key === c)?.total ?? 0)}`).join('、')}` }));
+// Scope variants: all main contracts vs 僅語料與資料庫 (excluding category 族語 AI).
+const scopeRows = { all: contracts, corpus };
+const scopeTotal = { all: mainTotal, corpus: sum(corpus) };
+const groupings = (rows: typeof contracts) => {
+  const agency = sumBy(rows, (c) => c.agency_short, (c) => c.amount_twd).sort((a, b) => AGENCY_ORDER.indexOf(a.key) - AGENCY_ORDER.indexOf(b.key));
+  const agencyDesc = [...agency].sort((a, b) => b.total - a.total);
+  const parent = sumBy(rows, (c) => parentOf(c.agency_short), (c) => c.amount_twd).map((g) => { const children = [...new Set(g.rows.map((c) => c.agency_short))]; return { ...g, parent: g.key, children, label: groupLabel(g.key, children) }; });
+  return { agency, agencyDesc, parent };
+};
+const G = { all: groupings(contracts), corpus: groupings(corpus) };
+const barsFor = (k: 'all' | 'corpus') => ({
+  raw: { items: G[k].agencyDesc.map((g) => ({ label: g.key, value: g.total, sub: `${g.count} 件 · ${AGENCY_FULL[g.key] ?? ''}` })), unit: 'twd', maxLabel: 6 },
+  parent: { items: G[k].parent.map((g) => ({ label: g.label, value: g.total, sub: `${g.count} 件 · ${g.children.map((c) => `${c} ${fmtTwd(G[k].agency.find((a) => a.key === c)?.total ?? 0)}`).join('、')}` })), unit: 'twd', maxLabel: 7 },
+});
+const seriesFor = (k: 'all' | 'corpus') => ({ raw: { years, series: seriesOf(G[k].agency, (g) => g.key) }, parent: { years, series: seriesOf(G[k].parent, (g) => g.label) } });
+const agencyBars = barsFor('all').raw.items;
+const parentBars = barsFor('all').parent.items;
+const SCOPE_LABEL = { all: `全部 ${contracts.length} 件`, corpus: `僅語料與資料庫 ${corpus.length} 件` };
 const resCount = resources?.length ?? 0;
 const commercialN = (resources ?? []).filter((r) => r.licence_class === 'commercial').length;
 const openW = (resources ?? []).filter((r) => r.licence_class === 'open-weights').length;
@@ -112,72 +128,69 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
       <Fragment slot="intro">
         <p>依上層機關分組，{top.label}承接的主案金額最高，{top.count} 件合計 {fmtInt(top.total)} 元，占全部主案的 {pct(top.total / mainTotal)}<Cite refs={refsOf(top.rows).slice(0, 3)} />。{byParent.slice(1).map((g) => `${g.label} ${g.count} 件 ${fmtTwd(g.total)}`).join('、')}<Cite refs={byParent.slice(1).flatMap((g) => refsOf(g.rows).slice(0, 1))} />。</p>
         {parentRegroupings.length > 0 && (
-          <p>這裡把{parentRegroupings.map(([a, p]) => `${AGENCY_FULL[a] ?? a}（${a}）歸入${p}`).join('，')}。國教院是教育部所屬機構；原語會是財團法人，原民會每年以捐助方式出資，再由基金會自行辦理採購<Cite refs={donationRefs.length ? donationRefs : ['TWR-87']} />。圖表預設顯示上層歸類，可切換成原始決標機關；逐案查帳表一律寫決標機關全名。</p>
+          <p>這裡把{parentRegroupings.map(([a, p]) => `${AGENCY_FULL[a] ?? a}（${a}）歸入${p}`).join('，')}。國教院是教育部所屬機構；原語會是財團法人，原民會每年以捐助方式出資，再由基金會自行辦理採購<Cite refs={donationRefs.length ? donationRefs : ['TWR-87']} />。圖表預設顯示上層歸類，可切換成原始決標機關；逐案查帳表一律寫決標機關全名。另可把口徑切成「僅語料與資料庫」：排除 {ai.length} 件族語 AI 案（{ai.map((c) => c.id).join('、')}，{fmtInt(sum(ai))} 元<Cite refs={refsOf(ai).slice(0, 2)} />）後，主案合計為 {fmtInt(sum(corpus))} 元。</p>
         )}
         <p>按決標年看，{peakYear.key} 年的決標金額最高，達 {fmtTwd(peakYear.total)}<Cite refs={refsOf(byYear[0].rows as typeof contracts).slice(0, 3)} />。年度起伏主要來自多年期合約在同一年決標，例如客委會的三年期語音資料庫建置暨維運案，所以不能把某一年的高峰讀成當年支出暴增。</p>
       </Fragment>
       <div class="wide" id="where-app">
-        <div class="controls" role="group" aria-label="機關分組方式">
+        <div class="controls" role="group" aria-label="機關分組方式與主案口徑">
           <span class="small muted">分組：</span>
           <button type="button" class="chip" data-view="parent" aria-pressed="true">上層機關</button>
           <button type="button" class="chip" data-view="raw" aria-pressed="false">原始決標機關</button>
+          <span class="small muted" style="margin-left:1rem">口徑：</span>
+          <button type="button" class="chip" data-scope="all" aria-pressed="true">{SCOPE_LABEL.all}</button>
+          <button type="button" class="chip" data-scope="corpus" aria-pressed="false">{SCOPE_LABEL.corpus}</button>
+          <span class="result-count tnum" id="where-total" data-total-all={scopeTotal.all} data-total-corpus={scopeTotal.corpus}>合計 {fmtInt(scopeTotal.all)} 元（排除族語 AI {ai.length} 件後 {fmtInt(scopeTotal.corpus)} 元）</span>
         </div>
-        <div data-view-panel="parent">
-          <Chart type="bars-h" data={{ items: parentBars, unit: 'twd', maxLabel: 7 }} caption="各上層機關體系的主案金額合計（新臺幣）。教育部體系含國家教育研究院辦理的採購；原民會體系為原住民族委員會捐助的財團法人原住民族語言研究發展基金會所辦理的案件。" />
-          <Chart type="stacked-year" data={{ years, series: yearSeriesParent }} caption="各年度決標或簽約金額，依上層機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
-          <div class="tbl tbl--cards" style="max-width:52rem">
-            <table>
-              <thead><tr><th>上層機關</th><th>決標機關</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
-              <tbody>
-                {byParent.map((g) => (
-                  <>
-                    <tr>
-                      <td data-h="上層機關"><b>{g.label}</b></td>
-                      <td data-h="決標機關" class="small">{g.children.length > 1 ? `${g.children.length} 個機關` : AGENCY_FULL[g.children[0]] ?? g.children[0]}</td>
-                      <td data-h="件數" class="r tnum">{g.count}</td>
-                      <td data-h="金額" class="r tnum"><b>{fmtInt(g.total)}</b></td>
-                      <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
-                      <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
-                    </tr>
-                    {g.children.length > 1 && g.children.map((child) => { const a = byAgency.find((x) => x.key === child)!; return (
-                      <tr class="sub">
-                        <td data-h="上層機關" class="muted small">└ {child}</td>
-                        <td data-h="決標機關" class="small">{AGENCY_FULL[child] ?? child}</td>
-                        <td data-h="件數" class="r tnum">{a.count}</td>
-                        <td data-h="金額" class="r tnum">{fmtInt(a.total)}</td>
-                        <td data-h="占比" class="r tnum">{pct(a.total / mainTotal, 1)}</td>
-                        <td data-h="類別" class="tnum small">{a.rows.filter((c) => c.category !== '族語 AI').length} / {a.rows.filter((c) => c.category === '族語 AI').length}</td>
-                      </tr>
-                    ); })}
-                  </>
-                ))}
-              </tbody>
-              <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
-            </table>
+        {(['parent', 'raw'] as const).map((view) => (
+          <div data-view-panel={view} hidden={view !== 'parent'}>
+            <Chart type="bars-h" data={{ variants: { all: barsFor('all')[view], corpus: barsFor('corpus')[view] } }} caption={view === 'parent' ? '各上層機關體系的主案金額合計（新臺幣）。教育部體系含國家教育研究院辦理的採購；原民會體系為原住民族委員會捐助的財團法人原住民族語言研究發展基金會所辦理的案件。口徑切到「僅語料與資料庫」時排除族語 AI 案。' : '各決標機關的主案金額合計（新臺幣），未歸入上層機關。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。口徑切到「僅語料與資料庫」時排除族語 AI 案。'} />
+            <Chart type="stacked-year" data={{ variants: { all: seriesFor('all')[view], corpus: seriesFor('corpus')[view] } }} caption={`各年度決標或簽約金額，依${view === 'parent' ? '上層機關' : '決標機關'}堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。`} />
+            {(['all', 'corpus'] as const).map((k) => (
+              <div data-scope-panel={k} hidden={k !== 'all'}>
+                <div class="tbl tbl--cards" style="max-width:52rem">
+                  <table>
+                    <thead><tr><th>{view === 'parent' ? '上層機關' : '決標機關'}</th><th>{view === 'parent' ? '決標機關' : '全銜'}</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占本口徑</th><th>語料類 / AI 類</th></tr></thead>
+                    <tbody>
+                      {view === 'parent' ? G[k].parent.map((g) => (
+                        <>
+                          <tr>
+                            <td data-h="上層機關"><b>{g.label}</b></td>
+                            <td data-h="決標機關" class="small">{g.children.length > 1 ? `${g.children.length} 個機關` : AGENCY_FULL[g.children[0]] ?? g.children[0]}</td>
+                            <td data-h="件數" class="r tnum">{g.count}</td>
+                            <td data-h="金額" class="r tnum"><b>{fmtInt(g.total)}</b></td>
+                            <td data-h="占比" class="r tnum">{pct(g.total / scopeTotal[k], 1)}</td>
+                            <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
+                          </tr>
+                          {g.children.length > 1 && g.children.map((child) => { const a = G[k].agency.find((x) => x.key === child)!; return (
+                            <tr class="sub">
+                              <td data-h="上層機關" class="muted small">└ {child}</td>
+                              <td data-h="決標機關" class="small">{AGENCY_FULL[child] ?? child}</td>
+                              <td data-h="件數" class="r tnum">{a.count}</td>
+                              <td data-h="金額" class="r tnum">{fmtInt(a.total)}</td>
+                              <td data-h="占比" class="r tnum">{pct(a.total / scopeTotal[k], 1)}</td>
+                              <td data-h="類別" class="tnum small">{a.rows.filter((c) => c.category !== '族語 AI').length} / {a.rows.filter((c) => c.category === '族語 AI').length}</td>
+                            </tr>
+                          ); })}
+                        </>
+                      )) : G[k].agencyDesc.map((g) => (
+                        <tr>
+                          <td data-h="機關"><b>{g.key}</b></td>
+                          <td data-h="全銜" class="small">{AGENCY_FULL[g.key] ?? '—'}</td>
+                          <td data-h="件數" class="r tnum">{g.count}</td>
+                          <td data-h="金額" class="r tnum">{fmtInt(g.total)}</td>
+                          <td data-h="占比" class="r tnum">{pct(g.total / scopeTotal[k], 1)}</td>
+                          <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot><tr><td colspan="2" data-h="合計" class="span">合計（{SCOPE_LABEL[k]}）</td><td class="r tnum" data-h="件數">{scopeRows[k].length}</td><td class="r tnum" data-h="金額" data-scope-total={k}>{fmtInt(scopeTotal[k])}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{scopeRows[k].filter((c) => c.category !== '族語 AI').length} / {scopeRows[k].filter((c) => c.category === '族語 AI').length}</td></tr></tfoot>
+                  </table>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-        <div data-view-panel="raw" hidden>
-          <Chart type="bars-h" data={{ items: agencyBars, unit: 'twd', maxLabel: 6 }} caption="各決標機關的主案金額合計（新臺幣），未歸入上層機關。國教院為國家教育研究院，原語會為財團法人原住民族語言研究發展基金會。" />
-          <Chart type="stacked-year" data={{ years, series: yearSeries }} caption="各年度決標或簽約金額，依決標機關堆疊。年度為決標年或合約起始年，跨年合約整筆計入起始年。" />
-          <div class="tbl tbl--cards" style="max-width:52rem">
-            <table>
-              <thead><tr><th>決標機關</th><th>全銜</th><th class="r">件數</th><th class="r">金額（元）</th><th class="r">占主案</th><th>語料類 / AI 類</th></tr></thead>
-              <tbody>
-                {byAgencyDesc.map((g) => (
-                  <tr>
-                    <td data-h="機關"><b>{g.key}</b></td>
-                    <td data-h="全銜" class="small">{AGENCY_FULL[g.key] ?? '—'}</td>
-                    <td data-h="件數" class="r tnum">{g.count}</td>
-                    <td data-h="金額" class="r tnum">{fmtInt(g.total)}</td>
-                    <td data-h="占比" class="r tnum">{pct(g.total / mainTotal, 1)}</td>
-                    <td data-h="類別" class="tnum small">{g.rows.filter((c) => c.category !== '族語 AI').length} / {g.rows.filter((c) => c.category === '族語 AI').length}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot><tr><td colspan="2" data-h="合計" class="span">合計</td><td class="r tnum" data-h="件數">{contracts.length}</td><td class="r tnum" data-h="金額">{fmtInt(mainTotal)}</td><td class="r tnum" data-h="占比">100%</td><td data-h="類別" class="tnum small">{corpus.length} / {ai.length}</td></tr></tfoot>
-            </table>
-          </div>
-        </div>
+        ))}
         {!parentMapKnown && <p class="fig-note">上層機關對照表由 contractors.json 的 parent_agencies 推得；該檔尚未產出時，兩種檢視相同。</p>}
       </div>
       <script>
@@ -190,6 +203,16 @@ const intlCountries = [...new Set((international ?? []).map((r) => r.country))];
             chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.view === v)));
             panels.forEach((p) => { p.hidden = p.dataset.viewPanel !== v; });
             dispatchEvent(new Event('resize')); // charts measure their container; redraw the newly visible one
+          }));
+          const scopeChips = [...app.querySelectorAll<HTMLButtonElement>('.chip[data-scope]')];
+          const totalEl = document.getElementById('where-total');
+          scopeChips.forEach((chip) => chip.addEventListener('click', () => {
+            const k = chip.dataset.scope!;
+            scopeChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.scope === k)));
+            app.querySelectorAll<HTMLElement>('figure.chart').forEach((f) => { f.dataset.variant = k; });
+            app.querySelectorAll<HTMLElement>('[data-scope-panel]').forEach((p) => { p.hidden = p.dataset.scopePanel !== k; });
+            if (totalEl) { const all = Number(totalEl.dataset.totalAll), corpus = Number(totalEl.dataset.totalCorpus); const f = (n: number) => n.toLocaleString('en-US'); totalEl.textContent = k === 'all' ? `合計 ${f(all)} 元（排除族語 AI 後 ${f(corpus)} 元）` : `合計 ${f(corpus)} 元（全部主案 ${f(all)} 元）`; }
+            dispatchEvent(new Event('resize'));
           }));
         }
       </script>
