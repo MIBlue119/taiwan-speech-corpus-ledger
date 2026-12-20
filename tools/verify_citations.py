@@ -33,8 +33,11 @@ def digits_variants(n):
     v = {f"{n:,}", str(n)}
     if n % 10000 == 0:
         v.add(f"{n//10000:,}"); v.add(str(n//10000))      # 萬
-    elif n % 1000 == 0:
-        v.add(f"{n/10000:g}")                           # e.g. 978.48 萬
+    if n % 10000 != 0:
+        w = n / 10000                                   # e.g. 3,416.2 萬 / 978.48 萬
+        v.add(f"{w:g}"); v.add(f"{w:,.1f}".rstrip("0").rstrip(".")); v.add(f"{w:,.2f}".rstrip("0").rstrip("."))
+    if n % 1000 == 0:
+        v.add(f"{n//1000:,}")                           # 千元 tables
     if n % 100000000 == 0:
         v.add(f"{n//100000000}")
     else:
