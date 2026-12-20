@@ -5535,7 +5535,7 @@
   "fx_note": "",
   "confidence": "high",
   "snapshot": "trace/snapshots/INTL-81.pdf",
-  "snapshot_note": "ldc.upenn.edu 對 curl 回 403；PDF 透過 WebFetch 取得後存檔",
+  "snapshot_note": "ldc.upenn.edu 對 curl 回 403，trace/snapshots/INTL-81.html 是該 403 頁（保留以對應 fetch-log）；論文 PDF 以 WebFetch 取得存為 INTL-81.pdf，文字抽取為 INTL-81.txt 與 INTL-81.reading.txt",
   "source_file": "research/02-international-budgets/sources.jsonl"
  },
  {
